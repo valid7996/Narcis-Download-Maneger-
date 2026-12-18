@@ -18,7 +18,7 @@ crash-handler = "0.8"
 # the native debug info beside a program built from source.
 minidump = "0.27"
 minidump-processor = "0.27"
-minidump-unwind = { version = "0.27", features = ["debuginfo-unwind"] }
+minidump-unwind = { version = "0.28", features = ["debuginfo-unwind"] }
 breakpad-symbols = "0.27"
 # A symbol supplier of our own (analyze.rs: the release's .sym files by id); rust-minidump's
 # trait is written with it, and it is already in the tree through it.
