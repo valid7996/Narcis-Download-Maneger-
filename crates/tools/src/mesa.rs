@@ -449,8 +449,8 @@ mod tests {
             std::fs::write(f.join(format!("{name}.sig")), by.sign(text.as_bytes())).unwrap();
             lab.url(&format!("/files/{name}"))
         };
-        let gl = sum(b"fake opengl32 for Narcic DM's tests\n");
-        let gallium = sum(b"fake gallium for Narcic DM's tests\n");
+        let gl = sum(b"fake opengl32 for MDM's tests\n");
+        let gallium = sum(b"fake gallium for MDM's tests\n");
         let archive = sum(FIXTURE);
         let url = lab.url("/files/mesa.7z");
         let list_of = |seq: u64, archive: &[u8; 32], gl: [u8; 32]| {
@@ -487,7 +487,7 @@ mod tests {
         let folder = got.exe.parent().unwrap();
         assert_eq!(
             std::fs::read(folder.join("opengl32.dll")).unwrap(),
-            b"fake opengl32 for Narcic DM's tests\n"
+            b"fake opengl32 for MDM's tests\n"
         );
         assert!(folder.join("libgallium_wgl.dll").is_file());
         let mut names: Vec<String> = std::fs::read_dir(folder)
@@ -596,11 +596,11 @@ mod tests {
             &[
                 (
                     "x64/opengl32.dll",
-                    sum(b"fake opengl32 for Narcic DM's tests\n"),
+                    sum(b"fake opengl32 for MDM's tests\n"),
                 ),
                 (
                     "x64/libgallium_wgl.dll",
-                    sum(b"fake gallium for Narcic DM's tests\n"),
+                    sum(b"fake gallium for MDM's tests\n"),
                 ),
             ],
         );
@@ -611,11 +611,11 @@ mod tests {
             &[
                 (
                     "x86/opengl32.dll",
-                    sum(b"fake 32-bit opengl32 for Narcic DM's tests\n"),
+                    sum(b"fake 32-bit opengl32 for MDM's tests\n"),
                 ),
                 (
                     "x86/libgallium_wgl.dll",
-                    sum(b"fake 32-bit gallium for Narcic DM's tests\n"),
+                    sum(b"fake 32-bit gallium for MDM's tests\n"),
                 ),
             ],
         );
@@ -629,8 +629,8 @@ mod tests {
         };
         let net = crate::net(mdm_engine::Proxy::None);
         for (arch, gl) in [
-            ("x86_64", &b"fake opengl32 for Narcic DM's tests\n"[..]),
-            ("x86", &b"fake 32-bit opengl32 for Narcic DM's tests\n"[..]),
+            ("x86_64", &b"fake opengl32 for MDM's tests\n"[..]),
+            ("x86", &b"fake 32-bit opengl32 for MDM's tests\n"[..]),
         ] {
             let tools = tempfile::tempdir().unwrap();
             let got = install_from(tools.path(), &net, None, &source, ("windows", arch))
