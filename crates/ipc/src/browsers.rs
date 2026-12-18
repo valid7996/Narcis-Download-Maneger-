@@ -1706,7 +1706,7 @@ mod tests {
         assert_eq!(RegView::Machine64.shown(key), format!(r"HKLM\{key}"));
         assert_eq!(RegView::User.shown(key), format!(r"HKCU\{key}"));
         assert!(names_manifest(
-            r#" "i:\mdm\COM.narcicdm.host.json" "#,
+            r#" "i:\narcic dm\COM.narcicdm.host.json" "#,
             Path::new(r"I:\Narcic DM\com.narcicdm.host.json")
         ));
         assert!(!names_manifest(

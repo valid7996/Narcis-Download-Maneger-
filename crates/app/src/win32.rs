@@ -9297,7 +9297,7 @@ mod startup_tests {
         assert!(startup_outdated(&format!("\"{EXE}\""), exe));
         // Written by hand: unquoted, in another case, with other slashes.
         assert!(startup_outdated(
-            r"c:\program files\narcic dm\MISTERDOWNLOADMANAGER.EXE",
+            r"c:\program files\narcic dm\NARCICDM.EXE",
             exe
         ));
         assert!(startup_outdated(
