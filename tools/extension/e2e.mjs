@@ -1,7 +1,7 @@
 // The whole browser integration in real browsers, with nothing on the screen: each browser runs
 // headless with its own new profile and loads the extension (target/extension, from pack.ps1);
-// the native messaging host (target/release) hands what it sends to a separate Mister Download
-// Manager instance (its own data folder, MDM_DATA_DIR; off the screens, MDM_OFFSCREEN). Each case
+// the native messaging host (target/release) hands what it sends to a separate Narcic DM
+// instance (its own data folder, MDM_DATA_DIR; off the screens, MDM_OFFSCREEN). Each case
 // checks what Narcic DM received (the lab server's request log, the files in Narcic DM's folders, its list
 // through the automation API, its Download video window through UI Automation) and that the
 // browser kept nothing.

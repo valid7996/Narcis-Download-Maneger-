@@ -16,8 +16,7 @@ help: crash-reports.md
 
 ## A crash or a freeze doesn't go unnoticed
 
-A second copy of Narcic DM watches the first. When Narcic DM crashes, the report window says **Mister
-Download Manager closed unexpectedly**. When its window hasn't answered for 8 seconds, it says
+A second copy of Narcic DM watches the first. When Narcic DM crashes, the report window says **Narcic DM closed unexpectedly**. When its window hasn't answered for 8 seconds, it says
 **Narcic DM stopped responding**, and **End and restart Narcic DM** closes the frozen
 copy and starts a fresh one. If Narcic DM comes back by itself, the window says so.
 

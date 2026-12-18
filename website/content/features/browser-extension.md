@@ -30,8 +30,7 @@ download stays with the browser, so nothing is lost.
 
 ## Right-click, or the button over a video
 
-Right-click a link, a picture, a video or a sound and choose **Download with Mister Download
-Manager**: Narcic DM downloads it whatever its type.
+Right-click a link, a picture, a video or a sound and choose **Download with Narcic DM**: Narcic DM downloads it whatever its type.
 
 ![The Download video button over a YouTube video in Chrome](images/help/video-button.webp)
 *The button beside a video. Drag it anywhere along the player; it stays where you put it.*

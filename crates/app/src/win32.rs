@@ -8353,8 +8353,7 @@ pub fn take_install_language() -> Option<String> {
     Some(install_language_code(&value))
 }
 
-/// What the installer's task "Open .torrent files and magnet links with Mister Download
-/// Manager" was (tools/installer/mdm.iss writes `1` or `0` on every install): None when no
+/// What the installer's task "Open .torrent files and magnet links with Narcic DM" was (tools/installer/mdm.iss writes `1` or `0` on every install): None when no
 /// installer wrote it. Only read: the app settles Torrent settings' switch from it once
 /// (`Settings::settle_torrent_handler`, #1058), and an upgrade's value is never asked again.
 pub fn install_torrents() -> Option<bool> {

@@ -2022,7 +2022,7 @@ This release tightens what Narcic DM accepts from torrents.
   light or dark again in every language: outside English it kept Windows' own mode.
 - **The extension's popup: Open Narcic DM shows whole**
   ([#164](https://github.com/anefzaoui/narcicdm/issues/164)): on Linux, whose fonts
-  are wider, and in longer languages, the button was cut to "Open Mister Do…". Each button is now
+  are wider, and in longer languages, the button was cut to "Open Narcic…". Each button is now
   as wide as its text, and Options moves below it when both don't fit on one line.
 - **Numbers are written the interface language's way** ([#128](https://github.com/anefzaoui/narcicdm/issues/128)):
   counts, sizes, speeds, percentages and the list's columns group and point their digits as the
@@ -2617,8 +2617,7 @@ Manager users expect, with experimental builds for macOS and Linux.
   connection's share, queues and the **Scheduler**, the speed limiter, Sites Logins, and
   **Options** where you expect them, every control working. Day and dark mode.
 - **Browser integration** for Chrome, Edge, Brave, Opera and Vivaldi (Firefox in testing):
-  downloads hand over to Narcic DM with their cookies and referrer, right-click **Download with Mister
-  Download Manager**, and a **Download video** button over videos on any page, which can be
+  downloads hand over to Narcic DM with their cookies and referrer, right-click **Download with Narcic DM**, and a **Download video** button over videos on any page, which can be
   dragged along the video's edge, hidden on a video or a site, or turned off in Options.
 - **Copy a link, get the download window**: copying a link to a file type on the **File types**
   list opens **Download File Info** with it, ready to start, also without the browser extension

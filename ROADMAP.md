@@ -97,8 +97,7 @@ Everything below ships together, in version 0.5.0.
   reliably, even while a browser still runs the old one, and put back at each start if it went
   missing; Test browser integration says when it is missing, or why setting it up failed
   ([#253](https://github.com/anefzaoui/narcicdm/issues/253))
-- ✅ The extension's popup shows **Open Narcic DM** whole: it was cut to "Open Mister
-  Do…" on Linux and in longer languages; Options moves below it when both don't fit on one line
+- ✅ The extension's popup shows **Open Narcic DM** whole: it was cut to "Open Narcic…" on Linux and in longer languages; Options moves below it when both don't fit on one line
   (part of [#164](https://github.com/anefzaoui/narcicdm/issues/164))
 - ✅ The crash report window's status line (such as "The symbols couldn't be fetched: …") stays
   inside the window: cut with "…" at its margin and shown whole under the pointer; its title is
