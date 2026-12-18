@@ -1075,7 +1075,7 @@ mod tests {
         // A resolver keeps only the hosts it was given, whatever their case.
         let r = Resolver::new(&[], 80, &DnsChoice::default(), &[], &Route::Any, None)
             .kept_to(&[("Kept.narcicdm.test".into(), true)]);
-        assert_eq!(r.family.get("kept.mdm.test"), Some(&true));
+        assert_eq!(r.family.get("kept.narcicdm.test"), Some(&true));
         assert_eq!(r.family.get("other.mdm.test"), None);
     }
 

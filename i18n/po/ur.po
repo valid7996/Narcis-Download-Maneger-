@@ -1761,16 +1761,6 @@ msgstr "Allow صرف اس پروگرام کے لیے اندر آنے والے ک
 msgid "Allow alarms to start while closed"
 msgstr "ایپ بند ہونے پر الارمز شروع کرنے کی اجازت دیں"
 
-#. text in netcheck.rs
-#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = Narcic DM's program file
-msgid "Allow Narcic DM ({program}) in your security program's firewall (its application rules or exceptions). {windows}"
-msgstr "اپنے سیکیورٹی پروگرام کی فائر وال (اس کے ایپلیکیشن رولز یا استثنیات) میں Narcic DM ({program}) کی اجازت دیں۔ {windows}"
-
-#. text in netcheck.rs
-#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = Narcic DM's program file
-msgid "Allow Narcic DM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up."
-msgstr "اس کمپیوٹر کی فائر وال میں Narcic DM کے آؤٹ گوئنگ کنکشنز ({program}) کی اجازت دیں، یا جس نے اسے سیٹ کیا ہے اس سے رابطہ کریں۔"
-
 #. text in settingsnames.rs
 #. Import settings: Options → Connection: the number of connections may go above 32
 msgid "Allow more than 32 connections"
@@ -1781,6 +1771,16 @@ msgstr "32 سے زائد کنکشنز کی اجازت دیں"
 #. {n} = a number (keep the braces as they are)
 msgid "Allow more than {n} connections"
 msgstr "{n} سے زیادہ کنکشنز کی اجازت دیں"
+
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = Narcic DM's program file
+msgid "Allow Narcic DM ({program}) in your security program's firewall (its application rules or exceptions). {windows}"
+msgstr "اپنے سیکیورٹی پروگرام کی فائر وال (اس کے ایپلیکیشن رولز یا استثنیات) میں Narcic DM ({program}) کی اجازت دیں۔ {windows}"
+
+#. text in netcheck.rs
+#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = Narcic DM's program file
+msgid "Allow Narcic DM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up."
+msgstr "اس کمپیوٹر کی فائر وال میں Narcic DM کے آؤٹ گوئنگ کنکشنز ({program}) کی اجازت دیں، یا جس نے اسے سیٹ کیا ہے اس سے رابطہ کریں۔"
 
 #. text in cnl.rs
 #. Click'n'Load window, under the question: nothing happens to the links before the user adds them in Link grabber
@@ -4143,17 +4143,6 @@ msgstr "Node.js (40 سے 60 MB) ڈاؤن لوڈ اور تصدیق ہو رہی ہ
 msgid "Downloading and verifying yt-dlp..."
 msgstr "yt-dlp ڈاؤن لوڈ اور توثیق ہو رہا ہے..."
 
-#. text in helpers.rs
-#. Video helpers: Narcic DM's own yt-dlp is being downloaded
-#. the trailing ... means it is still going on: keep it
-msgid "Downloading Narcic DM's own copy..."
-msgstr "Narcic DM کی اپنی کاپی ڈاؤن لوڈ ہو رہی ہے..."
-
-#. text in helpers.rs
-#. Helpers: Narcic DM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
-msgid "Downloading Narcic DM's own copy... {percent}%"
-msgstr "Narcic DM کی اپنی کاپی ڈاؤن لوڈ ہو رہی ہے... {percent}%"
-
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -4170,6 +4159,17 @@ msgstr "Microsoft کی {kb} ڈاؤن لوڈ ہو رہی ہے..."
 #. Windows 7: Narcic DM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
 msgid "Downloading Microsoft's {kb}... {percent}%"
 msgstr "Microsoft کی {kb} ڈاؤن لوڈ ہو رہی ہے... {percent}%"
+
+#. text in helpers.rs
+#. Video helpers: Narcic DM's own yt-dlp is being downloaded
+#. the trailing ... means it is still going on: keep it
+msgid "Downloading Narcic DM's own copy..."
+msgstr "Narcic DM کی اپنی کاپی ڈاؤن لوڈ ہو رہی ہے..."
+
+#. text in helpers.rs
+#. Helpers: Narcic DM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
+msgid "Downloading Narcic DM's own copy... {percent}%"
+msgstr "Narcic DM کی اپنی کاپی ڈاؤن لوڈ ہو رہی ہے... {percent}%"
 
 #. text in archtest.rs
 #. in a download's log: after its archive test found damaged files, only their bytes are downloaded again from the same server; {size} like "1.20 MB"
@@ -6920,227 +6920,6 @@ msgstr "مئی"
 msgid "Mayotte"
 msgstr "مایوٹ"
 
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-msgid "Narcic DM can't be reached on the network now: Options → Remote says why."
-msgstr "Narcic DM کو اب نیٹ ورک پر نہیں پہنچا جا سکتا: آپشنز → ریموٹ بتاتا ہے کیوں۔"
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-msgid "Narcic DM can't find servers' addresses."
-msgstr "Narcic DM سرورز کے پتے تلاش نہیں کر سکتا۔"
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where Narcic DM can't make or write its helpers' folder; {folder} = the folder's path
-msgid "Narcic DM can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
-msgstr "Narcic DM اپنے معاون پروگراموں کے فولڈر ({folder}) میں فائلیں محفوظ نہیں کر سکتا، اس لیے وہاں yt-dlp، ffmpeg اور دیگر معاون پروگرام ڈاؤن لوڈ یا اپ ڈیٹ نہیں کیے جا سکتے، اور ویڈیوز ڈاؤن لوڈ نہیں ہو سکتیں۔ چیک کریں کہ آپ کے صارف کو وہاں لکھنے کی اجازت ہے اور ڈرائیو میں خالی جگہ موجود ہے، پھر دوبارہ جانچیں منتخب کریں۔"
-
-#. text in moved.rs
-#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-#. {name} = a file name (keep the braces as they are)
-msgid "Narcic DM can't save into {folder}, so {name} is downloading to {place} instead."
-msgstr "Narcic DM اسے {folder} میں محفوظ نہیں کر سکتا، اس لیے {name} اس کے بجائے {place} میں ڈاؤن لوڈ ہو رہی ہے۔"
-
-#. text in moved.rs
-#. a start's notice: Narcic DM's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
-msgid "Narcic DM can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and Narcic DM goes back to its own folder once it can write there again."
-msgstr "Narcic DM اپنے مددگار پروگراموں کے فولڈر ({folder}) میں فائلیں نہیں لکھ سکتا، اس لیے yt-dlp، ffmpeg اور اس کے دیگر مددگار پروگرام {place} میں رکھے جا رہے ہیں۔ باقی سب کچھ پہلے کی طرح کام کرتا رہے گا، اور وہاں دوبارہ فائلیں لکھنا ممکن ہوتے ہی Narcic DM اپنے فولڈر میں واپس چلا جائے گا۔"
-
-#. text in the Add torrent window
-#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "Narcic DM can't write to this folder ({error}). Choose another folder."
-msgstr "Narcic DM اس فولڈر میں نہیں لکھ سکتا ({error})۔ کوئی دوسرا فولڈر منتخب کریں۔"
-
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one Narcic DM downloads (not http, https, ftp or magnet)
-msgid "Narcic DM cannot download this address."
-msgstr "Narcic DM اس ایڈریس کو ڈاؤن لوڈ نہیں کر سکتا۔"
-
-#. text in startcheck.rs
-#. added under the text of the window that says what Narcic DM found missing at its start, when Check again found it still missing
-msgid "Narcic DM checked again: it is still so."
-msgstr "Narcic DM نے دوبارہ جانچ کی: صورتحال اب بھی وہی ہے۔"
-
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-msgid "Narcic DM could not add it."
-msgstr "Narcic DM اسے شامل نہیں کر سکا۔"
-
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-msgid "Narcic DM could not do it."
-msgstr "Narcic DM اسے نہیں کر سکا۔"
-
-#. text in videolookup.rs
-#. the browser's video menu, when Narcic DM had just started and couldn't find out in time whether yt-dlp is installed
-msgid "Narcic DM couldn't check its helpers in time. Try again in a moment."
-msgstr "Narcic DM بروقت اپنے مددگاروں کی جانچ نہیں کر سکا۔ کچھ دیر بعد دوبارہ کوشش کریں۔"
-
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files Narcic DM did not create; Yes authorizes writes, No leaves files unchanged
-msgid "Narcic DM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
-msgstr "Narcic DM نے یہ فائلیں نہیں بنائیں۔ ٹورنٹ شروع کرنے سے ان کا سائز تبدیل ہو سکتا ہے اور ان کے مواد کو تبدیل کیا جا سکتا ہے، بشمول ان ٹک کی گئی فائلیں جو ٹکڑوں کا اشتراک کرتی ہیں۔ انہیں اس ٹورنٹ کے لیے استعمال کریں؟"
-
-#. text in remote.rs
-#. remote control page (on a phone): Narcic DM can't be reached while pairing
-msgid "Narcic DM does not answer. Check that it is running and on the same network."
-msgstr "Narcic DM جواب نہیں دے رہا ہے۔ چیک کریں کہ یہ چل رہا ہے اور اسی نیٹ ورک پر ہے۔"
-
-#. text in remote.rs
-#. remote control page (on a phone): Narcic DM can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-msgid "Narcic DM does not answer. Trying again..."
-msgstr "Narcic DM جواب نہیں دے رہا ہے۔ دوبارہ کوشش کر رہا ہے..."
-
-#. text in helpersphone.rs
-#. the phone's Helpers: what the page is about
-msgid "Narcic DM downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
-msgstr "Narcic DM ان پروگراموں کی اپنی کاپیاں ڈاؤن لوڈ کرتا ہے، جن کی تصدیق ان کے پبلشرز کے دستخطوں سے کی جاتی ہے، اور انہیں اپ ٹو ڈیٹ رکھتا ہے۔"
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where the system names no folder for Narcic DM's data (the user's application data)
-msgid "Narcic DM found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
-msgstr "Narcic DM کو اپنے ڈیٹا (آپ کے صارف فولڈر کے ایپلیکیشن ڈیٹا) کے لیے کوئی فولڈر نہیں ملا، اس لیے yt-dlp، ffmpeg اور دیگر معاون پروگرام رکھنے کی جگہ نہیں ہے، اور ویڈیوز ڈاؤن لوڈ نہیں ہوں گی۔ چیک کریں کہ آپ کا صارف فولڈر موجود ہے اور اس میں لکھا جا سکتا ہے، پھر دوبارہ جانچیں منتخب کریں۔"
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-msgid "Narcic DM gets no answer from servers while the VPN {vpn} is connected."
-msgstr "جب VPN {vpn} منسلک ہو تو Narcic DM کو سرورز سے کوئی جواب نہیں ملتا۔"
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers don't answer Narcic DM, and {program} (a security program installed here) is the likely reason
-msgid "Narcic DM gets no answer from servers, and {program} may be blocking it."
-msgstr "Narcic DM کو سرورز سے کوئی جواب نہیں مل رہا ہے، اور ممکن ہے کہ {program} اسے روک رہا ہو۔"
-
-#. text in helpers.rs
-#. Video helpers: Narcic DM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-msgid "Narcic DM has no copy for this system: install it, or use another program"
-msgstr "Narcic DM کے پاس اس سسٹم کے لیے کوئی کاپی نہیں ہے: اسے انسٹال کریں یا کوئی دوسرا پروگرام استعمال کریں"
-
-#. text in helpers.rs
-#. Video helpers: Narcic DM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-msgid "Narcic DM has no copy for this system: install Node.js or Deno, or use another program"
-msgstr "Narcic DM کے پاس اس سسٹم کے لیے کوئی کاپی نہیں ہے: Node.js یا Deno انسٹال کریں، یا کوئی دوسرا پروگرام استعمال کریں"
-
-#. text in softgl.rs
-msgid "Narcic DM has no data folder"
-msgstr "Narcic DM کا کوئی ڈیٹا فولڈر نہیں ہے"
-
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in Narcic DM; "Pair a device" is Narcic DM's button
-msgid "Narcic DM shows no code now. Click Pair a device there first."
-msgstr "Narcic DM اب کوئی کوڈ نہیں دکھا رہا ہے۔ پہلے وہاں ایک آلہ جوڑیں پر کلک کریں۔"
-
-#. text in videophone.rs
-#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in Narcic DM's browser; {site} the site
-#. {site} = a web site's name such as "example.com" (keep the braces as they are)
-msgid "Narcic DM's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
-msgstr "Narcic DM کا براؤزر ابھی {site} میں سائن ان نہیں ہے۔ وہاں سائن ان کریں، پھر سائن ان ہو گیا، دوبارہ کوشش کریں پر ٹیپ کریں۔"
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the proxy set in Narcic DM's Options (host:port)
-msgid "Narcic DM's connections go through the proxy {proxy} set in Options, which doesn't answer."
-msgstr "Narcic DM کے کنکشنز Options میں متعین کردہ پراکسی {proxy} کے ذریعے جاتے ہیں، جو جواب نہیں دے رہی ہے۔"
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-msgid "Narcic DM's connections go through the system's proxy {proxy}, which doesn't answer."
-msgstr "Narcic DM کے کنکشنز سسٹم کی پراکسی {proxy} کے ذریعے جاتے ہیں، جو جواب نہیں دے رہی ہے۔"
-
-#. text in settingsnames.rs
-#. Import settings: the public trackers' list Narcic DM uses when none is typed
-msgid "Narcic DM's default list"
-msgstr "Narcic DM کی طے شدہ فہرست"
-
-#. text in startcheck.rs
-#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; MDM_DATA_DIR = keep the name
-msgid "Narcic DM's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and Narcic DM's other helpers can't start, and videos won't download. Mount the drive without noexec, or start Narcic DM with its data folder on another drive (MDM_DATA_DIR), then choose Check again."
-msgstr "Narcic DM کے معاون پروگراموں کا فولڈر ({folder}) ایسی ڈرائیو پر ہے جہاں پروگرام نہیں چلائے جا سکتے (noexec کے ساتھ ماؤنٹ شدہ)، اس لیے yt-dlp، ffmpeg اور Narcic DM کے دیگر معاون پروگرام شروع نہیں ہو سکتے، اور ویڈیوز ڈاؤن لوڈ نہیں ہوں گی۔ ڈرائیو کو noexec کے بغیر ماؤنٹ کریں، یا Narcic DM کو کسی دوسری ڈرائیو پر ڈیٹا فولڈر کے ساتھ شروع کریں (MDM_DATA_DIR)، پھر دوبارہ جانچیں منتخب کریں۔"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
-msgid "Narcic DM's list of checked ffmpeg builds can't be read ({detail})"
-msgstr "Narcic DM کی جانچ شدہ ffmpeg بلڈز کی فہرست پڑھی نہیں جا سکتی ({detail})"
-
-#. text in errors.rs
-#. error installing ffmpeg: Narcic DM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "Narcic DM's list of checked ffmpeg builds could not be downloaded: {error}"
-msgstr "Narcic DM کی جانچ شدہ ffmpeg بلڈز کی فہرست ڈاؤن لوڈ نہیں کی جا سکی: {error}"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds Narcic DM accepts has none for this computer's system and processor
-msgid "Narcic DM's list of checked ffmpeg builds has none for this computer"
-msgstr "Narcic DM کی جانچ شدہ ffmpeg بلڈز کی فہرست میں اس کمپیوٹر کے لیے کوئی بلڈ نہیں ہے"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
-msgid "Narcic DM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
-msgstr "Narcic DM کی جانچ شدہ ffmpeg بلڈز کی فہرست پہلے سے استعمال شدہ فہرست سے پرانی ہے، لہذا ffmpeg انسٹال نہیں کیا گیا"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
-msgid "Narcic DM's list of checked ffmpeg builds isn't signed by Narcic DM's key, so ffmpeg wasn't installed"
-msgstr "Narcic DM کی جانچ شدہ ffmpeg بلڈز کی فہرست پر Narcic DM کی اپنی دستخط نہیں ہے، لہذا ffmpeg انسٹال نہیں کیا گیا"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
-msgid "Narcic DM's list of checked software renderers can't be read ({detail})"
-msgstr "Narcic DM کے جانچ شدہ سافٹ ویئر رینڈررز کی فہرست پڑھی نہیں جا سکتی ({detail})"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws Narcic DM's windows where there is no graphics card): Narcic DM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "Narcic DM's list of checked software renderers could not be downloaded: {error}"
-msgstr "Narcic DM کے جانچ شدہ سافٹ ویئر رینڈررز کی فہرست ڈاؤن لوڈ نہیں کی جا سکی: {error}"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds Narcic DM accepts has none for this computer's system and processor
-msgid "Narcic DM's list of checked software renderers has none for this computer"
-msgstr "Narcic DM کے جانچ شدہ سافٹ ویئر رینڈررز کی فہرست میں اس کمپیوٹر کے لیے کوئی بلڈ نہیں ہے"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
-msgid "Narcic DM's list of checked software renderers is older than one already used, so nothing was installed"
-msgstr "Narcic DM کے جانچ شدہ سافٹ ویئر رینڈررز کی فہرست پہلے سے استعمال شدہ فہرست سے پرانی ہے، لہذا کچھ بھی انسٹال نہیں کیا گیا"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
-msgid "Narcic DM's list of checked software renderers isn't signed by Narcic DM's key, so nothing was installed"
-msgstr "Narcic DM کے جانچ شدہ سافٹ ویئر رینڈررز کی فہرست پر Narcic DM کی اپنی دستخط نہیں ہے، لہذا کچھ بھی انسٹال نہیں کیا گیا"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
-msgid "Narcic DM's list of checked yt-dlp builds can't be read ({detail})"
-msgstr "Narcic DM کی جانچی گئی yt-dlp بلڈز کی فہرست پڑھی نہیں جا سکتی ({detail})"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: Narcic DM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "Narcic DM's list of checked yt-dlp builds could not be downloaded: {error}"
-msgstr "Narcic DM کی جانچی گئی yt-dlp بلڈز کی فہرست ڈاؤن لوڈ نہیں کی جا سکی: {error}"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts has none for this computer's processor
-msgid "Narcic DM's list of checked yt-dlp builds has none for this computer"
-msgstr "Narcic DM کی جانچی گئی yt-dlp بلڈز کی فہرست میں اس کمپیوٹر کے لیے کوئی بلڈ موجود نہیں ہے"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
-msgid "Narcic DM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
-msgstr "Narcic DM کی جانچی گئی yt-dlp بلڈز کی فہرست پہلے سے استعمال شدہ فہرست سے پرانی ہے، اس لیے yt-dlp انسٹال نہیں ہوا"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
-msgid "Narcic DM's list of checked yt-dlp builds isn't signed by Narcic DM's key, so yt-dlp wasn't installed"
-msgstr "Narcic DM کی جانچی گئی yt-dlp بلڈز کی فہرست Narcic DM کی کلید سے دستخط شدہ نہیں ہے، اس لیے yt-dlp انسٹال نہیں ہوا"
-
-#. text in phoneoptions.rs
-#. the phone's Settings → Connection: no User-Agent of the user's own is set (Narcic DM's own is sent)
-msgid "Narcic DM's own"
-msgstr "Narcic DM کا اپنا"
-
 #. text in the Add torrent window
 #. Torrent settings, under "Use at most half of my upload speed": nothing measured yet; Narcic DM measures for 30 seconds the first time sharing starts on a network
 msgid "Measured for 30 seconds the first time a torrent shares on each network."
@@ -7247,117 +7026,6 @@ msgstr "اسی فائل کے متبادل پتے، فی سطر ایک:"
 #. legend: pieces not downloaded yet
 msgid "Missing"
 msgstr "غائب"
-
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Narcic DM"
-msgstr "Narcic DM"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-msgid "Narcic DM can't open its window: this system lacks {libraries}."
-msgstr "Narcic DM اپنی ونڈو نہیں کھول سکتا: اس سسٹم میں {libraries} کی کمی ہے۔"
-
-#. text in lib.rs
-#. Windows 10 and 11: a message box when Narcic DM can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Narcic DM can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Narcic DM again.\n\n{details}"
-msgstr "Narcic DM اپنی ونڈوز نہیں کھول سکتا: اس کمپیوٹر پر ونڈوز بنانے کا کوئی بھی طریقہ کام نہیں کر سکا۔ اپنے گرافکس کارڈ کا ڈرائیور انسٹال یا اپ ڈیٹ کریں (اس کے مینوفیکچرر سے یا Windows Update کے ذریعے)، پھر Narcic DM دوبارہ شروع کریں۔\n\n{details}"
-
-#. text in softgl.rs
-#. Windows 7: a system message box (Yes / No) when Narcic DM can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Narcic DM can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Narcic DM then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Narcic DM again.\n\n{details}"
-msgstr "Narcic DM اپنی ونڈوز نہیں کھول سکتا: Windows 7 پر اسے OpenGL 2.1 یا جدید تر ورژن والے گرافکس ڈرائیور کی ضرورت ہوتی ہے، اور اس کمپیوٹر میں یہ موجود نہیں ہے۔\n\nMesa کا سافٹ ویئر رینڈرر (llvmpipe) اس کے بغیر بھی ونڈوز بنا سکتا ہے۔ کیا آپ اسے ابھی ڈاؤن لوڈ کرنا چاہتے ہیں ({size}، Mesa کی GitHub پر ریلیزز سے)؟ اس کے بعد Narcic DM دوبارہ شروع ہوگا اور اس کے ذریعے ونڈوز بنائے گا۔\n\nیا No منتخب کریں، اپنے گرافکس کارڈ کا ڈرائیور انسٹال کریں (اس کے مینوفیکچرر سے یا Windows Update کے ذریعے)، اور Narcic DM دوبارہ شروع کریں۔\n\n{details}"
-
-#. text in lib.rs
-#. Windows 7: a message box when Narcic DM can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Narcic DM can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Narcic DM again.\n\n{details}"
-msgstr "Narcic DM اپنی ونڈوز نہیں کھول سکتا: Windows 7 پر اس کے لیے صرف OpenGL دستیاب ہے، اور اس کمپیوٹر کے گرافکس ڈرائیور میں OpenGL 2.1 یا بعد کا ورژن موجود نہیں ہے۔ اپنے گرافکس کارڈ کا ڈرائیور انسٹال کریں (اس کے مینوفیکچرر سے یا Windows Update کے ذریعے)، پھر Narcic DM دوبارہ شروع کریں۔\n\n{details}"
-
-#. text in softgl.rs
-#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Narcic DM can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Narcic DM can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Narcic DM then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Narcic DM again.\n\n{details}"
-msgstr "Narcic DM اپنی ونڈوز نہیں کھول سکتا: اس کمپیوٹر میں گرافکس ڈرائیور نہیں ہے جس سے وہ ڈرا کر سکے، اور 32-bit Windows پر Windows کا اپنا سافٹ ویئر رینڈرر بھی انہیں ڈرا نہیں کر سکتا۔\n\nMesa کا سافٹ ویئر رینڈرر (llvmpipe) بغیر ڈرائیور کے بھی ڈرا کر سکتا ہے۔ کیا اسے ابھی ڈاؤن لوڈ کریں ({size}، Mesa کے GitHub ریلیز سے)؟ پھر Narcic DM دوبارہ شروع ہو کر اس کے ذریعے ڈرا کرے گا۔\n\nیا \"نہیں\" کا انتخاب کریں، اپنے گرافکس کارڈ کا ڈرائیور انسٹال کریں (اس کے مینوفیکچرر سے یا Windows Update کے ذریعے)، اور Narcic DM دوبارہ شروع کریں۔\n\n{details}"
-
-#. text in crashui.rs
-#. crash report window heading: Narcic DM crashed and is gone
-msgid "Narcic DM closed unexpectedly"
-msgstr "Narcic DM غیر متوقع طور پر بند ہو گیا"
-
-#. text in phonesystem.rs
-#. the phone's crash report: what happened last time
-msgid "Narcic DM closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
-msgstr "پچھلی بار Narcic DM غیر متوقع طور پر بند ہو گیا تھا۔ رپورٹ بھیجنے سے اسے ٹھیک کرنے میں مدد ملتی ہے: GitHub کا فارم کھلتا ہے، جو پہلے سے بھرا ہوا ہوتا ہے، اور آپ اسے وہاں بھیجتے ہیں۔"
-
-#. text in the Options window
-#. window title: the Options window
-msgid "Narcic DM Configuration"
-msgstr "Narcic DM کنفیگریشن"
-
-#. text in crashui.rs
-msgid "Narcic DM crash report"
-msgstr "Narcic DM کریش رپورٹ"
-
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, Narcic DM still running
-msgid "Narcic DM hit an internal error"
-msgstr "Narcic DM میں اندرونی خرابی پیش آئی"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-msgid "Narcic DM is downloading"
-msgstr "Narcic DM ڈاؤن لوڈ کر رہا ہے"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-msgid "Narcic DM is running the queue \"{queue}\""
-msgstr "Narcic DM \"{queue}\" قطار چلا رہا ہے"
-
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-msgid "Narcic DM shows every window in it. View → Language changes it later."
-msgstr "Narcic DM ہر ونڈو اسی زبان میں دکھاتا ہے۔ بعد میں منظر → زبان سے زبان تبدیل کی جا سکتی ہے۔"
-
-#. text in crashui.rs
-#. crash report window heading: Narcic DM's window doesn't answer (frozen)
-msgid "Narcic DM stopped responding"
-msgstr "Narcic DM نے جواب دینا بند کر دیا"
-
-#. text in crashui.rs
-msgid "Narcic DM stopped responding for a while"
-msgstr "Narcic DM نے کچھ دیر کے لیے جواب دینا بند کر دیا"
-
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps Narcic DM open
-#. {n} = a number (keep the braces as they are)
-msgid "Narcic DM will exit in {n} seconds."
-msgstr "Narcic DM {n} سیکنڈ میں بند ہو جائے گا۔"
-
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Narcic DM writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
-msgstr "Narcic DM ہر کنکشن کو براہ راست حتمی\nفائل میں لکھتا ہے (اس کے ساتھ ایک اسپارس پارٹ فائل)، لہذا کسی عارضی ڈائریکٹری اور کسی\nاسمبلنگ مرحلے کی ضرورت نہیں ہے۔"
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
-#. {version} = a version number (keep the braces as they are)
-msgid "Narcic DM {version} is available (released {date})."
-msgstr "Narcic DM {version} دستیاب ہے (تاریخ اجراء {date})۔"
-
-#. text in helpers.rs
-#. Video helpers: {version} = the version of Narcic DM's own copy
-#. {version} = a version number (keep the braces as they are)
-msgid "Narcic DM's own copy, version {version}"
-msgstr "Narcic DM کی اپنی کاپی، ورژن {version}"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-msgid "Narcic DM's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
-msgstr "Narcic DM کی X11 ونڈو کو {libraries} کی ضرورت ہے، جو اس سسٹم میں موجود نہیں ہیں: اس کے بجائے یہ Wayland پر کھلتی ہے، جہاں اس کے مینیو اپنے عنوانات سے دور کھل سکتے ہیں۔"
 
 #. text in phonefiletree.rs
 #. a torrent folder's download priority when its files have different ones
@@ -7631,6 +7299,337 @@ msgstr "آپ کی ہوسٹ فائل میں موجود نام اور مقامی �
 #. a country's name (where a download's server is)
 msgid "Namibia"
 msgstr "نمیبیا"
+
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Narcic DM"
+msgstr "Narcic DM"
+
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+msgid "Narcic DM can't be reached on the network now: Options → Remote says why."
+msgstr "Narcic DM کو اب نیٹ ورک پر نہیں پہنچا جا سکتا: آپشنز → ریموٹ بتاتا ہے کیوں۔"
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+msgid "Narcic DM can't find servers' addresses."
+msgstr "Narcic DM سرورز کے پتے تلاش نہیں کر سکتا۔"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+msgid "Narcic DM can't open its window: this system lacks {libraries}."
+msgstr "Narcic DM اپنی ونڈو نہیں کھول سکتا: اس سسٹم میں {libraries} کی کمی ہے۔"
+
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Narcic DM can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Narcic DM can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Narcic DM again.\n\n{details}"
+msgstr "Narcic DM اپنی ونڈوز نہیں کھول سکتا: اس کمپیوٹر پر ونڈوز بنانے کا کوئی بھی طریقہ کام نہیں کر سکا۔ اپنے گرافکس کارڈ کا ڈرائیور انسٹال یا اپ ڈیٹ کریں (اس کے مینوفیکچرر سے یا Windows Update کے ذریعے)، پھر Narcic DM دوبارہ شروع کریں۔\n\n{details}"
+
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Narcic DM can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Narcic DM can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Narcic DM then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Narcic DM again.\n\n{details}"
+msgstr "Narcic DM اپنی ونڈوز نہیں کھول سکتا: Windows 7 پر اسے OpenGL 2.1 یا جدید تر ورژن والے گرافکس ڈرائیور کی ضرورت ہوتی ہے، اور اس کمپیوٹر میں یہ موجود نہیں ہے۔\n\nMesa کا سافٹ ویئر رینڈرر (llvmpipe) اس کے بغیر بھی ونڈوز بنا سکتا ہے۔ کیا آپ اسے ابھی ڈاؤن لوڈ کرنا چاہتے ہیں ({size}، Mesa کی GitHub پر ریلیزز سے)؟ اس کے بعد Narcic DM دوبارہ شروع ہوگا اور اس کے ذریعے ونڈوز بنائے گا۔\n\nیا No منتخب کریں، اپنے گرافکس کارڈ کا ڈرائیور انسٹال کریں (اس کے مینوفیکچرر سے یا Windows Update کے ذریعے)، اور Narcic DM دوبارہ شروع کریں۔\n\n{details}"
+
+#. text in lib.rs
+#. Windows 7: a message box when Narcic DM can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Narcic DM can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Narcic DM again.\n\n{details}"
+msgstr "Narcic DM اپنی ونڈوز نہیں کھول سکتا: Windows 7 پر اس کے لیے صرف OpenGL دستیاب ہے، اور اس کمپیوٹر کے گرافکس ڈرائیور میں OpenGL 2.1 یا بعد کا ورژن موجود نہیں ہے۔ اپنے گرافکس کارڈ کا ڈرائیور انسٹال کریں (اس کے مینوفیکچرر سے یا Windows Update کے ذریعے)، پھر Narcic DM دوبارہ شروع کریں۔\n\n{details}"
+
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Narcic DM can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Narcic DM can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Narcic DM then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Narcic DM again.\n\n{details}"
+msgstr "Narcic DM اپنی ونڈوز نہیں کھول سکتا: اس کمپیوٹر میں گرافکس ڈرائیور نہیں ہے جس سے وہ ڈرا کر سکے، اور 32-bit Windows پر Windows کا اپنا سافٹ ویئر رینڈرر بھی انہیں ڈرا نہیں کر سکتا۔\n\nMesa کا سافٹ ویئر رینڈرر (llvmpipe) بغیر ڈرائیور کے بھی ڈرا کر سکتا ہے۔ کیا اسے ابھی ڈاؤن لوڈ کریں ({size}، Mesa کے GitHub ریلیز سے)؟ پھر Narcic DM دوبارہ شروع ہو کر اس کے ذریعے ڈرا کرے گا۔\n\nیا \"نہیں\" کا انتخاب کریں، اپنے گرافکس کارڈ کا ڈرائیور انسٹال کریں (اس کے مینوفیکچرر سے یا Windows Update کے ذریعے)، اور Narcic DM دوبارہ شروع کریں۔\n\n{details}"
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where Narcic DM can't make or write its helpers' folder; {folder} = the folder's path
+msgid "Narcic DM can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
+msgstr "Narcic DM اپنے معاون پروگراموں کے فولڈر ({folder}) میں فائلیں محفوظ نہیں کر سکتا، اس لیے وہاں yt-dlp، ffmpeg اور دیگر معاون پروگرام ڈاؤن لوڈ یا اپ ڈیٹ نہیں کیے جا سکتے، اور ویڈیوز ڈاؤن لوڈ نہیں ہو سکتیں۔ چیک کریں کہ آپ کے صارف کو وہاں لکھنے کی اجازت ہے اور ڈرائیو میں خالی جگہ موجود ہے، پھر دوبارہ جانچیں منتخب کریں۔"
+
+#. text in moved.rs
+#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
+#. {name} = a file name (keep the braces as they are)
+msgid "Narcic DM can't save into {folder}, so {name} is downloading to {place} instead."
+msgstr "Narcic DM اسے {folder} میں محفوظ نہیں کر سکتا، اس لیے {name} اس کے بجائے {place} میں ڈاؤن لوڈ ہو رہی ہے۔"
+
+#. text in moved.rs
+#. a start's notice: Narcic DM's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+msgid "Narcic DM can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and Narcic DM goes back to its own folder once it can write there again."
+msgstr "Narcic DM اپنے مددگار پروگراموں کے فولڈر ({folder}) میں فائلیں نہیں لکھ سکتا، اس لیے yt-dlp، ffmpeg اور اس کے دیگر مددگار پروگرام {place} میں رکھے جا رہے ہیں۔ باقی سب کچھ پہلے کی طرح کام کرتا رہے گا، اور وہاں دوبارہ فائلیں لکھنا ممکن ہوتے ہی Narcic DM اپنے فولڈر میں واپس چلا جائے گا۔"
+
+#. text in the Add torrent window
+#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+msgid "Narcic DM can't write to this folder ({error}). Choose another folder."
+msgstr "Narcic DM اس فولڈر میں نہیں لکھ سکتا ({error})۔ کوئی دوسرا فولڈر منتخب کریں۔"
+
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one Narcic DM downloads (not http, https, ftp or magnet)
+msgid "Narcic DM cannot download this address."
+msgstr "Narcic DM اس ایڈریس کو ڈاؤن لوڈ نہیں کر سکتا۔"
+
+#. text in startcheck.rs
+msgid "Narcic DM checked again: it is still so."
+msgstr "Narcic DM نے دوبارہ جانچ کی: صورتحال اب بھی وہی ہے۔"
+
+#. text in crashui.rs
+#. crash report window heading: Narcic DM crashed and is gone
+msgid "Narcic DM closed unexpectedly"
+msgstr "Narcic DM غیر متوقع طور پر بند ہو گیا"
+
+#. text in phonesystem.rs
+#. the phone's crash report: what happened last time
+msgid "Narcic DM closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
+msgstr "پچھلی بار Narcic DM غیر متوقع طور پر بند ہو گیا تھا۔ رپورٹ بھیجنے سے اسے ٹھیک کرنے میں مدد ملتی ہے: GitHub کا فارم کھلتا ہے، جو پہلے سے بھرا ہوا ہوتا ہے، اور آپ اسے وہاں بھیجتے ہیں۔"
+
+#. text in the Options window
+#. window title: the Options window
+msgid "Narcic DM Configuration"
+msgstr "Narcic DM کنفیگریشن"
+
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+msgid "Narcic DM could not add it."
+msgstr "Narcic DM اسے شامل نہیں کر سکا۔"
+
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+msgid "Narcic DM could not do it."
+msgstr "Narcic DM اسے نہیں کر سکا۔"
+
+#. text in videolookup.rs
+#. the browser's video menu, when Narcic DM had just started and couldn't find out in time whether yt-dlp is installed
+msgid "Narcic DM couldn't check its helpers in time. Try again in a moment."
+msgstr "Narcic DM بروقت اپنے مددگاروں کی جانچ نہیں کر سکا۔ کچھ دیر بعد دوبارہ کوشش کریں۔"
+
+#. text in crashui.rs
+msgid "Narcic DM crash report"
+msgstr "Narcic DM کریش رپورٹ"
+
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files Narcic DM did not create; Yes authorizes writes, No leaves files unchanged
+msgid "Narcic DM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
+msgstr "Narcic DM نے یہ فائلیں نہیں بنائیں۔ ٹورنٹ شروع کرنے سے ان کا سائز تبدیل ہو سکتا ہے اور ان کے مواد کو تبدیل کیا جا سکتا ہے، بشمول ان ٹک کی گئی فائلیں جو ٹکڑوں کا اشتراک کرتی ہیں۔ انہیں اس ٹورنٹ کے لیے استعمال کریں؟"
+
+#. text in remote.rs
+#. remote control page (on a phone): Narcic DM can't be reached while pairing
+msgid "Narcic DM does not answer. Check that it is running and on the same network."
+msgstr "Narcic DM جواب نہیں دے رہا ہے۔ چیک کریں کہ یہ چل رہا ہے اور اسی نیٹ ورک پر ہے۔"
+
+#. text in remote.rs
+#. remote control page (on a phone): Narcic DM can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+msgid "Narcic DM does not answer. Trying again..."
+msgstr "Narcic DM جواب نہیں دے رہا ہے۔ دوبارہ کوشش کر رہا ہے..."
+
+#. text in helpersphone.rs
+#. the phone's Helpers: what the page is about
+msgid "Narcic DM downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
+msgstr "Narcic DM ان پروگراموں کی اپنی کاپیاں ڈاؤن لوڈ کرتا ہے، جن کی تصدیق ان کے پبلشرز کے دستخطوں سے کی جاتی ہے، اور انہیں اپ ٹو ڈیٹ رکھتا ہے۔"
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where the system names no folder for Narcic DM's data (the user's application data)
+msgid "Narcic DM found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
+msgstr "Narcic DM کو اپنے ڈیٹا (آپ کے صارف فولڈر کے ایپلیکیشن ڈیٹا) کے لیے کوئی فولڈر نہیں ملا، اس لیے yt-dlp، ffmpeg اور دیگر معاون پروگرام رکھنے کی جگہ نہیں ہے، اور ویڈیوز ڈاؤن لوڈ نہیں ہوں گی۔ چیک کریں کہ آپ کا صارف فولڈر موجود ہے اور اس میں لکھا جا سکتا ہے، پھر دوبارہ جانچیں منتخب کریں۔"
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+msgid "Narcic DM gets no answer from servers while the VPN {vpn} is connected."
+msgstr "جب VPN {vpn} منسلک ہو تو Narcic DM کو سرورز سے کوئی جواب نہیں ملتا۔"
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer Narcic DM, and {program} (a security program installed here) is the likely reason
+msgid "Narcic DM gets no answer from servers, and {program} may be blocking it."
+msgstr "Narcic DM کو سرورز سے کوئی جواب نہیں مل رہا ہے، اور ممکن ہے کہ {program} اسے روک رہا ہو۔"
+
+#. text in helpers.rs
+#. Video helpers: Narcic DM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+msgid "Narcic DM has no copy for this system: install it, or use another program"
+msgstr "Narcic DM کے پاس اس سسٹم کے لیے کوئی کاپی نہیں ہے: اسے انسٹال کریں یا کوئی دوسرا پروگرام استعمال کریں"
+
+#. text in helpers.rs
+#. Video helpers: Narcic DM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+msgid "Narcic DM has no copy for this system: install Node.js or Deno, or use another program"
+msgstr "Narcic DM کے پاس اس سسٹم کے لیے کوئی کاپی نہیں ہے: Node.js یا Deno انسٹال کریں، یا کوئی دوسرا پروگرام استعمال کریں"
+
+#. text in softgl.rs
+msgid "Narcic DM has no data folder"
+msgstr "Narcic DM کا کوئی ڈیٹا فولڈر نہیں ہے"
+
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, Narcic DM still running
+msgid "Narcic DM hit an internal error"
+msgstr "Narcic DM میں اندرونی خرابی پیش آئی"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+msgid "Narcic DM is downloading"
+msgstr "Narcic DM ڈاؤن لوڈ کر رہا ہے"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+msgid "Narcic DM is running the queue \"{queue}\""
+msgstr "Narcic DM \"{queue}\" قطار چلا رہا ہے"
+
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+msgid "Narcic DM shows every window in it. View → Language changes it later."
+msgstr "Narcic DM ہر ونڈو اسی زبان میں دکھاتا ہے۔ بعد میں منظر → زبان سے زبان تبدیل کی جا سکتی ہے۔"
+
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in Narcic DM; "Pair a device" is Narcic DM's button
+msgid "Narcic DM shows no code now. Click Pair a device there first."
+msgstr "Narcic DM اب کوئی کوڈ نہیں دکھا رہا ہے۔ پہلے وہاں ایک آلہ جوڑیں پر کلک کریں۔"
+
+#. text in crashui.rs
+#. crash report window heading: Narcic DM's window doesn't answer (frozen)
+msgid "Narcic DM stopped responding"
+msgstr "Narcic DM نے جواب دینا بند کر دیا"
+
+#. text in crashui.rs
+msgid "Narcic DM stopped responding for a while"
+msgstr "Narcic DM نے کچھ دیر کے لیے جواب دینا بند کر دیا"
+
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps Narcic DM open
+#. {n} = a number (keep the braces as they are)
+msgid "Narcic DM will exit in {n} seconds."
+msgstr "Narcic DM {n} سیکنڈ میں بند ہو جائے گا۔"
+
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Narcic DM writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
+msgstr "Narcic DM ہر کنکشن کو براہ راست حتمی\nفائل میں لکھتا ہے (اس کے ساتھ ایک اسپارس پارٹ فائل)، لہذا کسی عارضی ڈائریکٹری اور کسی\nاسمبلنگ مرحلے کی ضرورت نہیں ہے۔"
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
+#. {version} = a version number (keep the braces as they are)
+msgid "Narcic DM {version} is available (released {date})."
+msgstr "Narcic DM {version} دستیاب ہے (تاریخ اجراء {date})۔"
+
+#. text in videophone.rs
+#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in Narcic DM's browser; {site} the site
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+msgid "Narcic DM's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
+msgstr "Narcic DM کا براؤزر ابھی {site} میں سائن ان نہیں ہے۔ وہاں سائن ان کریں، پھر سائن ان ہو گیا، دوبارہ کوشش کریں پر ٹیپ کریں۔"
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in Narcic DM's Options (host:port)
+msgid "Narcic DM's connections go through the proxy {proxy} set in Options, which doesn't answer."
+msgstr "Narcic DM کے کنکشنز Options میں متعین کردہ پراکسی {proxy} کے ذریعے جاتے ہیں، جو جواب نہیں دے رہی ہے۔"
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+msgid "Narcic DM's connections go through the system's proxy {proxy}, which doesn't answer."
+msgstr "Narcic DM کے کنکشنز سسٹم کی پراکسی {proxy} کے ذریعے جاتے ہیں، جو جواب نہیں دے رہی ہے۔"
+
+#. text in settingsnames.rs
+#. Import settings: the public trackers' list Narcic DM uses when none is typed
+msgid "Narcic DM's default list"
+msgstr "Narcic DM کی طے شدہ فہرست"
+
+#. text in startcheck.rs
+#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; MDM_DATA_DIR = keep the name
+msgid "Narcic DM's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and Narcic DM's other helpers can't start, and videos won't download. Mount the drive without noexec, or start Narcic DM with its data folder on another drive (MDM_DATA_DIR), then choose Check again."
+msgstr "Narcic DM کے معاون پروگراموں کا فولڈر ({folder}) ایسی ڈرائیو پر ہے جہاں پروگرام نہیں چلائے جا سکتے (noexec کے ساتھ ماؤنٹ شدہ)، اس لیے yt-dlp، ffmpeg اور Narcic DM کے دیگر معاون پروگرام شروع نہیں ہو سکتے، اور ویڈیوز ڈاؤن لوڈ نہیں ہوں گی۔ ڈرائیو کو noexec کے بغیر ماؤنٹ کریں، یا Narcic DM کو کسی دوسری ڈرائیو پر ڈیٹا فولڈر کے ساتھ شروع کریں (MDM_DATA_DIR)، پھر دوبارہ جانچیں منتخب کریں۔"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
+msgid "Narcic DM's list of checked ffmpeg builds can't be read ({detail})"
+msgstr "Narcic DM کی جانچ شدہ ffmpeg بلڈز کی فہرست پڑھی نہیں جا سکتی ({detail})"
+
+#. text in errors.rs
+#. error installing ffmpeg: Narcic DM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "Narcic DM's list of checked ffmpeg builds could not be downloaded: {error}"
+msgstr "Narcic DM کی جانچ شدہ ffmpeg بلڈز کی فہرست ڈاؤن لوڈ نہیں کی جا سکی: {error}"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds Narcic DM accepts has none for this computer's system and processor
+msgid "Narcic DM's list of checked ffmpeg builds has none for this computer"
+msgstr "Narcic DM کی جانچ شدہ ffmpeg بلڈز کی فہرست میں اس کمپیوٹر کے لیے کوئی بلڈ نہیں ہے"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
+msgid "Narcic DM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
+msgstr "Narcic DM کی جانچ شدہ ffmpeg بلڈز کی فہرست پہلے سے استعمال شدہ فہرست سے پرانی ہے، لہذا ffmpeg انسٹال نہیں کیا گیا"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
+msgid "Narcic DM's list of checked ffmpeg builds isn't signed by Narcic DM's key, so ffmpeg wasn't installed"
+msgstr "Narcic DM کی جانچ شدہ ffmpeg بلڈز کی فہرست پر Narcic DM کی اپنی دستخط نہیں ہے، لہذا ffmpeg انسٹال نہیں کیا گیا"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
+msgid "Narcic DM's list of checked software renderers can't be read ({detail})"
+msgstr "Narcic DM کے جانچ شدہ سافٹ ویئر رینڈررز کی فہرست پڑھی نہیں جا سکتی ({detail})"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws Narcic DM's windows where there is no graphics card): Narcic DM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "Narcic DM's list of checked software renderers could not be downloaded: {error}"
+msgstr "Narcic DM کے جانچ شدہ سافٹ ویئر رینڈررز کی فہرست ڈاؤن لوڈ نہیں کی جا سکی: {error}"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds Narcic DM accepts has none for this computer's system and processor
+msgid "Narcic DM's list of checked software renderers has none for this computer"
+msgstr "Narcic DM کے جانچ شدہ سافٹ ویئر رینڈررز کی فہرست میں اس کمپیوٹر کے لیے کوئی بلڈ نہیں ہے"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
+msgid "Narcic DM's list of checked software renderers is older than one already used, so nothing was installed"
+msgstr "Narcic DM کے جانچ شدہ سافٹ ویئر رینڈررز کی فہرست پہلے سے استعمال شدہ فہرست سے پرانی ہے، لہذا کچھ بھی انسٹال نہیں کیا گیا"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
+msgid "Narcic DM's list of checked software renderers isn't signed by Narcic DM's key, so nothing was installed"
+msgstr "Narcic DM کے جانچ شدہ سافٹ ویئر رینڈررز کی فہرست پر Narcic DM کی اپنی دستخط نہیں ہے، لہذا کچھ بھی انسٹال نہیں کیا گیا"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
+msgid "Narcic DM's list of checked yt-dlp builds can't be read ({detail})"
+msgstr "Narcic DM کی جانچی گئی yt-dlp بلڈز کی فہرست پڑھی نہیں جا سکتی ({detail})"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: Narcic DM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "Narcic DM's list of checked yt-dlp builds could not be downloaded: {error}"
+msgstr "Narcic DM کی جانچی گئی yt-dlp بلڈز کی فہرست ڈاؤن لوڈ نہیں کی جا سکی: {error}"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts has none for this computer's processor
+msgid "Narcic DM's list of checked yt-dlp builds has none for this computer"
+msgstr "Narcic DM کی جانچی گئی yt-dlp بلڈز کی فہرست میں اس کمپیوٹر کے لیے کوئی بلڈ موجود نہیں ہے"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
+msgid "Narcic DM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
+msgstr "Narcic DM کی جانچی گئی yt-dlp بلڈز کی فہرست پہلے سے استعمال شدہ فہرست سے پرانی ہے، اس لیے yt-dlp انسٹال نہیں ہوا"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
+msgid "Narcic DM's list of checked yt-dlp builds isn't signed by Narcic DM's key, so yt-dlp wasn't installed"
+msgstr "Narcic DM کی جانچی گئی yt-dlp بلڈز کی فہرست Narcic DM کی کلید سے دستخط شدہ نہیں ہے، اس لیے yt-dlp انسٹال نہیں ہوا"
+
+#. text in phoneoptions.rs
+#. the phone's Settings → Connection: no User-Agent of the user's own is set (Narcic DM's own is sent)
+msgid "Narcic DM's own"
+msgstr "Narcic DM کا اپنا"
+
+#. text in helpers.rs
+#. Video helpers: {version} = the version of Narcic DM's own copy
+#. {version} = a version number (keep the braces as they are)
+msgid "Narcic DM's own copy, version {version}"
+msgstr "Narcic DM کی اپنی کاپی، ورژن {version}"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+msgid "Narcic DM's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
+msgstr "Narcic DM کی X11 ونڈو کو {libraries} کی ضرورت ہے، جو اس سسٹم میں موجود نہیں ہیں: اس کے بجائے یہ Wayland پر کھلتی ہے، جہاں اس کے مینیو اپنے عنوانات سے دور کھل سکتے ہیں۔"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -10914,7 +10913,6 @@ msgid "Since {date}"
 msgstr "{date} سے"
 
 #. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw Narcic DM; {date}: the day that was found; Narcic DM tries it again once the graphics driver is updated
 msgid "Since {date}: Narcic DM tries it again after a driver update"
 msgstr "{date} سے: ڈرائیور اپ ڈیٹ ہونے کے بعد Narcic DM اسے دوبارہ آزمائے گا"
 
@@ -13225,6 +13223,7 @@ msgid "This is the installed copy, not a portable one"
 msgstr "یہ انسٹال شدہ کاپی ہے، پورٹیبل نہیں"
 
 #. text in settingsio.rs
+#. Options → Export / Import settings: the file picked or the text pasted is far larger than settings are (over 1 MB)
 msgid "This is too large to be Narcic DM settings."
 msgstr "یہ Narcic DM کی ترتیبات ہونے کے لیے بہت بڑا ہے۔"
 
@@ -14199,6 +14198,11 @@ msgstr "ٹورنٹ کی موجودہ فائلیں استعمال کریں"
 msgid "Use FTP in PASV mode"
 msgstr "PASV موڈ میں FTP استعمال کریں"
 
+#. checkbox in the Options window; text in settingsnames.rs
+#. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
+msgid "Use my yt-dlp config file"
+msgstr "میری yt-dlp کنفگ فائل استعمال کریں"
+
 #. text in helpers.rs; text in the Download video window
 #. Video helpers: button: go back to the copy Narcic DM downloads and checks itself
 #. button in Download video: install Narcic DM's own yt-dlp instead of the system's copy
@@ -14211,11 +14215,6 @@ msgstr "Narcic DM کی اپنی کاپی استعمال کریں"
 #. {name} = a file name (keep the braces as they are)
 msgid "Use Narcic DM's own copy of {name}"
 msgstr "Narcic DM کی اپنی {name} کاپی استعمال کریں"
-
-#. checkbox in the Options window; text in settingsnames.rs
-#. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
-msgid "Use my yt-dlp config file"
-msgstr "میری yt-dlp کنفگ فائل استعمال کریں"
 
 #. text in the Batch download window
 #. why Batch download's OK is greyed
@@ -15837,7 +15836,6 @@ msgid "{runtime}, your system's, nothing to download: {path}"
 msgstr "{runtime}، آپ کے سسٹم کا، ڈاؤن لوڈ کرنے کی ضرورت نہیں: {path}"
 
 #. text in errors.rs
-#. a debrid service's error: too many requests; Narcic DM waits and retries
 msgid "{service} asks to slow down; Narcic DM will try again in a minute"
 msgstr "{service} درخواستوں کی رفتار کم کرنے کو کہتا ہے؛ Narcic DM ایک منٹ میں دوبارہ کوشش کرے گا"
 
@@ -15900,6 +15898,7 @@ msgid "{service}: this needs a premium account"
 msgstr "{service}: اس کے لیے ایک پریمیم اکاؤنٹ کی ضرورت ہے"
 
 #. text in errors.rs
+#. a debrid service's error: too many downloads at once through the account
 msgid "{service}: too many downloads at once through your account; Narcic DM will try again"
 msgstr "{service}: آپ کے اکاؤنٹ کے ذریعے ایک وقت میں بہت زیادہ ڈاؤن لوڈز ہو رہے ہیں؛ Narcic DM دوبارہ کوشش کرے گا"
 
@@ -16721,22 +16720,46 @@ msgid "Looking up took too long"
 msgstr "تلاش میں بہت زیادہ وقت لگا"
 
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get Narcic DM' and 'Retry' buttons follow; Narcic DM is the app's short name, keep it; short
-msgctxt "extension"
-msgid "Narcic DM didn't answer"
-msgstr "Narcic DM نے جواب نہیں دیا"
-
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 msgctxt "extension"
 msgid "Media on this page"
 msgstr "اس صفحہ پر میڈیا"
 
 #. text in the browser extension
+#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Narcic DM's newest downloads): opens its menu
+msgctxt "extension"
+msgid "More actions"
+msgstr "مزید کارروائیاں"
+
+#. text in the browser extension
+#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Narcic DM's newest downloads)
+msgctxt "extension"
+msgid "More actions for {file}"
+msgstr "{file} کے لیے مزید کارروائیاں"
+
+#. text in the browser extension
+#. the small arrow next to the Download video button that opens its menu (read aloud by screen readers)
+msgctxt "extension"
+msgid "More options"
+msgstr "مزید اختیارات"
+
+#. text in the browser extension
+#. in the list under the download button over a video, after a quality's height (1080p): the H.264 video with AAC sound in an MP4, the file that plays in every video editor, TV and phone; short, about 20 characters at most
+msgctxt "extension"
+msgid "Most compatible"
+msgstr "سب سے زیادہ ہم آہنگ"
+
+#. text in the browser extension
 #. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Narcic DM as it is
 msgctxt "extension"
 msgid "Narcic DM"
 msgstr "Narcic DM"
+
+#. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get Narcic DM' and 'Retry' buttons follow; Narcic DM is the app's short name, keep it; short
+msgctxt "extension"
+msgid "Narcic DM didn't answer"
+msgstr "Narcic DM نے جواب نہیں دیا"
 
 #. text in the browser extension
 #. said briefly in the Downloads tab of the toolbar button's popup (the list of Narcic DM's newest downloads) when the app didn't answer in time; keep the name Narcic DM as it is
@@ -16810,30 +16833,6 @@ msgstr "Narcic DM پھر اسی پراکسی کے ذریعے ڈاؤن لوڈ ک�
 msgctxt "extension"
 msgid "Narcic DM then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
 msgstr "Narcic DM پھر اسی پراکسی کے ذریعے ڈاؤن لوڈ کرتا ہے جس کے ذریعے یہ براؤزر کرتا ہے۔ جب یہ بند ہوتا ہے، تو ایکسٹینشن براؤزر کی پراکسی نہیں پڑھتی۔"
-
-#. text in the browser extension
-#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Narcic DM's newest downloads): opens its menu
-msgctxt "extension"
-msgid "More actions"
-msgstr "مزید کارروائیاں"
-
-#. text in the browser extension
-#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Narcic DM's newest downloads)
-msgctxt "extension"
-msgid "More actions for {file}"
-msgstr "{file} کے لیے مزید کارروائیاں"
-
-#. text in the browser extension
-#. the small arrow next to the Download video button that opens its menu (read aloud by screen readers)
-msgctxt "extension"
-msgid "More options"
-msgstr "مزید اختیارات"
-
-#. text in the browser extension
-#. in the list under the download button over a video, after a quality's height (1080p): the H.264 video with AAC sound in an MP4, the file that plays in every video editor, TV and phone; short, about 20 characters at most
-msgctxt "extension"
-msgid "Most compatible"
-msgstr "سب سے زیادہ ہم آہنگ"
 
 #. text in the browser extension
 #. menu command of the download button over a video: never show the button on this web site again
@@ -18455,15 +18454,15 @@ msgid "Mi&nimize"
 msgstr "چھو&ٹا کریں"
 
 #. menu command in the main window
+msgctxt "menu"
+msgid "Move/Rename (Ctrl-M)"
+msgstr "منتقل/نام تبدیل کریں (Ctrl-M)"
+
+#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Narcic DM &Home Page"
 msgstr "Narcic DM ہوم پیج(&H)"
-
-#. menu command in the main window
-msgctxt "menu"
-msgid "Move/Rename (Ctrl-M)"
-msgstr "منتقل/نام تبدیل کریں (Ctrl-M)"
 
 #. menu command in the main window
 #. View → Theme: the system's own colours (its accent colour, its high contrast)

@@ -1676,16 +1676,6 @@ msgstr "‘허용’을 선택하면 인바운드 연결을 위해 이 프로그
 msgid "Allow alarms to start while closed"
 msgstr "앱이 닫혀 있을 때 알람 시작 허용"
 
-#. text in netcheck.rs
-#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = Narcic DM's program file
-msgid "Allow Narcic DM ({program}) in your security program's firewall (its application rules or exceptions). {windows}"
-msgstr "보안 프로그램의 방화벽(응용 프로그램 규칙 또는 예외)에서 Narcic DM({program})을 허용하세요. {windows}"
-
-#. text in netcheck.rs
-#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = Narcic DM's program file
-msgid "Allow Narcic DM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up."
-msgstr "이 컴퓨터의 방화벽에서 Narcic DM의 아웃바운드 연결({program})을 허용하거나 관리자에게 문의하세요."
-
 #. text in settingsnames.rs
 #. Import settings: Options → Connection: the number of connections may go above 32
 msgid "Allow more than 32 connections"
@@ -1696,6 +1686,16 @@ msgstr "32개 초과 연결 허용"
 #. {n} = a number (keep the braces as they are)
 msgid "Allow more than {n} connections"
 msgstr "연결 {n}개 초과 허용"
+
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = Narcic DM's program file
+msgid "Allow Narcic DM ({program}) in your security program's firewall (its application rules or exceptions). {windows}"
+msgstr "보안 프로그램의 방화벽(응용 프로그램 규칙 또는 예외)에서 Narcic DM({program})을 허용하세요. {windows}"
+
+#. text in netcheck.rs
+#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = Narcic DM's program file
+msgid "Allow Narcic DM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up."
+msgstr "이 컴퓨터의 방화벽에서 Narcic DM의 아웃바운드 연결({program})을 허용하거나 관리자에게 문의하세요."
 
 #. text in cnl.rs
 #. Click'n'Load window, under the question: nothing happens to the links before the user adds them in Link grabber
@@ -4058,17 +4058,6 @@ msgstr "Node.js 다운로드 및 확인 중 (40~60MB)..."
 msgid "Downloading and verifying yt-dlp..."
 msgstr "yt-dlp 다운로드 및 확인 중..."
 
-#. text in helpers.rs
-#. Video helpers: Narcic DM's own yt-dlp is being downloaded
-#. the trailing ... means it is still going on: keep it
-msgid "Downloading Narcic DM's own copy..."
-msgstr "Narcic DM 자체 복사본 다운로드 중..."
-
-#. text in helpers.rs
-#. Helpers: Narcic DM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
-msgid "Downloading Narcic DM's own copy... {percent}%"
-msgstr "Narcic DM 자체 복사본 다운로드 중... {percent}%"
-
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -4085,6 +4074,17 @@ msgstr "Microsoft {kb} 다운로드 중..."
 #. Windows 7: Narcic DM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
 msgid "Downloading Microsoft's {kb}... {percent}%"
 msgstr "Microsoft {kb} 다운로드 중... {percent}%"
+
+#. text in helpers.rs
+#. Video helpers: Narcic DM's own yt-dlp is being downloaded
+#. the trailing ... means it is still going on: keep it
+msgid "Downloading Narcic DM's own copy..."
+msgstr "Narcic DM 자체 복사본 다운로드 중..."
+
+#. text in helpers.rs
+#. Helpers: Narcic DM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
+msgid "Downloading Narcic DM's own copy... {percent}%"
+msgstr "Narcic DM 자체 복사본 다운로드 중... {percent}%"
 
 #. text in archtest.rs
 #. in a download's log: after its archive test found damaged files, only their bytes are downloaded again from the same server; {size} like "1.20 MB"
@@ -6835,227 +6835,6 @@ msgstr "5월"
 msgid "Mayotte"
 msgstr "마요트"
 
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-msgid "Narcic DM can't be reached on the network now: Options → Remote says why."
-msgstr "Narcic DM에 네트워크에서 연결할 수 없습니다. 옵션 → 원격에서 이유를 확인하세요."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-msgid "Narcic DM can't find servers' addresses."
-msgstr "Narcic DM에서 서버 주소를 찾을 수 없습니다."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where Narcic DM can't make or write its helpers' folder; {folder} = the folder's path
-msgid "Narcic DM can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
-msgstr "Narcic DM이 도우미 폴더({folder})에 파일을 저장할 수 없어 yt-dlp, ffmpeg 및 기타 도우미를 다운로드하거나 업데이트할 수 없으며, 비디오가 다운로드되지 않을 수 있습니다. 사용자에게 해당 폴더에 쓸 권한이 있는지와 드라이브에 여유 공간이 있는지 확인한 다음 [다시 확인]을 선택하세요."
-
-#. text in moved.rs
-#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-#. {name} = a file name (keep the braces as they are)
-msgid "Narcic DM can't save into {folder}, so {name} is downloading to {place} instead."
-msgstr "Narcic DM이 {folder}에 저장할 수 없어 {name}을(를) {place}(으)로 대신 다운로드합니다."
-
-#. text in moved.rs
-#. a start's notice: Narcic DM's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
-msgid "Narcic DM can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and Narcic DM goes back to its own folder once it can write there again."
-msgstr "Narcic DM이 도우미 폴더({folder})에 쓸 수 없어 yt-dlp, ffmpeg 및 기타 도우미를 대신 {place}에 보관합니다. 모든 기능은 이전과 동일하게 작동하며, 다시 쓸 수 있게 되면 Narcic DM은 원래 폴더로 돌아갑니다."
-
-#. text in the Add torrent window
-#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "Narcic DM can't write to this folder ({error}). Choose another folder."
-msgstr "Narcic DM에서 이 폴더에 쓸 수 없습니다({error}). 다른 폴더를 선택하세요."
-
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one Narcic DM downloads (not http, https, ftp or magnet)
-msgid "Narcic DM cannot download this address."
-msgstr "Narcic DM이 이 주소를 다운로드할 수 없습니다."
-
-#. text in startcheck.rs
-#. added under the text of the window that says what Narcic DM found missing at its start, when Check again found it still missing
-msgid "Narcic DM checked again: it is still so."
-msgstr "Narcic DM에서 다시 확인했지만 여전히 누락된 상태입니다."
-
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-msgid "Narcic DM could not add it."
-msgstr "Narcic DM이 추가할 수 없습니다."
-
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-msgid "Narcic DM could not do it."
-msgstr "Narcic DM이 수행할 수 없습니다."
-
-#. text in videolookup.rs
-#. the browser's video menu, when Narcic DM had just started and couldn't find out in time whether yt-dlp is installed
-msgid "Narcic DM couldn't check its helpers in time. Try again in a moment."
-msgstr "Narcic DM이 도우미 프로그램을 제때 확인하지 못했습니다. 잠시 후 다시 시도하세요."
-
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files Narcic DM did not create; Yes authorizes writes, No leaves files unchanged
-msgid "Narcic DM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
-msgstr "Narcic DM이 이 파일을 만들지 않았습니다. 토렌트를 시작하면 파일 크기가 조정되고 내용이 바뀔 수 있으며, 선택하지 않은 파일도 조각을 공유할 수 있습니다. 이 토렌트에 사용하시겠습니까?"
-
-#. text in remote.rs
-#. remote control page (on a phone): Narcic DM can't be reached while pairing
-msgid "Narcic DM does not answer. Check that it is running and on the same network."
-msgstr "Narcic DM이 응답하지 않습니다. 실행 중이고 동일한 네트워크에 있는지 확인하세요."
-
-#. text in remote.rs
-#. remote control page (on a phone): Narcic DM can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-msgid "Narcic DM does not answer. Trying again..."
-msgstr "Narcic DM이 응답하지 않습니다. 다시 시도 중..."
-
-#. text in helpersphone.rs
-#. the phone's Helpers: what the page is about
-msgid "Narcic DM downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
-msgstr "Narcic DM은 게시자의 서명을 확인하여 이러한 프로그램의 자체 복사본을 다운로드하고 최신 상태로 유지합니다."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where the system names no folder for Narcic DM's data (the user's application data)
-msgid "Narcic DM found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
-msgstr "Narcic DM 데이터 폴더(사용자 폴더의 응용 프로그램 데이터)를 찾을 수 없어 yt-dlp, ffmpeg 및 기타 도우미를 보관할 위치가 없으며, 비디오가 다운로드되지 않습니다. 사용자 폴더가 존재하고 쓰기가 가능한지 확인한 다음 [다시 확인]을 선택하세요."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-msgid "Narcic DM gets no answer from servers while the VPN {vpn} is connected."
-msgstr "VPN {vpn}이 연결되어 있는 동안 Narcic DM이 서버로부터 응답을 받지 못합니다."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers don't answer Narcic DM, and {program} (a security program installed here) is the likely reason
-msgid "Narcic DM gets no answer from servers, and {program} may be blocking it."
-msgstr "Narcic DM이 서버로부터 응답을 받지 못하며, {program}이 연결을 차단하고 있을 수 있습니다."
-
-#. text in helpers.rs
-#. Video helpers: Narcic DM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-msgid "Narcic DM has no copy for this system: install it, or use another program"
-msgstr "Narcic DM에는 이 시스템용 복사본이 없습니다. 설치하거나 다른 프로그램을 사용하세요."
-
-#. text in helpers.rs
-#. Video helpers: Narcic DM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-msgid "Narcic DM has no copy for this system: install Node.js or Deno, or use another program"
-msgstr "Narcic DM에 이 시스템용 복사본이 없습니다: Node.js 또는 Deno를 설치하거나 다른 프로그램을 사용하세요."
-
-#. text in softgl.rs
-msgid "Narcic DM has no data folder"
-msgstr "Narcic DM에 데이터 폴더가 없습니다."
-
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in Narcic DM; "Pair a device" is Narcic DM's button
-msgid "Narcic DM shows no code now. Click Pair a device there first."
-msgstr "Narcic DM에 코드가 표시되지 않습니다. 먼저 '장치 페어링'을 클릭하세요."
-
-#. text in videophone.rs
-#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in Narcic DM's browser; {site} the site
-#. {site} = a web site's name such as "example.com" (keep the braces as they are)
-msgid "Narcic DM's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
-msgstr "Narcic DM 브라우저가 아직 {site}에 로그인되어 있지 않습니다. 로그인한 다음 로그인됨, 다시 시도를 탭하세요."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the proxy set in Narcic DM's Options (host:port)
-msgid "Narcic DM's connections go through the proxy {proxy} set in Options, which doesn't answer."
-msgstr "Narcic DM의 연결이 옵션에 설정된 프록시 {proxy}를 통과하지만 응답이 없습니다."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-msgid "Narcic DM's connections go through the system's proxy {proxy}, which doesn't answer."
-msgstr "Narcic DM의 연결이 시스템 프록시 {proxy}를 통과하지만 응답이 없습니다."
-
-#. text in settingsnames.rs
-#. Import settings: the public trackers' list Narcic DM uses when none is typed
-msgid "Narcic DM's default list"
-msgstr "Narcic DM 기본 목록"
-
-#. text in startcheck.rs
-#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; MDM_DATA_DIR = keep the name
-msgid "Narcic DM's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and Narcic DM's other helpers can't start, and videos won't download. Mount the drive without noexec, or start Narcic DM with its data folder on another drive (MDM_DATA_DIR), then choose Check again."
-msgstr "Narcic DM의 도우미 프로그램 폴더({folder})가 프로그램 실행을 허용하지 않는 드라이브(noexec로 마운트됨)에 있어 yt-dlp, ffmpeg 및 기타 도우미 프로그램을 시작할 수 없으며, 비디오를 다운로드할 수 없습니다. noexec 없이 드라이브를 마운트하거나 다른 드라이브(MDM_DATA_DIR)에 데이터 폴더를 지정하여 Narcic DM을 시작한 다음 [다시 확인]을 선택하세요."
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
-msgid "Narcic DM's list of checked ffmpeg builds can't be read ({detail})"
-msgstr "Narcic DM의 확인된 ffmpeg 빌드 목록을 읽을 수 없습니다({detail})"
-
-#. text in errors.rs
-#. error installing ffmpeg: Narcic DM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "Narcic DM's list of checked ffmpeg builds could not be downloaded: {error}"
-msgstr "Narcic DM의 확인된 ffmpeg 빌드 목록을 다운로드할 수 없습니다: {error}"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds Narcic DM accepts has none for this computer's system and processor
-msgid "Narcic DM's list of checked ffmpeg builds has none for this computer"
-msgstr "Narcic DM의 확인된 ffmpeg 빌드 목록에 이 컴퓨터에 맞는 빌드가 없습니다."
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
-msgid "Narcic DM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
-msgstr "Narcic DM의 확인된 ffmpeg 빌드 목록이 이미 사용된 목록보다 오래되어 ffmpeg를 설치하지 않았습니다."
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
-msgid "Narcic DM's list of checked ffmpeg builds isn't signed by Narcic DM's key, so ffmpeg wasn't installed"
-msgstr "Narcic DM의 확인된 ffmpeg 빌드 목록이 Narcic DM 키로 서명되지 않아 ffmpeg를 설치하지 않았습니다."
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
-msgid "Narcic DM's list of checked software renderers can't be read ({detail})"
-msgstr "Narcic DM에서 확인한 소프트웨어 렌더러 목록을 읽을 수 없습니다({detail})."
-
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws Narcic DM's windows where there is no graphics card): Narcic DM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "Narcic DM's list of checked software renderers could not be downloaded: {error}"
-msgstr "Narcic DM에서 확인한 소프트웨어 렌더러 목록을 다운로드할 수 없습니다: {error}"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds Narcic DM accepts has none for this computer's system and processor
-msgid "Narcic DM's list of checked software renderers has none for this computer"
-msgstr "Narcic DM에서 확인한 소프트웨어 렌더러 목록에 이 컴퓨터에 맞는 항목이 없습니다."
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
-msgid "Narcic DM's list of checked software renderers is older than one already used, so nothing was installed"
-msgstr "Narcic DM에서 확인한 소프트웨어 렌더러 목록이 이미 사용된 목록보다 오래되어 아무것도 설치되지 않았습니다."
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
-msgid "Narcic DM's list of checked software renderers isn't signed by Narcic DM's key, so nothing was installed"
-msgstr "Narcic DM에서 확인한 소프트웨어 렌더러 목록이 Narcic DM 키로 서명되지 않아 아무것도 설치되지 않았습니다."
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
-msgid "Narcic DM's list of checked yt-dlp builds can't be read ({detail})"
-msgstr "Narcic DM의 확인된 yt-dlp 빌드 목록을 읽을 수 없음({detail})"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: Narcic DM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "Narcic DM's list of checked yt-dlp builds could not be downloaded: {error}"
-msgstr "Narcic DM의 확인된 yt-dlp 빌드 목록을 다운로드할 수 없습니다: {error}"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts has none for this computer's processor
-msgid "Narcic DM's list of checked yt-dlp builds has none for this computer"
-msgstr "Narcic DM의 확인된 yt-dlp 빌드 목록에 이 컴퓨터의 프로세서에 맞는 빌드가 없습니다"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
-msgid "Narcic DM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
-msgstr "Narcic DM의 확인된 yt-dlp 빌드 목록이 이미 사용한 목록보다 이전 버전이므로 yt-dlp을(를) 설치하지 않았습니다"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
-msgid "Narcic DM's list of checked yt-dlp builds isn't signed by Narcic DM's key, so yt-dlp wasn't installed"
-msgstr "Narcic DM의 확인된 yt-dlp 빌드 목록이 Narcic DM 키로 서명되지 않아 yt-dlp을(를) 설치하지 않았습니다"
-
-#. text in phoneoptions.rs
-#. the phone's Settings → Connection: no User-Agent of the user's own is set (Narcic DM's own is sent)
-msgid "Narcic DM's own"
-msgstr "Narcic DM 자체"
-
 #. text in the Add torrent window
 #. Torrent settings, under "Use at most half of my upload speed": nothing measured yet; Narcic DM measures for 30 seconds the first time sharing starts on a network
 msgid "Measured for 30 seconds the first time a torrent shares on each network."
@@ -7162,117 +6941,6 @@ msgstr "동일한 파일의 다른 주소(미러), 한 줄에 하나씩 입력:"
 #. legend: pieces not downloaded yet
 msgid "Missing"
 msgstr "누락"
-
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Narcic DM"
-msgstr "Narcic DM"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-msgid "Narcic DM can't open its window: this system lacks {libraries}."
-msgstr "Narcic DM에서 창을 열 수 없습니다. 이 시스템에 {libraries} 라이브러리가 없습니다."
-
-#. text in lib.rs
-#. Windows 10 and 11: a message box when Narcic DM can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Narcic DM can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Narcic DM again.\n\n{details}"
-msgstr "Narcic DM 창을 열 수 없습니다. 이 컴퓨터에서 지원되는 렌더링 방식을 시작하지 못했습니다. 그래픽 카드 드라이버(제조업체 웹 사이트 또는 Windows 업데이트)를 설치하거나 업데이트한 후 Narcic DM을(를) 다시 시작하세요.\n\n{details}"
-
-#. text in softgl.rs
-#. Windows 7: a system message box (Yes / No) when Narcic DM can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Narcic DM can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Narcic DM then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Narcic DM again.\n\n{details}"
-msgstr "Narcic DM 창을 열 수 없습니다. Windows 7에서는 OpenGL 2.1 이상을 지원하는 그래픽 드라이버가 필요하지만, 현재 컴퓨터에 설치되어 있지 않습니다.\n\nMesa 소프트웨어 렌더러(llvmpipe)를 사용하면 드라이버 없이도 화면을 표시할 수 있습니다. 지금 다운로드하시겠습니까({size}, GitHub의 Mesa 빌드)? 다운로드 후 Narcic DM이(가) 다시 시작되어 렌더러를 사용합니다.\n\n‘아니요’를 선택한 경우 그래픽 카드 드라이버(제조업체 웹 사이트 또는 Windows 업데이트)를 설치한 후 Narcic DM을(를) 다시 시작하세요.\n\n{details}"
-
-#. text in lib.rs
-#. Windows 7: a message box when Narcic DM can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Narcic DM can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Narcic DM again.\n\n{details}"
-msgstr "Narcic DM 창을 열 수 없습니다. Windows 7에서는 OpenGL 2.1 이상을 지원하는 그래픽 드라이버가 필요하지만, 현재 컴퓨터에 설치되어 있지 않습니다. 그래픽 카드 드라이버(제조업체 웹 사이트 또는 Windows 업데이트)를 설치한 후 Narcic DM을(를) 다시 시작하세요.\n\n{details}"
-
-#. text in softgl.rs
-#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Narcic DM can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Narcic DM can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Narcic DM then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Narcic DM again.\n\n{details}"
-msgstr "Narcic DM에서 창을 열 수 없습니다. 이 컴퓨터에 화면을 표시할 수 있는 그래픽 드라이버가 없으며, 32비트 Windows에서는 Windows 자체 소프트웨어 렌더러로도 표시할 수 없습니다.\n\nMesa의 소프트웨어 렌더러(llvmpipe)를 사용하면 드라이버 없이도 표시할 수 있습니다. 지금 다운로드하시겠습니까(GitHub의 Mesa 빌드에서 {size})? 다운로드 후 Narcic DM을(를) 다시 시작하여 실행합니다.\n\n또는 ‘아니요’를 선택하고 그래픽 카드 제조사 웹 사이트나 Windows Update에서 드라이버를 설치한 후 Narcic DM을(를) 다시 시작하세요.\n\n{details}"
-
-#. text in crashui.rs
-#. crash report window heading: Narcic DM crashed and is gone
-msgid "Narcic DM closed unexpectedly"
-msgstr "Narcic DM이(가) 예기치 않게 종료되었습니다."
-
-#. text in phonesystem.rs
-#. the phone's crash report: what happened last time
-msgid "Narcic DM closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
-msgstr "지난번에 Narcic DM이(가) 예기치 않게 종료되었습니다. 보고서를 보내면 문제를 해결하는 데 도움이 됩니다. GitHub 양식이 채워진 상태로 열리면 거기에서 보낼 수 있습니다."
-
-#. text in the Options window
-#. window title: the Options window
-msgid "Narcic DM Configuration"
-msgstr "Narcic DM 구성"
-
-#. text in crashui.rs
-msgid "Narcic DM crash report"
-msgstr "Narcic DM 크래시 보고서"
-
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, Narcic DM still running
-msgid "Narcic DM hit an internal error"
-msgstr "Narcic DM에 내부 오류가 발생했습니다."
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-msgid "Narcic DM is downloading"
-msgstr "Narcic DM 다운로드 중"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-msgid "Narcic DM is running the queue \"{queue}\""
-msgstr "Narcic DM에서 \"{queue}\" 큐를 실행 중입니다."
-
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-msgid "Narcic DM shows every window in it. View → Language changes it later."
-msgstr "Narcic DM의 모든 창이 이 언어로 표시됩니다. 나중에 보기 → 언어에서 변경할 수 있습니다."
-
-#. text in crashui.rs
-#. crash report window heading: Narcic DM's window doesn't answer (frozen)
-msgid "Narcic DM stopped responding"
-msgstr "Narcic DM이(가) 응답을 중지했습니다."
-
-#. text in crashui.rs
-msgid "Narcic DM stopped responding for a while"
-msgstr "Narcic DM이(가) 잠시 응답을 중지했습니다."
-
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps Narcic DM open
-#. {n} = a number (keep the braces as they are)
-msgid "Narcic DM will exit in {n} seconds."
-msgstr "{n}초 후에 Narcic DM이(가) 종료됩니다."
-
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Narcic DM writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
-msgstr "Narcic DM는 모든 연결을 최종 파일(그 옆의 스파스 부분 파일)에 직접 기록하므로 임시 디렉터리 및 조립 단계가 필요하지 않습니다."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
-#. {version} = a version number (keep the braces as they are)
-msgid "Narcic DM {version} is available (released {date})."
-msgstr "Narcic DM {version}을 사용할 수 있습니다({date}에 릴리스됨)."
-
-#. text in helpers.rs
-#. Video helpers: {version} = the version of Narcic DM's own copy
-#. {version} = a version number (keep the braces as they are)
-msgid "Narcic DM's own copy, version {version}"
-msgstr "Narcic DM 자체 복사본, 버전 {version}"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-msgid "Narcic DM's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
-msgstr "Narcic DM의 X11 창에는 {libraries} 라이브러리가 필요하지만 이 시스템에 없습니다. 대신 Wayland에서 열리므로 메뉴가 제목과 다른 위치에 열릴 수 있습니다."
 
 #. text in phonefiletree.rs
 #. a torrent folder's download priority when its files have different ones
@@ -7546,6 +7214,337 @@ msgstr "호스트 파일의 이름과 로컬 이름(단일 단어, .local, .lan)
 #. a country's name (where a download's server is)
 msgid "Namibia"
 msgstr "나미비아"
+
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Narcic DM"
+msgstr "Narcic DM"
+
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+msgid "Narcic DM can't be reached on the network now: Options → Remote says why."
+msgstr "Narcic DM에 네트워크에서 연결할 수 없습니다. 옵션 → 원격에서 이유를 확인하세요."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+msgid "Narcic DM can't find servers' addresses."
+msgstr "Narcic DM에서 서버 주소를 찾을 수 없습니다."
+
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+msgid "Narcic DM can't open its window: this system lacks {libraries}."
+msgstr "Narcic DM에서 창을 열 수 없습니다. 이 시스템에 {libraries} 라이브러리가 없습니다."
+
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Narcic DM can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Narcic DM can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Narcic DM again.\n\n{details}"
+msgstr "Narcic DM 창을 열 수 없습니다. 이 컴퓨터에서 지원되는 렌더링 방식을 시작하지 못했습니다. 그래픽 카드 드라이버(제조업체 웹 사이트 또는 Windows 업데이트)를 설치하거나 업데이트한 후 Narcic DM을(를) 다시 시작하세요.\n\n{details}"
+
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Narcic DM can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Narcic DM can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Narcic DM then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Narcic DM again.\n\n{details}"
+msgstr "Narcic DM 창을 열 수 없습니다. Windows 7에서는 OpenGL 2.1 이상을 지원하는 그래픽 드라이버가 필요하지만, 현재 컴퓨터에 설치되어 있지 않습니다.\n\nMesa 소프트웨어 렌더러(llvmpipe)를 사용하면 드라이버 없이도 화면을 표시할 수 있습니다. 지금 다운로드하시겠습니까({size}, GitHub의 Mesa 빌드)? 다운로드 후 Narcic DM이(가) 다시 시작되어 렌더러를 사용합니다.\n\n‘아니요’를 선택한 경우 그래픽 카드 드라이버(제조업체 웹 사이트 또는 Windows 업데이트)를 설치한 후 Narcic DM을(를) 다시 시작하세요.\n\n{details}"
+
+#. text in lib.rs
+#. Windows 7: a message box when Narcic DM can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Narcic DM can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Narcic DM again.\n\n{details}"
+msgstr "Narcic DM 창을 열 수 없습니다. Windows 7에서는 OpenGL 2.1 이상을 지원하는 그래픽 드라이버가 필요하지만, 현재 컴퓨터에 설치되어 있지 않습니다. 그래픽 카드 드라이버(제조업체 웹 사이트 또는 Windows 업데이트)를 설치한 후 Narcic DM을(를) 다시 시작하세요.\n\n{details}"
+
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Narcic DM can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Narcic DM can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Narcic DM then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Narcic DM again.\n\n{details}"
+msgstr "Narcic DM에서 창을 열 수 없습니다. 이 컴퓨터에 화면을 표시할 수 있는 그래픽 드라이버가 없으며, 32비트 Windows에서는 Windows 자체 소프트웨어 렌더러로도 표시할 수 없습니다.\n\nMesa의 소프트웨어 렌더러(llvmpipe)를 사용하면 드라이버 없이도 표시할 수 있습니다. 지금 다운로드하시겠습니까(GitHub의 Mesa 빌드에서 {size})? 다운로드 후 Narcic DM을(를) 다시 시작하여 실행합니다.\n\n또는 ‘아니요’를 선택하고 그래픽 카드 제조사 웹 사이트나 Windows Update에서 드라이버를 설치한 후 Narcic DM을(를) 다시 시작하세요.\n\n{details}"
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where Narcic DM can't make or write its helpers' folder; {folder} = the folder's path
+msgid "Narcic DM can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
+msgstr "Narcic DM이 도우미 폴더({folder})에 파일을 저장할 수 없어 yt-dlp, ffmpeg 및 기타 도우미를 다운로드하거나 업데이트할 수 없으며, 비디오가 다운로드되지 않을 수 있습니다. 사용자에게 해당 폴더에 쓸 권한이 있는지와 드라이브에 여유 공간이 있는지 확인한 다음 [다시 확인]을 선택하세요."
+
+#. text in moved.rs
+#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
+#. {name} = a file name (keep the braces as they are)
+msgid "Narcic DM can't save into {folder}, so {name} is downloading to {place} instead."
+msgstr "Narcic DM이 {folder}에 저장할 수 없어 {name}을(를) {place}(으)로 대신 다운로드합니다."
+
+#. text in moved.rs
+#. a start's notice: Narcic DM's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+msgid "Narcic DM can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and Narcic DM goes back to its own folder once it can write there again."
+msgstr "Narcic DM이 도우미 폴더({folder})에 쓸 수 없어 yt-dlp, ffmpeg 및 기타 도우미를 대신 {place}에 보관합니다. 모든 기능은 이전과 동일하게 작동하며, 다시 쓸 수 있게 되면 Narcic DM은 원래 폴더로 돌아갑니다."
+
+#. text in the Add torrent window
+#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+msgid "Narcic DM can't write to this folder ({error}). Choose another folder."
+msgstr "Narcic DM에서 이 폴더에 쓸 수 없습니다({error}). 다른 폴더를 선택하세요."
+
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one Narcic DM downloads (not http, https, ftp or magnet)
+msgid "Narcic DM cannot download this address."
+msgstr "Narcic DM이 이 주소를 다운로드할 수 없습니다."
+
+#. text in startcheck.rs
+msgid "Narcic DM checked again: it is still so."
+msgstr "Narcic DM에서 다시 확인했지만 여전히 누락된 상태입니다."
+
+#. text in crashui.rs
+#. crash report window heading: Narcic DM crashed and is gone
+msgid "Narcic DM closed unexpectedly"
+msgstr "Narcic DM이(가) 예기치 않게 종료되었습니다."
+
+#. text in phonesystem.rs
+#. the phone's crash report: what happened last time
+msgid "Narcic DM closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
+msgstr "지난번에 Narcic DM이(가) 예기치 않게 종료되었습니다. 보고서를 보내면 문제를 해결하는 데 도움이 됩니다. GitHub 양식이 채워진 상태로 열리면 거기에서 보낼 수 있습니다."
+
+#. text in the Options window
+#. window title: the Options window
+msgid "Narcic DM Configuration"
+msgstr "Narcic DM 구성"
+
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+msgid "Narcic DM could not add it."
+msgstr "Narcic DM이 추가할 수 없습니다."
+
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+msgid "Narcic DM could not do it."
+msgstr "Narcic DM이 수행할 수 없습니다."
+
+#. text in videolookup.rs
+#. the browser's video menu, when Narcic DM had just started and couldn't find out in time whether yt-dlp is installed
+msgid "Narcic DM couldn't check its helpers in time. Try again in a moment."
+msgstr "Narcic DM이 도우미 프로그램을 제때 확인하지 못했습니다. 잠시 후 다시 시도하세요."
+
+#. text in crashui.rs
+msgid "Narcic DM crash report"
+msgstr "Narcic DM 크래시 보고서"
+
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files Narcic DM did not create; Yes authorizes writes, No leaves files unchanged
+msgid "Narcic DM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
+msgstr "Narcic DM이 이 파일을 만들지 않았습니다. 토렌트를 시작하면 파일 크기가 조정되고 내용이 바뀔 수 있으며, 선택하지 않은 파일도 조각을 공유할 수 있습니다. 이 토렌트에 사용하시겠습니까?"
+
+#. text in remote.rs
+#. remote control page (on a phone): Narcic DM can't be reached while pairing
+msgid "Narcic DM does not answer. Check that it is running and on the same network."
+msgstr "Narcic DM이 응답하지 않습니다. 실행 중이고 동일한 네트워크에 있는지 확인하세요."
+
+#. text in remote.rs
+#. remote control page (on a phone): Narcic DM can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+msgid "Narcic DM does not answer. Trying again..."
+msgstr "Narcic DM이 응답하지 않습니다. 다시 시도 중..."
+
+#. text in helpersphone.rs
+#. the phone's Helpers: what the page is about
+msgid "Narcic DM downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
+msgstr "Narcic DM은 게시자의 서명을 확인하여 이러한 프로그램의 자체 복사본을 다운로드하고 최신 상태로 유지합니다."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where the system names no folder for Narcic DM's data (the user's application data)
+msgid "Narcic DM found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
+msgstr "Narcic DM 데이터 폴더(사용자 폴더의 응용 프로그램 데이터)를 찾을 수 없어 yt-dlp, ffmpeg 및 기타 도우미를 보관할 위치가 없으며, 비디오가 다운로드되지 않습니다. 사용자 폴더가 존재하고 쓰기가 가능한지 확인한 다음 [다시 확인]을 선택하세요."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+msgid "Narcic DM gets no answer from servers while the VPN {vpn} is connected."
+msgstr "VPN {vpn}이 연결되어 있는 동안 Narcic DM이 서버로부터 응답을 받지 못합니다."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer Narcic DM, and {program} (a security program installed here) is the likely reason
+msgid "Narcic DM gets no answer from servers, and {program} may be blocking it."
+msgstr "Narcic DM이 서버로부터 응답을 받지 못하며, {program}이 연결을 차단하고 있을 수 있습니다."
+
+#. text in helpers.rs
+#. Video helpers: Narcic DM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+msgid "Narcic DM has no copy for this system: install it, or use another program"
+msgstr "Narcic DM에는 이 시스템용 복사본이 없습니다. 설치하거나 다른 프로그램을 사용하세요."
+
+#. text in helpers.rs
+#. Video helpers: Narcic DM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+msgid "Narcic DM has no copy for this system: install Node.js or Deno, or use another program"
+msgstr "Narcic DM에 이 시스템용 복사본이 없습니다: Node.js 또는 Deno를 설치하거나 다른 프로그램을 사용하세요."
+
+#. text in softgl.rs
+msgid "Narcic DM has no data folder"
+msgstr "Narcic DM에 데이터 폴더가 없습니다."
+
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, Narcic DM still running
+msgid "Narcic DM hit an internal error"
+msgstr "Narcic DM에 내부 오류가 발생했습니다."
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+msgid "Narcic DM is downloading"
+msgstr "Narcic DM 다운로드 중"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+msgid "Narcic DM is running the queue \"{queue}\""
+msgstr "Narcic DM에서 \"{queue}\" 큐를 실행 중입니다."
+
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+msgid "Narcic DM shows every window in it. View → Language changes it later."
+msgstr "Narcic DM의 모든 창이 이 언어로 표시됩니다. 나중에 보기 → 언어에서 변경할 수 있습니다."
+
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in Narcic DM; "Pair a device" is Narcic DM's button
+msgid "Narcic DM shows no code now. Click Pair a device there first."
+msgstr "Narcic DM에 코드가 표시되지 않습니다. 먼저 '장치 페어링'을 클릭하세요."
+
+#. text in crashui.rs
+#. crash report window heading: Narcic DM's window doesn't answer (frozen)
+msgid "Narcic DM stopped responding"
+msgstr "Narcic DM이(가) 응답을 중지했습니다."
+
+#. text in crashui.rs
+msgid "Narcic DM stopped responding for a while"
+msgstr "Narcic DM이(가) 잠시 응답을 중지했습니다."
+
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps Narcic DM open
+#. {n} = a number (keep the braces as they are)
+msgid "Narcic DM will exit in {n} seconds."
+msgstr "{n}초 후에 Narcic DM이(가) 종료됩니다."
+
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Narcic DM writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
+msgstr "Narcic DM는 모든 연결을 최종 파일(그 옆의 스파스 부분 파일)에 직접 기록하므로 임시 디렉터리 및 조립 단계가 필요하지 않습니다."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
+#. {version} = a version number (keep the braces as they are)
+msgid "Narcic DM {version} is available (released {date})."
+msgstr "Narcic DM {version}을 사용할 수 있습니다({date}에 릴리스됨)."
+
+#. text in videophone.rs
+#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in Narcic DM's browser; {site} the site
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+msgid "Narcic DM's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
+msgstr "Narcic DM 브라우저가 아직 {site}에 로그인되어 있지 않습니다. 로그인한 다음 로그인됨, 다시 시도를 탭하세요."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in Narcic DM's Options (host:port)
+msgid "Narcic DM's connections go through the proxy {proxy} set in Options, which doesn't answer."
+msgstr "Narcic DM의 연결이 옵션에 설정된 프록시 {proxy}를 통과하지만 응답이 없습니다."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+msgid "Narcic DM's connections go through the system's proxy {proxy}, which doesn't answer."
+msgstr "Narcic DM의 연결이 시스템 프록시 {proxy}를 통과하지만 응답이 없습니다."
+
+#. text in settingsnames.rs
+#. Import settings: the public trackers' list Narcic DM uses when none is typed
+msgid "Narcic DM's default list"
+msgstr "Narcic DM 기본 목록"
+
+#. text in startcheck.rs
+#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; MDM_DATA_DIR = keep the name
+msgid "Narcic DM's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and Narcic DM's other helpers can't start, and videos won't download. Mount the drive without noexec, or start Narcic DM with its data folder on another drive (MDM_DATA_DIR), then choose Check again."
+msgstr "Narcic DM의 도우미 프로그램 폴더({folder})가 프로그램 실행을 허용하지 않는 드라이브(noexec로 마운트됨)에 있어 yt-dlp, ffmpeg 및 기타 도우미 프로그램을 시작할 수 없으며, 비디오를 다운로드할 수 없습니다. noexec 없이 드라이브를 마운트하거나 다른 드라이브(MDM_DATA_DIR)에 데이터 폴더를 지정하여 Narcic DM을 시작한 다음 [다시 확인]을 선택하세요."
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
+msgid "Narcic DM's list of checked ffmpeg builds can't be read ({detail})"
+msgstr "Narcic DM의 확인된 ffmpeg 빌드 목록을 읽을 수 없습니다({detail})"
+
+#. text in errors.rs
+#. error installing ffmpeg: Narcic DM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "Narcic DM's list of checked ffmpeg builds could not be downloaded: {error}"
+msgstr "Narcic DM의 확인된 ffmpeg 빌드 목록을 다운로드할 수 없습니다: {error}"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds Narcic DM accepts has none for this computer's system and processor
+msgid "Narcic DM's list of checked ffmpeg builds has none for this computer"
+msgstr "Narcic DM의 확인된 ffmpeg 빌드 목록에 이 컴퓨터에 맞는 빌드가 없습니다."
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
+msgid "Narcic DM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
+msgstr "Narcic DM의 확인된 ffmpeg 빌드 목록이 이미 사용된 목록보다 오래되어 ffmpeg를 설치하지 않았습니다."
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
+msgid "Narcic DM's list of checked ffmpeg builds isn't signed by Narcic DM's key, so ffmpeg wasn't installed"
+msgstr "Narcic DM의 확인된 ffmpeg 빌드 목록이 Narcic DM 키로 서명되지 않아 ffmpeg를 설치하지 않았습니다."
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
+msgid "Narcic DM's list of checked software renderers can't be read ({detail})"
+msgstr "Narcic DM에서 확인한 소프트웨어 렌더러 목록을 읽을 수 없습니다({detail})."
+
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws Narcic DM's windows where there is no graphics card): Narcic DM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "Narcic DM's list of checked software renderers could not be downloaded: {error}"
+msgstr "Narcic DM에서 확인한 소프트웨어 렌더러 목록을 다운로드할 수 없습니다: {error}"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds Narcic DM accepts has none for this computer's system and processor
+msgid "Narcic DM's list of checked software renderers has none for this computer"
+msgstr "Narcic DM에서 확인한 소프트웨어 렌더러 목록에 이 컴퓨터에 맞는 항목이 없습니다."
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
+msgid "Narcic DM's list of checked software renderers is older than one already used, so nothing was installed"
+msgstr "Narcic DM에서 확인한 소프트웨어 렌더러 목록이 이미 사용된 목록보다 오래되어 아무것도 설치되지 않았습니다."
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
+msgid "Narcic DM's list of checked software renderers isn't signed by Narcic DM's key, so nothing was installed"
+msgstr "Narcic DM에서 확인한 소프트웨어 렌더러 목록이 Narcic DM 키로 서명되지 않아 아무것도 설치되지 않았습니다."
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
+msgid "Narcic DM's list of checked yt-dlp builds can't be read ({detail})"
+msgstr "Narcic DM의 확인된 yt-dlp 빌드 목록을 읽을 수 없음({detail})"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: Narcic DM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "Narcic DM's list of checked yt-dlp builds could not be downloaded: {error}"
+msgstr "Narcic DM의 확인된 yt-dlp 빌드 목록을 다운로드할 수 없습니다: {error}"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts has none for this computer's processor
+msgid "Narcic DM's list of checked yt-dlp builds has none for this computer"
+msgstr "Narcic DM의 확인된 yt-dlp 빌드 목록에 이 컴퓨터의 프로세서에 맞는 빌드가 없습니다"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
+msgid "Narcic DM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
+msgstr "Narcic DM의 확인된 yt-dlp 빌드 목록이 이미 사용한 목록보다 이전 버전이므로 yt-dlp을(를) 설치하지 않았습니다"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
+msgid "Narcic DM's list of checked yt-dlp builds isn't signed by Narcic DM's key, so yt-dlp wasn't installed"
+msgstr "Narcic DM의 확인된 yt-dlp 빌드 목록이 Narcic DM 키로 서명되지 않아 yt-dlp을(를) 설치하지 않았습니다"
+
+#. text in phoneoptions.rs
+#. the phone's Settings → Connection: no User-Agent of the user's own is set (Narcic DM's own is sent)
+msgid "Narcic DM's own"
+msgstr "Narcic DM 자체"
+
+#. text in helpers.rs
+#. Video helpers: {version} = the version of Narcic DM's own copy
+#. {version} = a version number (keep the braces as they are)
+msgid "Narcic DM's own copy, version {version}"
+msgstr "Narcic DM 자체 복사본, 버전 {version}"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+msgid "Narcic DM's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
+msgstr "Narcic DM의 X11 창에는 {libraries} 라이브러리가 필요하지만 이 시스템에 없습니다. 대신 Wayland에서 열리므로 메뉴가 제목과 다른 위치에 열릴 수 있습니다."
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -10829,7 +10828,6 @@ msgid "Since {date}"
 msgstr "{date}부터"
 
 #. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw Narcic DM; {date}: the day that was found; Narcic DM tries it again once the graphics driver is updated
 msgid "Since {date}: Narcic DM tries it again after a driver update"
 msgstr "{date}부터: 드라이버 업데이트 후 Narcic DM이 다시 시도합니다."
 
@@ -13140,6 +13138,7 @@ msgid "This is the installed copy, not a portable one"
 msgstr "이것은 설치된 복사본이며 휴대용 복사본이 아닙니다."
 
 #. text in settingsio.rs
+#. Options → Export / Import settings: the file picked or the text pasted is far larger than settings are (over 1 MB)
 msgid "This is too large to be Narcic DM settings."
 msgstr "Narcic DM 설정 파일로 사용하기에는 크기가 너무 큽니다."
 
@@ -14114,6 +14113,11 @@ msgstr "기존 토렌트 파일 사용"
 msgid "Use FTP in PASV mode"
 msgstr "PASV 모드에서 FTP 사용"
 
+#. checkbox in the Options window; text in settingsnames.rs
+#. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
+msgid "Use my yt-dlp config file"
+msgstr "내 yt-dlp 구성 파일 사용"
+
 #. text in helpers.rs; text in the Download video window
 #. Video helpers: button: go back to the copy Narcic DM downloads and checks itself
 #. button in Download video: install Narcic DM's own yt-dlp instead of the system's copy
@@ -14126,11 +14130,6 @@ msgstr "Narcic DM 자체 복사본 사용"
 #. {name} = a file name (keep the braces as they are)
 msgid "Use Narcic DM's own copy of {name}"
 msgstr "Narcic DM 자체 {name} 복사본 사용"
-
-#. checkbox in the Options window; text in settingsnames.rs
-#. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
-msgid "Use my yt-dlp config file"
-msgstr "내 yt-dlp 구성 파일 사용"
 
 #. text in the Batch download window
 #. why Batch download's OK is greyed
@@ -15752,7 +15751,6 @@ msgid "{runtime}, your system's, nothing to download: {path}"
 msgstr "{runtime}, 시스템에 설치된 프로그램, 다운로드할 필요 없음: {path}"
 
 #. text in errors.rs
-#. a debrid service's error: too many requests; Narcic DM waits and retries
 msgid "{service} asks to slow down; Narcic DM will try again in a minute"
 msgstr "{service}에서 요청을 너무 많이 받아 속도를 늦춰 달라고 요청했습니다. Narcic DM이 1분 후에 다시 시도합니다."
 
@@ -15815,6 +15813,7 @@ msgid "{service}: this needs a premium account"
 msgstr "{service}: 프리미엄 계정이 필요합니다."
 
 #. text in errors.rs
+#. a debrid service's error: too many downloads at once through the account
 msgid "{service}: too many downloads at once through your account; Narcic DM will try again"
 msgstr "{service}: 계정을 통해 동시에 너무 많은 다운로드가 진행 중입니다. Narcic DM이 다시 시도합니다."
 
@@ -16636,22 +16635,46 @@ msgid "Looking up took too long"
 msgstr "찾는 데 시간이 너무 오래 걸렸습니다"
 
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get Narcic DM' and 'Retry' buttons follow; Narcic DM is the app's short name, keep it; short
-msgctxt "extension"
-msgid "Narcic DM didn't answer"
-msgstr "Narcic DM이 응답하지 않음"
-
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 msgctxt "extension"
 msgid "Media on this page"
 msgstr "이 페이지의 미디어"
 
 #. text in the browser extension
+#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Narcic DM's newest downloads): opens its menu
+msgctxt "extension"
+msgid "More actions"
+msgstr "추가 작업"
+
+#. text in the browser extension
+#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Narcic DM's newest downloads)
+msgctxt "extension"
+msgid "More actions for {file}"
+msgstr "{file}에 대한 추가 작업"
+
+#. text in the browser extension
+#. the small arrow next to the Download video button that opens its menu (read aloud by screen readers)
+msgctxt "extension"
+msgid "More options"
+msgstr "추가 옵션"
+
+#. text in the browser extension
+#. in the list under the download button over a video, after a quality's height (1080p): the H.264 video with AAC sound in an MP4, the file that plays in every video editor, TV and phone; short, about 20 characters at most
+msgctxt "extension"
+msgid "Most compatible"
+msgstr "최대 호환"
+
+#. text in the browser extension
 #. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Narcic DM as it is
 msgctxt "extension"
 msgid "Narcic DM"
 msgstr "Narcic DM"
+
+#. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get Narcic DM' and 'Retry' buttons follow; Narcic DM is the app's short name, keep it; short
+msgctxt "extension"
+msgid "Narcic DM didn't answer"
+msgstr "Narcic DM이 응답하지 않음"
 
 #. text in the browser extension
 #. said briefly in the Downloads tab of the toolbar button's popup (the list of Narcic DM's newest downloads) when the app didn't answer in time; keep the name Narcic DM as it is
@@ -16725,30 +16748,6 @@ msgstr "Narcic DM이 이 브라우저와 동일한 프록시를 통해 다운로
 msgctxt "extension"
 msgid "Narcic DM then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
 msgstr "Narcic DM이(가) 이 브라우저와 동일한 프록시를 통해 다운로드합니다. 이 옵션이 꺼져 있으면 확장 프로그램이 브라우저의 프록시를 읽지 않습니다."
-
-#. text in the browser extension
-#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Narcic DM's newest downloads): opens its menu
-msgctxt "extension"
-msgid "More actions"
-msgstr "추가 작업"
-
-#. text in the browser extension
-#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Narcic DM's newest downloads)
-msgctxt "extension"
-msgid "More actions for {file}"
-msgstr "{file}에 대한 추가 작업"
-
-#. text in the browser extension
-#. the small arrow next to the Download video button that opens its menu (read aloud by screen readers)
-msgctxt "extension"
-msgid "More options"
-msgstr "추가 옵션"
-
-#. text in the browser extension
-#. in the list under the download button over a video, after a quality's height (1080p): the H.264 video with AAC sound in an MP4, the file that plays in every video editor, TV and phone; short, about 20 characters at most
-msgctxt "extension"
-msgid "Most compatible"
-msgstr "최대 호환"
 
 #. text in the browser extension
 #. menu command of the download button over a video: never show the button on this web site again
@@ -18370,15 +18369,15 @@ msgid "Mi&nimize"
 msgstr "최소화(&N)"
 
 #. menu command in the main window
+msgctxt "menu"
+msgid "Move/Rename (Ctrl-M)"
+msgstr "이동/이름 바꾸기(Ctrl+M)"
+
+#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Narcic DM &Home Page"
 msgstr "Narcic DM &홈 페이지"
-
-#. menu command in the main window
-msgctxt "menu"
-msgid "Move/Rename (Ctrl-M)"
-msgstr "이동/이름 바꾸기(Ctrl+M)"
 
 #. menu command in the main window
 #. View → Theme: the system's own colours (its accent colour, its high contrast)
