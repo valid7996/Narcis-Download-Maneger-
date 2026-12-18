@@ -31,7 +31,7 @@ As its last step, the setup checks that Narcic DM can run on this PC. If a Micro
 is missing (the Visual C++ Redistributable), it says so and offers to download it from Microsoft
 and install it, then checks again; you can also go on without it. If Narcic DM can't find a way to draw
 its windows (a graphics driver missing or too old), the setup explains what to do. See
-[The setup or Narcic DM won't start](troubleshooting.md#the-setup-or-mdm-wont-start).
+[The setup or Narcic DM won't start](troubleshooting.md#the-setup-or-narcic-dm-wont-start).
 
 ### With WinGet
 

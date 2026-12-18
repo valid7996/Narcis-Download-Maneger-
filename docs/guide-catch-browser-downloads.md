@@ -67,5 +67,5 @@ Links to a PDF or a video file, which the browser would open itself, go to Narci
 ## Next steps
 
 - [Browser integration in detail (Firefox, private windows, what is sent) →](browser-integration.md)
-- [If the browser doesn't hand downloads over →](troubleshooting.md#the-browser-doesnt-send-downloads-to-mdm)
+- [If the browser doesn't hand downloads over →](troubleshooting.md#the-browser-doesnt-send-downloads-to-narcic-dm)
 - [Download overnight →](guide-download-overnight.md)

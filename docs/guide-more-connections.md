@@ -40,7 +40,7 @@ Rows marked **(auto)** are limits Narcic DM learned by itself from servers that 
 
 ## Next steps
 
-- [How Narcic DM uses connections →](connections-and-speed.md#how-mdm-uses-connections)
+- [How Narcic DM uses connections →](connections-and-speed.md#how-narcic-dm-uses-connections)
 - [Why is Narcic DM faster than a browser? →](https://narcicdm.com/faq/why-faster.html)
 - [How do I use a proxy or my VPN with Narcic DM? →](guide-use-proxy.md)
 - [All how-to guides →](how-to.md)

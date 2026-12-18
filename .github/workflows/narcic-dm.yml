@@ -232,7 +232,7 @@ jobs:
 
       - name: Build the APK (full edition, release, arm64-v8a)
         run: |
-          node tools/android/build-android.mjs assembleFullRelease -Pmdm.abis=arm64-v8a -- --no-daemon --console=plain
+          node tools/android/build-android.mjs assembleFullRelease -Pmdm.abis=arm64-v8a --no-daemon --console=plain
 
       - name: Name it
         id: apk
