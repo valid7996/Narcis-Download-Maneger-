@@ -594,10 +594,7 @@ mod tests {
             &lab.url("/files/mesa-x64.7z"),
             &sum(X64),
             &[
-                (
-                    "x64/opengl32.dll",
-                    sum(b"fake opengl32 for MDM's tests\n"),
-                ),
+                ("x64/opengl32.dll", sum(b"fake opengl32 for MDM's tests\n")),
                 (
                     "x64/libgallium_wgl.dll",
                     sum(b"fake gallium for MDM's tests\n"),
