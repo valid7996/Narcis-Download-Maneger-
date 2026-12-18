@@ -190,7 +190,7 @@ fn same_origin(headers: &HeaderMap, host: &str) -> bool {
         .and_then(|v| v.to_str().ok())
         .is_some_and(|v| v.eq_ignore_ascii_case("cross-site"));
     let origin = headers.get(header::ORIGIN).and_then(|o| o.to_str().ok());
-    // MDM's browser extension (#157): its requests carry its own origin, which no web page can
+    // Narcic DM's browser extension (#157): its requests carry its own origin, which no web page can
     // send, and a token like any other.
     if origin.is_some_and(|o| {
         [
@@ -217,10 +217,10 @@ pub struct Paired {
 }
 
 /// A request from a browser's page or the browser add-on (`Kind::Browser`): the routes paired
-/// devices had before #2141 (list, act, queue, torrent). Another MDM's token is refused them.
+/// devices had before #2141 (list, act, queue, torrent). Another Narcic DM's token is refused them.
 pub struct Browser;
 
-/// A request from another MDM (Send to device, `Kind::Peer`): about and file handovers. A
+/// A request from another Narcic DM (Send to device, `Kind::Peer`): about and file handovers. A
 /// browser's token is refused them.
 pub struct PeerMdm(String);
 
@@ -388,7 +388,7 @@ fn hex_of(s: &str, most: usize) -> Option<Vec<u8>> {
         .flatten()
 }
 
-/// Another MDM pairs (#2141, pake.rs): SPAKE2 over the code shown here, paced and counted as a
+/// Another Narcic DM pairs (#2141, pake.rs): SPAKE2 over the code shown here, paced and counted as a
 /// typed code. Answered with this side's message and its proof; the sender's proof comes next
 /// (`/api/pair/confirm`), and only then is it paired.
 async fn pair_spake(
@@ -470,7 +470,7 @@ struct ConfirmBody {
 }
 
 /// The sender proves it derived the same key over the same certificates: it is paired, as
-/// another MDM (`Kind::Peer`), and gets its token.
+/// another Narcic DM (`Kind::Peer`), and gets its token.
 async fn pair_confirm(
     s: S,
     ConnectInfo(peer): ConnectInfo<Peer>,
@@ -520,7 +520,7 @@ struct AddBody {
     /// Start now (else it waits in `queue`, the main queue by default).
     #[serde(default)]
     start: bool,
-    /// Another MDM sending a download (#2141): what its request needs, and its file's name.
+    /// Another Narcic DM sending a download (#2141): what its request needs, and its file's name.
     #[serde(default)]
     referer: Option<String>,
     #[serde(default)]
@@ -541,7 +541,7 @@ fn header_value(v: Option<String>) -> Result<Option<String>, ()> {
 
 async fn add(s: S, p: Paired, axum::Json(mut b): axum::Json<AddBody>) -> Response {
     // A browser's page or add-on adds an address as before #2141: what a request needs and a
-    // file's name come from another MDM only.
+    // file's name come from another Narcic DM only.
     if p.kind == crate::devices::Kind::Browser {
         b.referer = None;
         b.cookies = None;
@@ -668,7 +668,7 @@ async fn queue(s: S, _: Browser, axum::Json(b): axum::Json<QueueBody>) -> Respon
     .await
 }
 
-/// This MDM: its name, edition and version, and its install's id (#2141). A paired MDM asks
+/// This Narcic DM: its name, edition and version, and its install's id (#2141). A paired Narcic DM asks
 /// before sending, to know whether to send the address or the file.
 async fn about(s: S, _: PeerMdm) -> Response {
     let (name, edition) = {

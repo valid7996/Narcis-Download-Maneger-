@@ -163,7 +163,7 @@ async fn an_untyped_answer_is_looked_into() {
     assert_eq!(asked.load(std::sync::atomic::Ordering::SeqCst), 2);
 }
 
-/// Downloads `url` as [`get`] does, into a folder (named by MDM), with the browser's announced
+/// Downloads `url` as [`get`] does, into a folder (named by Narcic DM), with the browser's announced
 /// size `size`.
 async fn get_sized(url: &str, size: Option<u64>) -> (Result<Vec<u8>, Error>, Vec<String>) {
     let dir = tempfile::tempdir().unwrap();
@@ -204,7 +204,7 @@ async fn a_waiting_page_is_never_the_archive() {
         "html=1&html_cd=1&html_type=application/octet-stream",
     ] {
         let url = s.url(&format!("/gen/37K/KtK.zip?{faults}"));
-        // Named by the browser, and named by MDM (from the address or the server).
+        // Named by the browser, and named by Narcic DM (from the address or the server).
         for name in [Some("KtK.zip"), None] {
             let (out, files) = get(&url, name, None).await;
             assert!(
@@ -331,7 +331,7 @@ async fn a_resume_that_meets_a_page_keeps_the_data() {
 }
 
 /// A download handed over by the browser (#1460): its own download of `url` was `size` bytes and
-/// ended at `browser_final`; saved as `name` (or named by MDM). The link's one use is spent first,
+/// ended at `browser_final`; saved as `name` (or named by Narcic DM). The link's one use is spent first,
 /// as the browser's request spent it. The file saved (its bytes) or the error, and what the
 /// folder holds.
 async fn handed_over(
@@ -372,7 +372,7 @@ async fn handed_over(
     (out, files)
 }
 
-/// #1460: Lanzou's link, asked again by MDM after the browser, answers with its host's bot check
+/// #1460: Lanzou's link, asked again by Narcic DM after the browser, answers with its host's bot check
 /// (a small script page, chunked): a 117 MB program was announced, the page is never saved as it.
 #[tokio::test]
 async fn a_one_time_links_second_answer_is_never_the_program() {

@@ -2207,7 +2207,7 @@ pub fn hub_state(e: &mdm_engine::hub::HubError) -> LinkState {
             short: crate::i18n::t("Needs a sign-in").to_owned(),
             // i18n: Link grabber, the hover tip of a Google Drive folder's status: the folder isn't shared with everyone; how to send it with the browser's sign-in (the browser's right-click command, keep its name as the browser extension shows it)
             full: crate::i18n::t(
-                "This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Mister Download Manager.",
+                "This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Narcic DM.",
             )
             .to_owned(),
         },
@@ -2983,10 +2983,7 @@ mod tests {
         match &g.links[0].state {
             LinkState::Failed { short, full } => {
                 assert_eq!(short, "Needs a sign-in");
-                assert!(
-                    full.contains("Download with Mister Download Manager"),
-                    "{full}"
-                );
+                assert!(full.contains("Download with Narcic DM"), "{full}");
             }
             other => panic!("{other:?}"),
         }
@@ -3284,7 +3281,7 @@ mod tests {
     }
 
     /// The timings in #1063's pull request (`cargo test -p mdm-app --release --bin
-    /// misterdownloadmanager grabber::tests::timings_1063 -- --ignored --nocapture`): adding the
+    /// narcicdm grabber::tests::timings_1063 -- --ignored --nocapture`): adding the
     /// links (a paste: its text read too), one frame's eight answers that renamed a link, and
     /// a frame of the window, for a big page's links and for the report's pasted list.
     #[test]

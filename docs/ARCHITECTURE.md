@@ -1,15 +1,15 @@
 # Architecture
 
-How Mister Download Manager's pieces fit together.
+How Narcic DM's pieces fit together.
 
 ## Crates
 
 | Path | Crate | Role |
 |---|---|---|
 | `crates/engine` | `mdm-engine` | Downloads one file over HTTP(S) or FTP(S): probe, segment planner, connection workers, resume state, per-host limits, speed limiter, checksums, proxy scripts |
-| `crates/app` | `mdm-app` | The desktop app (`misterdownloadmanager.exe`, egui): list, categories, queues, scheduler, dialogs, tray, settings |
-| `crates/cli` | `mdm-cli` | Headless downloads with progress (`get`, `resume`), videos, torrents and the automation API's commands: a library the app's program runs (`misterdownloadmanager --cli …`), and `misterdownloadmanager-cli`, a small launcher that starts it with the same arguments, terminal and exit code |
-| `crates/mcp` | `mdm-mcp` | The MCP server (`misterdownloadmanager-mcp`): AI assistants list, add and control the running app's downloads through the automation API |
+| `crates/app` | `mdm-app` | The desktop app (`narcicdm.exe`, egui): list, categories, queues, scheduler, dialogs, tray, settings |
+| `crates/cli` | `mdm-cli` | Headless downloads with progress (`get`, `resume`), videos, torrents and the automation API's commands: a library the app's program runs (`narcicdm --cli …`), and `narcicdm-cli`, a small launcher that starts it with the same arguments, terminal and exit code |
+| `crates/mcp` | `mdm-mcp` | The MCP server (`narcicdm-mcp`): AI assistants list, add and control the running app's downloads through the automation API |
 | `crates/remote` | `mdm-remote` | The remote control (#141): the HTTPS server a paired phone or computer on the local network uses (its page, pairing codes, device tokens, the self-signed certificate); every request becomes an automation API command the app answers |
 | `crates/aria2` | `mdm-aria2` | aria2's JSON-RPC (#2171): `/jsonrpc` over HTTP and WebSocket on 127.0.0.1 (and, when allowed, the remote control's local network addresses); each call checked (`token:` secret, `Host`, `Origin`) and asked of the app as an `mdm_ipc::aria2::Ask`; the notifications from what changed in the list |
 | `crates/nmhost` | `mdm-nmhost` | The browser's native messaging host: takes captured downloads from the extension and hands them to the app |
@@ -18,14 +18,14 @@ How Mister Download Manager's pieces fit together.
 | `crates/cnl` | `mdm-cnl` | Click'n'Load 2 (#37): the listener on 127.0.0.1:9666 that reads a link site's posts into packages for Link grabber, with limits on what it takes |
 | `crates/extract` | `mdm-extract` | Archive extraction (#37): zip, tar, gz and xz in process; 7z and RAR through an installed 7-Zip, run as its own program; in place through HatchZip when asked. Archive tests (`check.rs`, #1661): `7z t`, a ZIP in process without it, and a ZIP's damaged entries placed in the file |
 | `crates/geo` | `mdm-geo` | Where a download's server is (#140): an IP-to-country range table built from DB-IP's Lite data (`tools/geo/build.py`), looked up on this computer only, and the countries' flags |
-| `crates/tools` | `mdm-tools` | Video pages through yt-dlp and ffmpeg, image galleries through gallery-dl (run as separate programs); while a network adapter is chosen, their connections go through a proxy of MDM's on 127.0.0.1 that binds them to it (`relay.rs`); each runs in a folder it can write, also its TEMP (`workdir.rs`) |
+| `crates/tools` | `mdm-tools` | Video pages through yt-dlp and ffmpeg, image galleries through gallery-dl (run as separate programs); while a network adapter is chosen, their connections go through a proxy of Narcic DM's on 127.0.0.1 that binds them to it (`relay.rs`); each runs in a folder it can write, also its TEMP (`workdir.rs`) |
 | `crates/crash` | `mdm-crash` | Crash and freeze reports: the monitor process, out-of-process minidumps, symbolicated stacks, the report's text and the release logs ([crash-reports.md](crash-reports.md)) |
 | `crates/torrent` | `mdm-torrent` | BitTorrent and magnet links through librqbit |
 | `crates/labserver` | `mdm-labserver` | An HTTP Range server with a request log and fault injection, and an FTP/FTPS server with its own faults, for tests and benchmarks |
 | `extension/` | — | The Chromium (MV3) and Firefox extension |
 | `docs/` | — | The user guide and tutorials, this file, the benchmark data; the website makes the guide its help pages, which Help opens |
 | `changes/` | — | The next release's changelog entries, one file per change (CONTRIBUTING.md); `tools/release/changelog.py` puts them in CHANGELOG.md's `[Unreleased]` where it is read, and the release moves them into its section |
-| `website/` | — | misterdownloadmanager.com's own pages (home, download, features, themes, FAQ); `tools/website/build.py` adds the help from `docs/` and the news from the CHANGELOG, in 22 languages, and GitHub Pages publishes it |
+| `website/` | — | narcicdm.com's own pages (home, download, features, themes, FAQ); `tools/website/build.py` adds the help from `docs/` and the news from the CHANGELOG, in 22 languages, and GitHub Pages publishes it |
 
 Dependencies point inward: `app`, `cli`, `mcp`, `nmhost` and `remote` use `engine` and `ipc`; the engine knows
 nothing of the UI. The app sees the engine only through its events (progress, segment table
@@ -149,7 +149,7 @@ toolbar, key and IPC commands into actions. Each dialog is its own module and re
 their Linux and macOS counterparts to `unix.rs` (starting with the session, the browsers' host,
 sounds, show in folder, the crash handler); every other file is safe, portable Rust. Fonts come from the system:
 Windows' Fonts folder, macOS's system fonts, fontconfig on Linux (`theme.rs`). The interface language's
-script fonts load at start; text in another script gets its font the first time it shows: from MDM's
+script fonts load at start; text in another script gets its font the first time it shows: from Narcic DM's
 lists of the system's fonts for each script (the first file there that has the letter; on Windows one
 Han list in the interface language's order, `theme::han_files`, for the fonts loaded at start, those
 found later and DirectWrite's alike), then, on Windows and macOS, from the system's own fallback
@@ -178,7 +178,7 @@ light and a dark palette, metrics, control styles and an icon style (`palette.rs
   accent).
 - **Control styles.** `palette::Controls` names each control's shape (text boxes, check boxes,
   buttons, progress bars, scroll bars, the focus mark, the title bar); the style themes (Metro,
-  Adwaita, Breeze, Luna, Aero, Aqua, Emerald) pick theirs, and on Windows MDM then draws the
+  Adwaita, Breeze, Luna, Aero, Aqua, Emerald) pick theirs, and on Windows Narcic DM then draws the
   title bar itself (the `caption.*` roles).
 - **Theme files.** `themefile.rs` reads TOML or JSON from the data folder's `themes` (one file,
   or `<id>/theme.toml` with icons beside it). A file names only what it changes; the rest comes
@@ -204,7 +204,7 @@ tried them, #206). View → Draw with picks one, from the next start. One code p
 every system (`crates/app/src/renderer.rs`): when the chosen one can't start, the other one is
 tried, so the windows always open. A watched start with the system's API leaves a marker until
 its first frame is drawn: a start that ends before it (a crash inside the driver), one whose
-first frame doesn't come within 10 seconds (MDM then starts again with OpenGL), or a graphics
+first frame doesn't come within 10 seconds (Narcic DM then starts again with OpenGL), or a graphics
 card lost twice in 10 minutes is remembered with its reason, which the menu shows. While the
 processors are saturated by other programs, that wait counts a sixth (up to a minute), and a
 first frame late then is tried again at the next start rather than passed over for a week
@@ -213,15 +213,15 @@ can't start within 10 minutes of a lost card isn't remembered: its driver may st
 (#1974: Direct3D 12 then finds only WARP), so the next start tries it again. With OpenGL,
 a window eframe can't paint (its context can't be made current on it, its frame can't be shown)
 is skipped and painted again 100 ms later; one whose paints keep failing for seconds is a lost
-device too (MDM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows).
+device too (Narcic DM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows).
 wgpu-core unwraps some of the driver's results instead of calling the device-lost callback
 (#2128: `PendingWrites::activate` on Direct3D 12's DXGI_ERROR_DEVICE_REMOVED): the panic hook
 (`crash.rs`) hands such a panic, from wgpu's own code, to the same loss handling
-(`renderer::lost_panic`), so it starts MDM again rather than end it with a report.
+(`renderer::lost_panic`), so it starts Narcic DM again rather than end it with a report.
 On Windows, a freeze or a crash whose report shows the window's or the crashed thread inside
 OpenGL's driver is remembered too, by the crash report's window (`crashui.rs`), from the stack's
 modules (#847, #1659).
-The fork's eframe tells MDM through its viewport hooks (`gl_paint_failed`, #1448).
+The fork's eframe tells Narcic DM through its viewport hooks (`gl_paint_failed`, #1448).
 
 View → Interface size (`scale.rs`, #262) is egui's zoom factor over the display's own scale:
 every window is laid out in points, so it opens that much larger; one larger than the screen
@@ -240,8 +240,8 @@ changes.
 ### Data
 
 The download list and settings are saved atomically to the data folder (`downloads.json`):
-`%APPDATA%\misterdownloadmanager\` on Windows, `~/.local/share/misterdownloadmanager` on Linux,
-`~/Library/Application Support/misterdownloadmanager` on macOS, a `data` folder beside a portable
+`%APPDATA%\narcicdm\` on Windows, `~/.local/share/narcicdm` on Linux,
+`~/Library/Application Support/narcicdm` on macOS, a `data` folder beside a portable
 copy, or `MDM_DATA_DIR` (`mdm_ipc::data_dir`). The browser host reads the same file for the
 capture rules, so a change in Options applies to the next captured download.
 
@@ -249,7 +249,7 @@ Sign-in secrets (debrid accounts, Sites Logins' and the proxy's passwords) live 
 keychain (`secrets.rs`, #44): Windows Credential Manager (`win32.rs`), the Secret Service on Linux
 or the macOS keychain (`unix.rs`). The settings keep a `keychain:<service>/<scope>/<key>`
 reference in their place, written only once the keychain has confirmed the secret; without a
-keychain (or with a locked one, never unlocked for MDM) the secret stays in the settings as
+keychain (or with a locked one, never unlocked for Narcic DM) the secret stays in the settings as
 before.
 
 A download's server location (#140) is the country of the address it connected to, looked up in
@@ -273,7 +273,7 @@ referrer and cookies and its place (`mdm_ipc::LinksPart`); the host hands each o
 and the app keeps them (`linkparts.rs`) until the last is in, then opens Link grabber with the
 whole list.
 
-The toolbar button's popup lists MDM's newest downloads (#1496). While it is open,
+The toolbar button's popup lists Narcic DM's newest downloads (#1496). While it is open,
 `background.js` keeps one native port to the host (`connectNative`: one helper process, not one
 per question) and asks every second `{"recent": …}`; the host asks the running app
 (`mdm_ipc::RecentAsk`), which answers with `mdm_ipc::api::RecentAnswer`: the newest downloads
@@ -283,10 +283,10 @@ whole within 512 KB. The popup's buttons send `{"downloadAct": …}` (`mdm_ipc::
 app opens the file or its folder, puts the file on the clipboard or opens the share sheet
 (`fileclip.rs`, each system's own calls in `win32.rs` and `unix.rs`). Neither question starts the
 app. The toolbar button's count of running downloads comes from the same answers, watched while
-any runs. With downloads sent to another MDM, the list is its remote control's (`api/list`), cut
+any runs. With downloads sent to another Narcic DM, the list is its remote control's (`api/list`), cut
 to the same view in `background.js`.
 
-The host serves only MDM's own extension. Its IDs are in one place, `mdm_ipc::extension`
+The host serves only Narcic DM's own extension. Its IDs are in one place, `mdm_ipc::extension`
 (`crates/ipc/src/extension.rs`): the unpacked copy's (`UNPACKED_ID`, from the manifest's public
 key), the Chrome Web Store's (`STORE_ID`, signed with the store's own key: `pack.ps1` leaves the
 manifest's key out of the store's copy), the Firefox add-on's (`FIREFOX_ID`) and its
@@ -345,14 +345,14 @@ each text (what it is, where it shows, its placeholders). `tools/i18n/translate.
 the other catalogs lack (rows marked `#, machine`), following each language's style guide
 (`i18n/style/`) and the glossary; a row a person reviewed is never replaced, and CI
 (`reviewed_guard.py`) fails a change that drops one. The catalogs are built into the program,
-each language compressed on its own (`crates/app/build.rs`); MDM unpacks only the interface
+each language compressed on its own (`crates/app/build.rs`); Narcic DM unpacks only the interface
 language, and another when it is chosen (`i18n.rs`). The website has its own catalogs
 (`i18n/site/`, `tools/website/translate_site.py`).
 
 ## Pictures
 
 The help pages' pictures (`docs/images/help/`) come from one list, `tools/shots/shots.toml`:
-`tools/shots/make.py` opens each window through MDM's own `/show <window>` command line in a test
+`tools/shots/make.py` opens each window through Narcic DM's own `/show <window>` command line in a test
 instance off the screen, crops and annotates it from the window's accessibility tree, and writes
 lossless WebP; `make.py check` (CI) keeps the list, the pages and the files in step. The
 published ones are taken on GitHub's Windows runner (`docs-shots.yml`).

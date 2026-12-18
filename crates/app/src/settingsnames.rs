@@ -38,7 +38,7 @@ pub enum How {
     Words(&'static [(&'static str, &'static str)], bool),
     /// A number in its unit, with these words for 0 when given.
     Unit(Unit, Option<&'static str>),
-    /// A name MDM ships in English, shown translated (a built-in category).
+    /// A name Narcic DM ships in English, shown translated (a built-in category).
     Translated,
     /// Two values written `[a, b]`, shown "a: b".
     Pair(&'static How, &'static How),
@@ -310,7 +310,7 @@ pub const NAMES: &[(&str, &str, How)] = &[
     ),
     (
         "limiter_on_startup",
-        crate::i18n::mark("Always turn on Speed Limiter on Mister Download Manager startup"),
+        crate::i18n::mark("Always turn on Speed Limiter on Narcic DM startup"),
         How::Plain,
     ),
     (
@@ -439,7 +439,7 @@ pub const NAMES: &[(&str, &str, How)] = &[
     ),
     (
         "launch_on_startup",
-        crate::i18n::mark("Launch Mister Download Manager on startup"),
+        crate::i18n::mark("Launch Narcic DM on startup"),
         How::Plain,
     ),
     (
@@ -652,7 +652,7 @@ pub const NAMES: &[(&str, &str, How)] = &[
     ),
     (
         "exit_when_all_done",
-        crate::i18n::mark("Exit MDM when all downloads finish"),
+        crate::i18n::mark("Exit Narcic DM when all downloads finish"),
         How::Plain,
     ),
     (
@@ -796,13 +796,13 @@ pub const NAMES: &[(&str, &str, How)] = &[
     ("sounds", crate::i18n::mark("Sounds"), How::With(sounds)),
     (
         "automation_api",
-        // i18n: Import settings: the local automation API (status queries over MDM's command channel)
+        // i18n: Import settings: the local automation API (status queries over Narcic DM's command channel)
         crate::i18n::mark("Automation API"),
         How::Plain,
     ),
     (
         "remote_on",
-        crate::i18n::mark("Let phones and computers on the local network control MDM"),
+        crate::i18n::mark("Let phones and computers on the local network control Narcic DM"),
         How::Plain,
     ),
     (
@@ -851,7 +851,7 @@ pub const NAMES: &[(&str, &str, How)] = &[
     ),
     (
         "torrent_no_magnets",
-        // i18n: Torrent settings: MDM doesn't take magnet links (from the browser or the system); another torrent program gets them
+        // i18n: Torrent settings: Narcic DM doesn't take magnet links (from the browser or the system); another torrent program gets them
         crate::i18n::mark("Leave magnet links to another program"),
         How::Plain,
     ),
@@ -909,8 +909,8 @@ pub const NAMES: &[(&str, &str, How)] = &[
         "torrent_public_trackers_url",
         // i18n: Import settings: Torrent settings: the address of the public trackers' list
         crate::i18n::mark("Public trackers list"),
-        // i18n: Import settings: the public trackers' list MDM uses when none is typed
-        How::Text(crate::i18n::mark("MDM's default list")),
+        // i18n: Import settings: the public trackers' list Narcic DM uses when none is typed
+        How::Text(crate::i18n::mark("Narcic DM's default list")),
     ),
     (
         "torrent_extra_trackers",
@@ -920,7 +920,7 @@ pub const NAMES: &[(&str, &str, How)] = &[
     ),
     (
         "torrent_watch_dir",
-        // i18n: Import settings: Torrent settings: the folder MDM watches for .torrent files
+        // i18n: Import settings: Torrent settings: the folder Narcic DM watches for .torrent files
         crate::i18n::mark("Watched folder for .torrent files"),
         // i18n: Import settings: no watched folder
         How::Text(crate::i18n::mark("None")),
@@ -1109,8 +1109,8 @@ pub const NAMES: &[(&str, &str, How)] = &[
         "seven_zip_path",
         // i18n: Import settings: the setting Options → Archives → Use another program... chooses
         crate::i18n::mark("7-Zip program"),
-        // i18n: Import settings: no 7-Zip program chosen: the one MDM finds
-        How::Text(crate::i18n::mark("The one MDM finds")),
+        // i18n: Import settings: no 7-Zip program chosen: the one Narcic DM finds
+        How::Text(crate::i18n::mark("The one Narcic DM finds")),
     ),
     (
         "extract_subfolder",
@@ -1322,7 +1322,7 @@ fn in_unit(unit: Unit, n: u64) -> String {
     }
 }
 
-/// A value with no words of its own (a newer MDM's setting): On / Off, a number, a text.
+/// A value with no words of its own (a newer Narcic DM's setting): On / Off, a number, a text.
 pub fn plain(v: &Value) -> String {
     match v {
         // i18n: Import settings: a setting that is not set (no font chosen, no limit)

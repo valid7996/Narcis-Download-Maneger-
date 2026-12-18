@@ -214,7 +214,7 @@ pub fn alarm(at: i64, start: i64) {
 #[cfg(target_os = "android")]
 static QUEUE_STARTS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
-/// A queue's due notice was tapped (Android didn't let MDM start the queue by itself): it starts
+/// A queue's due notice was tapped (Android didn't let Narcic DM start the queue by itself): it starts
 /// once the app runs.
 #[cfg(target_os = "android")]
 pub fn start_queue_asked(name: &str) {
@@ -269,7 +269,7 @@ pub trait Host: Send + Sync + 'static {
     ) -> Result<Option<String>, String>;
     /// The Scheduler's alarm for a queue's start, or none (None): an exact alarm that starts
     /// the queue while the app is closed (#2515), or, while Alarms & reminders doesn't allow
-    /// MDM's exact alarms ([`exact_alarms`]), an inexact one at the start that offers a notice.
+    /// Narcic DM's exact alarms ([`exact_alarms`]), an inexact one at the start that offers a notice.
     fn wake_at(&self, alarm: Option<&Alarm>) -> Result<(), String>;
     /// Hold the CPU and Wi-Fi awake while downloads run (`Some(why)`), or let go (None).
     fn keep_awake(&self, reason: Option<&str>) -> bool;
@@ -288,8 +288,8 @@ pub trait Host: Send + Sync + 'static {
     /// new clip is copied, so the watch for copied links reads it only then).
     fn clipboard(&self, op: &str, text: Option<&str>) -> Result<Option<String>, String>;
     /// Android's picker, waiting for the person: `kind` is `folder` (its path on the shared
-    /// storage) or `file` (a copy in the app's cache MDM can read); `dir`, where to start. None:
-    /// cancelled, or a place MDM can't use.
+    /// storage) or `file` (a copy in the app's cache Narcic DM can read); `dir`, where to start. None:
+    /// cancelled, or a place Narcic DM can't use.
     fn pick(&self, kind: &str, dir: Option<&str>) -> Option<String>;
     /// The downloads' own notifications: `json` holds each running one (its name, how far, its
     /// figures) and those just completed, with the words their notifications need
@@ -382,7 +382,7 @@ pub fn ask_notifications() {
     }
 }
 
-/// Whether Settings → Alarms & reminders allows MDM's exact alarms (Android 12 and later ask the
+/// Whether Settings → Alarms & reminders allows Narcic DM's exact alarms (Android 12 and later ask the
 /// person; Android 14 and later don't allow them by themselves): a queue's start time then
 /// starts the queue while the app is closed (#2515); without them a notice at the start time
 /// offers to (#2476).
@@ -403,7 +403,7 @@ pub fn exact_alarms() -> bool {
     v
 }
 
-/// Android's Settings → Alarms & reminders page for MDM, where the person allows its exact
+/// Android's Settings → Alarms & reminders page for Narcic DM, where the person allows its exact
 /// alarms. False when the phone has no such page.
 pub fn ask_exact_alarms() -> bool {
     host().is_some_and(|h| h.query("exactAlarmsAsk", None).is_ok())
@@ -441,7 +441,7 @@ pub fn online() -> bool {
 /// How the phone's region writes dates and times (Settings → System → Languages & region), for
 /// Regional's "as the system's region writes them" (#2481): Android sets no locale variables
 /// for an app, so the language's convention read from them was always day first and 24-hour.
-/// Read again at most every 2 s (the person may change it while MDM runs). None without the
+/// Read again at most every 2 s (the person may change it while Narcic DM runs). None without the
 /// activity's answer.
 pub fn region_formats() -> Option<crate::regional::Regional> {
     static LAST: Mutex<Option<(std::time::Instant, Option<crate::regional::Regional>)>> =
@@ -508,10 +508,10 @@ pub fn pick_time(h: u8, m: u8) -> Option<(u8, u8)> {
     Some((h.parse().ok()?, m.parse().ok()?))
 }
 
-/// The browser's bottom bar asked for another of MDM's pages, taken by the next frame.
+/// The browser's bottom bar asked for another of Narcic DM's pages, taken by the next frame.
 static SHOW_TAB: Mutex<Option<String>> = Mutex::new(None);
 
-/// MDM's page `name` (`downloads`, `queues`, `settings`) shown when its screen comes to the front.
+/// Narcic DM's page `name` (`downloads`, `queues`, `settings`) shown when its screen comes to the front.
 pub fn show_tab(name: &str) {
     *SHOW_TAB
         .lock()
@@ -875,7 +875,7 @@ fn open_list(data: &std::path::Path, what: &str) -> crate::store::Loaded {
     }
     mdm_crash::logs::init(data, mdm_crash::logs::APP);
     tracing::info!(
-        "Mister Download Manager {} ({}) {what}",
+        "Narcic DM {} ({}) {what}",
         crate::help::VERSION,
         crate::help::COMMIT
     );
@@ -896,14 +896,14 @@ fn open_list(data: &std::path::Path, what: &str) -> crate::store::Loaded {
     loaded
 }
 
-/// The app without a screen, for the Scheduler's alarm while MDM is closed (#2515): Android
+/// The app without a screen, for the Scheduler's alarm while Narcic DM is closed (#2515): Android
 /// blocks an app's screen from opening by itself from the background, so the alarm
-/// (`AlarmReceiver`) starts MDM's foreground download service, which starts this on a thread of
+/// (`AlarmReceiver`) starts Narcic DM's foreground download service, which starts this on a thread of
 /// its own (`crates/android`'s `Headless.nativeStart`). The app runs as while its screen is
 /// closed with downloads going on ([`activity_detached`]): the background runner ticks it
 /// through the queue's start (`at`, `start`: [`alarm`]), its Scheduler starts the queue, the
 /// downloads go on with their notifications, the stop time stops them, and once nothing runs
-/// the process ends. Opened meanwhile, MDM's screen ends this as it ends a detached run
+/// the process ends. Opened meanwhile, Narcic DM's screen ends this as it ends a detached run
 /// (`MainActivity.onCreate`) and starts in a new process, where the downloads and the queue go
 /// on. Returns when the app has ended (the process ends with it).
 #[cfg(target_os = "android")]
@@ -1000,7 +1000,7 @@ pub fn run(
     }));
     // Settings → Browser's rows read and change the browser's own settings.
     crate::app::phone::set_browser_settings(Box::new(crate::phonebrowser::SettingsRows));
-    // Links other apps hand over (Share, a link opened with MDM) reach the app from here on,
+    // Links other apps hand over (Share, a link opened with Narcic DM) reach the app from here on,
     // those that came before it started first.
     links_channel(Some((tx.clone(), wake.clone())));
     // An edition that doesn't update its helpers from outside its store (edition.rs): the
@@ -1288,7 +1288,7 @@ fn links_channel(channel: Option<LinkChannel>) {
     }
 }
 
-/// Text another app handed MDM (`MainActivity`: Share, or a link opened with MDM): each link in
+/// Text another app handed Narcic DM (`MainActivity`: Share, or a link opened with Narcic DM): each link in
 /// it goes to the app as the desktop's command line gives one (Download File Info opens for it).
 /// Before the app runs, they wait for it.
 pub fn links_given(text: &str) {
@@ -1297,7 +1297,7 @@ pub fn links_given(text: &str) {
     }
 }
 
-/// A file another app handed MDM (`MainActivity`: a `.torrent` opened or shared), copied into
+/// A file another app handed Narcic DM (`MainActivity`: a `.torrent` opened or shared), copied into
 /// the app's cache: Add torrent opens for it, as for one given on the desktop's command line.
 pub fn file_given(path: &str) {
     hand_link(path.to_owned());
@@ -1341,7 +1341,7 @@ pub fn test_queue(urls: &str) {
 
 /// A command from the phone's browser (a download it caught, a video page) to the app, through
 /// the same gate as every link Android hands over ([`hand`]). A download that starts at once
-/// (`silent`, asked in the browser's own sheet) while MDM's screen is in the background is added
+/// (`silent`, asked in the browser's own sheet) while Narcic DM's screen is in the background is added
 /// by the background runner: the commands the window handles wait for the window, and the
 /// browser is in front.
 pub fn hand_command(cmd: mdm_ipc::Command) {
@@ -1379,13 +1379,13 @@ fn hand_link(url: String) {
 
 /// `cmd` to the app, or kept for it until it runs.
 fn hand(cmd: mdm_ipc::Command) {
-    // The one gate every link Android hands over passes (Share, a link opened with MDM, a
+    // The one gate every link Android hands over passes (Share, a link opened with Narcic DM, a
     // browser's download, a `.torrent`, the test extras): an address this edition doesn't
     // download from (edition.rs) is said and goes no further. The app's own entries (a typed
     // or pasted address, the clipboard, a video page, a download's start) ask edition.rs too.
     if let Some(why) = cmd.url.as_deref().and_then(crate::edition::refused) {
         tracing::info!("an address this edition doesn't download from, not added");
-        crate::dialogs::tell("Mister Download Manager", why);
+        crate::dialogs::tell("Narcic DM", why);
         #[cfg(target_os = "android")]
         if let Some(ctx) = CONTEXT.get() {
             ctx.request_repaint();
@@ -1727,7 +1727,7 @@ impl OnAndroid {
     /// window's zoom, followed as they change (another density when the screen changes, the
     /// font size in the system's settings): winit's scale is the configuration's density, and
     /// the zoom makes up the difference to the display's own and adds the font scale. The
-    /// interface size MDM's settings give stays on top ([`crate::scale::device`]).
+    /// interface size Narcic DM's settings give stays on top ([`crate::scale::device`]).
     fn follow_display(&mut self, ctx: &egui::Context) {
         let native = ctx
             .input(|i| i.viewport().native_pixels_per_point)
@@ -2178,8 +2178,8 @@ pub fn parse_medium_font(xml: &str, dir: &std::path::Path) -> Option<MediumFont>
 
 static DOWNLOADS: OnceLock<std::path::PathBuf> = OnceLock::new();
 
-/// Where downloads go unless Options says otherwise: the phone's Download folder, MDM's own
-/// folder in it (given by `crates/android` at the start). Made if it isn't there: it is MDM's,
+/// Where downloads go unless Options says otherwise: the phone's Download folder, Narcic DM's own
+/// folder in it (given by `crates/android` at the start). Made if it isn't there: it is Narcic DM's,
 /// and the first download shouldn't ask to create it (Download File Info asks for a folder
 /// the user typed).
 pub fn set_downloads_dir(dir: std::path::PathBuf) {
@@ -2199,7 +2199,7 @@ pub fn default_browser() -> Option<mdm_engine::agent::Found> {
     None
 }
 
-/// A file type's icon from the system: none here (MDM's own are drawn).
+/// A file type's icon from the system: none here (Narcic DM's own are drawn).
 pub fn file_icon(_what: &crate::fileicons::What, _px: u32) -> Option<crate::fileicons::Native> {
     None
 }
@@ -2240,23 +2240,23 @@ pub fn wake_at(at: Option<(i64, i64, &str)>) -> Result<(), String> {
 }
 
 /// What the alarm's notifications say, as JSON for the Android app: `waiting` (the ongoing
-/// notification while the queue's start comes, MDM closed), `due_title` and `due_text` (the
-/// notice when Android doesn't let MDM start it by itself: a tap starts it).
+/// notification while the queue's start comes, Narcic DM closed), `due_title` and `due_text` (the
+/// notice when Android doesn't let Narcic DM start it by itself: a tap starts it).
 pub fn alarm_words(queue: &str) -> String {
     // The main queue's name is shown in the app's language, as everywhere.
     let name = [("queue", crate::i18n::t(queue))];
     serde_json::json!({
         "waiting": crate::i18n::fmt(
-            // i18n: the phone's notification while Mister Download Manager, closed, waits a moment for a queue's start time to start it; {queue} = the queue's name
+            // i18n: the phone's notification while Narcic DM, closed, waits a moment for a queue's start time to start it; {queue} = the queue's name
             crate::i18n::t("Starting the queue \"{queue}\" at its start time"),
             &name,
         ),
         "due_title": crate::i18n::fmt(
-            // i18n: the phone's notice at a queue's start time when Android doesn't let Mister Download Manager start it while it is closed; {queue} = the queue's name
+            // i18n: the phone's notice at a queue's start time when Android doesn't let Narcic DM start it while it is closed; {queue} = the queue's name
             crate::i18n::t("The queue \"{queue}\" is due to start"),
             &name,
         ),
-        // i18n: the phone's notice at a queue's start time, under "The queue … is due to start": a tap opens Mister Download Manager and starts the queue
+        // i18n: the phone's notice at a queue's start time, under "The queue … is due to start": a tap opens Narcic DM and starts the queue
         "due_text": crate::i18n::t("Tap to start it now"),
     })
     .to_string()

@@ -4,7 +4,7 @@ title: Send a download to your phone or another computer
 headline: Right-click. It downloads over there.
 line: Hand a download to your phone or another computer on your network, from the right-click menu.
 lede: Found a big file on your computer that you want on your phone? Right-click it, choose Send to, and pick the device. It downloads there, or the finished file is handed over. Nothing goes through the internet.
-description: Send a download from Mister Download Manager to your phone or another computer on the same network: right-click, Send to, pick the device. Paired once with a code; no account, no cloud.
+description: Send a download from Narcic DM to your phone or another computer on the same network: right-click, Send to, pick the device. Paired once with a code; no account, no cloud.
 group: network
 order: 232
 since: 0.6
@@ -47,7 +47,7 @@ device's address instead. **Options → Remote** on that device shows it.
 
 The code never travels over the network. Both sides use it to prove they know it, and each
 remembers the other's certificate. Someone else on the network can't pair in, and if a paired
-device's certificate ever changes, MDM stops and says so. A paired device can hand you a file or
+device's certificate ever changes, Narcic DM stops and says so. A paired device can hand you a file or
 add a download. It can't see, pause or remove your other downloads.
 
 To unpair, select the device in **Send to devices...** and click **Remove**.
@@ -61,8 +61,8 @@ To unpair, select the device in **Send to devices...** and click **Remove**.
 - **Two editions on the phone.** The Google Play edition never downloads from YouTube, so when
   you send it a YouTube link, your computer downloads the video itself and hands the file over.
   The phone never contacts YouTube.
-- Only the other MDM's own pairing is accepted. A phone's web browser or the browser add-on keeps
+- Only the other Narcic DM's own pairing is accepted. A phone's web browser or the browser add-on keeps
   what it had (add a link, pause, start) and can't hand over files.
 
-To control MDM from a phone without installing anything on it, see
+To control Narcic DM from a phone without installing anything on it, see
 [Remote control](/features/remote.html).

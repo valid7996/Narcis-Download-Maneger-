@@ -210,7 +210,7 @@ async fn damaged_compressed_data_fails_the_download() {
     assert_eq!(names, ["Setup.exe.mdm.json", "Setup.exe.mdm.part"]);
 }
 
-/// A coding MDM doesn't know: saved as it came, and the log says so.
+/// A coding Narcic DM doesn't know: saved as it came, and the log says so.
 #[tokio::test]
 async fn an_unknown_coding_is_saved_as_it_came_and_said() {
     let s = server("").await;

@@ -1,27 +1,27 @@
-"""MDM's list of the ffmpeg builds it installs (crates/tools/src/ffmpeg.rs), of Mesa's
+"""Narcic DM's list of the ffmpeg builds it installs (crates/tools/src/ffmpeg.rs), of Mesa's
 software renderer it offers where no graphics card draws (crates/tools/src/mesa.rs, #476), and
 of the yt-dlp (with QuickJS) its Windows 7 build installs (crates/tools/src/win7.rs).
 
-MDM installs its own ffmpeg build (#2316, the list's `own` lines: built from FFmpeg's signed
-release source with only what MDM uses, and published, by github.com/anefzaoui/mdm-ffmpeg), and
+Narcic DM installs its own ffmpeg build (#2316, the list's `own` lines: built from FFmpeg's signed
+release source with only what Narcic DM uses, and published, by github.com/anefzaoui/mdm-ffmpeg), and
 MDMs from before it BtbN's builds (github.com/BtbN/FFmpeg-Builds, the `build` lines), but only
-when the zip's SHA-256 is in this list, signed with MDM's release key. Nothing a release says is
+when the zip's SHA-256 is in this list, signed with Narcic DM's release key. Nothing a release says is
 trusted on its own: the list is made from builds downloaded (or built) and hashed here. Mesa's llvmpipe the
-same way, from MDM's own build of it (github.com/anefzaoui/mesa-dist-win: pal1000's mesa-dist-win,
+same way, from Narcic DM's own build of it (github.com/anefzaoui/mesa-dist-win: pal1000's mesa-dist-win,
 MIT, made to build llvmpipe alone, one archive per processor): each archive's SHA-256 and size,
-and the SHA-256 of each file MDM takes from it. Windows 7's yt-dlp the same way, from the
+and the SHA-256 of each file Narcic DM takes from it. Windows 7's yt-dlp the same way, from the
 maintainer's own builds for Windows 7 (github.com/anefzaoui/mdm-win7-helpers): yt-dlp's own
-Windows builds no longer start there, and those aren't signed by yt-dlp's key, so MDM takes them
+Windows builds no longer start there, and those aren't signed by yt-dlp's key, so Narcic DM takes them
 only as this list names them.
 
     python tools/release/ffmpeg_list.py make autobuild-2026-10-31-12-59
     python tools/release/ffmpeg_list.py mesa mdm-26.3.1-1
     python tools/release/ffmpeg_list.py ytdlp-win7 yt-dlp-2026.12.06
     python tools/release/ffmpeg_list.py own 9.1-20261207
-    python tools/release/ffmpeg_list.py sign        # the maintainer, with MDM's release key
+    python tools/release/ffmpeg_list.py sign        # the maintainer, with Narcic DM's release key
     python tools/release/ffmpeg_list.py verify
 
-make TAG   Downloads, for each processor MDM installs ffmpeg on, the LGPL shared build of the
+make TAG   Downloads, for each processor Narcic DM installs ffmpeg on, the LGPL shared build of the
            newest stable line in BtbN's release TAG, hashes it, checks that hash against the
            release's checksums.sha256 and GitHub's own digest (any difference stops here), and
            writes tools/release/ffmpeg-builds.txt with a new sequence number (the time, UTC,
@@ -30,14 +30,14 @@ make TAG   Downloads, for each processor MDM installs ffmpeg on, the LGPL shared
            and its daily builds for about two weeks, and the list names the build's own address.
            GH_TOKEN (or GITHUB_TOKEN), when set, is sent to GitHub's API. The list's Mesa line
            is kept as it is.
-mesa TAG   Downloads, from MDM's Mesa build's release TAG (mdm-<Mesa version>-<build>,
+mesa TAG   Downloads, from Narcic DM's Mesa build's release TAG (mdm-<Mesa version>-<build>,
            mdm-26.3.1-1), each processor's archive (mesa-llvmpipe-<version>-<x64|x86>.7z),
            checks it against GitHub's own digest of it and against the release's SHA256SUMS.txt
            (any difference, or no digest, stops here), takes its OpenGL files out with 7-Zip (7z
            on PATH, or 7-Zip's own folder), hashes them (and checks them against SHA256SUMS.txt
            too), and writes the list's Mesa lines, one per processor, with a new sequence number
-           (its ffmpeg lines kept). MDM offers what these lines name: a new Mesa is a new list,
-           nothing in MDM itself.
+           (its ffmpeg lines kept). Narcic DM offers what these lines name: a new Mesa is a new list,
+           nothing in Narcic DM itself.
 ytdlp-win7 TAG
            Downloads anefzaoui/mdm-win7-helpers' release TAG (yt-dlp-<version>; a nightly,
            yt-dlp-nightly-<version>, only with --pre-release): each program file it has (.exe,
@@ -48,8 +48,8 @@ ytdlp-win7 TAG
            the list's `helper` lines, one per file, for each processor (yt-dlp.exe required,
            qjs.exe, QuickJS-NG for YouTube, and whatever else the release brings, all installed
            side by side), with a new sequence number (the other lines kept). A new release of it
-           is a new list, nothing in MDM itself: run it again.
-own TAG    The list's `own` lines, for MDM's own ffmpeg: anefzaoui/mdm-ffmpeg's release TAG
+           is a new list, nothing in Narcic DM itself: run it again.
+own TAG    The list's `own` lines, for Narcic DM's own ffmpeg: anefzaoui/mdm-ffmpeg's release TAG
            (<ffmpeg major.minor>-<build>, 9.1-20261207), each of its archives (Windows' zips,
            mdm-ffmpeg-<version>-<build>-<win64|winarm64|win32>.zip, and Linux's and macOS's
            tar.xz, ...-<linux-x86_64|linux-aarch64|macos-x86_64|macos-arm64>.tar.xz) downloaded and checked
@@ -57,21 +57,21 @@ own TAG    The list's `own` lines, for MDM's own ffmpeg: anefzaoui/mdm-ffmpeg's 
            attestation (gh attestation verify, when gh is installed; --no-attestation to skip it):
            any difference stops here. Writes one line per processor with a new sequence number
            (the `build`, Mesa and `helper` lines kept). A new release there is a new list,
-           nothing in MDM itself: run it again, review, commit.
-sign       Signs the list with gpg as MDM's release key (--local-user, its fingerprint by
+           nothing in Narcic DM itself: run it again, review, commit.
+sign       Signs the list with gpg as Narcic DM's release key (--local-user, its fingerprint by
            default), from the keyring of whoever runs it, into ffmpeg-builds.txt.sig; then
            verify. This script never reads a key file.
-verify     Checks the signature against the public key MDM pins (crates/tools/keys/
+verify     Checks the signature against the public key Narcic DM pins (crates/tools/keys/
            mdm-release.asc, in a keyring of its own made for the check) and that the list reads.
 
 release.yml signs and publishes the committed list with each release (ffmpeg-builds.txt and its
-.sig beside SHA256SUMS.txt), where MDM fetches it from its latest release. To move ffmpeg on
+.sig beside SHA256SUMS.txt), where Narcic DM fetches it from its latest release. To move ffmpeg on
 between releases: make, review, commit the list (a pull request), then sign and upload both to
 the latest release:
 
     gh release upload <latest tag> tools/release/ffmpeg-builds.txt tools/release/ffmpeg-builds.txt.sig --clobber
 
-MDM refuses a list whose sequence number is lower than the newest it has seen, so the committed
+Narcic DM refuses a list whose sequence number is lower than the newest it has seen, so the committed
 list must be the newest one before the next release.
 """
 
@@ -91,16 +91,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LIST = ROOT / "tools" / "release" / "ffmpeg-builds.txt"
 PINNED = ROOT / "crates" / "tools" / "keys" / "mdm-release.asc"
-# MDM's release key (crates/tools/src/lib.rs, release.yml).
+# Narcic DM's release key (crates/tools/src/lib.rs, release.yml).
 FINGERPRINT = "5826D399249DE856EA087D802E293C28E8A69D74"
 REPO = "BtbN/FFmpeg-Builds"
 FORMAT = "mdm-ffmpeg-builds 1"
 # Windows 7's yt-dlp: the maintainer's builds (PyInstaller on a Python patched for Windows 7, and
 # QuickJS-NG), the `helper` lines: `helper <tool> <os> <arch> <version> <name> <sha256> <size>
 # <address>`, one per file, every file of a tool, system and processor installed side by side
-# under its `name`. `windows7` is the system MDM's Windows 7 build takes helpers for
+# under its `name`. `windows7` is the system Narcic DM's Windows 7 build takes helpers for
 # (crates/tools/src/lib.rs's OS). A kind of line MDMs from before it pass over: the list's format
-# stays `mdm-ffmpeg-builds 1`, which every MDM that reads the list reads.
+# stays `mdm-ffmpeg-builds 1`, which every Narcic DM that reads the list reads.
 WIN7_REPO = "anefzaoui/mdm-win7-helpers"
 WIN7_TOOL = "yt-dlp"
 WIN7_OS = "windows7"
@@ -108,23 +108,23 @@ WIN7_OS = "windows7"
 WIN7_DOCS = (".txt", ".md", ".json")
 # (system, processor) as Rust names them, and BtbN's name for that build.
 BUILDS = [("windows", "x86_64", "win64"), ("windows", "aarch64", "winarm64")]
-# (system, processor) as Rust names them, and the name of MDM's own build for it: a zip for
-# Windows, a tar.xz for Linux (static, any distribution) and macOS 11 and later. An MDM from
+# (system, processor) as Rust names them, and the name of Narcic DM's own build for it: a zip for
+# Windows, a tar.xz for Linux (static, any distribution) and macOS 11 and later. An Narcic DM from
 # before the Linux and macOS lines passes over them (it looks up its own system's line only).
 OWN_BUILDS = [("windows", "x86_64", "win64"), ("windows", "aarch64", "winarm64"),
               ("windows", "x86", "win32"), ("linux", "x86_64", "linux-x86_64"),
               ("linux", "aarch64", "linux-aarch64"), ("macos", "x86_64", "macos-x86_64"),
               ("macos", "aarch64", "macos-arm64")]
-MDM_REPO = "anefzaoui/misterdownloadmanager"
-# MDM's own ffmpeg builds (`own` lines): built and published there.
+MDM_REPO = "anefzaoui/narcicdm"
+# Narcic DM's own ffmpeg builds (`own` lines): built and published there.
 OWN_REPO = "anefzaoui/mdm-ffmpeg"
 AGENT = "mdm-ffmpeg-list"
-# MDM's own build of Mesa's llvmpipe: pal1000's mesa-dist-win (MIT, its credit kept), made to
+# Narcic DM's own build of Mesa's llvmpipe: pal1000's mesa-dist-win (MIT, its credit kept), made to
 # build llvmpipe alone, for Windows 7 and later, one archive per processor
 # (mesa-llvmpipe-<version>-<x64|x86>.7z, with Mesa's, LLVM's and mesa-dist-win's licences in it).
 MESA_REPO = "anefzaoui/mesa-dist-win"
-# (system, processor) as Rust names them, the archive's name for it, and the files MDM takes from
-# that archive, opengl32.dll first (the one MDM loads; the other sits beside it). No ARM64 build.
+# (system, processor) as Rust names them, the archive's name for it, and the files Narcic DM takes from
+# that archive, opengl32.dll first (the one Narcic DM loads; the other sits beside it). No ARM64 build.
 # The 32-bit one is for the 32-bit builds, Windows 7's above all (#2651: OpenGL is its only way to
 # draw, so llvmpipe is its only way out).
 MESA_BUILDS = [
@@ -132,14 +132,14 @@ MESA_BUILDS = [
     ("windows", "x86", "x86", ["x86/opengl32.dll", "x86/libgallium_wgl.dll"]),
 ]
 HEADER = (
-    "# The ffmpeg builds Mister Download Manager installs: its own (`own` lines, built by\n"
+    "# The ffmpeg builds Narcic DM installs: its own (`own` lines, built by\n"
     "# github.com/anefzaoui/mdm-ffmpeg), else BtbN's LGPL shared builds (`build` lines, what\n"
-    "# MDMs from before their own take), each hashed by tools/release/ffmpeg_list.py. MDM installs one\n"
-    "# only when this list carries MDM's release key's signature (ffmpeg-builds.txt.sig) and\n"
+    "# MDMs from before their own take), each hashed by tools/release/ffmpeg_list.py. Narcic DM installs one\n"
+    "# only when this list carries Narcic DM's release key's signature (ffmpeg-builds.txt.sig) and\n"
     "# the zip's SHA-256 is the one below, and never takes a list older than one it has seen.\n"
-    "# The `mesa` lines: Mesa's software renderer (llvmpipe), which MDM offers where no graphics\n"
+    "# The `mesa` lines: Mesa's software renderer (llvmpipe), which Narcic DM offers where no graphics\n"
     "# card draws, checked the same way, archive and files (ffmpeg_list.py mesa).\n"
-    "# The `helper` lines: the yt-dlp (and QuickJS) MDM's Windows 7 build installs, one line per\n"
+    "# The `helper` lines: the yt-dlp (and QuickJS) Narcic DM's Windows 7 build installs, one line per\n"
     "# file, each file's SHA-256 and size (ffmpeg_list.py ytdlp-win7).\n"
 )
 
@@ -157,7 +157,7 @@ def existing(path):
             kinds["from-ffmpeg"].append(line)
         elif line.startswith("# Mesa from "):
             kinds["from-mesa"].append(line)
-        elif line.startswith("# MDM's own from "):
+        elif line.startswith("# Narcic DM's own from "):
             kinds["from-own"].append(line)
         elif line.startswith("# Windows 7's yt-dlp from "):
             kinds["from-helper"].append(line)
@@ -230,7 +230,7 @@ def make(args):
     if (day + datetime.timedelta(days=1)).month == day.month:
         print(
             f"warning: {tag} isn't a month's last build; BtbN removes daily builds after about "
-            "two weeks, and MDM can't install ffmpeg from this list after that",
+            "two weeks, and Narcic DM can't install ffmpeg from this list after that",
             file=sys.stderr,
         )
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
@@ -280,12 +280,12 @@ def make(args):
 
 
 def own_archive(build):
-    """The archive MDM's own build for `build` comes in: a zip on Windows, else a tar.xz."""
+    """The archive Narcic DM's own build for `build` comes in: a zip on Windows, else a tar.xz."""
     return ".zip" if build.startswith("win") else ".tar.xz"
 
 
 def own_version(name, build):
-    """The version MDM gives its own build named `name` for `build`
+    """The version Narcic DM gives its own build named `name` for `build`
     (mdm-ffmpeg-9.1-20261203-win64.zip -> 9.1.20261203, mdm-ffmpeg-9.1-20261203-linux-x86_64.tar.xz
     -> 9.1.20261203), or None: the rule crates/tools/src/ffmpeg.rs applies."""
     m = re.fullmatch(r"mdm-ffmpeg-(\d+)\.(\d+)(?:\.\d+)?-(\d{8})-" + re.escape(build + own_archive(build)), name)
@@ -346,7 +346,7 @@ def own(args):
     if not kinds["build"]:
         sys.exit(f"{out} has no BtbN builds (what MDMs from before their own take): make it first")
     kinds["own"] = lines
-    kinds["from-own"] = [f"# MDM's own from {OWN_REPO}, release {tag}."]
+    kinds["from-own"] = [f"# Narcic DM's own from {OWN_REPO}, release {tag}."]
     write_list(out, kinds, sequence)
     print(f"wrote {out} (sequence {sequence}); review it, then sign it: ffmpeg_list.py sign")
 
@@ -378,10 +378,10 @@ def mesa(args):
     tag = args.tag
     m = re.fullmatch(r"mdm-(?P<version>\d+(?:\.\d+)+)-(?P<build>[1-9]\d*)", tag)
     if not m:
-        sys.exit(f"{tag}: not one of MDM's Mesa releases (mdm-<Mesa version>-<build>: mdm-26.3.1-1)")
+        sys.exit(f"{tag}: not one of Narcic DM's Mesa releases (mdm-<Mesa version>-<build>: mdm-26.3.1-1)")
     version = m["version"]
     if m["build"] != "1":
-        # The list's version is Mesa's: an MDM that has this version keeps the one it has.
+        # The list's version is Mesa's: an Narcic DM that has this version keeps the one it has.
         print(
             f"warning: {tag} rebuilds Mesa {version}; MDMs that installed {version} already keep "
             "theirs, only new installs take this one",
@@ -455,7 +455,7 @@ def win7_file(asset):
     """What a program file of a mdm-win7-helpers release is: (processor, the name it is installed
     under), `yt-dlp_x86.exe` -> ("x86", "yt-dlp.exe"), `qjs.exe` -> ("x86_64", "qjs.exe"); None for
     a document (checked, not installed). Anything else stops the script: a file of a new kind is
-    looked at before MDM installs it."""
+    looked at before Narcic DM installs it."""
     if asset.lower().endswith(WIN7_DOCS):
         return None
     m = re.fullmatch(r"(?P<stem>[A-Za-z0-9][A-Za-z0-9._-]*?)(?P<x86>_x86)?(?P<ext>\.exe|\.dll)",
@@ -619,7 +619,7 @@ def main():
     m.add_argument("--out", help=f"where to write it (default: {LIST.relative_to(ROOT)})")
     m.add_argument("--work", help="keep the downloaded builds in this folder")
     m.set_defaults(run=make)
-    me = sub.add_parser("mesa", help="the list's Mesa lines from one of MDM's Mesa releases")
+    me = sub.add_parser("mesa", help="the list's Mesa lines from one of Narcic DM's Mesa releases")
     me.add_argument("tag", help=f"{MESA_REPO}'s release, mdm-<Mesa version>-<build> (mdm-26.3.1-1)")
     me.add_argument("--sequence", type=int, help="its sequence number (default: now, UTC)")
     me.add_argument("--out", help=f"the list to write them in (default: {LIST.relative_to(ROOT)})")
@@ -634,7 +634,7 @@ def main():
     w.add_argument("--out", help=f"the list to write them in (default: {LIST.relative_to(ROOT)})")
     w.add_argument("--work", help="keep the downloaded files in this folder")
     w.set_defaults(run=ytdlp_win7)
-    o = sub.add_parser("own", help=f"the list's lines for MDM's own ffmpeg, from {OWN_REPO}")
+    o = sub.add_parser("own", help=f"the list's lines for Narcic DM's own ffmpeg, from {OWN_REPO}")
     o.add_argument("tag", help=f"{OWN_REPO}'s release, <ffmpeg major.minor>-<YYYYMMDD>")
     o.add_argument("--list", default=str(LIST), help="the list to write them in")
     o.add_argument("--sequence", type=int, help="its sequence number (default: now, UTC)")

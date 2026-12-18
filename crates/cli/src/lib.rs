@@ -1,6 +1,6 @@
-//! `misterdownloadmanager-cli`'s commands. The app's program carries them (#25: one download
-//! engine shipped, not two): `misterdownloadmanager-cli` (main.rs) is a small launcher that runs
-//! `misterdownloadmanager --cli <arguments>`, and the app's `main` hands those to [`main`].
+//! `narcicdm-cli`'s commands. The app's program carries them (#25: one download
+//! engine shipped, not two): `narcicdm-cli` (main.rs) is a small launcher that runs
+//! `narcicdm --cli <arguments>`, and the app's `main` hands those to [`main`].
 
 use std::ffi::OsString;
 use std::io::{Read, Write};
@@ -18,10 +18,10 @@ use serde_json::json;
 #[derive(Parser)]
 #[command(
     version,
-    about = "Mister Download Manager command line",
-    long_about = "Mister Download Manager command line: downloads, videos and torrents without the \
+    about = "Narcic DM command line",
+    long_about = "Narcic DM command line: downloads, videos and torrents without the \
                   window, and the running app's automation API. Guide: \
-                  https://misterdownloadmanager.com/help/command-line.html"
+                  https://narcicdm.com/help/command-line.html"
 )]
 struct Cli {
     /// Print JSON for programs: one object per line (`progress` events, then `done`, `paused`
@@ -124,7 +124,7 @@ enum Cmd {
     },
     /// Install (or update) yt-dlp for video downloads: its checksum list is verified against
     /// yt-dlp's signing key, the program against that list. On Windows 7, a yt-dlp built for
-    /// Windows 7, with QuickJS for YouTube, checked against MDM's signed list.
+    /// Windows 7, with QuickJS for YouTube, checked against Narcic DM's signed list.
     InstallYtdlp {
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
         /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
@@ -136,10 +136,10 @@ enum Cmd {
         #[arg(long, value_parser = parse_proxy)]
         proxy: Option<Proxy>,
     },
-    /// Install (or update) ffmpeg, for the video qualities that merge video and audio: MDM's own
-    /// slim build (Windows x64, ARM64 and 32-bit; Linux and macOS on x64 and ARM64), the one MDM's
+    /// Install (or update) ffmpeg, for the video qualities that merge video and audio: Narcic DM's own
+    /// slim build (Windows x64, ARM64 and 32-bit; Linux and macOS on x64 and ARM64), the one Narcic DM's
     /// signed list of checked builds names, its SHA-256 checked (on Windows, BtbN's LGPL build
-    /// where the list names none). The copy MDM's Windows installer or zip brought is put in place
+    /// where the list names none). The copy Narcic DM's Windows installer or zip brought is put in place
     /// first, with no download. Not in a Flatpak, whose runtime brings ffmpeg.
     InstallFfmpeg {
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
@@ -165,11 +165,11 @@ enum Cmd {
         #[arg(long, value_parser = parse_proxy)]
         proxy: Option<Proxy>,
     },
-    /// Install (or update) MDM's own JavaScript runtime, which yt-dlp needs for YouTube's
+    /// Install (or update) Narcic DM's own JavaScript runtime, which yt-dlp needs for YouTube's
     /// qualities: Node.js's newest LTS official build, checked against its release's checksums
     /// signed by Node.js's releasers (Windows, Linux and macOS). A runtime already on the
     /// computer (Deno, Node.js 22 or newer, QuickJS, Bun) or one chosen in Helpers is still used
-    /// first. The Deno earlier versions of MDM installed is removed once Node.js is in place.
+    /// first. The Deno earlier versions of Narcic DM installed is removed once Node.js is in place.
     /// `install-deno` is its earlier name.
     #[command(alias = "install-deno")]
     InstallJsRuntime {
@@ -183,7 +183,7 @@ enum Cmd {
         #[arg(long, value_parser = parse_proxy)]
         proxy: Option<Proxy>,
     },
-    /// Check MDM's own helpers (yt-dlp, ffmpeg, gallery-dl, Node.js) for newer versions now and
+    /// Check Narcic DM's own helpers (yt-dlp, ffmpeg, gallery-dl, Node.js) for newer versions now and
     /// install them, each checked as its first install was, and print their versions. A helper a
     /// download is using is switched to its new version once that download ends. Programs you
     /// chose in Helpers, and the system's, are yours to update.
@@ -272,7 +272,7 @@ enum Cmd {
         /// alone and the subtitles alone keep their own files.
         #[arg(long, default_value = "mp4", value_parser = parse_container)]
         container: mdm_tools::video::Container,
-        /// Connections per stream (1 to 128), as `get`'s: MDM's engine downloads the streams
+        /// Connections per stream (1 to 128), as `get`'s: Narcic DM's engine downloads the streams
         /// yt-dlp finds (#769), one in pieces (HLS, DASH) this many pieces at once.
         #[arg(short, long, default_value_t = Options::default().max_connections,
               value_parser = clap::value_parser!(u32).range(1..=MAX_CONNECTIONS_UNLOCKED as i64))]
@@ -484,18 +484,18 @@ enum Cmd {
     /// Send to device (#2141, automation API): the MDMs the running app sends to, and those
     /// found on the local network.
     Devices,
-    /// Pair the running app with the MDM at ADDRESS (`192.168.1.20`, `https://host:8463/`) with
+    /// Pair the running app with the Narcic DM at ADDRESS (`192.168.1.20`, `https://host:8463/`) with
     /// the code it shows (its Pair a device...), to send it downloads (#2141).
     PairWith {
-        /// The other MDM's remote control address.
+        /// The other Narcic DM's remote control address.
         address: String,
         /// The 8-digit code it shows.
         code: String,
     },
-    /// Send downloads (by id) or an address to a paired MDM (#2141): a finished download as its
+    /// Send downloads (by id) or an address to a paired Narcic DM (#2141): a finished download as its
     /// file, another as its address.
     Send {
-        /// The paired MDM, by its id or name (`devices` lists them).
+        /// The paired Narcic DM, by its id or name (`devices` lists them).
         device: String,
         /// The downloads to send, by id (`status` lists them).
         ids: Vec<u64>,
@@ -503,9 +503,9 @@ enum Cmd {
         #[arg(long)]
         url: Option<String>,
     },
-    /// Unpair the running app from a paired MDM, on both sides (#2141).
+    /// Unpair the running app from a paired Narcic DM, on both sides (#2141).
     Unpair {
-        /// The paired MDM, by its id or name.
+        /// The paired Narcic DM, by its id or name.
         device: String,
     },
     /// Turn the running app's automation API on or off (off by default).
@@ -619,7 +619,7 @@ async fn through_account(
 }
 
 /// One JSON line on stdout (`--json`).
-/// `update-helpers`: each of MDM's own helpers checked now and updated, one line (or JSON object)
+/// `update-helpers`: each of Narcic DM's own helpers checked now and updated, one line (or JSON object)
 /// each. Fails when a check failed (the others are still checked).
 async fn update_helpers(json: bool) -> anyhow::Result<()> {
     use mdm_tools::autoupdate::{Checked, Tool, Why};
@@ -641,7 +641,7 @@ async fn update_helpers(json: bool) -> anyhow::Result<()> {
                 "not-ours",
                 None,
                 format!(
-                    "{name}: not MDM's own copy (yours or the system's to update, or not installed)"
+                    "{name}: not Narcic DM's own copy (yours or the system's to update, or not installed)"
                 ),
             ),
             Ok(Checked::UpToDate { now, .. }) => (
@@ -715,8 +715,8 @@ impl std::error::Error for Reported {}
 /// Ask the running app (automation API) and print its answer, which is JSON already; an
 /// `{"error"}` answer fails the command.
 fn ask(cmd: mdm_ipc::Command) -> anyhow::Result<()> {
-    let answer = mdm_ipc::request(&cmd)
-        .map_err(|e| anyhow::anyhow!("Mister Download Manager isn't running ({e})"))?;
+    let answer =
+        mdm_ipc::request(&cmd).map_err(|e| anyhow::anyhow!("Narcic DM isn't running ({e})"))?;
     println!("{answer}");
     if serde_json::from_str::<mdm_ipc::api::ErrorAnswer>(&answer).is_ok() {
         return Err(Reported.into());
@@ -736,7 +736,7 @@ fn status_command(
         query: Some("list".into()),
         ..Default::default()
     })
-    .map_err(|e| anyhow::anyhow!("Mister Download Manager isn't running ({e})"))?;
+    .map_err(|e| anyhow::anyhow!("Narcic DM isn't running ({e})"))?;
 
     if serde_json::from_str::<mdm_ipc::api::ErrorAnswer>(&answer).is_ok() {
         println!("{answer}");
@@ -871,7 +871,7 @@ fn pair(json: bool) -> anyhow::Result<()> {
         pair: true,
         ..Default::default()
     })
-    .map_err(|e| anyhow::anyhow!("Mister Download Manager isn't running ({e})"))?;
+    .map_err(|e| anyhow::anyhow!("Narcic DM isn't running ({e})"))?;
     match mdm_ipc::api::parse::<mdm_ipc::api::PairAnswer>(&answer).map_err(anyhow::Error::msg)? {
         Ok(a) => {
             println!("{}", a.qr);
@@ -905,8 +905,7 @@ fn send_to(ask: mdm_ipc::SendTo) -> mdm_ipc::Command {
 /// pairing is done (20 s at most), then printed.
 fn pair_with(address: String, code: String) -> anyhow::Result<()> {
     let request = |cmd: &mdm_ipc::Command| {
-        mdm_ipc::request(cmd)
-            .map_err(|e| anyhow::anyhow!("Mister Download Manager isn't running ({e})"))
+        mdm_ipc::request(cmd).map_err(|e| anyhow::anyhow!("Narcic DM isn't running ({e})"))
     };
     let first = request(&send_to(mdm_ipc::SendTo::Pair { address, code }))?;
     if serde_json::from_str::<mdm_ipc::api::ErrorAnswer>(&first).is_ok() {
@@ -948,12 +947,12 @@ pub const FLAG: &str = "--cli";
 /// section on installing one.
 fn js_runtime_note() -> String {
     "YouTube needs a JavaScript runtime to list its video qualities: install Node.js or Deno, \
-     then look it up again (https://misterdownloadmanager.com/help/video.html#javascript-runtime)"
+     then look it up again (https://narcicdm.com/help/video.html#javascript-runtime)"
         .into()
 }
 
 /// The launcher's name, which the commands' help and messages show.
-pub const NAME: &str = "misterdownloadmanager-cli";
+pub const NAME: &str = "narcicdm-cli";
 
 /// The app's program, started for the command line.
 pub struct Launch {
@@ -999,7 +998,7 @@ pub fn launched(args: Vec<OsString>) -> Option<Launch> {
     })
 }
 
-/// Run the command line `args` (without the program's name): what `misterdownloadmanager-cli`
+/// Run the command line `args` (without the program's name): what `narcicdm-cli`
 /// does, its output, and its exit code (1 when a command fails).
 pub fn main(args: Vec<OsString>) -> ExitCode {
     main_with(args, None, Net::default())
@@ -1065,7 +1064,7 @@ pub struct SiteRules {
 
 /// The public tracker list the app's Torrent settings turned on (#1776): its address, and the
 /// folder of the cache the app keeps (the app's torrent data folder), which the command line
-/// reads and fetches again when it is due, with MDM's own downloader.
+/// reads and fetches again when it is due, with Narcic DM's own downloader.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PublicTrackers {
     pub url: String,
@@ -1175,7 +1174,7 @@ impl Conn {
     }
 }
 
-/// MDM's own downloads in this command (the helpers' installs): its engine, as itself, through
+/// Narcic DM's own downloads in this command (the helpers' installs): its engine, as itself, through
 /// this command's connection.
 fn own_net() -> Options {
     let c = conn();
@@ -1271,7 +1270,7 @@ fn proxy_arg(s: &str, password: Option<String>) -> Result<Proxy, String> {
     })
 }
 
-/// Does the command line `args` (as [`main_with`] takes them) download a link with MDM's own
+/// Does the command line `args` (as [`main_with`] takes them) download a link with Narcic DM's own
 /// User-Agent (`get`, `resume`)? The app waits for the default browser's (#668) only for these.
 pub fn downloads(args: &[OsString]) -> bool {
     Cli::try_parse_from(std::iter::once(OsString::from(NAME)).chain(args.iter().cloned()))
@@ -1470,24 +1469,26 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
         } => {
             use mdm_tools::video::State;
             let dir = mdm_tools::tools_dir().ok_or_else(|| anyhow::anyhow!("no data folder"))?;
-            // A gallery-dl of the person's too old for MDM is passed over (#236), said plainly.
+            // A gallery-dl of the person's too old for Narcic DM is passed over (#236), said plainly.
             let old = mdm_tools::gallery::chosen_too_old(&dir).map(|old| {
                 format!(
-                    "your gallery-dl {} ({}) is too old: MDM needs {} or newer",
+                    "your gallery-dl {} ({}) is too old: Narcic DM needs {} or newer",
                     old.version,
                     old.exe.display(),
                     mdm_tools::gallery::OLDEST
                 )
             });
             let tool = mdm_tools::gallery::installed(&dir).ok_or_else(|| match &old {
-                Some(why) => anyhow::anyhow!("{why}; run install-gallery-dl for MDM's own copy"),
+                Some(why) => {
+                    anyhow::anyhow!("{why}; run install-gallery-dl for Narcic DM's own copy")
+                }
                 None => anyhow::anyhow!("gallery-dl is not installed: run install-gallery-dl"),
             })?;
             if let Some(why) = &old {
                 if tool.is_system() {
                     eprintln!("{why}: using the system's, {}", tool.exe.display());
                 } else {
-                    eprintln!("{why}: using MDM's own copy, {}", tool.version);
+                    eprintln!("{why}: using Narcic DM's own copy, {}", tool.version);
                 }
             }
             if !mdm_tools::gallery::handles(&tool, &url)? {
@@ -2183,7 +2184,7 @@ fn subs_arg(langs: &str, automatic: bool, embed: bool) -> mdm_tools::video::Subs
     }
 }
 
-/// MDM's engine for a video's (or a gallery's) streams (#769): this many connections each,
+/// Narcic DM's engine for a video's (or a gallery's) streams (#769): this many connections each,
 /// through this command's connection, or a site rule's proxy for its page (#1960), as the app's
 /// download of it and yt-dlp's look-up get.
 fn video_engine(connections: u32, page: &str) -> mdm_tools::streams::Engine {
@@ -2480,8 +2481,8 @@ impl std::fmt::Display for NoFormat {
 
 impl std::error::Error for NoFormat {}
 
-/// A download's options: the app's defaults (the default browser's User-Agent, #668, MDM's
-/// former one once if a site refuses it, #372, and MDM's own name once if a site's bot check
+/// A download's options: the app's defaults (the default browser's User-Agent, #668, Narcic DM's
+/// former one once if a site refuses it, #372, and Narcic DM's own name once if a site's bot check
 /// refuses the browser's and the browser-like connection too, #1422; a `--user-agent` or a
 /// `User-Agent` header given is the only one sent), through this command's connection (#1556).
 /// The app's site rules for `url` (#1778) on what the command line gave: its number of
@@ -2846,7 +2847,7 @@ fn session_config(c: &Conn, dir: std::path::PathBuf) -> anyhow::Result<mdm_torre
 }
 
 /// `torrent` with Torrent settings' public tracker list (#1776) when it is on, as the app adds
-/// it to a torrent: from the app's cache, fetched again first (this command's connection, MDM's
+/// it to a torrent: from the app's cache, fetched again first (this command's connection, Narcic DM's
 /// downloader) when it is due; never to a private torrent. Said on stderr.
 async fn with_public_list(torrent: &[u8]) -> Vec<u8> {
     let Some(p) = conn().public_trackers else {
@@ -4260,7 +4261,7 @@ mod tests {
     #[test]
     fn send_to_commands_parse() {
         let cli = Cli::try_parse_from([
-            "misterdownloadmanager-cli",
+            "narcicdm-cli",
             "send",
             "Phone",
             "3",
@@ -4275,13 +4276,8 @@ mod tests {
         assert_eq!(device, "Phone");
         assert_eq!(ids, [3, 4]);
         assert_eq!(url.as_deref(), Some("https://example.com/a.zip"));
-        let cli = Cli::try_parse_from([
-            "misterdownloadmanager-cli",
-            "pair-with",
-            "192.168.1.20",
-            "12345678",
-        ])
-        .unwrap();
+        let cli =
+            Cli::try_parse_from(["narcicdm-cli", "pair-with", "192.168.1.20", "12345678"]).unwrap();
         assert!(matches!(cli.cmd, Cmd::PairWith { .. }));
         let line = serde_json::to_string(&send_to(mdm_ipc::SendTo::Devices)).unwrap();
         assert!(line.contains(r#""send_to":{"do":"devices"}"#), "{line}");
@@ -4289,12 +4285,11 @@ mod tests {
 
     #[test]
     fn pair_command_parses() {
-        let cli = Cli::try_parse_from(["misterdownloadmanager-cli", "pair"]).unwrap();
+        let cli = Cli::try_parse_from(["narcicdm-cli", "pair"]).unwrap();
         assert!(matches!(cli.cmd, Cmd::Pair));
         assert!(!cli.json);
 
-        let cli_json =
-            Cli::try_parse_from(["misterdownloadmanager-cli", "--json", "pair"]).unwrap();
+        let cli_json = Cli::try_parse_from(["narcicdm-cli", "--json", "pair"]).unwrap();
         assert!(matches!(cli_json.cmd, Cmd::Pair));
         assert!(cli_json.json);
     }
@@ -4315,7 +4310,7 @@ mod tests {
         assert!(launched(args(&["mdm", "--cli=x"])).is_none());
         assert!(launched(args(&["mdm", "--client"])).is_none());
         // A link named as the launcher (Linux and macOS).
-        let named = launched(args(&["/usr/bin/misterdownloadmanager-cli", "status"]));
+        let named = launched(args(&["/usr/bin/narcicdm-cli", "status"]));
         assert_eq!(named.is_some(), cfg!(unix));
     }
 }

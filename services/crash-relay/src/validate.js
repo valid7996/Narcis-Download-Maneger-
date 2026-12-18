@@ -1,4 +1,4 @@
-// A report as MDM sends it (crates/crash/src/auto.rs), checked field by field. Anything unknown,
+// A report as Narcic DM sends it (crates/crash/src/auto.rs), checked field by field. Anything unknown,
 // too long or shaped like text is refused: nothing a sender writes reaches GitHub except these
 // fields, reduced to the Worker's own words (osLabel, rendererLabel) and rendered by its template.
 

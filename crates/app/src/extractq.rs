@@ -244,7 +244,7 @@ impl Extracts {
     }
 
     /// Closing: the archive being extracted stops (its staging folder goes). A moment is given
-    /// for that: 7-Zip or HatchZip, ended by the extraction's thread, doesn't end with MDM.
+    /// for that: 7-Zip or HatchZip, ended by the extraction's thread, doesn't end with Narcic DM.
     pub fn stop(&mut self) {
         if let Some(r) = &self.running {
             r.cancel.store(true, Ordering::Relaxed);
@@ -501,7 +501,7 @@ fn found_7zip() -> Option<PathBuf> {
 const HUNG: std::time::Duration = std::time::Duration::from_secs(60);
 
 /// Whether `exe` answers as 7-Zip's command line (#1525: a program chosen in Options →
-/// Archives): run with nothing to do, it lists its commands, the one MDM uses among them, and
+/// Archives): run with nothing to do, it lists its commands, the one Narcic DM uses among them, and
 /// ends. A program with a window (an archiver's: `peazip.exe`, `7zFM.exe`, `7zG.exe`) isn't it:
 /// on Windows that is read from its file, which isn't run ([`opens_a_window`]); on Linux it is
 /// run without a display, where such a program ends at once ([`check_command`]). One that is
@@ -566,7 +566,7 @@ fn windows_gui(head: &[u8]) -> bool {
             .is_some_and(|subsystem| subsystem == SUBSYSTEM_WINDOWS_GUI)
 }
 
-/// 7-Zip's list of commands has the one MDM extracts with, as 7z, 7za, 7zz and NanaZipC print
+/// 7-Zip's list of commands has the one Narcic DM extracts with, as 7z, 7za, 7zz and NanaZipC print
 /// it.
 fn lists_extract(usage: &str) -> bool {
     usage.contains("x : eXtract files with full paths")
@@ -660,7 +660,7 @@ pub(crate) fn reason(name: &str, e: &Error) -> String {
             ],
         ),
         // i18n: why an archive wasn't extracted (after "Couldn't extract {name}: ")
-        Error::Unsupported => crate::i18n::t("it is not an archive MDM extracts").to_owned(),
+        Error::Unsupported => crate::i18n::t("it is not an archive Narcic DM extracts").to_owned(),
         // i18n: why an archive wasn't extracted (after "Couldn't extract {name}: ")
         Error::Cancelled => crate::i18n::t("it was stopped").to_owned(),
         Error::Io(e) => crate::errors::describe(&mdm_engine::Error::Io(Arc::new(
@@ -769,7 +769,7 @@ impl ToolDialog {
                 let line = crate::i18n::fmt(
                     // i18n: in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
                     crate::i18n::t(
-                        "{name} is a 7z or RAR archive. MDM extracts those with 7-Zip, which isn't installed.",
+                        "{name} is a 7z or RAR archive. Narcic DM extracts those with 7-Zip, which isn't installed.",
                     ),
                     &[("name", &crate::i18n::isolate(&self.name))],
                 );
@@ -996,7 +996,7 @@ impl ToolDialog {
         let t = kit::tones();
         let line = crate::i18n::fmt(
             crate::i18n::t(
-                "{name} is a 7z or RAR archive. MDM extracts those with 7-Zip, which isn't installed.",
+                "{name} is a 7z or RAR archive. Narcic DM extracts those with 7-Zip, which isn't installed.",
             ),
             &[("name", &crate::i18n::isolate(&self.name))],
         );
@@ -1147,7 +1147,7 @@ mod tests {
     use mdm_extract::VolumeKind;
 
     /// #1525: a program chosen in Options → Archives is 7-Zip's command line when it lists the
-    /// command MDM extracts with, as 7z, 7zz and NanaZipC do; anything else isn't.
+    /// command Narcic DM extracts with, as 7z, 7zz and NanaZipC do; anything else isn't.
     #[test]
     fn a_program_is_7zip_when_it_lists_its_extract_command() {
         let usage = "\n7-Zip 24.08 (x64) : Copyright (c) 1999-2024 Igor Pavlov : 2024-08-11\n\n\
@@ -1232,7 +1232,7 @@ mod tests {
     }
 
     /// #1525: the chosen program is the one used while its file is there; none chosen, or one
-    /// removed since, is the one MDM finds.
+    /// removed since, is the one Narcic DM finds.
     #[test]
     fn the_chosen_7zip_is_used_while_it_is_there() {
         let dir = tempfile::tempdir().unwrap();

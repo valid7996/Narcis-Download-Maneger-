@@ -12,7 +12,7 @@
 //! #769: with `page.json` beside it, the fake's page is that one (its formats' addresses on a lab
 //! server, `{LINK}` replaced by a name of its own each look-up); asked for its choice
 //! (`-O "MDMJ %()j"`) it answers as yt-dlp does after choosing; and asked to download a choice
-//! whose streams are already there (MDM's engine downloaded them), it merges them as yt-dlp
+//! whose streams are already there (Narcic DM's engine downloaded them), it merges them as yt-dlp
 //! does ("has already been downloaded"), downloading only what isn't there.
 //!
 //! #686: with `page-signed-in.json` beside it too, a look-up with the browser's cookies gets that
@@ -122,7 +122,7 @@ fn fake_ytdlp() -> ExitCode {
     if args.first().map(String::as_str) == Some("--linger") {
         return linger(Path::new(&args[1]), args.get(2).map(String::as_str));
     }
-    // `--version` as yt-dlp answers it, and nothing else: MDM asks a yt-dlp it didn't install
+    // `--version` as yt-dlp answers it, and nothing else: Narcic DM asks a yt-dlp it didn't install
     // whether it has `--js-runtimes` (2025.11.12, #1448) before telling it of this computer's
     // JavaScript runtime. Not a run of its own (not in the logs below).
     if args == ["--version"] {
@@ -137,7 +137,7 @@ fn fake_ytdlp() -> ExitCode {
     };
     let has = |flag: &str| args.iter().any(|a| a == flag);
     // Every `--fixup` given (the last counts): told both to fix up and not to is a mistake of
-    // MDM's, and fails the run.
+    // Narcic DM's, and fails the run.
     let fixups: Vec<&str> = args
         .iter()
         .enumerate()
@@ -623,7 +623,7 @@ fn fake_ytdlp() -> ExitCode {
     }
     // #569: the format asked for, for the checks.
     std::fs::write(dir.join("format.txt"), &format).unwrap();
-    // #769: a choice whose streams MDM's engine downloaded: merged as yt-dlp merges them.
+    // #769: a choice whose streams Narcic DM's engine downloaded: merged as yt-dlp merges them.
     if let Some(info) = after("--load-info-json")
         .and_then(|f| std::fs::read_to_string(f).ok())
         .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())
@@ -734,7 +734,7 @@ fn fake_ytdlp() -> ExitCode {
 }
 
 /// #1662: a part (`--download-sections "*<from>-<to>"`), downloaded as yt-dlp's ffmpeg downloads
-/// one: each chosen stream read from its address (MDM's server's, with the engine; the lab's
+/// one: each chosen stream read from its address (Narcic DM's server's, with the engine; the lab's
 /// otherwise) from where the part starts, by its share of the stream (the page's `duration`),
 /// over one open-ended request as ffmpeg asks (`Range: bytes=<start>-`), until it has the part's
 /// share; joined into `<output>.part`, then the file, said. `part-gate` (mode): half-way through
@@ -847,7 +847,7 @@ fn fake_part(
     ExitCode::SUCCESS
 }
 
-/// #1662: a part of a video, its streams read through MDM's server (`partserve`) at MDM's pace,
+/// #1662: a part of a video, its streams read through Narcic DM's server (`partserve`) at Narcic DM's pace,
 /// only from where the part starts, in requests of a few MB; without the engine yt-dlp's ffmpeg
 /// reads them itself. A quick cut asks yt-dlp for nothing more; an exact one for its keyframes
 /// at the cuts and the encoders the ffmpeg has. No subtitles, no chapters. Stopped, it starts
@@ -964,7 +964,7 @@ fn part_checks(me: &Path) {
     };
     let read = |dir: &Path, name: &str| std::fs::read_to_string(dir.join(name)).unwrap_or_default();
 
-    // A quick cut through MDM's server, held half-way until its progress is seen (a fast
+    // A quick cut through Narcic DM's server, held half-way until its progress is seen (a fast
     // machine reads the whole part between two looks).
     let (tools, out) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
     std::fs::write(out.path().join("mode.txt"), "part-gate").unwrap();
@@ -977,7 +977,7 @@ fn part_checks(me: &Path) {
     assert!(matches!(p.state, State::Done(_)), "{:?}: {log:?}", p.state);
     assert!(
         p.helper.is_none(),
-        "MDM's connections, not yt-dlp's own: {:?}",
+        "Narcic DM's connections, not yt-dlp's own: {:?}",
         p.helper
     );
     let saved = out.path().join("Talk.mp4");
@@ -1008,7 +1008,7 @@ fn part_checks(me: &Path) {
             && urls
                 .lines()
                 .all(|u| u.starts_with("http://127.0.0.1:") && !u.starts_with(lab_at.as_str())),
-        "read through MDM's server: {urls}"
+        "read through Narcic DM's server: {urls}"
     );
     assert!(
         read(out.path(), "part-status.txt")
@@ -1025,7 +1025,7 @@ fn part_checks(me: &Path) {
     );
     assert!(
         log.iter()
-            .any(|l| l == "ffmpeg reads the part through MDM's connections"),
+            .any(|l| l == "ffmpeg reads the part through Narcic DM's connections"),
         "{log:?}"
     );
     // Its progress: the bytes brought in, against the part's share of the streams (1.5 MB); some
@@ -1061,10 +1061,10 @@ fn part_checks(me: &Path) {
         lab.log()
             .iter()
             .any(|e| e.user_agent.as_deref() == Some("FakeTube/1")),
-        "yt-dlp's headers for the stream go with MDM's requests"
+        "yt-dlp's headers for the stream go with Narcic DM's requests"
     );
 
-    // An exact cut: keyframes at the cuts, and the encoders the ffmpeg has (MDM's own build's).
+    // An exact cut: keyframes at the cuts, and the encoders the ffmpeg has (Narcic DM's own build's).
     let (tools, out) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
     let ffmpeg = tools
         .path()
@@ -1152,7 +1152,7 @@ fn part_checks(me: &Path) {
         "the limit held: {took:?}"
     );
 
-    // Without MDM's engine, yt-dlp's ffmpeg reads the streams itself: the same part.
+    // Without Narcic DM's engine, yt-dlp's ffmpeg reads the streams itself: the same part.
     let (tools, out) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
     let job = start(tools.path(), out.path(), None, part, None);
     let (p, _) = wait(&job);
@@ -1299,7 +1299,7 @@ const MARK: &[u8] = b"FAKEMP4 ";
 /// How fast the fake recordings play: what ffprobe (the fake) says of their length.
 const BYTES_PER_SECOND: f64 = 100_000.0;
 
-/// MDM's ffprobe asked how long a file plays (its last argument, `file:<path>`), as JSON: its
+/// Narcic DM's ffprobe asked how long a file plays (its last argument, `file:<path>`), as JSON: its
 /// bytes (after [`MARK`]) at [`BYTES_PER_SECOND`], the file's and each stream's (an MP4: a picture
 /// and a sound; a recording's part: one). `ffprobe-mode.txt` beside it: `short` (an MP4 plays
 /// half as long), `short-sound` (an MP4's sound does), `estimate` (said estimated from the
@@ -1345,14 +1345,14 @@ fn fake_ffprobe() -> ExitCode {
     ExitCode::SUCCESS
 }
 
-/// MDM's ffmpeg making a live stream's recording an MP4 (`-i file:<.part> [-i file:<.part>…] …
+/// Narcic DM's ffmpeg making a live stream's recording an MP4 (`-i file:<.part> [-i file:<.part>…] …
 /// file:<out>`): the recordings copied one after the other after [`MARK`], taking a second. Its
 /// runs counted in `ffmpeg-runs.txt` beside the (first) recording; `ffmpeg-mode.txt` there:
 /// `fail` (half written, then an error), `tiny` (a few bytes, no error), `short` (four fifths, no
 /// error) or `linger` (its file there 2 s before it ends).
 fn fake_ffmpeg() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    // #1662: its encoders, as MDM's own Windows build (LGPL: no x264) lists them.
+    // #1662: its encoders, as Narcic DM's own Windows build (LGPL: no x264) lists them.
     if args.iter().any(|a| a == "-encoders") {
         println!(
             "Encoders:\n V..... = Video\n A..... = Audio\n ------\n V....D libopenh264          OpenH264 H.264\n V.S..D mpeg4                MPEG-4 part 2\n V....D libvpx-vp9           libvpx VP9\n A....D aac                  AAC (Advanced Audio Coding)\n A....D libopus              libopus Opus"
@@ -1996,7 +1996,7 @@ fn subs_only_checks(me: &Path) {
 fn job_checks(me: &Path) {
     let none = Subs::default();
 
-    // Silent for 30 s (ffmpeg merging a long video): no timeout of MDM's own ends it.
+    // Silent for 30 s (ffmpeg merging a long video): no timeout of Narcic DM's own ends it.
     let (p, files, _o) = download_as(me, "quiet:30", &none, "b", "Talk");
     assert!(matches!(p.state, State::Done(_)), "quiet: {:?}", p.state);
     assert_eq!(files, ["Talk.mp4"]);
@@ -2354,7 +2354,7 @@ fn checks(me: &Path) {
     assert_eq!(p.sub_problems.len(), 1);
 }
 
-/// #769: MDM's engine downloads what yt-dlp chose, from a lab server: each stream over several
+/// #769: Narcic DM's engine downloads what yt-dlp chose, from a lab server: each stream over several
 /// connections, within yt-dlp's `http_chunk_size`, into the files yt-dlp then merges; a stopped
 /// one goes on from where it stopped; an address that expires is asked of yt-dlp again; a new
 /// speed limit applies at once; and a stream in pieces stays yt-dlp's to download, said so.
@@ -2662,8 +2662,8 @@ fn engine_checks(me: &Path) {
 }
 
 /// A live stream's recording, stopped and saved (`VideoJob::save`): yt-dlp (the fake, `live`
-/// modes) records `Talk.mp4.part` as MPEG-TS through MDM's engine's look-up path (the page says
-/// `is_live`), MDM's ffmpeg (the fake, as `fake-ffmpeg`) makes it an MP4. What it records shows
+/// modes) records `Talk.mp4.part` as MPEG-TS through Narcic DM's engine's look-up path (the page says
+/// `is_live`), Narcic DM's ffmpeg (the fake, as `fake-ffmpeg`) makes it an MP4. What it records shows
 /// as it grows; saved, it is a video and nothing else is left; whatever fails, nothing recorded
 /// is lost, and yt-dlp never starts again once saving.
 fn recording_checks(me: &Path) {
@@ -2675,7 +2675,7 @@ fn recording_checks(me: &Path) {
     };
     const LIVE: &str = r#"{"id": "live", "title": "Live", "is_live": true, "ext": "mp4",
         "formats": [{"format_id": "96", "ext": "mp4", "protocol": "m3u8"}]}"#;
-    // A folder for the fakes and one for the download, the fake recording as `mode`, MDM's
+    // A folder for the fakes and one for the download, the fake recording as `mode`, Narcic DM's
     // ffmpeg as `ffmpeg_mode`, its ffprobe beside it.
     let folders = |mode: &str, ffmpeg_mode: &str| {
         let (tools, out) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
@@ -2730,7 +2730,7 @@ fn recording_checks(me: &Path) {
     // Recording, and enough of it that what a check tells apart doesn't hang on how much was in
     // when it saved (the watcher reads the size once a second while the fake writes a block of
     // 65,424 bytes every tenth: anything from one block to ten). The fake ffprobe's `short` modes
-    // say the MP4 (or its sound) plays half as long as the recording, and MDM takes an MP4 up to
+    // say the MP4 (or its sound) plays half as long as the recording, and Narcic DM takes an MP4 up to
     // a second shorter as whole (`SLACK` in video.rs): up to 2 s recorded (three blocks), the
     // missing half is within that second and the MP4 counts as whole. 3 s of the fake's playback
     // (five blocks) is past it, as past the 64 KiB `tiny` checks (two blocks) and the two rounds
@@ -2824,7 +2824,7 @@ fn recording_checks(me: &Path) {
         mp4.len()
     );
 
-    // `Talk.mp4` there already: the recording beside it, out of MDM's numbering.
+    // `Talk.mp4` there already: the recording beside it, out of Narcic DM's numbering.
     let (_tools, out, exe, ffmpeg) = folders("live", "");
     std::fs::write(out.path().join("Talk.mp4"), b"another").unwrap();
     let job = start(&exe, out.path(), Some(&ffmpeg), true);
@@ -2997,7 +2997,7 @@ fn recording_checks(me: &Path) {
     assert_eq!(count(out.path().join("ffmpeg-runs.txt")), 1);
     assert_eq!((p.recorded, p.recording), (0, false));
 
-    // Without MDM's engine nothing says it's live: Save is a Stop, the recording stays.
+    // Without Narcic DM's engine nothing says it's live: Save is a Stop, the recording stays.
     let (_tools, out, exe, ffmpeg) = folders("live", "");
     let job = start(&exe, out.path(), Some(&ffmpeg), false);
     until(&job, "recorded", &|_: &VideoJob| {
@@ -3058,7 +3058,7 @@ fn recording_checks(me: &Path) {
     assert_eq!(read("Talk (recording 1).ts"), earlier);
     assert_eq!(read("Talk (recording 2).ts"), second);
     assert_eq!(count(out.path().join("tries.txt")), 2);
-    // Another download of the same name, numbered by MDM (`Talk (2)`), in the same folder:
+    // Another download of the same name, numbered by Narcic DM (`Talk (2)`), in the same folder:
     // none of these are its files, nor this download's own.
     std::fs::write(out.path().join("Talk (2).mp4"), b"another").unwrap();
     let theirs = mdm_tools::video::own_files(out.path(), "Talk (2)", true);
@@ -3298,7 +3298,7 @@ fn recording_checks(me: &Path) {
     }
 
     // The live stream ends by itself while recorded: yt-dlp renames its recording and changes
-    // nothing in it (`--fixup never`), and MDM's ffmpeg makes the MP4 of it, as Stop and save
+    // nothing in it (`--fixup never`), and Narcic DM's ffmpeg makes the MP4 of it, as Stop and save
     // does, the recording gone once the MP4 holds all of it. The size shown (the larger of what
     // came and what is recorded) never falls back to nothing on the way from the recording to
     // the end.
@@ -3338,7 +3338,7 @@ fn recording_checks(me: &Path) {
     assert_eq!(
         mp4[8..],
         recorded,
-        "made by MDM's ffmpeg of all of the recording"
+        "made by Narcic DM's ffmpeg of all of the recording"
     );
     assert!(
         !out.path().join("fixed-by-ytdlp.txt").exists(),
@@ -3349,7 +3349,7 @@ fn recording_checks(me: &Path) {
     assert_eq!(
         count(out.path().join("ffmpeg-runs.txt")),
         1,
-        "MDM's ffmpeg made the MP4"
+        "Narcic DM's ffmpeg made the MP4"
     );
     assert_eq!(count(out.path().join("tries.txt")), 1);
     println!("recording_checks: a live stream that ended by itself, {polls} looks, no dip");
@@ -3507,9 +3507,9 @@ fn recording_checks(me: &Path) {
 }
 
 /// A live stream that ends by itself while yt-dlp records it: yt-dlp is told to change nothing
-/// in its recording (`--fixup never`, `-k`, nothing put into the file), and MDM makes the MP4 of
+/// in its recording (`--fixup never`, `-k`, nothing put into the file), and Narcic DM makes the MP4 of
 /// it with Stop and save's check; nothing of the recording is lost however that goes. A run that
-/// isn't a live stream's is as before (`--fixup force` after MDM's engine), and a file of ours
+/// isn't a live stream's is as before (`--fixup force` after Narcic DM's engine), and a file of ours
 /// left as MPEG-TS under an MP4's name is made an MP4 with that check before any run, never
 /// fixed up in its place by yt-dlp (the fake does it as yt-dlp would, and says so).
 fn live_ends_checks(me: &Path) {
@@ -3522,7 +3522,7 @@ fn live_ends_checks(me: &Path) {
     const LIVE: &str = r#"{"id": "live", "title": "Live", "is_live": true, "ext": "mp4",
         "formats": [{"format_id": "96", "ext": "mp4", "protocol": "m3u8"}]}"#;
     // The same page once the stream is over: a video, its one format's file in place already
-    // (MDM's engine takes it as whole), as yt-dlp lists one.
+    // (Narcic DM's engine takes it as whole), as yt-dlp lists one.
     const VOD: &str = r#"{"id": "live", "title": "Live", "ext": "mp4",
         "formats": [{"format_id": "96", "ext": "mp4", "protocol": "https",
         "url": "https://video.example/live.mp4"}]}"#;
@@ -3623,7 +3623,7 @@ fn live_ends_checks(me: &Path) {
         embed: true,
     };
 
-    // The MP4 holds all of it: the MP4 alone, made by MDM's ffmpeg of every byte recorded. yt-dlp
+    // The MP4 holds all of it: the MP4 alone, made by Narcic DM's ffmpeg of every byte recorded. yt-dlp
     // was told to fix nothing up and keep what it starts from, nothing put into the file: the
     // subtitles asked into it are saved beside it, and the log says so.
     let (tools, out, exe, ffmpeg) = folders(LIVE, "live-ends", "", "");
@@ -3674,7 +3674,7 @@ fn live_ends_checks(me: &Path) {
     );
 
     // The person's own yt-dlp config read: what it could put into the file is turned off too,
-    // and MDM's `--fixup never` comes after the config's own.
+    // and Narcic DM's `--fixup never` comes after the config's own.
     mdm_tools::proc::set_user_config(true);
     let (tools, out, exe, ffmpeg) = folders(LIVE, "live-ends", "", "");
     let job = start(&exe, out.path(), Some(&ffmpeg), &Subs::default(), true);
@@ -3721,7 +3721,7 @@ fn live_ends_checks(me: &Path) {
         "{log:?}"
     );
 
-    // MDM's ffmpeg fails: the recording as the MPEG-TS it is, the download's `Talk.ts`.
+    // Narcic DM's ffmpeg fails: the recording as the MPEG-TS it is, the download's `Talk.ts`.
     let (tools, out, exe, ffmpeg) = folders(LIVE, "live-ends", "fail", "");
     let job = start(&exe, out.path(), Some(&ffmpeg), &Subs::default(), true);
     let p = ended(&job);
@@ -3738,7 +3738,7 @@ fn live_ends_checks(me: &Path) {
         "{log:?}"
     );
 
-    // No ffmpeg of MDM's: named for what it holds, as before (#569).
+    // No ffmpeg of Narcic DM's: named for what it holds, as before (#569).
     let (tools, out, exe, _ffmpeg) = folders(LIVE, "live-ends", "", "");
     let job = start(&exe, out.path(), None, &Subs::default(), true);
     let p = ended(&job);
@@ -3758,7 +3758,7 @@ fn live_ends_checks(me: &Path) {
         Some("never")
     );
 
-    // A Stop, a Save while MDM makes the MP4: nothing; the job says it is being saved until it is
+    // A Stop, a Save while Narcic DM makes the MP4: nothing; the job says it is being saved until it is
     // done, and nothing starts again.
     let (tools, out, exe, ffmpeg) = folders(LIVE, "live-ends", "linger", "");
     let job = start(&exe, out.path(), Some(&ffmpeg), &Subs::default(), true);
@@ -3800,7 +3800,7 @@ fn live_ends_checks(me: &Path) {
     assert_eq!(job.progress().state, p.state, "done stays done");
 
     // A live run fails once yt-dlp renamed its recording; the next run finds a video (the
-    // stream is over), for MDM's engine and `--fixup force` as any video: the recording was made
+    // stream is over), for Narcic DM's engine and `--fixup force` as any video: the recording was made
     // an MP4 with the check before it, never fixed up by yt-dlp in its place.
     let (tools, out, exe, ffmpeg) = folders(LIVE, "live-renamed-fails", "", "");
     std::fs::write(tools.path().join("page-later.json"), VOD).unwrap();
@@ -3829,7 +3829,7 @@ fn live_ends_checks(me: &Path) {
     assert!(!has(&runs[1], "-k"), "{:?}", runs[1]);
     assert!(has(&runs[1], "--embed-chapters"), "{:?}", runs[1]);
 
-    // A later start finds MPEG-TS under the MP4's name, which MDM's engine would take as whole:
+    // A later start finds MPEG-TS under the MP4's name, which Narcic DM's engine would take as whole:
     // made an MP4 with the check before that, all of it in it.
     let (_tools, out, exe, ffmpeg) = folders(VOD, "", "", "");
     let earlier = ts(200_000);
@@ -3848,7 +3848,7 @@ fn live_ends_checks(me: &Path) {
     assert_eq!(names(out.path()), ["Talk.mp4"]);
     assert!(!out.path().join("fixed-by-ytdlp.txt").exists());
     assert_eq!(count(out.path().join("ffmpeg-runs.txt")), 1);
-    // Without MDM's ffmpeg (an ffmpeg yt-dlp finds would change it unchecked): kept aside as it
+    // Without Narcic DM's ffmpeg (an ffmpeg yt-dlp finds would change it unchecked): kept aside as it
     // is, byte for byte, and the download starts over; never fixed up by yt-dlp.
     let (_tools, out, exe, _ffmpeg) = folders(VOD, "", "", "");
     std::fs::write(out.path().join("Talk.mp4"), &earlier).unwrap();
@@ -4019,7 +4019,7 @@ fn live_ends_checks(me: &Path) {
         );
         std::thread::sleep(Duration::from_millis(5));
     }
-    // yt-dlp said it finished it: shown as being saved (MDM's own stops spare it).
+    // yt-dlp said it finished it: shown as being saved (Narcic DM's own stops spare it).
     let end = Instant::now() + Duration::from_secs(60);
     while job.live_state() != Some(LiveState::Saving) {
         assert!(
@@ -4182,7 +4182,7 @@ fn live_ends_checks(me: &Path) {
 }
 
 /// #1102: an X post with a long text, as the report's: its video saved in a deep folder (here,
-/// under the build's own folder) under a name shortened so that every file MDM's engine and
+/// under the build's own folder) under a name shortened so that every file Narcic DM's engine and
 /// yt-dlp make for it stays within Windows' 259 (and names within 255 everywhere), both when the
 /// engine downloads its streams (an HLS sound in pieces) and when yt-dlp does (its `.part` and
 /// `.ytdl`). A name not shortened is refused at once, and a path yt-dlp couldn't make is named
@@ -4727,11 +4727,11 @@ fn signed_in_checks(
 ///
 ///   MDM_LIVE_YTDLP=…\yt-dlp.exe MDM_LIVE_PAGE=https://www.youtube.com/watch?v=jNQXAC9IVRw cargo test -p mdm-tools --test fake_ytdlp
 ///
-/// The real yt-dlp looks the video up without cookies, as MDM does (no account, signed in
+/// The real yt-dlp looks the video up without cookies, as Narcic DM does (no account, signed in
 /// nowhere). The fake then stands in for it with that answer: as is for a look-up without the
 /// browser's cookies, and with every stream's address expired for one with them, which
 /// googlevideo.com really refuses with 403, as it refuses a signed-in viewer's. The made-up
-/// cookies go to the fake only. MDM's engine downloads the video from YouTube's servers once the
+/// cookies go to the fake only. Narcic DM's engine downloads the video from YouTube's servers once the
 /// download has gone without the cookies.
 fn live_checks(me: &Path) {
     let Some(real) = std::env::var_os("MDM_LIVE_YTDLP").map(PathBuf::from) else {

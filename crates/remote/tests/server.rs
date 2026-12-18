@@ -62,7 +62,7 @@ fn start(
     (remote, base, seen, dir)
 }
 
-/// A client that trusts `remote`'s own certificate only (pinned, as a paired MDM's are).
+/// A client that trusts `remote`'s own certificate only (pinned, as a paired Narcic DM's are).
 fn client(remote: &Remote) -> reqwest::Client {
     mdm_remote::client::pinned_client(&remote.fingerprint().unwrap()).unwrap()
 }

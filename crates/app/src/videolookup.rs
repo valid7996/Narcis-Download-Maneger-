@@ -1,11 +1,11 @@
-//! The browser's quality menu over a video (the extension's button, crates/nmhost): MDM looks
+//! The browser's quality menu over a video (the extension's button, crates/nmhost): Narcic DM looks
 //! the video up with yt-dlp on a thread of its own and answers at once with a token
 //! (`video_lookup`); the browser asks how it goes (`video_poll`) and sends the choice made there
-//! (`video_pick`), a place in the list MDM offered, which MDM downloads with its own selector for
+//! (`video_pick`), a place in the list Narcic DM offered, which Narcic DM downloads with its own selector for
 //! it and the look-up's own browser context.
 //!
 //! Faster than a look-up and a download each running yt-dlp on the page:
-//! - an HLS playlist or a DASH manifest MDM can read exactly as yt-dlp would is read by MDM itself
+//! - an HLS playlist or a DASH manifest Narcic DM can read exactly as yt-dlp would is read by Narcic DM itself
 //!   (`mdm_tools::manifest`), and its qualities offered a second and more sooner; yt-dlp looks
 //!   it up at the same time, for the download;
 //! - yt-dlp's look-up is kept as it answered (`InfoSlot`), and the download chosen from it
@@ -48,7 +48,7 @@ pub enum Found {
     Looking,
     /// A video, with the choices offered for it (none: nothing this can download).
     Video(Video, Vec<Choice>),
-    /// A list of videos (a playlist, a channel): chosen from in MDM's window.
+    /// A list of videos (a playlist, a channel): chosen from in Narcic DM's window.
     List,
     /// yt-dlp's error.
     Failed(String),
@@ -76,7 +76,7 @@ impl Missing {
 }
 
 /// yt-dlp's program, whether ffmpeg is there (the qualities that need merging are offered), and
-/// whether yt-dlp is the system's own copy (which MDM never updates automatically).
+/// whether yt-dlp is the system's own copy (which Narcic DM never updates automatically).
 pub struct Known {
     pub exe: PathBuf,
     pub merge: bool,
@@ -87,7 +87,7 @@ pub struct Known {
 pub enum Helpers {
     /// Known already from the shared status.
     Known(Known),
-    /// Not known yet (the browser started MDM for this look-up, before the first read of them was
+    /// Not known yet (the browser started Narcic DM for this look-up, before the first read of them was
     /// in): the look-up's own thread waits for them, never the window's.
     Later(Box<dyn FnOnce() -> Result<Known, Missing> + Send>),
 }
@@ -119,8 +119,9 @@ pub fn helpers_for(
 
 /// What the menu says when the helpers weren't known in time.
 fn no_helpers_yet() -> String {
-    // i18n: the browser's video menu, when MDM had just started and couldn't find out in time whether yt-dlp is installed
-    crate::i18n::t("MDM couldn't check its helpers in time. Try again in a moment.").to_owned()
+    // i18n: the browser's video menu, when Narcic DM had just started and couldn't find out in time whether yt-dlp is installed
+    crate::i18n::t("Narcic DM couldn't check its helpers in time. Try again in a moment.")
+        .to_owned()
 }
 
 /// yt-dlp's program, whether ffmpeg is there, and whether yt-dlp is the system's copy, from
@@ -281,7 +282,7 @@ pub struct Lookups {
     /// The look-ups a click may share, at most [`KEPT`], for [`TTL`] after they began.
     recent: Vec<Recent>,
     running: Arc<AtomicUsize>,
-    /// Options' subtitles (`settings.video_subs`), for the one preselected; None while MDM
+    /// Options' subtitles (`settings.video_subs`), for the one preselected; None while Narcic DM
     /// starts, before its list is read ([`Menu::starting`]).
     sub_pref: Option<Subs>,
 }
@@ -536,7 +537,7 @@ impl Lookups {
         self.prune(now);
         match (self.searches.get(token), &self.sub_pref) {
             (Some(s), Some(pref)) => answer(token, s, pref),
-            // MDM is starting: until Options are read (their subtitles and the interface's
+            // Narcic DM is starting: until Options are read (their subtitles and the interface's
             // language, which the answer is in), it is `pending`; the browser asks again.
             (Some(_), None) => VideoLookupAnswer::pending(token),
             (None, _) => VideoLookupAnswer::of(lookup::GONE),
@@ -599,7 +600,7 @@ impl Lookups {
 /// The look-ups, shared by the window (`App::lookups`: a choice, Download video's window, the
 /// clock's pruning) and the app's command channel, where the browser's look-ups and its
 /// questions about them are answered as they arrive ([`answer_here`]). They need no window, and
-/// waited for one: the app takes commands on its frames, and a look-up sent as MDM started,
+/// waited for one: the app takes commands on its frames, and a look-up sent as Narcic DM started,
 /// before the first frame (seconds on a slow computer), outlasted the channel's 2 s; the
 /// browser was told `busy` while the look-up, taken at the first frame, ran for nobody.
 #[derive(Clone, Default)]
@@ -803,7 +804,7 @@ fn title_of<'a>(v: &'a Video, address: &str, context: &'a mdm_ipc::Command) -> &
     crate::videodlg::page_title(context, v, address).unwrap_or(&v.title)
 }
 
-/// Choice `c` of video `v` as the browser's quality menu shows it: its label in MDM's language,
+/// Choice `c` of video `v` as the browser's quality menu shows it: its label in Narcic DM's language,
 /// and what the menu's line says beside it (#755: height, codec, frame rate, range; #801: an
 /// about size; #1439: the most compatible one; #1961: its sound's language, the original
 /// marked, when the video's comes in several).
@@ -859,7 +860,7 @@ fn offered<'a>(
 }
 
 /// What the menu says with video `v`'s choices, as the Download video window says it (#852:
-/// YouTube looked up without a JavaScript runtime), with its help page in MDM's language.
+/// YouTube looked up without a JavaScript runtime), with its help page in Narcic DM's language.
 fn notice(v: &Video) -> Option<VideoNotice> {
     v.needs_js_runtime.then(runtime_notice)
 }
@@ -880,13 +881,13 @@ fn runtime_notice() -> VideoNotice {
 fn outdated_system_ytdlp_notice() -> VideoNotice {
     VideoNotice {
         text: crate::videodlg::outdated_system_ytdlp_note().to_owned(),
-        // i18n: link in the browser's video menu, after the note that a failed look-up used the system's yt-dlp: opens the help page that explains how MDM updates its own helpers
+        // i18n: link in the browser's video menu, after the note that a failed look-up used the system's yt-dlp: opens the help page that explains how Narcic DM updates its own helpers
         link: crate::i18n::t("How to fix it").to_owned(),
         url: crate::help::page_url(crate::videodlg::HELPER_UPDATES_HELP, crate::i18n::code()),
     }
 }
 
-/// The answer for look-up `token` as it stands: the choices labelled in MDM's language, an
+/// The answer for look-up `token` as it stands: the choices labelled in Narcic DM's language, an
 /// error in its words (as the Download video window says them).
 fn answer(token: &str, s: &Search, sub_pref: &Subs) -> VideoLookupAnswer {
     match &*lock(&s.found) {
@@ -940,12 +941,12 @@ fn answer(token: &str, s: &Search, sub_pref: &Subs) -> VideoLookupAnswer {
 
 /// The download choice `p` adds, into `folder` (the Video category's), or `music` (the Music
 /// category's, None when the user deleted it) for a sound-only choice, listed under that category
-/// as the Download video window does (#611): MDM's own selector for it, the file named as the
+/// as the Download video window does (#611): Narcic DM's own selector for it, the file named as the
 /// Download video window names it, the subtitles that window would preselect from `pref`
 /// (settings.video_subs, not changed by it), started now unless `start_now` is false (Options:
 /// only add to the queue), from the look-up's own yt-dlp answer (its first run), in the file
 /// the window last chose (`container`, settings.video_container, #2667: an MKV for a video when
-/// the look-up had ffmpeg). None for an address MDM can't take.
+/// the look-up had ffmpeg). None for an address Narcic DM can't take.
 pub fn video_add(
     p: Picked,
     folder: &Path,
@@ -1042,12 +1043,12 @@ impl Drop for Ended {
 /// gave it.
 type Kept = (Result<Looked, String>, Option<mdm_tools::proc::LookedUp>);
 
-/// A look-up's two readings at once, the first answer taking the menu: MDM's own of a stream's
+/// A look-up's two readings at once, the first answer taking the menu: Narcic DM's own of a stream's
 /// playlists (`fast`, on the runtime `rt`, 5 s at most; preferred, and much the quicker), and
 /// yt-dlp's (`slow`, on this thread), started at once whatever the other does (a slow playlist
 /// server never holds it up) and kept for the download either way (`info`). An answer once
 /// written stays (the browser may be showing its choices, and picks by place in them); a
-/// failure of yt-dlp's waits for MDM's reading, which may still bring the video.
+/// failure of yt-dlp's waits for Narcic DM's reading, which may still bring the video.
 fn settle(
     found: &Shared,
     info: &InfoSlot,
@@ -1094,7 +1095,7 @@ fn waited(wait: Box<dyn FnOnce() -> Result<Known, Missing> + Send>) -> Result<Kn
 /// Run `job` with `helpers` on a thread of its own, as the Download video window looks a
 /// video up (`rt`: a plain file's size from its server, and an HLS stream's playlists): its
 /// helpers waited for there when they aren't known yet ([`Helpers::Later`]), its state written
-/// when yt-dlp answers (within its 90 s, twice that without the cookies), or sooner when MDM
+/// when yt-dlp answers (within its 90 s, twice that without the cookies), or sooner when Narcic DM
 /// reads the stream itself ([`settle`]), its place given back as the thread ends. A look-up
 /// forgotten meanwhile (10 minutes, or 20 newer ones) ends all the same, with nothing to read it.
 pub fn run(job: Job, helpers: Helpers, rt: tokio::runtime::Handle) -> std::io::Result<()> {
@@ -1134,7 +1135,7 @@ pub fn run(job: Job, helpers: Helpers, rt: tokio::runtime::Handle) -> std::io::R
             // Before anything is found: a choice taken from it reads it (`Lookups::pick`).
             let _ = merged.set(merge);
             let _ = sys.set(system_ytdlp);
-            // A stream's playlist MDM reads exactly as yt-dlp would (as Options' proxy, or a
+            // A stream's playlist Narcic DM reads exactly as yt-dlp would (as Options' proxy, or a
             // site rule's for its address, #1960, and the browser's request for it); none for
             // anything else.
             let fast = {
@@ -1155,7 +1156,7 @@ pub fn run(job: Job, helpers: Helpers, rt: tokio::runtime::Handle) -> std::io::R
                 }
             };
             // yt-dlp's look-up all the same (the click asked for the video): kept for the
-            // download, and the menu's answer when MDM can't read the stream.
+            // download, and the menu's answer when Narcic DM can't read the stream.
             settle(&found, &info, merge, &rt, fast, || {
                 let (mut res, kept) = crate::videodlg::look_up_kept(&exe, &address, &browser, &rt);
                 if let Ok(Looked::Video(v)) = &mut res {
@@ -1346,7 +1347,7 @@ mod tests {
         assert!(ready.choices.iter().all(|c| !c.audio), "videos");
         assert_eq!(ready.notice, None, "nothing lacked");
         assert_eq!(l.poll(&b.token, now).state, lookup::PENDING, "its own");
-        // The choice takes the look-up's context and MDM's selector for that place.
+        // The choice takes the look-up's context and Narcic DM's selector for that place.
         let p = l
             .pick(&pick(&a.token, 1, Some("firefox-container-1")), false, now)
             .unwrap();
@@ -1672,8 +1673,8 @@ mod tests {
         assert!(!info.pending());
     }
 
-    /// MDM's reading of a stream and yt-dlp's run at once: yt-dlp starts at once however slow
-    /// the stream's server, the first answer takes the menu and stays, MDM's reading wins
+    /// Narcic DM's reading of a stream and yt-dlp's run at once: yt-dlp starts at once however slow
+    /// the stream's server, the first answer takes the menu and stays, Narcic DM's reading wins
     /// against a yt-dlp that failed; yt-dlp's answer is kept for the download either way.
     #[test]
     fn the_two_readings_run_at_once() {
@@ -1713,12 +1714,12 @@ mod tests {
                 std::thread::yield_now();
             }
         };
-        // MDM's reading, its answer at once (none for "").
+        // Narcic DM's reading, its answer at once (none for "").
         let reading = |title: &'static str| {
             let v = (!title.is_empty()).then(|| video(title));
             async move { v }
         };
-        // MDM's reading held until the test lets it go (`go`), its end told (`ended`).
+        // Narcic DM's reading held until the test lets it go (`go`), its end told (`ended`).
         let held = |title: &'static str| {
             let v = (!title.is_empty()).then(|| video(title));
             let (go, gate) = tokio::sync::oneshot::channel::<()>();
@@ -1733,11 +1734,11 @@ mod tests {
         };
         let fresh = || (Shared::default(), InfoSlot::new(Instant::now()));
 
-        // MDM's reading first: the menu's; yt-dlp's kept for the download.
+        // Narcic DM's reading first: the menu's; yt-dlp's kept for the download.
         let (found, info) = fresh();
         settle(&found, &info, false, rt.handle(), reading("mine"), || {
-            // yt-dlp answers once MDM's reading has written its answer.
-            until("MDM's reading", &|| {
+            // yt-dlp answers once Narcic DM's reading has written its answer.
+            until("Narcic DM's reading", &|| {
                 !matches!(*lock(&found), Found::Looking)
             });
             ytdlp("yt-dlp's")
@@ -1745,7 +1746,7 @@ mod tests {
         assert_eq!(title(&found), "mine");
         assert!(!info.pending());
 
-        // yt-dlp first: its answer, which MDM's later reading doesn't replace.
+        // yt-dlp first: its answer, which Narcic DM's later reading doesn't replace.
         let (found, info) = fresh();
         let (go, ended, mine) = held("mine");
         settle(&found, &info, false, rt.handle(), mine, || {
@@ -1753,13 +1754,13 @@ mod tests {
         });
         assert_eq!(title(&found), "yt-dlp's");
         go.send(()).unwrap();
-        until("MDM's reading to end", &|| {
+        until("Narcic DM's reading to end", &|| {
             ended.load(Ordering::SeqCst) && rt.metrics().num_alive_tasks() == 0
         });
         assert_eq!(title(&found), "yt-dlp's", "stays");
         drop(info);
 
-        // yt-dlp failed first: MDM's reading still brings the video.
+        // yt-dlp failed first: Narcic DM's reading still brings the video.
         let (found, info) = fresh();
         let (go, _, mine) = held("mine");
         settle(&found, &info, false, rt.handle(), mine, || {
@@ -1782,7 +1783,7 @@ mod tests {
         drop(info);
 
         // A slow playlist server never holds yt-dlp up: yt-dlp runs and its answer is written
-        // while MDM's reading is still waiting on the server.
+        // while Narcic DM's reading is still waiting on the server.
         let (found, info) = fresh();
         let (go, ended, slow_server) = held("");
         let mut waited = None;
@@ -1790,10 +1791,10 @@ mod tests {
             waited = Some(ended.load(Ordering::SeqCst));
             ytdlp("yt-dlp's")
         });
-        assert_eq!(waited, Some(false), "yt-dlp waited for MDM's reading");
+        assert_eq!(waited, Some(false), "yt-dlp waited for Narcic DM's reading");
         assert!(
             !ended.load(Ordering::SeqCst),
-            "settled only once MDM's reading ended"
+            "settled only once Narcic DM's reading ended"
         );
         assert_eq!(title(&found), "yt-dlp's");
         drop(go);
@@ -1927,7 +1928,7 @@ mod tests {
     }
 
     /// What isn't a video to choose from is said: a list, nothing to download, yt-dlp's error
-    /// (in MDM's words when it has some).
+    /// (in Narcic DM's words when it has some).
     #[test]
     fn lists_and_failures_are_said() {
         let mut l = Lookups::default();
@@ -1966,7 +1967,7 @@ mod tests {
         assert!(matches!(Found::of(Err("e".into()), true), Found::Failed(_)));
     }
 
-    /// The choice is added with MDM's selector for it, named after the page that played it,
+    /// The choice is added with Narcic DM's selector for it, named after the page that played it,
     /// with the subtitles the window would preselect; started, or queued when Options say so.
     #[test]
     fn the_choice_is_added_as_the_window_would() {
@@ -1993,7 +1994,7 @@ mod tests {
         assert_eq!(add.page.as_str(), SRC);
         assert_eq!(
             add.selector, "hls-2500/b[height=720][vcodec^=avc1]/b[height=720]",
-            "MDM's own, never the browser's"
+            "Narcic DM's own, never the browser's"
         );
         assert_eq!(add.dest, folder.join("A talk_ in Lisbon.mp4"));
         assert_eq!(add.size, Some(60 * 2500 * 125));
@@ -2169,7 +2170,7 @@ mod tests {
         );
         assert!(!notice.link.is_empty());
         assert!(
-            notice.url.starts_with("https://misterdownloadmanager.com/")
+            notice.url.starts_with("https://narcicdm.com/")
                 && notice.url.ends_with("/help/video.html#javascript-runtime"),
             "{}",
             notice.url
@@ -2205,8 +2206,8 @@ mod tests {
         assert!(plain.notice.is_none());
     }
 
-    /// #2973, #2731: a look-up that failed with words meaning yt-dlp is out of date while MDM
-    /// ran the system's copy tells the browser's video menu so, with its help link; MDM's own
+    /// #2973, #2731: a look-up that failed with words meaning yt-dlp is out of date while Narcic DM
+    /// ran the system's copy tells the browser's video menu so, with its help link; Narcic DM's own
     /// copy, a missing runtime (which keeps its own note) or a private video doesn't.
     #[test]
     fn a_failed_look_up_on_an_outdated_system_ytdlp_says_so_in_the_menu() {
@@ -2229,7 +2230,7 @@ mod tests {
         assert_eq!(notice.text, crate::videodlg::outdated_system_ytdlp_note());
         assert!(!notice.link.is_empty());
         assert!(
-            notice.url.starts_with("https://misterdownloadmanager.com/")
+            notice.url.starts_with("https://narcicdm.com/")
                 && notice.url.ends_with("/help/video.html#helper-updates"),
             "{}",
             notice.url
@@ -2245,7 +2246,7 @@ mod tests {
         // A refusal a newer yt-dlp can't help (private video): no notice.
         *lock(&a.found) = Found::Failed("yt-dlp failed: [youtube] x: Private video.".into());
         assert!(sys.poll(&a.token, now).notice.is_none());
-        // MDM's own yt-dlp (system_ytdlp = false): no system-copy notice.
+        // Narcic DM's own yt-dlp (system_ytdlp = false): no system-copy notice.
         let mut own = Lookups::default();
         let b = own
             .begin(&look(PAGE, None, None), &sent(false, "a=1"), false, now)
@@ -2284,7 +2285,7 @@ mod tests {
         }
     }
 
-    /// A look-up that comes before the first read of the helpers (the browser started MDM for
+    /// A look-up that comes before the first read of the helpers (the browser started Narcic DM for
     /// it) is answered at once, `pending`, never waiting on the window's thread (the read is held
     /// back meanwhile: a wait for it here would never end); its own thread waits for them, then
     /// goes on as they are: no yt-dlp; yt-dlp there, with ffmpeg's merged qualities; none known
@@ -2387,7 +2388,7 @@ mod tests {
 
     /// The command channel answers the menu's look-ups and the questions about them itself, as
     /// they arrive, with no window (one sent before the window's first frame waited for it, and
-    /// the browser was told `busy`): a look-up is `pending` with its token at once; while MDM is
+    /// the browser was told `busy`): a look-up is `pending` with its token at once; while Narcic DM is
     /// still reading its list (Options' subtitles and language unknown) a found video is
     /// `pending` too, and `ready` once they are in. A choice, the aria2 RPC's questions and a
     /// paired device's are the window's.

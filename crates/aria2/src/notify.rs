@@ -1,5 +1,5 @@
 //! aria2's WebSocket notifications (`aria2.onDownloadStart`…), from two snapshots of the
-//! downloads: what changed between them. MDM's engine has no aria2 events of its own, so the
+//! downloads: what changed between them. Narcic DM's engine has no aria2 events of its own, so the
 //! server looks at the downloads every second while a WebSocket is open (and at once after a
 //! call that changed something), and says what moved.
 

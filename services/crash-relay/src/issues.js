@@ -62,7 +62,7 @@ export function renderBody(rec, env) {
     ['Reports', String(rec.count)],
     ['First seen', rec.first.slice(0, 10)],
     ['Last seen', rec.last.slice(0, 10)],
-    ['MDM versions', versionsInOrder(rec.versions)],
+    ['Narcic DM versions', versionsInOrder(rec.versions)],
     ['Systems', counts(rec.systems)],
   ];
   if (Object.keys(rec.renderers).length) rows.push(['Drawing with', counts(rec.renderers)]);
@@ -70,13 +70,13 @@ export function renderBody(rec, env) {
     `<!-- ${marker(rec.hash)} -->`,
     `**\`${rec.signature}\`**`,
     '',
-    `Filed automatically by MDM's crash reporter, with the user's consent. Nothing personal is sent: see [Crash reports](https://github.com/${env.REPO}/blob/main/docs/crash-reports.md). This table is kept up to date by the bot; new versions, systems and stacks are added as comments.`,
+    `Filed automatically by Narcic DM's crash reporter, with the user's consent. Nothing personal is sent: see [Crash reports](https://github.com/${env.REPO}/blob/main/docs/crash-reports.md). This table is kept up to date by the bot; new versions, systems and stacks are added as comments.`,
     '',
     '| | |',
     '|---|---|',
     ...rows.map(([k, v]) => `| ${k} | ${v} |`),
     '',
-    `**Stack** (${where}), first seen in MDM ${rec.firstVersion} on ${rec.firstSystem}:`,
+    `**Stack** (${where}), first seen in Narcic DM ${rec.firstVersion} on ${rec.firstSystem}:`,
     '```',
     rec.firstStack,
     '```',
@@ -119,14 +119,14 @@ export async function file(env, gh, report, frames, nowSec = Math.floor(Date.now
       fixed: null,
     };
     if (!rec.issue) {
-      // One report opens the issue: the one whose row went in. Others wait (503: MDM tries later).
+      // One report opens the issue: the one whose row went in. Others wait (503: Narcic DM tries later).
       if (!(await claim(db, hash, { ...rec, creating: nowSec }, nowSec))) return { status: 'busy' };
     }
   }
 
   const news = [];
   if (rec.count > 0 || rec.issue) {
-    if (!(report.version in rec.versions)) news.push(`MDM ${report.version}`);
+    if (!(report.version in rec.versions)) news.push(`Narcic DM ${report.version}`);
     if (!(system in rec.systems)) news.push(system);
     if (!rec.stacks.includes(sh)) news.push('a different stack');
   }
@@ -172,13 +172,13 @@ export async function file(env, gh, report, frames, nowSec = Math.floor(Date.now
   if (reopened) {
     await gh.comment(
       rec.issue,
-      `Seen again in MDM ${report.version} on ${system}, after the fix in ${rec.fixed.version}: reopened.\n\n\`\`\`\n${stack}\n\`\`\``,
+      `Seen again in Narcic DM ${report.version} on ${system}, after the fix in ${rec.fixed.version}: reopened.\n\n\`\`\`\n${stack}\n\`\`\``,
     );
     rec.fixed = null;
   } else if (news.length && issue.state === 'open') {
     const parts = [`New for this problem: ${news.join(', ')}.`];
     if (news.includes('a different stack')) parts.push('', '```', stack, '```');
-    else parts.push('', `Seen in MDM ${report.version} on ${system}.`);
+    else parts.push('', `Seen in Narcic DM ${report.version} on ${system}.`);
     await gh.comment(rec.issue, parts.join('\n'));
   }
   await putRecord(db, hash, rec, nowSec);

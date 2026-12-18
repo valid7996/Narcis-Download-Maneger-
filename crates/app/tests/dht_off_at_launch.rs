@@ -1,4 +1,4 @@
-//! Torrent settings' DHT switch, at the first frame: a magnet link Windows starts MDM for is
+//! Torrent settings' DHT switch, at the first frame: a magnet link Windows starts Narcic DM for is
 //! handled before the clock's first pass gave the torrent engine its settings, and its session
 //! started with the engine's defaults (the DHT, local discovery, UPnP and incoming connections
 //! on) whatever Torrent settings said. The real app, off the screens (MDM_OFFSCREEN), with a data
@@ -19,7 +19,7 @@ use std::path::Path;
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_narcicdm");
 
 /// The app's log so far (every file of `logs/`).
 fn log(data: &Path) -> String {
@@ -70,8 +70,8 @@ fn a_magnet_mdm_was_started_for_keeps_the_dht_off() {
     )
     .unwrap();
     let adapter = "Lab adapter=127.0.0.2";
-    // Started for the magnet, as Windows starts MDM when a link is opened and MDM isn't running.
-    let magnet = "magnet:?xt=urn:btih:5b4f0c3a9e1d27f86c0b3a4e9d1f2a7c6e8b0d14&dn=MDM%20test";
+    // Started for the magnet, as Windows starts Narcic DM when a link is opened and Narcic DM isn't running.
+    let magnet = "magnet:?xt=urn:btih:5b4f0c3a9e1d27f86c0b3a4e9d1f2a7c6e8b0d14&dn=Narcic DM%20test";
     let mut app = Command::new(APP)
         .arg(magnet)
         .env("MDM_DATA_DIR", data)

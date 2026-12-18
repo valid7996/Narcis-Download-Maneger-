@@ -53,7 +53,7 @@ pub fn new_secret() -> String {
         .collect()
 }
 
-/// A secret the user typed is taken when it has at least this many characters (MDM's own are
+/// A secret the user typed is taken when it has at least this many characters (Narcic DM's own are
 /// 32).
 pub const MIN_SECRET: usize = 16;
 
@@ -153,8 +153,8 @@ fn root_of(p: &Path) -> Option<Root> {
     }
 }
 
-/// Why an add's `dir` is refused, given MDM's download folders (`roots`). A program on this
-/// computer (`local`) may choose any folder, as MDM's command line can, but a network share only
+/// Why an add's `dir` is refused, given Narcic DM's download folders (`roots`). A program on this
+/// computer (`local`) may choose any folder, as Narcic DM's command line can, but a network share only
 /// when it is one of `roots` (or inside one), and never a device. Everyone else (a web page, a
 /// browser add-on, the local network) only `roots` or a folder inside one, and never a share,
 /// device or `\\?\` path, even one of them: the folder rule of the local network.
@@ -164,10 +164,10 @@ fn dir_refused(dir: &Path, local: bool, roots: &[PathBuf]) -> Option<&'static st
         (Some(Root::Device), _) => Some("dir: a device's path isn't a folder"),
         (Some(_), false) => Some("dir: a network share isn't taken from here"),
         (Some(Root::Share), true) if !ours => {
-            Some("dir: a network share must be one of MDM's download folders")
+            Some("dir: a network share must be one of Narcic DM's download folders")
         }
         (_, false) if !ours => Some(
-            "dir: from a web page, a browser add-on or the local network, it must be one of MDM's download folders",
+            "dir: from a web page, a browser add-on or the local network, it must be one of Narcic DM's download folders",
         ),
         _ => None,
     }
@@ -188,7 +188,7 @@ fn status_of(i: &Item, queued: bool) -> &'static str {
     }
 }
 
-/// aria2's code for a failure, from what MDM says of it (its exit statuses: 3 not found, 24
+/// aria2's code for a failure, from what Narcic DM says of it (its exit statuses: 3 not found, 24
 /// not authorized, 9 disk full, 19 name not resolved, 2 time-out, 6 network, 1 the rest).
 fn error_code(why: &str) -> u8 {
     let w = why.to_ascii_lowercase();
@@ -213,7 +213,7 @@ impl App {
     /// The aria2 RPC's question `ask`, answered as JSON ([`Answer`]); refused while it is off.
     pub(super) fn aria2_answer(&mut self, ask: &Ask) -> String {
         let answer = if !self.settings.aria2_on {
-            Answer::Error("the aria2 RPC is off in MDM".into())
+            Answer::Error("the aria2 RPC is off in Narcic DM".into())
         } else {
             match ask {
                 Ask::List => Answer::Snapshot(self.aria2_snapshot()),
@@ -379,7 +379,7 @@ impl App {
                 .any(|r| r.gid == gid)
     }
 
-    /// MDM's download folders: the default one and each category's ([`dir_refused`]).
+    /// Narcic DM's download folders: the default one and each category's ([`dir_refused`]).
     fn aria2_roots(&self) -> Vec<PathBuf> {
         let mut roots = vec![self.downloads.clone()];
         roots.extend(
@@ -464,7 +464,7 @@ impl App {
             .and_then(|u| url::Url::parse(u.trim()).ok())
             .filter(mdm_engine::supported)
         else {
-            return fail("not an address MDM downloads");
+            return fail("not an address Narcic DM downloads");
         };
         // Its own request: a Referer or User-Agent given as a header goes where those go.
         let mut headers = Vec::new();
@@ -630,7 +630,7 @@ impl App {
     fn aria2_act(&mut self, act: Act, gids: &[String]) -> Answer {
         match act {
             Act::PauseAll => {
-                // MDM's Stop All: every download stops, and the queues with them (else a running
+                // Narcic DM's Stop All: every download stops, and the queues with them (else a running
                 // queue would start its next ones at once).
                 self.stop_all();
                 self.dirty = true;
@@ -700,7 +700,7 @@ impl App {
         };
         let done = |r: Result<mdm_ipc::api::ActAnswer, mdm_ipc::api::ErrorAnswer>| match r {
             Ok(a) if a.done.contains(&id) => Ok(()),
-            _ => Err("MDM could not do it now"),
+            _ => Err("Narcic DM could not do it now"),
         };
         match (act, status) {
             (Act::Pause, "active") => done(self.act("pause", &[id])),
@@ -832,7 +832,7 @@ mod tests {
         } else {
             PathBuf::from("/home/ann/.config/autostart")
         };
-        // A program here: anywhere on the disk; others: MDM's folders only.
+        // A program here: anywhere on the disk; others: Narcic DM's folders only.
         assert_eq!(dir_refused(&elsewhere, true, &roots), None);
         assert!(dir_refused(&elsewhere, false, &roots).is_some());
         assert_eq!(dir_refused(&root.join("Video"), false, &roots), None);
@@ -844,7 +844,7 @@ mod tests {
             let forward = PathBuf::from("//fileserver/drop");
             for p in [&share, &verbatim_share, &forward] {
                 // A share: never from a page, an add-on or the network; from a program here,
-                // only one of MDM's folders.
+                // only one of Narcic DM's folders.
                 assert!(dir_refused(p, false, &roots).is_some(), "{p:?}");
                 assert!(dir_refused(p, true, &roots).is_some(), "{p:?}");
                 assert!(
@@ -852,13 +852,13 @@ mod tests {
                     "{p:?}"
                 );
             }
-            // A share that is one of MDM's folders (the user chose it), from a program here.
+            // A share that is one of Narcic DM's folders (the user chose it), from a program here.
             assert_eq!(
                 dir_refused(&share.join("x"), true, std::slice::from_ref(&share)),
                 None
             );
             assert!(dir_refused(&device, true, &roots).is_some());
-            // `\\?\` around one of MDM's folders: a program here, yes; anyone else, no.
+            // `\\?\` around one of Narcic DM's folders: a program here, yes; anyone else, no.
             assert_eq!(dir_refused(&verbatim, true, &roots), None);
             assert!(dir_refused(&verbatim, false, &roots).is_some());
         }

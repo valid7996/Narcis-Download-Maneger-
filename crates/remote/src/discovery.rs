@@ -1,5 +1,5 @@
 //! Finding the other MDMs on the local network (#2141): DNS-SD over multicast DNS, service
-//! `_mdm._tcp`. While its remote control listens on a local network address, an MDM announces
+//! `_mdm._tcp`. While its remote control listens on a local network address, an Narcic DM announces
 //! itself on those addresses; while Send to device's window is open, it looks for the others.
 //!
 //! Discovery only lists: a device found is never trusted for it. Sending still needs a pairing
@@ -7,8 +7,8 @@
 //! the network, so it carries nothing secret and gives nothing but a name and an address to try.
 //!
 //! An announcement: instance `mdm-<id>`, its addresses and port, and TXT `v=1`, `id=<id>`,
-//! `n=<name>` (the name it pairs under), `ed=<edition>`. The id is random for each run of MDM:
-//! nothing on the network can follow an install from one run to the next. A paired MDM is
+//! `n=<name>` (the name it pairs under), `ed=<edition>`. The id is random for each run of Narcic DM:
+//! nothing on the network can follow an install from one run to the next. A paired Narcic DM is
 //! recognised by its certificate, never by what it announces.
 //!
 //! Multicast DNS listens on every address (`0.0.0.0:5353`, as the protocol needs), which is
@@ -30,7 +30,7 @@ pub const SERVICE: &str = "_mdm._tcp.local.";
 /// How long a look goes on once nobody asks for its results.
 const LOOK: Duration = Duration::from_secs(60);
 
-/// An MDM found on the network.
+/// An Narcic DM found on the network.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Found {
     /// The id it announces (random for each run of it).
@@ -134,7 +134,7 @@ impl Discovery {
         }
     }
 
-    /// Announce this MDM, `id`, as `name` at `addrs` (its remote control's) on `port`: on the
+    /// Announce this Narcic DM, `id`, as `name` at `addrs` (its remote control's) on `port`: on the
     /// network, its local network addresses only (nothing for 127.0.0.1); within the process,
     /// any. The daemon, when one is needed, is made with the lock released.
     pub fn announce(

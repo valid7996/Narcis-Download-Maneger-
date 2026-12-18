@@ -1,4 +1,4 @@
-"""The Android app's launcher icon at each density, scaled from MDM's own 256 px icon.
+"""The Android app's launcher icon at each density, scaled from Narcic DM's own 256 px icon.
 
     python tools/android/icons.py
 

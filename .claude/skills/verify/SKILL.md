@@ -1,9 +1,9 @@
 ---
 name: verify
-description: How to verify a change to Mister Download Manager for real before it's called done or merged - build, tests, run the app in isolation, the browser add-on in real browsers, the Linux test machine, screenshots, and cleaning up. Use before every commit you call finished, before opening or merging a PR, and in every agent brief ("follow the verify skill").
+description: How to verify a change to Narcic DM for real before it's called done or merged - build, tests, run the app in isolation, the browser add-on in real browsers, the Linux test machine, screenshots, and cleaning up. Use before every commit you call finished, before opening or merging a PR, and in every agent brief ("follow the verify skill").
 ---
 
-# Verify a change to MDM
+# Verify a change to Narcic DM
 
 Unit tests aren't proof that a feature works. A change is verified when it ran the way a user
 runs it, on the systems it touches, and the evidence (numbers, logs, screenshots) is written in
@@ -14,9 +14,9 @@ the PR. Check what the diff touches against [REVIEW.md](../../../REVIEW.md) as w
 - Work in your own git worktree (`git worktree add <dir> -b <branch> origin/main`), never in a
   checkout someone else is using. Never `git stash` there: the stash list is shared by every
   worktree of the repo.
-- A test copy of MDM gets its own data folder and its own download folder:
+- A test copy of Narcic DM gets its own data folder and its own download folder:
   `MDM_DATA_DIR=<empty folder>` (or `--data <folder>` headless), and a download folder of its
-  own. Never run tests against an installed MDM, a real user's list, Downloads or clipboard.
+  own. Never run tests against an installed Narcic DM, a real user's list, Downloads or clipboard.
 - Outside contributors' code runs only in CI or on the Linux test machine, never on a
   maintainer's own computer.
 - Tests and test copies listen on `127.0.0.1` only, never on `0.0.0.0`, `::` or a network
@@ -34,7 +34,7 @@ the steps below for the crates the diff touches, takes a build slot, runs the ad
 when their files changed, makes a real download through the lab server and the real program, and
 prints a `Verified:` / `Not verified:` block to paste into the PR. `-Base <ref>` (default
 `origin/main`), `-Fast` (no tests, no smoke test), `-Only <step>` (changes, fmt, clippy, test, rules,
-catalog, addon, website, smoke). It stops at the first failure and never leaves a server or MDM
+catalog, addon, website, smoke). It stops at the first failure and never leaves a server or Narcic DM
 running. What it cannot do stays manual, in section 2 and after: a window or dialog in the app,
 screenshots, the Linux test machine and the macOS runner, real browsers (`tools/extension/e2e.mjs`),
 installers, Android. Its summary names those under `Not verified:`; add what you ran by hand.
@@ -70,7 +70,7 @@ Pick what the diff touches:
 | the browser add-on | `tools/extension/pack.ps1`, then `node tools/extension/e2e.mjs <browsers> --only=<cases>` (real headless browsers, their own profiles, free ports); add a case for the new behaviour. Beside another run: its own `E2E_WORK`, `E2E_HOST_NAME` and `CARGO_TARGET_DIR` |
 | Linux or macOS code, fonts, the desktop | the Linux test machine (`tools/lab/linux-vm/vm.ps1`, its guest scripts `build.sh`, `restart-lab.sh`, `shots.sh`); macOS on GitHub's macOS runners (below) |
 | videos, live streams | a local stream (ffmpeg to HLS, a local http server) through the real yt-dlp and ffmpeg |
-| the aria2 RPC (`crates/aria2`, the app's `aria2.rs`) | `cargo test -p mdm-aria2` and `cargo test -p mdm-app --test aria2_rpc` (a headless MDM driven over HTTP and WebSocket); then real clients against an off-screen copy with it on: AriaNg's release files served from `127.0.0.1` and an aria2 add-on (unpacked, `Extensions.loadUnpacked`) in headless Chrome with a profile of their own. Real local network binding on the Linux test machine |
+| the aria2 RPC (`crates/aria2`, the app's `aria2.rs`) | `cargo test -p mdm-aria2` and `cargo test -p mdm-app --test aria2_rpc` (a headless Narcic DM driven over HTTP and WebSocket); then real clients against an off-screen copy with it on: AriaNg's release files served from `127.0.0.1` and an aria2 add-on (unpacked, `Extensions.loadUnpacked`) in headless Chrome with a profile of their own. Real local network binding on the Linux test machine |
 | the website | `python tools/website/build.py --serve`, checked at phone width and desktop |
 | anything the window runs (a frame, a window, a command it handles) | a debug build logs each file call the window thread makes after its first frame (`disk watch: the window thread made a file call`, Windows); `MDM_TEST_SLOW_DISK=1500 MDM_TEST_FRAME_STATS=1` in an off-screen copy makes every file call slow and logs the frames' times (`MDM_TEST_SLOW_HELPERS=8000` holds the first read of the helpers back, for a browser look-up or a window that comes before it); `cargo test -p mdm-app --test disk_beside_window -- --ignored`. Linux: the app under `strace -f -ff -e trace=%file`, the main thread's file after the first frame |
 | the website's lightbox or dialogs (`website/vitrine/`) | they are Vitrine: change them upstream ([anefzaoui/vitrine](https://github.com/anefzaoui/vitrine), [anefzaoui/vitrine-modal](https://github.com/anefzaoui/vitrine-modal)), where `node test/e2e.mjs` runs them in Chromium and Firefox; then `python tools/website/vitrine.py fetch --lightbox=<sha> --modal=<sha>` and the built site in both browsers |
@@ -93,7 +93,7 @@ Everything on `127.0.0.1`, nothing from the internet. `cargo build -p mdm-torren
 first lines: the `.torrent`, the hash, `peers 127.0.0.1:…`). An off-screen copy (`MDM_OFFSCREEN=1`,
 its own `MDM_DATA_DIR`) with `MDM_LAB_PEERS=<those peers>` tries them first (DHT, local peers and
 UPnP off in its settings); off-screen it listens on loopback only. `leech <torrent> <folder>
-<seconds> 127.0.0.1:<MDM's port> [KB/s]` downloads from MDM alone (stop the swarm first) and prints
+<seconds> 127.0.0.1:<Narcic DM's port> [KB/s]` downloads from Narcic DM alone (stop the swarm first) and prints
 its rate each second: the upload cap and the share-ratio stop show there. `MDM_LAB_METERED=<file>`
 (off-screen only) makes the connection metered while the file starts with `1`.
 
@@ -102,7 +102,7 @@ its rate each second: the upload cap and the share-ratio stop show there. `MDM_L
 `tools/installer/build.ps1 -Arch x64` (Inno Setup 6) builds `target/dist/`. Check the setup's
 file version (`(Get-Item <setup>).VersionInfo`: FileVersion `version.py get win4`, ProductVersion
 the display form) and `python tools/installer/smoke.py <release folder> x64` with `MDM_DATA_DIR`
-set. Installing it changes the computer's MDM (its AppId is the real one): only where that copy
+set. Installing it changes the computer's Narcic DM (its AppId is the real one): only where that copy
 may be replaced (a test machine, a GitHub Windows runner, or a maintainer who said so). There, the
 upgrade path: the last release's setup, then this build's, then a later version's (made in a
 throwaway worktree with `python tools/release/version.py set <next>`), each run with
@@ -118,7 +118,7 @@ uses their data.
 On the Linux test machine: `tools/installer/build-linux.sh`, then `dpkg-deb -f <deb> Version`
 and `rpm -qp --qf '%{VERSION}' <rpm>` against `version.py get deb` / `rpm`, the order with
 `dpkg --compare-versions` and `rpmdev-vercmp`, and an upgrade: `apt install ./<older>.deb`, then
-this build's `.deb`, then a later version's, `dpkg -s misterdownloadmanager` after each.
+this build's `.deb`, then a later version's, `dpkg -s narcicdm` after each.
 
 ### Android: an emulator
 
@@ -160,9 +160,9 @@ them that main's builds would read. On its own branch it can't: main never reads
 caches. By hand on a branch: `gh workflow run macos-showcase.yml --ref <branch> -f jobs=verify`.
 
 A push runs everything. `jobs=verify` (about 12 minutes on Apple Silicon, 20 on Intel) starts
-MDM, runs a 200 MB download over 8 connections to its end and checks its SHA-256 against the server's, asks the
+Narcic DM, runs a 200 MB download over 8 connections to its end and checks its SHA-256 against the server's, asks the
 automation API about it, checks `--cli get` the same way, takes the main and progress windows
-(`verify/*.png`), keeps MDM's log (`verify/logs/`) and quits with `/exit`, timed, twice (main
+(`verify/*.png`), keeps Narcic DM's log (`verify/logs/`) and quits with `/exit`, timed, twice (main
 window only; a dialog open and the main window minimized, #1651). `verify/verify.txt` has a
 `PASS` or `FAIL` line for each; the job fails if any failed. A change to a window adds
 `jobs=all` (or `showcase`): light and dark, every style theme, Options, the menu bar item and a
@@ -182,7 +182,7 @@ item's panel and menu (a click posted there opens neither on a runner).
 Every visible change: before and after, light and dark, de and ar, phone width for the website.
 Neutral test file names and folders, no other download manager's artwork. They go on the
 `pr-shots` branch as `<pr>/<name>.png`, embedded in the PR from
-`raw.githubusercontent.com/anefzaoui/misterdownloadmanager/pr-shots/`. A change with nothing to
+`raw.githubusercontent.com/anefzaoui/narcicdm/pr-shots/`. A change with nothing to
 see shows its proof (tables, logs) instead and says so.
 
 ## 4. Say what was and wasn't verified
@@ -209,6 +209,6 @@ translation catalogs (screenshots in other languages come out stale or in Englis
 
 ## 6. Clean up
 
-Quit every MDM you started properly (`/exit`, File → Exit), close the browsers and windows you
+Quit every Narcic DM you started properly (`/exit`, File → Exit), close the browsers and windows you
 opened, stop lab servers and stray ffmpeg/yt-dlp, release any lock you took, delete your build's
 `target/` folder when done (keep the worktree), and leave the test machine as you found it.

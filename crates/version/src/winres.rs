@@ -1,6 +1,6 @@
 //! A Windows program's icon and version info, embedded by its build script (feature `winres`,
 //! build-dependencies only): the app and its helper programs (the command line's launcher, the
-//! browser connection, the MCP server) all show MDM's icon in Explorer, the taskbar and Task
+//! browser connection, the MCP server) all show Narcic DM's icon in Explorer, the taskbar and Task
 //! Manager, and the same version numbers in their Properties.
 
 use crate::Version;
@@ -25,7 +25,7 @@ pub fn embed(icon: &str, description: &str) {
         .set("FileVersion", &v.display())
         .set("ProductVersion", &v.display());
     res.set_icon(icon)
-        .set("ProductName", "Mister Download Manager")
+        .set("ProductName", "Narcic DM")
         .set("FileDescription", description)
         .set("CompanyName", "Ahmed Nefzaoui")
         .set(

@@ -118,7 +118,7 @@ async fn a_kept_stream_is_not_checked_against_a_checksum() {
     assert_eq!(std::fs::metadata(&out.path).unwrap().len(), out.size);
 }
 
-/// Cancel (the progress window's Cancel, MDM's own stops) still stops an endless stream without
+/// Cancel (the progress window's Cancel, Narcic DM's own stops) still stops an endless stream without
 /// keeping it: no finished file.
 #[tokio::test]
 async fn cancel_still_stops_an_endless_stream_without_keeping_it() {

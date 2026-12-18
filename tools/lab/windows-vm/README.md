@@ -1,6 +1,6 @@
 # The Windows test machines
 
-VirtualBox machines for the Windows versions MDM supports besides the developer's own:
+VirtualBox machines for the Windows versions Narcic DM supports besides the developer's own:
 `mdm-win10`, `mdm-win7` (64-bit), `mdm-win7-x86` (32-bit) and `mdm-winsrv2022`. They run headless,
 and everything goes through VirtualBox's guest control, so nothing opens on the host's screen and
 the host's keyboard, mouse and clipboard are never used.

@@ -1,4 +1,4 @@
-//! The browser's quality menu asks MDM to look a video up as MDM starts (the browser started it
+//! The browser's quality menu asks Narcic DM to look a video up as Narcic DM starts (the browser started it
 //! for that click, or it was starting anyway). The app took commands on its window's frames
 //! only, and a slow start draws the first frame seconds later (about 5 s in a debug build):
 //! the command channel's 2 s for an answer ran out, the browser's host said `busy`, and the
@@ -20,7 +20,7 @@ use std::path::Path;
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_narcicdm");
 
 /// How much slower the app's start is made: far past the channel's 2 s wait for an answer, and
 /// far past the moment this test asks (its channel opens before the slow part).

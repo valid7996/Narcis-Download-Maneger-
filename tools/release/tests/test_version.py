@@ -212,7 +212,7 @@ class SetAndCheck(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             tree(root, "0.6.0-rc.1", "0.6.0-rc.1")
-            self.assertIn("Cargo.toml", " ".join(version.check(root, None)), "a format MDM doesn't use")
+            self.assertIn("Cargo.toml", " ".join(version.check(root, None)), "a format Narcic DM doesn't use")
 
 
 if __name__ == "__main__":

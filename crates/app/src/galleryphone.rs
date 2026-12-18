@@ -135,9 +135,9 @@ impl GalleryDialog {
                     "Galleries use gallery-dl (about 23 MB, checked against its signature).",
                 )
             } else if cfg!(target_os = "android") {
-                // i18n: the phone's Download a gallery: gallery-dl has no copy for Android that MDM can install
+                // i18n: the phone's Download a gallery: gallery-dl has no copy for Android that Narcic DM can install
                 crate::i18n::t(
-                    "Galleries need gallery-dl, which MDM can't install on a phone yet. Add the pictures as files instead (Add link).",
+                    "Galleries need gallery-dl, which Narcic DM can't install on a phone yet. Add the pictures as files instead (Add link).",
                 )
             } else {
                 crate::i18n::t(

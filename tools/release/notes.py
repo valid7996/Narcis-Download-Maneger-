@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 GITHUB_LIMIT = 125_000
 LIMIT = 110_000
-SITE = "https://misterdownloadmanager.com"
+SITE = "https://narcicdm.com"
 SECTIONS = ("Added", "Changed", "Deprecated", "Removed", "Fixed", "Security")
 SECTION_HEADING = re.compile(rf"^### ({'|'.join(SECTIONS)})\s*$")
 

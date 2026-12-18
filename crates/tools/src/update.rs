@@ -1,6 +1,6 @@
-//! Mister Download Manager updating itself: how this copy was installed, the release file that
+//! Narcic DM updating itself: how this copy was installed, the release file that
 //! replaces it, and that file fetched and checked against the release's SHA256SUMS.txt, whose
-//! signature by MDM's release key ([`crate::signed_by_mdm`]) is checked first. Putting the file
+//! signature by Narcic DM's release key ([`crate::signed_by_mdm`]) is checked first. Putting the file
 //! in place is the app's (`crates/app/src/update.rs`): it has to close itself to do it.
 
 use std::path::{Path, PathBuf};
@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::{Error, signed_by_mdm, sum_for};
 
-/// How this copy of MDM was installed: what an update replaces, and how.
+/// How this copy of Narcic DM was installed: what an update replaces, and how.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Install {
     /// Windows, the setup program.
@@ -25,7 +25,7 @@ pub enum Install {
     /// Linux, the plain programs.
     TarGz,
     /// Linux, a package of another package manager (pacman, …): that package manager updates
-    /// it, never MDM.
+    /// it, never Narcic DM.
     System,
     /// Built here: never updated from a release.
     Source,
@@ -68,7 +68,7 @@ impl Install {
         if std::env::var_os("APPIMAGE").is_some() {
             return Install::AppImage;
         }
-        // A Flatpak: Flatpak updates it (its programs are read-only, in /app), so MDM only says
+        // A Flatpak: Flatpak updates it (its programs are read-only, in /app), so Narcic DM only says
         // there's a new version, as for another package manager's copy. Every Flatpak sandbox
         // has /.flatpak-info at its root.
         if Path::new("/.flatpak-info").is_file() {
@@ -138,7 +138,7 @@ impl Install {
     /// Linux files are named without "-experimental" from the release after 0.2.4
     /// (build-linux.sh), and the macOS ones may lose it too: the plain name is looked for first,
     /// then the `…-experimental` one of the releases before. None for a build from source, or for
-    /// a processor MDM publishes nothing for (32-bit Linux or Mac; `None`, see [`Arch::THIS`]).
+    /// a processor Narcic DM publishes nothing for (32-bit Linux or Mac; `None`, see [`Arch::THIS`]).
     pub fn assets_of(self, arch: Option<Arch>, windows_7: bool, version: &str) -> Vec<String> {
         let Some(arch) = arch else {
             return Vec::new();
@@ -156,7 +156,7 @@ impl Install {
                 (Install::PortableZip, _) => format!("portable-win7-{}.zip", arch.name()),
                 _ => format!("win7-{}.zip", arch.name()),
             };
-            return vec![format!("MisterDownloadManager-{version}-{tail}")];
+            return vec![format!("NarcicDM-{version}-{tail}")];
         }
         let windows = |kind: &str| match arch {
             Arch::X64 => kind.to_owned(),
@@ -179,7 +179,7 @@ impl Install {
             (_, Arch::Arm64) if linux => ("linux-arm64".to_owned(), self.linux_ext()),
             _ => return Vec::new(),
         };
-        let name = |tail: &str| format!("MisterDownloadManager-{version}-{tail}{ext}");
+        let name = |tail: &str| format!("NarcicDM-{version}-{tail}{ext}");
         match (self, arch) {
             (Install::Installer | Install::PortableZip | Install::PlainZip, _) => vec![name(&tail)],
             // Linux on ARM came after "-experimental" went: it has no older name.
@@ -217,7 +217,7 @@ pub enum Arch {
 
 impl Arch {
     /// This build's processor. A copy built for x64 and run emulated on an ARM PC says x64: it
-    /// updates to the x64 files until the ARM build is installed. None for a processor MDM
+    /// updates to the x64 files until the ARM build is installed. None for a processor Narcic DM
     /// publishes nothing for (a build from source on RISC-V, ...): it never updates itself.
     pub const THIS: Option<Arch> = if cfg!(target_arch = "x86_64") {
         Some(Arch::X64)
@@ -241,8 +241,8 @@ impl Arch {
 
 /// Linux: which package manager's package `exe` is, asking each whether it owns the file
 /// (`owns(program, arguments)`: it ran and said yes). The .deb's (dpkg), the .rpm's (rpm), or
-/// another's (pacman; a program in /usr/bin none of them owns): those MDM leaves to the system's
-/// updates. Else the plain programs (.tar.gz), which MDM replaces itself. A path that isn't
+/// another's (pacman; a program in /usr/bin none of them owns): those Narcic DM leaves to the system's
+/// updates. Else the plain programs (.tar.gz), which Narcic DM replaces itself. A path that isn't
 /// UTF-8 is never one of the packages'.
 fn linux_package(exe: &Path, owns: &dyn Fn(&str, &[&str]) -> bool) -> Install {
     let Some(path) = exe.to_str() else {
@@ -283,8 +283,8 @@ impl Progress {
     }
 }
 
-/// Fetch release file `name` from `assets` (name, download address) into `dir` with MDM's own
-/// engine (`net`), after checking the release's SHA256SUMS.txt is signed by MDM's key, and check
+/// Fetch release file `name` from `assets` (name, download address) into `dir` with Narcic DM's own
+/// engine (`net`), after checking the release's SHA256SUMS.txt is signed by Narcic DM's key, and check
 /// the file against it. Returns the file.
 pub async fn fetch(
     assets: &[(String, String)],
@@ -355,7 +355,7 @@ pub fn single_folder(dir: &Path) -> PathBuf {
     }
 }
 
-/// The folder in the program's own that [`replace_files`] moves the replaced files into. Only MDM
+/// The folder in the program's own that [`replace_files`] moves the replaced files into. Only Narcic DM
 /// makes it, so the next start ([`clear_replaced`]) can empty it without guessing whose a file is:
 /// a `notes.old` or a `backup.old` folder beside the program is the person's.
 const REPLACED: &str = ".mdm-replaced";
@@ -451,24 +451,24 @@ pub fn clear_replaced(dir: &Path) {
     }
 }
 
-/// The files an MDM package puts in the program's folder itself: the Windows zips'
+/// The files an Narcic DM package puts in the program's folder itself: the Windows zips'
 /// (tools/installer/build.ps1) and the Linux tar.gz's (build-linux.sh).
 const OWN_FILES: [&str; 13] = [
-    "misterdownloadmanager.exe",
-    "misterdownloadmanager-nmhost.exe",
-    "misterdownloadmanager-cli.exe",
-    "misterdownloadmanager-mcp.exe",
+    "narcicdm.exe",
+    "narcicdm-nmhost.exe",
+    "narcicdm-cli.exe",
+    "narcicdm-mcp.exe",
     "LICENSE.txt",
     "ATTRIBUTION.txt",
-    "misterdownloadmanager",
-    "misterdownloadmanager-nmhost",
-    "misterdownloadmanager-cli",
-    "misterdownloadmanager-mcp",
+    "narcicdm",
+    "narcicdm-nmhost",
+    "narcicdm-cli",
+    "narcicdm-mcp",
     "mdm-firefox.xpi",
     "LICENSE",
     "ATTRIBUTION.md",
 ];
-/// The folders only an MDM package writes there: the browser add-on's.
+/// The folders only an Narcic DM package writes there: the browser add-on's.
 const OWN_FOLDERS: [&str; 2] = ["extension", "extension-chromium"];
 
 /// After an update made by a version before [`REPLACED`] (0.5.2, 0.6.0's previews), which renamed
@@ -563,8 +563,8 @@ Connection: close
 
     #[tokio::test]
     async fn a_release_file_is_taken_only_from_a_list_signed_by_mdm() {
-        let zip = "MisterDownloadManager-9.9.9-x64.zip";
-        let setup = "MisterDownloadManager-9.9.9-setup.exe";
+        let zip = "NarcicDM-9.9.9-x64.zip";
+        let setup = "NarcicDM-9.9.9-setup.exe";
         let assets = |base: &str| -> Vec<(String, String)> {
             ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", zip, setup]
                 .iter()
@@ -579,7 +579,7 @@ Connection: close
             (setup, "mdm-SHA256SUMS.txt"),
         ]);
         let dir = tempfile::tempdir().unwrap();
-        // Through MDM's own engine, as the app fetches it.
+        // Through Narcic DM's own engine, as the app fetches it.
         let net = crate::net(mdm_engine::Proxy::None);
         let progress = Progress::default();
         let file = fetch(&assets(&base), zip, dir.path(), &net, &progress)
@@ -591,7 +591,7 @@ Connection: close
         let out = dir.path().join("out");
         unzip(&file, &out).unwrap();
         assert_eq!(
-            std::fs::read(single_folder(&out).join("misterdownloadmanager.exe")).unwrap(),
+            std::fs::read(single_folder(&out).join("narcicdm.exe")).unwrap(),
             b"new program"
         );
         // A file that isn't the one the signed list names is refused, and not kept.
@@ -628,15 +628,15 @@ Connection: close
         let x64 = Some(Arch::X64);
         assert_eq!(
             Install::Installer.assets_on(x64, "0.2.2"),
-            ["MisterDownloadManager-0.2.2-setup.exe"]
+            ["NarcicDM-0.2.2-setup.exe"]
         );
         assert_eq!(
             Install::PortableZip.assets_on(x64, "0.2.2"),
-            ["MisterDownloadManager-0.2.2-portable.zip"]
+            ["NarcicDM-0.2.2-portable.zip"]
         );
         assert_eq!(
             Install::PlainZip.assets_on(x64, "0.2.2"),
-            ["MisterDownloadManager-0.2.2-x64.zip"]
+            ["NarcicDM-0.2.2-x64.zip"]
         );
         // Linux and macOS: the plain name first, then the one up to 0.2.x.
         for (install, ext) in [
@@ -648,8 +648,8 @@ Connection: close
             assert_eq!(
                 install.assets_on(x64, "1.0.0"),
                 [
-                    format!("MisterDownloadManager-1.0.0-linux-x86_64{ext}"),
-                    format!("MisterDownloadManager-1.0.0-linux-x86_64-experimental{ext}"),
+                    format!("NarcicDM-1.0.0-linux-x86_64{ext}"),
+                    format!("NarcicDM-1.0.0-linux-x86_64-experimental{ext}"),
                 ]
             );
         }
@@ -658,8 +658,8 @@ Connection: close
             assert_eq!(
                 Install::Dmg.assets_on(Some(arch), "1.0.0"),
                 [
-                    format!("MisterDownloadManager-1.0.0-macos-{name}.dmg"),
-                    format!("MisterDownloadManager-1.0.0-macos-{name}-experimental.dmg"),
+                    format!("NarcicDM-1.0.0-macos-{name}.dmg"),
+                    format!("NarcicDM-1.0.0-macos-{name}-experimental.dmg"),
                 ]
             );
         }
@@ -675,27 +675,27 @@ Connection: close
         let (arm, x86) = (Some(Arch::Arm64), Some(Arch::X86));
         assert_eq!(
             Install::Installer.assets_on(arm, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-setup-arm64.exe"]
+            ["NarcicDM-1.0.0-setup-arm64.exe"]
         );
         assert_eq!(
             Install::PortableZip.assets_on(arm, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-portable-arm64.zip"]
+            ["NarcicDM-1.0.0-portable-arm64.zip"]
         );
         assert_eq!(
             Install::PlainZip.assets_on(arm, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-arm64.zip"]
+            ["NarcicDM-1.0.0-arm64.zip"]
         );
         assert_eq!(
             Install::Installer.assets_on(x86, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-setup-x86.exe"]
+            ["NarcicDM-1.0.0-setup-x86.exe"]
         );
         assert_eq!(
             Install::PortableZip.assets_on(x86, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-portable-x86.zip"]
+            ["NarcicDM-1.0.0-portable-x86.zip"]
         );
         assert_eq!(
             Install::PlainZip.assets_on(x86, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-x86.zip"]
+            ["NarcicDM-1.0.0-x86.zip"]
         );
         for (install, ext) in [
             (Install::TarGz, ".tar.gz"),
@@ -706,12 +706,12 @@ Connection: close
             // Linux on ARM came after "-experimental" went.
             assert_eq!(
                 install.assets_on(arm, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-linux-arm64{ext}")]
+                [format!("NarcicDM-1.0.0-linux-arm64{ext}")]
             );
             assert!(install.assets_on(x86, "1.0.0").is_empty());
         }
         assert!(Install::Dmg.assets_on(x86, "1.0.0").is_empty());
-        // A processor MDM publishes nothing for never updates itself.
+        // A processor Narcic DM publishes nothing for never updates itself.
         for install in Install::ALL {
             assert!(install.assets_on(None, "1.0.0").is_empty());
         }
@@ -776,7 +776,7 @@ Connection: close
     fn the_windows_names_are_build_ps1_s() {
         let script = include_str!("../../../tools/installer/build.ps1").replace("\r\n", "\n");
         assert!(script.contains(
-            "\nNew-Zip \"MisterDownloadManager-$version-portable$suffix\" $true\nNew-Zip \"MisterDownloadManager-$version-$plain\" $false\n"
+            "\nNew-Zip \"NarcicDM-$version-portable$suffix\" $true\nNew-Zip \"NarcicDM-$version-$plain\" $false\n"
         ));
         assert!(script.contains(
             "$suffix = if ($Windows7) { \"-win7-$Arch\" } elseif ($Arch -eq \"x64\") { \"\" } else { \"-$Arch\" }"
@@ -785,22 +785,22 @@ Connection: close
         assert!(script.contains("[ValidateSet(\"x64\", \"arm64\", \"x86\")]"));
         let iss = include_str!("../../../tools/installer/mdm.iss").replace("\r\n", "\n");
         assert!(iss.contains(
-            "#ifdef Win7\nOutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup-win7-{#Arch}\n#elif Arch == \"x64\"\nOutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup\n#else\nOutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup-{#Arch}\n#endif"
+            "#ifdef Win7\nOutputBaseFilename=NarcicDM-{#AppVersion}-setup-win7-{#Arch}\n#elif Arch == \"x64\"\nOutputBaseFilename=NarcicDM-{#AppVersion}-setup\n#else\nOutputBaseFilename=NarcicDM-{#AppVersion}-setup-{#Arch}\n#endif"
         ));
         // Windows 7's build (-Windows7), x64 and x86.
         for arch in [Arch::X64, Arch::X86] {
             let a = arch.name();
             assert_eq!(
                 Install::Installer.assets_of(Some(arch), true, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-setup-win7-{a}.exe")]
+                [format!("NarcicDM-1.0.0-setup-win7-{a}.exe")]
             );
             assert_eq!(
                 Install::PortableZip.assets_of(Some(arch), true, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-portable-win7-{a}.zip")]
+                [format!("NarcicDM-1.0.0-portable-win7-{a}.zip")]
             );
             assert_eq!(
                 Install::PlainZip.assets_of(Some(arch), true, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-win7-{a}.zip")]
+                [format!("NarcicDM-1.0.0-win7-{a}.zip")]
             );
         }
         // The version from tools/release/version.py: the names say its display form, Windows'
@@ -814,15 +814,15 @@ Connection: close
             };
             assert_eq!(
                 Install::Installer.assets_on(Some(arch), "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-setup{suffix}.exe")]
+                [format!("NarcicDM-1.0.0-setup{suffix}.exe")]
             );
             assert_eq!(
                 Install::PortableZip.assets_on(Some(arch), "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-portable{suffix}.zip")]
+                [format!("NarcicDM-1.0.0-portable{suffix}.zip")]
             );
             assert_eq!(
                 Install::PlainZip.assets_on(Some(arch), "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-{a}.zip")]
+                [format!("NarcicDM-1.0.0-{a}.zip")]
             );
         }
     }
@@ -833,7 +833,7 @@ Connection: close
     fn the_linux_names_are_build_linux_sh_s() {
         let script = include_str!("../../../tools/installer/build-linux.sh").replace("\r\n", "\n");
         assert!(
-            script.contains("\nname=\"MisterDownloadManager-$version-linux-$arch\"\n"),
+            script.contains("\nname=\"NarcicDM-$version-linux-$arch\"\n"),
             "build-linux.sh names its files differently"
         );
         // The packages' own versions (0.6.0~pre.1: apt and dnf upgrade it to 0.6.0).
@@ -860,11 +860,11 @@ Connection: close
             );
             assert_eq!(
                 install.assets_on(Some(Arch::X64), "1.0.0")[0],
-                format!("MisterDownloadManager-1.0.0-linux-x86_64{ext}")
+                format!("NarcicDM-1.0.0-linux-x86_64{ext}")
             );
             assert_eq!(
                 install.assets_on(Some(Arch::Arm64), "1.0.0")[0],
-                format!("MisterDownloadManager-1.0.0-linux-arm64{ext}")
+                format!("NarcicDM-1.0.0-linux-arm64{ext}")
             );
         }
     }
@@ -874,49 +874,44 @@ Connection: close
     fn a_linux_copy_knows_its_package_manager() {
         let owner = |who: &'static str| {
             move |tool: &str, args: &[&str]| {
-                assert_eq!(args.last(), Some(&"/usr/bin/misterdownloadmanager"));
+                assert_eq!(args.last(), Some(&"/usr/bin/narcicdm"));
                 tool == who
             }
         };
-        let exe = Path::new("/usr/bin/misterdownloadmanager");
+        let exe = Path::new("/usr/bin/narcicdm");
         assert_eq!(linux_package(exe, &owner("dpkg-query")), Install::Deb);
         assert_eq!(linux_package(exe, &owner("rpm")), Install::Rpm);
-        // An Arch package (pacman), or in /usr/bin with no package manager MDM knows: the
+        // An Arch package (pacman), or in /usr/bin with no package manager Narcic DM knows: the
         // system's.
         assert_eq!(linux_package(exe, &owner("pacman")), Install::System);
         assert_eq!(linux_package(exe, &owner("none")), Install::System);
         // On Debian with rpm's tools installed too: still the .deb's.
         let both = |tool: &str, _: &[&str]| tool == "dpkg-query" || tool == "rpm";
         assert_eq!(linux_package(exe, &both), Install::Deb);
-        // The .tar.gz unpacked in the home folder, /opt or /usr/local: MDM's own to replace.
+        // The .tar.gz unpacked in the home folder, /opt or /usr/local: Narcic DM's own to replace.
         let nobody = |_: &str, _: &[&str]| false;
-        let home = Path::new("/home/me/MisterDownloadManager/misterdownloadmanager");
+        let home = Path::new("/home/me/NarcicDM/narcicdm");
         assert_eq!(linux_package(home, &nobody), Install::TarGz);
         assert_eq!(
-            linux_package(Path::new("/opt/mdm/misterdownloadmanager"), &nobody),
+            linux_package(Path::new("/opt/mdm/narcicdm"), &nobody),
             Install::TarGz
         );
         assert_eq!(
-            linux_package(Path::new("/usr/local/bin/misterdownloadmanager"), &nobody),
+            linux_package(Path::new("/usr/local/bin/narcicdm"), &nobody),
             Install::TarGz
         );
-        // MDM updates neither another package manager's copy nor a build of its own.
+        // Narcic DM updates neither another package manager's copy nor a build of its own.
         assert!(Install::System.assets("1.0.0").is_empty());
     }
 
     #[test]
     fn bundles_on_a_mac() {
-        let exe = Path::new(
-            "/Applications/Mister Download Manager.app/Contents/MacOS/misterdownloadmanager",
-        );
+        let exe = Path::new("/Applications/Narcic DM.app/Contents/MacOS/narcicdm");
         assert_eq!(
             app_bundle(exe).as_deref(),
-            Some(Path::new("/Applications/Mister Download Manager.app"))
+            Some(Path::new("/Applications/Narcic DM.app"))
         );
-        assert_eq!(
-            app_bundle(Path::new("/usr/bin/misterdownloadmanager")),
-            None
-        );
+        assert_eq!(app_bundle(Path::new("/usr/bin/narcicdm")), None);
     }
 
     fn write(root: &Path, files: &[(&str, &str)]) {
@@ -1064,19 +1059,19 @@ Connection: close
         let root = tempfile::tempdir().unwrap();
         let target = root.path();
         let stay = [
-            ("misterdownloadmanager.exe", "new"),
+            ("narcicdm.exe", "new"),
             ("LICENSE.txt", "new"),
             ("extension/chromium/background.js", "new"),
             // Nothing replaced these, so no update set them aside.
-            ("misterdownloadmanager-cli.exe.old", "mine"),
+            ("narcicdm-cli.exe.old", "mine"),
             ("extension/chromium/orphan.old", "mine"),
-            ("misterdownloadmanager-settings.old", "mine"),
+            ("narcicdm-settings.old", "mine"),
         ];
         write(target, &[&THEIRS[..], &stay].concat());
         write(
             target,
             &[
-                ("misterdownloadmanager.exe.old", "old"),
+                ("narcicdm.exe.old", "old"),
                 ("LICENSE.txt.old", "old"),
                 ("extension/chromium/background.js.old", "old"),
             ],
@@ -1120,8 +1115,8 @@ Connection: close
 
     #[test]
     fn a_program_an_update_moved_away_still_knows_its_place() {
-        let place = PathBuf::from("/opt/mdm/misterdownloadmanager");
-        let moved = PathBuf::from("/opt/mdm/.mdm-replaced/misterdownloadmanager");
+        let place = PathBuf::from("/opt/mdm/narcicdm");
+        let moved = PathBuf::from("/opt/mdm/.mdm-replaced/narcicdm");
         assert_eq!(program_place(moved), place);
         assert_eq!(program_place(place.clone()), place);
     }
@@ -1162,8 +1157,7 @@ Connection: close
         let zip_path = root.path().join("r.zip");
         let mut w = zip::ZipWriter::new(std::fs::File::create(&zip_path).unwrap());
         let opts = zip::write::SimpleFileOptions::default();
-        w.start_file("MisterDownloadManager-9.9.9-x64/mdm.exe", opts)
-            .unwrap();
+        w.start_file("NarcicDM-9.9.9-x64/mdm.exe", opts).unwrap();
         w.write_all(b"exe").unwrap();
         w.start_file("../escape.txt", opts).unwrap();
         w.write_all(b"no").unwrap();

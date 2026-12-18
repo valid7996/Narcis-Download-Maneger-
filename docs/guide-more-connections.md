@@ -1,4 +1,4 @@
-# How do I make MDM download faster with more connections?
+# How do I make Narcic DM download faster with more connections?
 
 [← Back to docs index](README.md)
 
@@ -28,19 +28,19 @@ Some servers allow only a few connections from one address, or send faster with 
 2. Type the server's name (`*.example.com` covers its subdomains) and the number of connections.
 3. Click **OK**.
 
-Rows marked **(auto)** are limits MDM learned by itself from servers that refused more connections. They fade away by themselves.
+Rows marked **(auto)** are limits Narcic DM learned by itself from servers that refused more connections. They fade away by themselves.
 
 **Site rules...** on the same page sets a site's number of connections together with its User-Agent, headers and proxy.
 
 ## Why isn't it faster?
 
-- The server may send everyone at a fixed speed, whatever the number of connections, or refuse more than one or two. MDM notices this and stops asking that server for more.
+- The server may send everyone at a fixed speed, whatever the number of connections, or refuse more than one or two. Narcic DM notices this and stops asking that server for more.
 - Your connection may be the limit: compare with the speed your internet provider sells (**Options → Regional → Show download speeds in bits per second (Mbit/s)** shows speeds the way providers write them).
 - A speed limit may be on: see [How do I keep some speed for everything else?](guide-keep-speed-for-everything-else.md).
 
 ## Next steps
 
-- [How MDM uses connections →](connections-and-speed.md#how-mdm-uses-connections)
-- [Why is MDM faster than a browser? →](https://misterdownloadmanager.com/faq/why-faster.html)
-- [How do I use a proxy or my VPN with MDM? →](guide-use-proxy.md)
+- [How Narcic DM uses connections →](connections-and-speed.md#how-mdm-uses-connections)
+- [Why is Narcic DM faster than a browser? →](https://narcicdm.com/faq/why-faster.html)
+- [How do I use a proxy or my VPN with Narcic DM? →](guide-use-proxy.md)
 - [All how-to guides →](how-to.md)

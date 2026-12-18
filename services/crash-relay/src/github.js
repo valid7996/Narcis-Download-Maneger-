@@ -1,4 +1,4 @@
-// GitHub as the MDM crash reporter app (a GitHub App: Issues read/write, Metadata read, on this
+// GitHub as the Narcic DM crash reporter app (a GitHub App: Issues read/write, Metadata read, on this
 // one repository). Its private key lives only in the Worker's secrets.
 
 const API = 'https://api.github.com';

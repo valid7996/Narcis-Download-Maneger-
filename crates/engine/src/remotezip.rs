@@ -1,5 +1,5 @@
 //! Files out of a ZIP on a server (#1775). A ZIP keeps its table of contents (the central
-//! directory) at its end, so on a server that sends parts of a file (`Range`) MDM lists what is
+//! directory) at its end, so on a server that sends parts of a file (`Range`) Narcic DM lists what is
 //! inside with a few small requests ([`look`] as a download is about to start, [`list`]), and
 //! takes the files picked out by fetching only their own bytes: each one's local header and data
 //! ([`Fetch`]). Stored and Deflate files are unpacked here,
@@ -75,7 +75,7 @@ pub enum Problem {
     Mismatch(&'static str),
     /// The file is encrypted.
     Encrypted,
-    /// The file is compressed with this method, which MDM doesn't unpack here (only stored, 0,
+    /// The file is compressed with this method, which Narcic DM doesn't unpack here (only stored, 0,
     /// and Deflate, 8).
     Method(u16),
     /// The file is no longer in the archive (or never was).
@@ -153,7 +153,7 @@ pub struct Entry {
 }
 
 impl Entry {
-    /// A file MDM can offer: not a folder, not a link.
+    /// A file Narcic DM can offer: not a folder, not a link.
     pub fn is_file(&self) -> bool {
         !self.dir && !self.link
     }
@@ -1423,7 +1423,7 @@ mod tests {
     fn limits_and_lies_are_refused() {
         let zip = zip_of(&[("a.bin", 0, b"aaaa", crc(b"aaaa"), 4)], false);
         let end = zip.len() - END_FIXED;
-        // A table larger than MDM reads.
+        // A table larger than Narcic DM reads.
         let mut big = zip.clone();
         big[end + 12..end + 16].copy_from_slice(&(MAX_DIRECTORY as u32 + 1).to_le_bytes());
         assert_eq!(read_all(&big), Err(Problem::TooBig));

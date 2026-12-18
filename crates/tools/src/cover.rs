@@ -1,7 +1,7 @@
 //! The video's thumbnail as an audio file's cover (#1962): once a sound alone is saved (the site's
-//! own M4A, or an MP3, Opus or FLAC made of it), MDM brings in the picture the site gives for the
+//! own M4A, or an MP3, Opus or FLAC made of it), Narcic DM brings in the picture the site gives for the
 //! video, with its own connections (the network settings of the download, as every download),
-//! and MDM's ffmpeg puts it into the file. The sound is copied as it is, never encoded again.
+//! and Narcic DM's ffmpeg puts it into the file. The sound is copied as it is, never encoded again.
 //!
 //! - MP3, M4A and FLAC take it as an attached picture (ID3's front cover, M4A's `covr`, FLAC's
 //!   picture block).
@@ -217,7 +217,7 @@ async fn fetch_one(u: &str, opts: &mdm_engine::Options) -> Result<Vec<u8>, Strin
     }
 }
 
-/// A file of MDM's in the helpers' folder, removed when dropped.
+/// A file of Narcic DM's in the helpers' folder, removed when dropped.
 struct Scratch(PathBuf);
 
 impl Scratch {

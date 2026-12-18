@@ -1,4 +1,4 @@
-//! Torrents and Windows Firewall (#1663): the first time a torrent starts, MDM asks whether other
+//! Torrents and Windows Firewall (#1663): the first time a torrent starts, Narcic DM asks whether other
 //! peers may connect to it. Windows' own alert, shown when the engine first listens, leaves block
 //! rules for the program behind unless an administrator allows it there (seen in a test machine:
 //! two, TCP and UDP, for the network's profile), and from then on keeps incoming peers out,
@@ -31,7 +31,7 @@ pub enum State {
     /// Being read (off the window's thread), or not read yet.
     #[default]
     Checking,
-    /// MDM's inbound rules are there, TCP and UDP, for this program. (Read on Windows only.)
+    /// Narcic DM's inbound rules are there, TCP and UDP, for this program. (Read on Windows only.)
     #[cfg_attr(not(windows), allow(dead_code))]
     Allowed,
     /// They aren't.
@@ -128,7 +128,7 @@ fn read() -> State {
 }
 
 /// `--firewall-allow`, started elevated by Allow (Windows' admin prompt): adds this program's
-/// two inbound rules (TCP, UDP), named "Mister Download Manager". It takes no path or rule from
+/// two inbound rules (TCP, UDP), named "Narcic DM". It takes no path or rule from
 /// its command line: what it adds is decided here, from its own program file, so no caller can
 /// make it open another program. Exit code 0 when done, 2 when Windows refused. Touches no data.
 #[cfg(windows)]
@@ -143,7 +143,7 @@ pub fn allow_main() -> std::process::ExitCode {
 }
 
 /// `--firewall-remove`, from the uninstaller or Torrent settings' Remove: this program's own
-/// inbound rules go (those named "Mister Download Manager" for this very program file; another
+/// inbound rules go (those named "Narcic DM" for this very program file; another
 /// copy's stay). None there: nothing to do, no prompt. Not elevated and Windows refuses: it
 /// starts itself elevated once (Windows' admin prompt). Exit code 0 when none is left, 2 if some
 /// stay. Touches no data.

@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import android.app.Activity
 import android.app.AlarmManager
@@ -17,12 +17,12 @@ import androidx.core.content.ContextCompat
 import org.json.JSONObject
 
 /**
- * The Scheduler's start time (#2476, #2515): an alarm that starts the queue whether MDM is open,
+ * The Scheduler's start time (#2476, #2515): an alarm that starts the queue whether Narcic DM is open,
  * in the background or closed, with the screen off and in Doze.
  *
  * Android 14 and later block an app's screen from opening by itself from the background, even
- * from an alarm clock's alarm (BAL_BLOCK), so the alarm doesn't open MDM: it goes to
- * [AlarmReceiver], which starts MDM's foreground download service ([TransferService]), as
+ * from an alarm clock's alarm (BAL_BLOCK), so the alarm doesn't open Narcic DM: it goes to
+ * [AlarmReceiver], which starts Narcic DM's foreground download service ([TransferService]), as
  * Android lets an app that may set exact alarms do from one. The service starts the app without a
  * screen ([Headless]) when it isn't running in this process, or tells the app that runs; the
  * app's own Scheduler then starts the queue at its start time, once, as it would with its screen
@@ -30,10 +30,10 @@ import org.json.JSONObject
  * stops them, and the app ends once nothing runs.
  *
  * The alarm is an alarm clock's (exact; it also brings the phone out of Doze) when Settings →
- * Alarms & reminders allows MDM's exact alarms (Android 12 and later ask the person; Android 14
- * and later don't allow them by themselves). Without them Android lets MDM start no service
+ * Alarms & reminders allows Narcic DM's exact alarms (Android 12 and later ask the person; Android 14
+ * and later don't allow them by themselves). Without them Android lets Narcic DM start no service
  * from the background: the alarm is an inexact one from the start time on, and posts a notice
- * whose tap opens MDM and starts the queue ([dueNotice]). The app says so where the start time
+ * whose tap opens Narcic DM and starts the queue ([dueNotice]). The app says so where the start time
  * is set (crates/app/src/phonesystem.rs).
  *
  * The alarm, the queue and the notices' words (in the app's language) are kept, so a restart of
@@ -44,10 +44,10 @@ object Alarms {
     private const val WINDOW = 10 * 60 * 1000L
 
     /** The alarm's broadcast, to [AlarmReceiver] only (not exported). */
-    const val ACTION_ALARM = "com.misterdownloadmanager.android.QUEUE_ALARM"
+    const val ACTION_ALARM = "com.narcicdm.android.QUEUE_ALARM"
 
     /** The due notice's tap: MainActivity starts the queue named in [EXTRA_QUEUE], if it is due ([dueQueue]). */
-    const val ACTION_START_QUEUE = "com.misterdownloadmanager.android.START_QUEUE"
+    const val ACTION_START_QUEUE = "com.narcicdm.android.START_QUEUE"
     const val EXTRA_QUEUE = "queue"
 
     /** The due notice's id: apart from the ongoing one (1) and the downloads' (1000 and up). */
@@ -103,7 +103,7 @@ object Alarms {
             return "exact"
         }
         // Without the permission no service may start from it: it comes from the start on, to
-        // post the due notice (unless MDM is in front, whose Scheduler starts the queue).
+        // post the due notice (unless Narcic DM is in front, whose Scheduler starts the queue).
         am.setWindow(AlarmManager.RTC_WAKEUP, start * 1000, WINDOW, pi)
         return "inexact"
     }
@@ -149,7 +149,7 @@ object Alarms {
 
     /**
      * The alarm went off: the queue's start is near (`start` 0: only the next start to work
-     * out, [rearm]). In front, the app's own Scheduler starts it; otherwise MDM's foreground
+     * out, [rearm]). In front, the app's own Scheduler starts it; otherwise Narcic DM's foreground
      * download service starts, and with it the queue, or, where Android refuses that (no exact
      * alarms, or Android 15's daily time for data sync spent), a notice offers it.
      */
@@ -158,7 +158,7 @@ object Alarms {
         val at = p.getLong("at", 0)
         val start = p.getLong("start", 0)
         Log.i("mdm", "the Scheduler's alarm went off")
-        // Should MDM be closed in the minute before the start (swiped away from the recent apps
+        // Should Narcic DM be closed in the minute before the start (swiped away from the recent apps
         // just then), the start still comes: the same alarm again, at the start itself.
         if (start > System.currentTimeMillis() / 1000 + 1) set(context, start, start)
         if (MainActivity.inFront) {
@@ -171,7 +171,7 @@ object Alarms {
             )
         } catch (e: Exception) {
             // ForegroundServiceStartNotAllowedException (Android 12 and later).
-            Log.w("mdm", "Android doesn't let MDM start the queue in the background: a notice offers it", e)
+            Log.w("mdm", "Android doesn't let Narcic DM start the queue in the background: a notice offers it", e)
             if (start > 0) dueNotice(context)
             // The app, running in the background, still ticks through the start while it can.
             Headless.alarm(at, start)
@@ -237,8 +237,8 @@ object Alarms {
     }
 
     /**
-     * Android didn't let MDM start the queue by itself: a notice at the start time ("The queue
-     * … is due to start", "Tap to start it now"), whose tap opens MDM and starts it.
+     * Android didn't let Narcic DM start the queue by itself: a notice at the start time ("The queue
+     * … is due to start", "Tap to start it now"), whose tap opens Narcic DM and starts it.
      */
     fun dueNotice(context: Context) {
         val p = prefs(context)
@@ -299,7 +299,7 @@ object Alarms {
         context.getSystemService(NotificationManager::class.java)?.cancel(NOTICE_ID)
     }
 
-    /** Settings → Alarms & reminders for MDM (Android 12 and later); false where there's none. */
+    /** Settings → Alarms & reminders for Narcic DM (Android 12 and later); false where there's none. */
     fun ask(context: Context): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false
         val open = Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${context.packageName}"))
@@ -314,7 +314,7 @@ object Alarms {
 }
 
 /**
- * The Scheduler's alarm ([Alarms.ACTION_ALARM], from MDM's own pending intent only: not
+ * The Scheduler's alarm ([Alarms.ACTION_ALARM], from Narcic DM's own pending intent only: not
  * exported), and the system's news that alarms must be set again: the phone restarted
  * (BOOT_COMPLETED), the app updated (MY_PACKAGE_REPLACED), Alarms & reminders allowed. Those
  * come from the system, which reaches a receiver that isn't exported.
@@ -333,7 +333,7 @@ class AlarmReceiver : BroadcastReceiver() {
 }
 
 /**
- * The app without a screen, for the Scheduler's alarm (#2515): libmdm.so loaded in MDM's
+ * The app without a screen, for the Scheduler's alarm (#2515): libmdm.so loaded in Narcic DM's
  * foreground download service and started there (crates/app/src/android.rs `run_headless`).
  * MainActivity opened meanwhile ends it and starts the app again in a new process, as after a
  * screen closed with downloads going on.

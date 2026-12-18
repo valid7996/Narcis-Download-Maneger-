@@ -24,7 +24,7 @@ breakpad-symbols = "0.27"
 # trait is written with it, and it is already in the tree through it.
 async-trait = "0.1.92"
 chrono.workspace = true
-# The release's symbols come down through MDM's own engine, as every MDM download.
+# The release's symbols come down through Narcic DM's own engine, as every Narcic DM download.
 mdm-engine.workspace = true
 reqwest.workspace = true
 serde.workspace = true

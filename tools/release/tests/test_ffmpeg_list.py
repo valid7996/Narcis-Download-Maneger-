@@ -72,7 +72,7 @@ class KeptLines(unittest.TestCase):
 
 
 class OwnBuilds(unittest.TestCase):
-    """MDM's own ffmpeg: a zip for Windows, a tar.xz for Linux and macOS, versioned alike."""
+    """Narcic DM's own ffmpeg: a zip for Windows, a tar.xz for Linux and macOS, versioned alike."""
 
     def test_each_system_its_archive_and_version(self):
         v = ffmpeg_list.own_version

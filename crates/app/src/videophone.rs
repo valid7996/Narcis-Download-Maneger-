@@ -1,7 +1,7 @@
 //! The phone's Download video page (a child of videodlg.rs, whose state it draws): every option
 //! the desktop's window has, built from phonekit's parts. The address with Look up; what is
 //! going on or went wrong (a helper missing or installing, the look-up, an error with what to do
-//! about it: a site that wants its viewers signed in is signed in to in MDM's own browser,
+//! about it: a site that wants its viewers signed in is signed in to in Narcic DM's own browser,
 //! signin.rs); the video's card and its quality (the lead's quality sheet); Save to and File
 //! name; the sound's language and the subtitles; only a part (from and to picked in a time
 //! sheet, a quick or an exact cut); the chapters and the cover; the helpers (the Play edition:
@@ -31,7 +31,7 @@ pub(crate) struct PhoneUi {
     time: Option<(bool, kit::TimePick)>,
     /// The last look-up's error asked for a sign-in ([`asks_sign_in`]).
     pub(super) sign_in_error: bool,
-    /// The site being signed in to in MDM's browser (its page opened there): "Signed in, try
+    /// The site being signed in to in Narcic DM's browser (its page opened there): "Signed in, try
     /// again" takes its cookies.
     signing: Option<String>,
     /// Many videos of a playlist: the question before adding them, and Download Now's answer.
@@ -305,7 +305,7 @@ impl VideoDialog {
                 .chain(ffmpeg.as_ref().map(|_| "ffmpeg".to_owned()))
                 .collect();
             let summary = crate::i18n::ltr(&names.join(" · "));
-            // i18n: the phone's Download video page: the row that opens where MDM takes yt-dlp and ffmpeg from
+            // i18n: the phone's Download video page: the row that opens where Narcic DM takes yt-dlp and ffmpeg from
             let row = Row::new(crate::i18n::t("Helpers"))
                 .summary(&summary)
                 .icon(Ico::Gear)
@@ -995,9 +995,9 @@ impl VideoDialog {
 
 #[cfg(target_os = "android")]
 impl VideoDialog {
-    /// Under a look-up's error that asked for a sign-in: Sign in with MDM's browser (the page
+    /// Under a look-up's error that asked for a sign-in: Sign in with Narcic DM's browser (the page
     /// opened there, in a normal tab); once it is, "Signed in, try again" takes that site's
-    /// cookies (signin.rs) and looks the page up again with them. MDM never asks for a password.
+    /// cookies (signin.rs) and looks the page up again with them. Narcic DM never asks for a password.
     fn phone_sign_in(&mut self, ui: &mut Ui, id: egui::Id) {
         let t = kit::tones();
         if !self.phone_ui.sign_in_error {
@@ -1012,8 +1012,8 @@ impl VideoDialog {
                 if kit::wide_button(
                     ui,
                     id.with("sign-in"),
-                    // i18n: the phone's Download video page, under "this site lets only signed-in viewers have this video": opens the site in MDM's own browser to sign in there
-                    crate::i18n::t("Sign in with MDM's browser"),
+                    // i18n: the phone's Download video page, under "this site lets only signed-in viewers have this video": opens the site in Narcic DM's own browser to sign in there
+                    crate::i18n::t("Sign in with Narcic DM's browser"),
                     kit::Style::Primary,
                     true,
                     false,
@@ -1027,9 +1027,9 @@ impl VideoDialog {
             }
             Some(site) => {
                 let words = crate::i18n::fmt(
-                    // i18n: the phone's Download video page while the user signs in to a site in MDM's browser; {site} the site (instagram.com). MDM never sees the password
+                    // i18n: the phone's Download video page while the user signs in to a site in Narcic DM's browser; {site} the site (instagram.com). Narcic DM never sees the password
                     crate::i18n::t(
-                        "Sign in to {site} in MDM's browser, then come back and tap Signed in, try again. MDM takes only that site's cookies, never your password.",
+                        "Sign in to {site} in Narcic DM's browser, then come back and tap Signed in, try again. Narcic DM takes only that site's cookies, never your password.",
                     ),
                     &[("site", &crate::i18n::ltr(&site))],
                 );
@@ -1044,7 +1044,7 @@ impl VideoDialog {
                 if kit::wide_button(
                     ui,
                     id.with("signed-in"),
-                    // i18n: the phone's Download video page: the user signed in to the site in MDM's browser; the page is looked up again with that sign-in
+                    // i18n: the phone's Download video page: the user signed in to the site in Narcic DM's browser; the page is looked up again with that sign-in
                     crate::i18n::t("Signed in, try again"),
                     kit::Style::Primary,
                     true,
@@ -1058,7 +1058,7 @@ impl VideoDialog {
                 if kit::wide_button(
                     ui,
                     id.with("browser-again"),
-                    // i18n: the phone's Download video page: opens the site in MDM's browser again, to sign in
+                    // i18n: the phone's Download video page: opens the site in Narcic DM's browser again, to sign in
                     crate::i18n::t("Open the browser again"),
                     kit::Style::Text,
                     true,
@@ -1081,7 +1081,9 @@ impl VideoDialog {
             .unwrap_or_default();
         match crate::signin::save(page, &header) {
             Ok(n) if n > 0 => {
-                tracing::info!("signed in to {site} in MDM's browser: {n} cookies kept for it");
+                tracing::info!(
+                    "signed in to {site} in Narcic DM's browser: {n} cookies kept for it"
+                );
                 self.phone_ui.signing = None;
                 self.phone_ui.sign_in_error = false;
                 self.error = None;
@@ -1091,9 +1093,9 @@ impl VideoDialog {
             }
             Ok(_) => {
                 self.error = Some(crate::i18n::fmt(
-                    // i18n: the phone's Download video page: "Signed in, try again" found no sign-in for the site in MDM's browser; {site} the site
+                    // i18n: the phone's Download video page: "Signed in, try again" found no sign-in for the site in Narcic DM's browser; {site} the site
                     crate::i18n::t(
-                        "MDM's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again.",
+                        "Narcic DM's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again.",
                     ),
                     &[("site", &crate::i18n::ltr(site))],
                 ));
@@ -1105,7 +1107,7 @@ impl VideoDialog {
         }
     }
 
-    /// Before a look-up on a phone: the cookies kept for the page's site (signed in to in MDM's
+    /// Before a look-up on a phone: the cookies kept for the page's site (signed in to in Narcic DM's
     /// browser) go with it and its download, as the desktop's add-on passes a page's on, unless
     /// the page came with cookies of its own or from a private tab.
     pub(super) fn use_sign_in(&mut self) {

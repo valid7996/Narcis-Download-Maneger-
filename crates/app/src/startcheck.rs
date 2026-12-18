@@ -1,11 +1,11 @@
-//! The app's own check at every start (#2544): the cheap rows of what MDM needs
+//! The app's own check at every start (#2544): the cheap rows of what Narcic DM needs
 //! (selfcheck.rs `NEEDS`, [`Need::at_start`]) are asked on a thread of their own as the app
-//! starts, and what is missing is offered in MDM's own window, with what can be done about it
+//! starts, and what is missing is offered in Narcic DM's own window, with what can be done about it
 //! (Check again, Open folder, Help). Every result is logged, also where nothing is shown: a
 //! headless run, a check the user turned off with "Don't show this again" (the settings'
 //! `start_checks_off`), a cause this file has no words for, or a check that couldn't tell.
 //!
-//! A folder of MDM's that can't be written (the helpers') isn't a problem shown first: another
+//! A folder of Narcic DM's that can't be written (the helpers') isn't a problem shown first: another
 //! place that works is found (mdm_ipc::writable: the per-user places, then the system's
 //! temporary folder), proved by a test write, remembered in the settings (`moved_places`) and
 //! forgotten once the folder can be written again; a calm notice says where things went
@@ -15,7 +15,7 @@
 //! A new row of `NEEDS` asked at start gets its words in [`explain`]. The network's row
 //! (#2545, `netcheck::self_check` in #2551) goes there once it is on main: its causes, each with
 //! its text and its fixes (a [`Fix::Help`] page of its own, or a new [`Fix`] for a button that
-//! opens a window of MDM's, such as Options → Connection).
+//! opens a window of Narcic DM's, such as Options → Connection).
 
 use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
@@ -111,7 +111,7 @@ impl Fix {
     /// Its button's label, in English (translated by the window).
     fn label(self) -> &'static str {
         match self {
-            // i18n: button in the window that says what MDM found missing at its start: look again (after fixing it)
+            // i18n: button in the window that says what Narcic DM found missing at its start: look again (after fixing it)
             Fix::Again => crate::i18n::mark("Check again"),
             Fix::OpenFolder => crate::i18n::mark("Open folder"),
             Fix::Help(_) => crate::i18n::mark("Help"),
@@ -136,13 +136,13 @@ pub fn explain(id: &str, lack: &Lack, folder: Option<&Path>) -> Option<Explained
     let folder = folder
         .map(|f| crate::i18n::ltr(&crate::dialogs::display_path(f)))
         .unwrap_or_default();
-    // i18n: title of the window that says MDM can't use its helpers' folder (where it keeps yt-dlp, ffmpeg and its other helper programs)
+    // i18n: title of the window that says Narcic DM can't use its helpers' folder (where it keeps yt-dlp, ffmpeg and its other helper programs)
     let title = crate::i18n::mark("Helpers' folder");
     let (text, fixes) = match (id, lack.cause) {
         ("helpers", "not-writable") => (
             fmt(
-                // i18n: the helpers' folder window, at a start where MDM can't make or write its helpers' folder; {folder} = the folder's path
-                t("MDM can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."),
+                // i18n: the helpers' folder window, at a start where Narcic DM can't make or write its helpers' folder; {folder} = the folder's path
+                t("Narcic DM can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."),
                 &[("folder", &folder)],
             ),
             vec![Fix::Again, Fix::OpenFolder, Fix::Help(HELPERS_HELP), Fix::Close],
@@ -150,14 +150,14 @@ pub fn explain(id: &str, lack: &Lack, folder: Option<&Path>) -> Option<Explained
         ("helpers", "noexec") => (
             fmt(
                 // i18n: the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; MDM_DATA_DIR = keep the name
-                t("MDM's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and MDM's other helpers can't start, and videos won't download. Mount the drive without noexec, or start MDM with its data folder on another drive (MDM_DATA_DIR), then choose Check again."),
+                t("Narcic DM's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and Narcic DM's other helpers can't start, and videos won't download. Mount the drive without noexec, or start Narcic DM with its data folder on another drive (MDM_DATA_DIR), then choose Check again."),
                 &[("folder", &folder)],
             ),
             vec![Fix::Again, Fix::Help(HELPERS_HELP), Fix::Close],
         ),
         ("helpers", "no-data-folder") => (
-            // i18n: the helpers' folder window, at a start where the system names no folder for MDM's data (the user's application data)
-            t("MDM found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again.").to_owned(),
+            // i18n: the helpers' folder window, at a start where the system names no folder for Narcic DM's data (the user's application data)
+            t("Narcic DM found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again.").to_owned(),
             vec![Fix::Again, Fix::Help(HELPERS_HELP), Fix::Close],
         ),
         _ => return None,
@@ -180,8 +180,12 @@ impl Shown {
         let folder = mdm_tools::tools_dir();
         let e = explain(need.id, lack, folder.as_deref())?;
         let text = if still {
-            // i18n: added under the text of the window that says what MDM found missing at its start, when Check again found it still missing
-            format!("{}\n\n{}", e.text, t("MDM checked again: it is still so."))
+            // i18n: added under the text of the window that says what Narcic DM found missing at its start, when Check again found it still missing
+            format!(
+                "{}\n\n{}",
+                e.text,
+                t("Narcic DM checked again: it is still so.")
+            )
         } else {
             e.text
         };
@@ -233,7 +237,7 @@ impl StartCheck {
                 });
             }
             ctx.request_repaint();
-            // The ffmpeg MDM's Windows installer or zip brought, placed as MDM's own copy where
+            // The ffmpeg Narcic DM's Windows installer or zip brought, placed as Narcic DM's own copy where
             // none is there yet (#2350): once the helpers' folder is settled above, after the
             // answer (unpacking it takes a moment).
             if let Some(dir) = mdm_tools::tools_dir()
@@ -276,13 +280,11 @@ impl StartCheck {
     pub fn sample_notice(kind: &str) -> Self {
         let data = mdm_ipc::data_dir().unwrap_or_default();
         let notice = if kind == "portable" {
-            crate::moved::Notice::portable(Path::new(r"E:\MDM\data"), &data)
+            crate::moved::Notice::portable(Path::new(r"E:\Narcic DM\data"), &data)
         } else {
             crate::moved::Notice::helpers(
                 &data.join("tools"),
-                &std::env::temp_dir()
-                    .join("misterdownloadmanager")
-                    .join("tools"),
+                &std::env::temp_dir().join("narcicdm").join("tools"),
             )
         };
         StartCheck {
@@ -597,7 +599,7 @@ mod tests {
         assert_eq!((used, tell), (None, None));
         assert!(matches!(found, Found::Missing(_)));
         // No data folder at all: nothing to move.
-        let mut none = Lack::missing("no-data-folder", "MDM has no data folder");
+        let mut none = Lack::missing("no-data-folder", "Narcic DM has no data folder");
         let (used, _) = place_helpers(
             &mut none,
             Path::new("orig"),

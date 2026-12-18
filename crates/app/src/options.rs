@@ -324,7 +324,7 @@ fn cookie_browser_chosen(s: &Settings) -> usize {
 }
 
 /// Sites Logins → Cookies for video sites' browser at first (#229): the one chosen, else the
-/// first browser whose extension reached MDM when yt-dlp reads it (MDM doesn't know the
+/// first browser whose extension reached Narcic DM when yt-dlp reads it (Narcic DM doesn't know the
 /// system's default browser), else Firefox, which yt-dlp reads on every system.
 fn cookie_browser_at(s: &Settings) -> usize {
     let browsers = mdm_tools::proc::cookie_browsers();
@@ -448,10 +448,10 @@ pub struct OptionsDialog {
     /// HatchZip's command line program (Archives: extract in place), looked for with 7-Zip.
     hatch_zip: Option<std::path::PathBuf>,
     /// What the window looks for on the disk as it opens (7-Zip and HatchZip along the PATH,
-    /// the browsers whose extension reached MDM), beside the window's thread (#1292): until it
+    /// the browsers whose extension reached Narcic DM), beside the window's thread (#1292): until it
     /// is in, 7-Zip and HatchZip aren't named and the cookies' browser is the one chosen.
     found: Option<std::sync::mpsc::Receiver<Found>>,
-    /// Archives → Use MDM's own 7-Zip again: the one looked for beside the window's thread.
+    /// Archives → Use Narcic DM's own 7-Zip again: the one looked for beside the window's thread.
     own_7zip: Option<std::sync::mpsc::Receiver<Option<std::path::PathBuf>>>,
     /// 7-Zip was chosen in the window since it opened: what was found then doesn't replace it.
     seven_zip_chosen: bool,
@@ -790,7 +790,7 @@ impl OptionsDialog {
                 .map_or("General", |(_, l)| *l)
         } else {
             // i18n: window title: the Options window
-            "Mister Download Manager Configuration"
+            "Narcic DM Configuration"
         };
         let outcome = window(ctx, "options", title, client, false, LIGHT_BG(), |ui, o| {
             if listing {
@@ -1137,7 +1137,7 @@ impl OptionsDialog {
                         o.y + 100.0 + grown,
                         // i18n: Options → Export / Import settings: above Import from a file... and Paste text
                         crate::i18n::t(
-                            "Bring settings from another Mister Download Manager: choose its file, or copy its text there and paste it here. You see every change before it is made.",
+                            "Bring settings from another Narcic DM: choose its file, or copy its text there and paste it here. You see every change before it is made.",
                         ),
                         LIGHT_TEXT(),
                         o.x + 416.0,
@@ -1282,9 +1282,9 @@ impl OptionsDialog {
                         &p,
                         o.x + 14.0,
                         o.y + 22.0 + 14.0 * lines as f32,
-                        // i18n: Import settings: the settings were exported by a newer version of MDM
+                        // i18n: Import settings: the settings were exported by a newer version of Narcic DM
                         crate::i18n::t(
-                            "They come from a newer Mister Download Manager: what this version doesn't know is kept for when it is updated.",
+                            "They come from a newer Narcic DM: what this version doesn't know is kept for when it is updated.",
                         ),
                         LIGHT_TEXT(),
                         o.x + 606.0,
@@ -1328,7 +1328,7 @@ impl OptionsDialog {
                     }
                 };
                 // The lists under the lines above them, to the buttons: the changes that decide
-                // what runs, where files go and whom MDM connects to first, under their heading,
+                // what runs, where files go and whom Narcic DM connects to first, under their heading,
                 // then the others under theirs.
                 let bottom = 350.0;
                 let mut y = 22.0 + 14.0 * lines.max(1) as f32;
@@ -1532,7 +1532,7 @@ impl OptionsDialog {
         let checks = [
             (
                 &mut s.launch_on_startup,
-                crate::i18n::mark("Launch Mister Download Manager on startup"),
+                crate::i18n::mark("Launch Narcic DM on startup"),
             ),
             (
                 &mut s.clipboard_autostart,
@@ -1546,13 +1546,13 @@ impl OptionsDialog {
                 &mut s.advanced_integration,
                 crate::i18n::mark("Use advanced browser integration"),
             ),
-            // MDM's: turns back on the delete confirmation that "Don't show this dialog again"
+            // Narcic DM's: turns back on the delete confirmation that "Don't show this dialog again"
             // turned off. The browsers' group below starts a row lower for it.
             (
                 &mut s.confirm_delete,
                 crate::i18n::mark("Confirm before deleting downloads"),
             ),
-            // MDM's (#2661): a finished file deleted with its download goes for good instead of
+            // Narcic DM's (#2661): a finished file deleted with its download goes for good instead of
             // to the system's bin. Under the confirmation, which says where the files go; every
             // row after it, and the rest of the page, a row lower.
             (
@@ -1565,42 +1565,42 @@ impl OptionsDialog {
                     crate::i18n::mark("Delete files for good, without the Trash")
                 },
             ),
-            // MDM's: a private window's downloads saved in the list like any other (off: memory
-            // only, gone when MDM closes). The rows below, and the browsers' group, a row lower,
+            // Narcic DM's: a private window's downloads saved in the list like any other (off: memory
+            // only, gone when Narcic DM closes). The rows below, and the browsers' group, a row lower,
             // its list a row shorter again (it scrolls).
             (
                 &mut s.keep_private_downloads,
-                // i18n: checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
+                // i18n: checkbox: downloads started from a browser's private (incognito) window are saved in Narcic DM's download list like any other, so they are still there after Narcic DM restarts
                 crate::i18n::mark("Keep private-window downloads in the list"),
             ),
-            // MDM's (#2434): the statistics record (stats.rs) kept, or not: beside the private
-            // window's, the other setting about what MDM keeps of past downloads. Turning it
+            // Narcic DM's (#2434): the statistics record (stats.rs) kept, or not: beside the private
+            // window's, the other setting about what Narcic DM keeps of past downloads. Turning it
             // off asks whether to delete what is kept (`stats_ask`). The rows 15 apart since
             // (were 16; 14 on macOS, were 15) and on macOS from y 90, to end where they did.
             (
                 &mut s.stats_record,
-                // i18n: checkbox, Options → General: MDM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+                // i18n: checkbox, Options → General: Narcic DM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
                 crate::i18n::mark("Keep download statistics"),
             ),
-            // MDM's (#63): Minimize hides the main window and progress windows in the tray too.
+            // Narcic DM's (#63): Minimize hides the main window and progress windows in the tray too.
             // The browsers' group starts a row lower again, its list a row shorter (it scrolls).
             (
                 &mut s.minimize_to_tray,
-                // i18n: checkbox: the Minimize button hides MDM's windows to the notification area (system tray) instead of the taskbar
+                // i18n: checkbox: the Minimize button hides Narcic DM's windows to the notification area (system tray) instead of the taskbar
                 crate::i18n::mark("Minimize to the notification area"),
             ),
-            // MDM's: the × hides the window in the notification area, or quits.
+            // Narcic DM's: the × hides the window in the notification area, or quits.
             (
                 &mut s.close_to_tray,
-                // i18n: checkbox: closing keeps MDM running, in the notification area when available or else the taskbar, instead of quitting
+                // i18n: checkbox: closing keeps Narcic DM running, in the notification area when available or else the taskbar, instead of quitting
                 crate::i18n::mark("Keep running when closing the window"),
             ),
-            // MDM's (#1365): a click on the tray icon shows the downloads panel (traypanel.rs);
-            // unticked, it shows or hides the window as before. With MDM's other tray settings:
+            // Narcic DM's (#1365): a click on the tray icon shows the downloads panel (traypanel.rs);
+            // unticked, it shows or hides the window as before. With Narcic DM's other tray settings:
             // the rows are 18 apart (were 19 or 20) to make room, the rest of the page 9 lower.
             (
                 &mut s.tray_panel,
-                // i18n: checkbox: a click on MDM's icon in the notification area (system tray) shows a small panel over it with the downloads now running, their progress, Pause and Cancel; unticked, the click shows or hides the main window
+                // i18n: checkbox: a click on Narcic DM's icon in the notification area (system tray) shows a small panel over it with the downloads now running, their progress, Pause and Cancel; unticked, the click shows or hides the main window
                 crate::i18n::mark("Show downloads when the notification area icon is clicked"),
             ),
             #[cfg(target_os = "macos")]
@@ -1610,7 +1610,7 @@ impl OptionsDialog {
                 crate::i18n::mark("Hide the Dock icon when closing the main window"),
             ),
         ];
-        // Greyed where no tray shows MDM's icon (some Linux desktops): nothing could bring the
+        // Greyed where no tray shows Narcic DM's icon (some Linux desktops): nothing could bring the
         // window back from there.
         let tray = crate::tray::available();
         // One row each, GENERAL_STEP apart from GENERAL_TOP: the last is Send crash reports
@@ -1620,7 +1620,7 @@ impl OptionsDialog {
         for (i, (v, label)) in checks.into_iter().enumerate() {
             let y = GENERAL_TOP + row_step * i as f32;
             // Portable: nothing is written to the registry, so no start with Windows. Manifest 2
-            // extensions: an IDM-era Chrome policy with no meaning for MDM's extension (MV3):
+            // extensions: an IDM-era Chrome policy with no meaning for Narcic DM's extension (MV3):
             // shown as IDM has it, greyed (D-021).
             let enabled = !(portable && i == 0) && i != 2 && (i < 8 || tray);
             #[cfg(target_os = "macos")]
@@ -1629,10 +1629,10 @@ impl OptionsDialog {
             // Where a start with the session leaves the window (#226).
             if i == 0 && enabled && check.hovered() {
                 check.on_hover_text(if crate::can_start_in_tray() {
-                    // i18n: tooltip of "Launch Mister Download Manager on startup": started with the computer, MDM's window stays hidden, its icon in the notification area (system tray)
+                    // i18n: tooltip of "Launch Narcic DM on startup": started with the computer, Narcic DM's window stays hidden, its icon in the notification area (system tray)
                     crate::i18n::t("Started with the computer, it waits in the notification area")
                 } else {
-                    // i18n: the same tooltip where no notification area (system tray) shows MDM's icon (some Linux desktops): its window starts minimized instead
+                    // i18n: the same tooltip where no notification area (system tray) shows Narcic DM's icon (some Linux desktops): its window starts minimized instead
                     crate::i18n::t(
                         "Started with the computer, it starts minimized: no notification area shows its icon here",
                     )
@@ -1650,9 +1650,9 @@ impl OptionsDialog {
                     )
                 });
             } else if i == 6 && check.hovered() {
-                // i18n: tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive MDM closing or restarting; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved.
+                // i18n: tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive Narcic DM closing or restarting; unchecked, they are kept in memory only and are gone when Narcic DM closes. Their cookies are never saved.
                 check.on_hover_text(crate::i18n::t(
-                    "Checked, downloads from a browser's private window are saved in the list and are still there when MDM restarts; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved",
+                    "Checked, downloads from a browser's private window are saved in the list and are still there when Narcic DM restarts; unchecked, they are kept in memory only and are gone when Narcic DM closes. Their cookies are never saved",
                 ));
             } else if i == 7 && check.hovered() {
                 // i18n: tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
@@ -1660,14 +1660,14 @@ impl OptionsDialog {
                     "Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted",
                 ));
             } else if i == 10 && check.hovered() {
-                // i18n: tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
+                // i18n: tooltip of "Show downloads when the notification area icon is clicked": what the click on Narcic DM's tray icon does when it is ticked and when not
                 check.on_hover_text(crate::i18n::t(
-                    "Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window",
+                    "Checked, a click on Narcic DM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window",
                 ));
             } else if i == 9 && check.hovered() {
-                // i18n: tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
+                // i18n: tooltip of the close-setting: checked keeps Narcic DM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
                 check.on_hover_text(crate::i18n::t(
-                    "Checked, closing the window keeps MDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits MDM",
+                    "Checked, closing the window keeps Narcic DM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits Narcic DM",
                 ));
             }
         }
@@ -1685,7 +1685,7 @@ impl OptionsDialog {
         } else if s.stats_record {
             self.delete_stats = false;
         }
-        // MDM's (#2707): the answer to the crash report window's "Send crash reports
+        // Narcic DM's (#2707): the answer to the crash report window's "Send crash reports
         // automatically?", changed here; the last report filed, to follow on GitHub.
         let y = GENERAL_TOP + row_step * rows as f32;
         let last = crate::crashsend::last_issue()
@@ -1702,7 +1702,7 @@ impl OptionsDialog {
             ui,
             o + vec2(30.0, y),
             &mut self.crash_send,
-            // i18n: checkbox: MDM sends its crash, freeze and internal error reports to its developers by itself (the user agreed); unticked, the crash report window offers to send each one from the browser
+            // i18n: checkbox: Narcic DM sends its crash, freeze and internal error reports to its developers by itself (the user agreed); unticked, the crash report window offers to send each one from the browser
             crate::i18n::mark("Send crash reports automatically"),
             self.crash_read,
             link_x.map(|x| x - 8.0),
@@ -1710,7 +1710,7 @@ impl OptionsDialog {
         if crash.hovered() {
             // i18n: tooltip of "Send crash reports automatically": what is sent and what isn't, and what happens when unticked
             crash.on_hover_text(crate::i18n::t(
-                "Checked, a crash, freeze or internal error is reported to MDM's developers by itself: where in MDM's code it happened, and which MDM and system it ran on. Nothing personal. Unchecked, the crash report window offers to send each report from your browser",
+                "Checked, a crash, freeze or internal error is reported to Narcic DM's developers by itself: where in Narcic DM's code it happened, and which Narcic DM and system it ran on. Nothing personal. Unchecked, the crash report window offers to send each report from your browser",
             ));
         }
         if let (Some(label), Some(x), Some(n)) = (&last, link_x, crate::crashsend::last_issue())
@@ -1720,7 +1720,7 @@ impl OptionsDialog {
         }
         // The rest of the page a row lower, for "Delete files for good" (#2661).
         let o = o + vec2(0.0, GENERAL_STEP);
-        // MDM's (#558): global keyboard shortcut (2-key or 3-key combination) to show or hide
+        // Narcic DM's (#558): global keyboard shortcut (2-key or 3-key combination) to show or hide
         // the main window (Windows and macOS).
         let hk_supported = cfg!(any(windows, target_os = "macos"));
         let hk_taken = hk_supported
@@ -1731,7 +1731,7 @@ impl OptionsDialog {
             winui::buttons_to_right(&p, 392.0, 0.0, &[("Clear", 56.0)], 110.0)[0];
         let box_w = 126.0;
         let box_x = clear_x - 6.0 - box_w;
-        // i18n: Options → General: label for the global keyboard shortcut that shows or hides MDM's main window (#558)
+        // i18n: Options → General: label for the global keyboard shortcut that shows or hides Narcic DM's main window (#558)
         let base_hk_label = crate::i18n::t("Shortcut to show or hide window:");
         // i18n: Options → General: shown when the chosen global shortcut is already registered by another program (#558)
         let taken_msg = crate::i18n::t("This shortcut is already in use");
@@ -1911,7 +1911,7 @@ impl OptionsDialog {
                     ("browser", i),
                 );
                 // Its logo between the box and the name (a globe in the row's ink for a name
-                // MDM has no logo for), then its name in the row's ink (white on the selection).
+                // Narcic DM has no logo for), then its name in the row's ink (white on the selection).
                 winui::browser_icon(
                     ui,
                     clip,
@@ -1956,7 +1956,7 @@ impl OptionsDialog {
             r(o, add_at.0, 337.0, add_at.1, 21.0),
             crate::i18n::mark("Add browser..."),
         );
-        // MDM's: what stands between a browser and MDM, checked in order.
+        // Narcic DM's: what stands between a browser and Narcic DM, checked in order.
         if winui::button_light(
             ui,
             r(o, test_at.0, 337.0, test_at.1, 21.0),
@@ -1976,7 +1976,7 @@ impl OptionsDialog {
         let fit_right =
             |label: &str| winui::buttons_to_right(&p, 392.0, 0.0, &[(label, 73.0)], 160.0)[0];
         let keys_at = fit_right("Keys...");
-        let label = crate::i18n::t("Customize keys to prevent or force downloading with MDM");
+        let label = crate::i18n::t("Customize keys to prevent or force downloading with Narcic DM");
         // Inside the browsers' group box: it starts no further out than the group's frame.
         let (rect, cut) = winui::text_right_within(
             &p,
@@ -2006,7 +2006,7 @@ impl OptionsDialog {
         // Its button as the panels' below it: as wide as its label, the caption ending 6 px before
         // it (a fixed 103 px button at 289 ran 24 px over the end of the caption).
         let menu_at = fit_right("Edit...");
-        let label = crate::i18n::t("Customize MDM menu items in context menu of browsers");
+        let label = crate::i18n::t("Customize Narcic DM menu items in context menu of browsers");
         let (rect, cut) = winui::text_right(
             &p,
             o.x + menu_at.0 - 6.0,
@@ -2021,7 +2021,7 @@ impl OptionsDialog {
         let menu_edit = off(ui, r(o, menu_at.0, 415.0, menu_at.1, 21.0), "Edit...");
         winui::name(&menu_edit, label);
         // The download button over videos in the browsers (our own panel, Sub::Panels).
-        let label = crate::i18n::t("Customize MDM Download panels in browsers");
+        let label = crate::i18n::t("Customize Narcic DM Download panels in browsers");
         let panels_at = fit_right("Edit...");
         let (rect, cut) = winui::text_right(
             &p,
@@ -2155,7 +2155,7 @@ impl OptionsDialog {
         {
             self.sub = Some(Sub::Addresses(self.s.excluded_addresses.join("\n")));
         }
-        // MDM's: a receipt or an icon isn't worth a download window.
+        // Narcic DM's: a receipt or an icon isn't worth a download window.
         let label = crate::i18n::t("Don't take files smaller than (KB, 0 = any size):");
         // Before its box: a longer translation is cut with "..." and shown whole on hover.
         let (rect, cut) = winui::label_into(
@@ -2415,7 +2415,7 @@ impl OptionsDialog {
             o.x + 30.0,
             o.y + 432.0,
             crate::i18n::t(
-                "Mister Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.",
+                "Narcic DM writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.",
             ),
             LIGHT_TEXT(),
             o.x + 392.0,
@@ -2527,21 +2527,21 @@ impl OptionsDialog {
             "Show download complete dialog",
             true,
         );
-        // MDM's (#1773): pop-ups wait while a full-screen app, a presentation or the locked
+        // Narcic DM's (#1773): pop-ups wait while a full-screen app, a presentation or the locked
         // screen is on (hold.rs). A row under Download complete; the note and the separator 19
         // lower, the four rows after them 20 apart (were 29, 25, 24) to end where they did.
         let hold = winui::checkbox_light(
             ui,
             o + vec2(24.0, 179.0),
             &mut s.hold_popups,
-            // i18n: checkbox, Options → Downloads: Download complete and MDM's other windows that open by themselves wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when the user is back
+            // i18n: checkbox, Options → Downloads: Download complete and Narcic DM's other windows that open by themselves wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when the user is back
             "Don't show pop-ups while a full-screen app or presentation is running",
             true,
         );
         if hold.hovered() {
             // i18n: tooltip of "Don't show pop-ups while a full-screen app or presentation is running"
             hold.on_hover_text(crate::i18n::t(
-                "\"Download complete\" and the other windows MDM opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show",
+                "\"Download complete\" and the other windows Narcic DM opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show",
             ));
         }
         // Download complete snoozed (#741): until when, and Resume now, in the note's place
@@ -2600,14 +2600,14 @@ impl OptionsDialog {
             ui,
             o + vec2(24.0, 295.0),
             &mut s.exit_when_all_done,
-            // i18n: checkbox, Options → Downloads (#2487): MDM exits once every download is finished
-            "Exit MDM when all downloads finish",
+            // i18n: checkbox, Options → Downloads (#2487): Narcic DM exits once every download is finished
+            "Exit Narcic DM when all downloads finish",
             true,
         );
         if exit.hovered() {
-            // i18n: tooltip of "Exit MDM when all downloads finish"
+            // i18n: tooltip of "Exit Narcic DM when all downloads finish"
             exit.on_hover_text(crate::i18n::t(
-                "When a download finishes and nothing else is downloading, waiting in a running queue or waiting for a queue's start time, MDM exits. Torrents that are only sharing don't keep it open, and exiting stops their sharing",
+                "When a download finishes and nothing else is downloading, waiting in a running queue or waiting for a queue's start time, Narcic DM exits. Torrents that are only sharing don't keep it open, and exiting stops their sharing",
             ));
         }
         winui::etched_h(&p, o.x + 21.0, o.y + 314.0, 381.0);
@@ -2676,7 +2676,7 @@ impl OptionsDialog {
                 &[("browser", &browser)],
             ),
             None if mdm_engine::agent::looked_for() => crate::i18n::t(
-                "Your default browser isn't one MDM knows: a current Chrome's User-Agent",
+                "Your default browser isn't one Narcic DM knows: a current Chrome's User-Agent",
             )
             .to_owned(),
             None => crate::i18n::t("Looking for your default browser...").to_owned(),
@@ -2687,7 +2687,7 @@ impl OptionsDialog {
             ui,
             o + vec2(auto_x, 378.0),
             &mut self.ua_auto,
-            // i18n: checkbox: the User-Agent is the default browser's, which MDM finds itself
+            // i18n: checkbox: the User-Agent is the default browser's, which Narcic DM finds itself
             "Automatic",
             true,
         )
@@ -3156,7 +3156,7 @@ impl OptionsDialog {
         winui::etched_h(&p, o.x + 22.0, o.y + 159.0, 380.0);
         winui::etched_h(&p, o.x + 21.0, o.y + 187.0, 380.0);
         winui::etched_h(&p, o.x + 21.0, o.y + 242.0, 380.0);
-        // The script's address (http, https or file): MDM fetches and runs it (pacfetch.rs,
+        // The script's address (http, https or file): Narcic DM fetches and runs it (pacfetch.rs,
         // mdm_engine::pac).
         let script = s.proxy_mode == 2;
         // i18n: noun: the web address (URL)
@@ -3513,7 +3513,7 @@ impl OptionsDialog {
                         if vault.unread(&format!("debrid/{}", a.id))
                             && vault.kept() == crate::secrets::Kept::Locked
                         {
-                            // i18n: Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; MDM never unlocks it
+                            // i18n: Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; Narcic DM never unlocks it
                             crate::i18n::t("in the locked keyring").to_owned()
                         } else {
                             // i18n: Options → Accounts: the account's sign-in can't be read (signed out, or the settings came from another computer)
@@ -3653,7 +3653,7 @@ impl OptionsDialog {
             ui,
             o + vec2(21.0, 324.0),
             &mut self.s.debrid_torrents,
-            // i18n: Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
+            // i18n: Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; Narcic DM then downloads the files from it (no connections to peers)
             "Send torrents and magnet links to the first account instead of to peers",
             self.s.debrid_on,
         );
@@ -3664,7 +3664,7 @@ impl OptionsDialog {
             o.y + 358.0,
             // i18n: Options → Accounts: what these accounts are, and the services' rule against sharing
             crate::i18n::t(
-                "A debrid service downloads a file host's link with your own paid account and gives MDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.",
+                "A debrid service downloads a file host's link with your own paid account and gives Narcic DM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.",
             ),
             LIGHT_TEXT(),
             o.x + 404.0,
@@ -3809,7 +3809,7 @@ impl OptionsDialog {
         );
         // i18n: Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
         let file_tip = crate::i18n::t(
-            "A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.",
+            "A cookie file you exported from your browser (cookies.txt, or a JSON export). Narcic DM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.",
         );
         // i18n: Options → Sites Logins → Cookies for video sites: don't read any browser's cookies (the default)
         let off = winui::radio_light(ui, o + vec2(30.0, 268.0), !on && !from_file, "Off", true)
@@ -4002,7 +4002,7 @@ impl OptionsDialog {
         )
         .on_hover_text(crate::i18n::t(
             // i18n: Options → Sites Logins → Use my yt-dlp config file: its tooltip
-            "yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what MDM chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.",
+            "yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what Narcic DM chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.",
         ));
         // Allowed HTTPS certificates (#1964): sites whose certificate the user chose to trust.
         // i18n: Options → Sites Logins: button: opens the list of allowed HTTPS site certificates
@@ -4209,10 +4209,10 @@ impl OptionsDialog {
         // found (#1525), at the row's end.
         let own = !s.seven_zip_path.is_empty();
         let tool_label = if own {
-            // i18n: Options → Archives: button, shown once a 7-Zip program was chosen with "Use another program...": go back to the 7-Zip MDM finds on the computer by itself
+            // i18n: Options → Archives: button, shown once a 7-Zip program was chosen with "Use another program...": go back to the 7-Zip Narcic DM finds on the computer by itself
             crate::i18n::mark("Find 7-Zip automatically")
         } else {
-            // i18n: Options → Archives: button: pick the 7-Zip command line program to extract 7z and RAR archives with (PeaZip's own 7z.exe, a portable copy), instead of the one MDM finds
+            // i18n: Options → Archives: button: pick the 7-Zip command line program to extract 7z and RAR archives with (PeaZip's own 7z.exe, a portable copy), instead of the one Narcic DM finds
             crate::i18n::mark("Use another program...")
         };
         let (tool_x, tool_w) =
@@ -4642,7 +4642,7 @@ impl OptionsDialog {
             102.0,
             383.0,
             299.0,
-            "Select sounds for Mister Download Manager events",
+            "Select sounds for Narcic DM events",
         );
         let list_on_screen = r(o, 33.0, 112.0, 366.0, 250.0);
         list_frame(&p, list_on_screen);
@@ -4827,7 +4827,7 @@ impl OptionsDialog {
             .unwrap_or_default()
     }
 
-    /// Remote's port as typed, or the one saved when it isn't a port MDM takes.
+    /// Remote's port as typed, or the one saved when it isn't a port Narcic DM takes.
     fn remote_port(&self) -> u16 {
         self.port
             .trim()
@@ -4837,7 +4837,7 @@ impl OptionsDialog {
             .unwrap_or(self.from.remote_port)
     }
 
-    /// aria2 RPC's port as typed, or the one saved when it isn't a port MDM takes.
+    /// aria2 RPC's port as typed, or the one saved when it isn't a port Narcic DM takes.
     fn aria2_port(&self) -> u16 {
         self.aria2_port
             .trim()
@@ -4889,10 +4889,10 @@ impl OptionsDialog {
     }
 
     /// Remote (#141, ours): phones and computers on the local network add and control
-    /// downloads from a page MDM serves, once paired with a code shown here.
+    /// downloads from a page Narcic DM serves, once paired with a code shown here.
     fn remote_page(&mut self, ui: &mut Ui, o: Pos2) {
         let p = ui.painter().clone();
-        // i18n: Options page title: control MDM from a phone or another computer on the local network
+        // i18n: Options page title: control Narcic DM from a phone or another computer on the local network
         let title = crate::i18n::mark("Remote control");
         let w = winui::text_width_font(&p, winui::tahoma_bold(), title);
         header(ui, o, Icon::PageRemote, title, true, 406.0 - w, 61.0, 406.0);
@@ -4902,7 +4902,7 @@ impl OptionsDialog {
             o + vec2(21.0, 92.0),
             &mut self.s.remote_on,
             // i18n: Options → Remote check box (off by default)
-            "Let phones and computers on the local network control MDM",
+            "Let phones and computers on the local network control Narcic DM",
             true,
         );
         let on = self.s.remote_on;
@@ -4911,7 +4911,7 @@ impl OptionsDialog {
             &p,
             o.x + 21.0,
             o.y + 131.0,
-            // i18n: Options → Remote: label before the choice of the address MDM listens on
+            // i18n: Options → Remote: label before the choice of the address Narcic DM listens on
             crate::i18n::t("Listen on:"),
             color,
         );
@@ -4977,7 +4977,7 @@ impl OptionsDialog {
             ),
             None | Some(Status::Off) => (
                 // i18n: Options → Remote → Status: the remote control is off
-                crate::i18n::t("Off: nothing on the network can reach MDM.").to_owned(),
+                crate::i18n::t("Off: nothing on the network can reach Narcic DM.").to_owned(),
                 true,
             ),
             Some(Status::Listening(_)) => (
@@ -5081,7 +5081,7 @@ impl OptionsDialog {
                 (crate::i18n::mark("Device"), 120.0),
                 // i18n: column title: when the device was paired
                 (crate::i18n::mark("Paired"), 256.0),
-                // i18n: column title: when the device last reached MDM
+                // i18n: column title: when the device last reached Narcic DM
                 (crate::i18n::mark("Last seen"), 392.0),
             ],
             &rows,
@@ -5128,7 +5128,7 @@ impl OptionsDialog {
         let send_to = winui::button_light(
             ui,
             r(o, 252.0, 374.0, 156.0, 21.0),
-            // i18n: Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+            // i18n: Options → Remote button: opens the window that pairs Narcic DM with a phone or another computer it sends downloads to
             "Send to devices...",
             ButtonKind::Normal,
             false,
@@ -5137,7 +5137,7 @@ impl OptionsDialog {
         if send_to {
             self.sub = Some(Sub::SendTo(Box::default()));
         }
-        // aria2 RPC (#2171): programs made for aria2 hand their downloads to MDM.
+        // aria2 RPC (#2171): programs made for aria2 hand their downloads to Narcic DM.
         let aria2 = winui::button_light(
             ui,
             r(o, 16.0, 402.0, 130.0, 21.0),
@@ -5185,7 +5185,7 @@ impl OptionsDialog {
             o.y + 438.0,
             // i18n: Options → Remote, at the bottom of the page
             crate::i18n::t(
-                "Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.",
+                "Only paired devices see or change anything. The first time, the phone's browser warns about Narcic DM's own certificate: its fingerprint is the one above.",
             ),
             LIGHT_TEXT(),
             o.x + 406.0,
@@ -5266,7 +5266,7 @@ impl OptionsDialog {
                     o.y + 20.0,
                     // i18n: Options → Remote → aria2 RPC: what it does; AriaNg and aria2 are programs' names
                     crate::i18n::t(
-                        "Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to MDM. Give them the address and the secret below.",
+                        "Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to Narcic DM. Give them the address and the secret below.",
                     ),
                     LIGHT_TEXT(),
                     o.x + 406.0,
@@ -5476,9 +5476,9 @@ impl OptionsDialog {
                     &p,
                     o.x + 14.0,
                     o.y + 24.0,
-                    // i18n: Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+                    // i18n: Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are Narcic DM's page and button on the other device
                     crate::i18n::t(
-                        "Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.",
+                        "Send downloads to a phone or another computer with Narcic DM on this network. On it, turn on Remote and click Pair a device, then type its code here.",
                     ),
                     LIGHT_TEXT(),
                     o.x + 406.0,
@@ -5500,11 +5500,11 @@ impl OptionsDialog {
                     &p,
                     o.x + 14.0,
                     o.y + 82.0,
-                    // i18n: Options → Remote → Send to devices: label above the list of devices this MDM sends to
-                    crate::i18n::t("Devices this MDM sends to:"),
+                    // i18n: Options → Remote → Send to devices: label above the list of devices this Narcic DM sends to
+                    crate::i18n::t("Devices this Narcic DM sends to:"),
                     LIGHT_TEXT(),
                 );
-                edit.peers.name = crate::i18n::t("Devices this MDM sends to:");
+                edit.peers.name = crate::i18n::t("Devices this Narcic DM sends to:");
                 let (_, del_key) = report(
                     ui,
                     o,
@@ -5709,7 +5709,7 @@ impl OptionsDialog {
                         o.y + 30.0,
                         // i18n: Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
                         crate::i18n::t(
-                            "MDM can't be reached on the network now: Options → Remote says why.",
+                            "Narcic DM can't be reached on the network now: Options → Remote says why.",
                         ),
                         crate::theme::colors().error_strong,
                         o.x + 346.0,
@@ -5724,7 +5724,7 @@ impl OptionsDialog {
                 if let Some(name) = &paired {
                     let line = crate::i18n::fmt(
                         // i18n: Options → Remote → Pair a device: done; {device} = the name it was given
-                        crate::i18n::t("{device} is paired. It can control MDM now."),
+                        crate::i18n::t("{device} is paired. It can control Narcic DM now."),
                         &[("device", &crate::i18n::isolate(name))],
                     );
                     winui::paragraph(
@@ -6743,7 +6743,7 @@ impl OptionsDialog {
                             o.y + 20.0,
                             // i18n: Archive passwords window: how the list is used
                             crate::i18n::t(
-                                "One password per line, tried in this order on an encrypted archive before MDM asks. The one that fits moves to the top.",
+                                "One password per line, tried in this order on an encrypted archive before Narcic DM asks. The one that fits moves to the top.",
                             ),
                             LIGHT_TEXT(),
                             o.x + 406.0,
@@ -6819,7 +6819,7 @@ impl OptionsDialog {
                 let out = window(
                     ctx,
                     "opt-keys",
-                    // i18n: window title: the keys that force or prevent downloading with MDM
+                    // i18n: window title: the keys that force or prevent downloading with Narcic DM
                     "Keys",
                     [
                         400.0,
@@ -6834,7 +6834,7 @@ impl OptionsDialog {
                             o.x + 14.0,
                             o.y + 22.0,
                             crate::i18n::t(
-                                "Hold Alt while clicking a link to let the browser download it instead of Mister Download Manager.",
+                                "Hold Alt while clicking a link to let the browser download it instead of Narcic DM.",
                             ),
                             LIGHT_TEXT(),
                             o.x + 386.0,
@@ -7017,7 +7017,7 @@ impl OptionsDialog {
                                 && winui::button_light(
                                     ui,
                                     r(o, set_up_at.0, y, set_up_at.1, 25.0),
-                                    // i18n: button in Test browser integration: register MDM's helper with the browsers
+                                    // i18n: button in Test browser integration: register Narcic DM's helper with the browsers
                                     "Set it up",
                                     ButtonKind::Normal,
                                     false,
@@ -7542,7 +7542,7 @@ fn account_dialog(ui: &mut Ui, o: Pos2, e: &mut AccountEdit) -> Outcome<settings
             &crate::i18n::fmt(
                 // i18n: Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
                 crate::i18n::t(
-                    "Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).",
+                    "Type this code at {page} and allow Narcic DM; waiting for you (the code expires in {time}).",
                 ),
                 &[
                     ("page", &crate::i18n::ltr(page)),
@@ -7913,7 +7913,7 @@ fn tab_row(
 }
 
 /// The sections a phone lists (page, tab title), in the tabs' order. Not on Android: Sounds (no
-/// sound player there yet) and Remote (no desktop browser add-on to pair with a phone's MDM).
+/// sound player there yet) and Remote (no desktop browser add-on to pair with a phone's Narcic DM).
 const PHONE_SECTIONS: [(usize, &str); 10] = [
     (0, "General"),
     (1, "File types"),
@@ -8046,7 +8046,7 @@ fn tabs(ui: &mut Ui, o: Pos2, page: usize) -> Option<usize> {
         (4, crate::i18n::mark("Connection"), 330.0, 419.0, 349.0),
         (
             REMOTE_PAGE,
-            // i18n: tab title: control MDM from a phone or another computer on the local network
+            // i18n: tab title: control Narcic DM from a phone or another computer on the local network
             crate::i18n::mark("Remote"),
             380.0,
             419.0,
@@ -8850,19 +8850,19 @@ fn kept_text(kept: crate::secrets::Kept) -> Option<&'static str> {
         Kept::Portable => crate::i18n::mark(
             "This portable copy keeps sign-ins and passwords in its own settings, which only you can read.",
         ),
-        // i18n: Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
+        // i18n: Options → Accounts (Linux): the system keyring is locked (Narcic DM never unlocks it: that would ask for its password), so the sign-ins stay in Narcic DM's settings folder, which only the user's account may read
         Kept::Locked => crate::i18n::mark(
-            "The system keyring is locked and MDM doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.",
+            "The system keyring is locked and Narcic DM doesn't unlock it, so sign-ins and passwords are kept in Narcic DM's settings, which only you can read.",
         ),
         #[cfg(windows)]
-        // i18n: Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
+        // i18n: Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in Narcic DM's settings, encrypted so that only this Windows account can read them
         Kept::Missing => crate::i18n::mark(
-            "Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.",
+            "Windows Credential Manager didn't answer, so sign-ins and passwords are kept in Narcic DM's settings, encrypted for your Windows account.",
         ),
         #[cfg(not(windows))]
-        // i18n: Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
+        // i18n: Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in Narcic DM's settings folder, which only the user's account may read
         Kept::Missing => crate::i18n::mark(
-            "No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.",
+            "No system keyring answered, so sign-ins and passwords are kept in Narcic DM's settings, which only you can read.",
         ),
     })
 }
@@ -8883,8 +8883,8 @@ fn snooze_line(ui: &mut Ui, p: &egui::Painter, o: Pos2, until: crate::finish::Un
             )
         }
         crate::finish::Until::Restart => {
-            // i18n: Options, Downloads, under "Show download complete dialog": snoozed with "Until MDM restarts"
-            crate::i18n::t("Download complete is snoozed until MDM restarts").to_owned()
+            // i18n: Options, Downloads, under "Show download complete dialog": snoozed with "Until Narcic DM restarts"
+            crate::i18n::t("Download complete is snoozed until Narcic DM restarts").to_owned()
         }
     };
     // i18n: link after "Download complete is snoozed until 14:30": ends the snooze now

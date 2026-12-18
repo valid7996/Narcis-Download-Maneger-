@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools" / "ci"))
 import pr_body  # noqa: E402
 import pr_gate  # noqa: E402
 
-REPO = "anefzaoui/misterdownloadmanager"
+REPO = "anefzaoui/narcicdm"
 GOOD = "What it does.\n\nVerified: real window\nNot verified: macOS\n"
 SHOT = "![after](https://github.com/user-attachments/assets/1234-abcd)"
 LOOPHOLE = GOOD + "No screenshots: the window's only change is the status text.\n"
@@ -33,7 +33,7 @@ def pull(body=LOOPHOLE, *, login="someone", association="CONTRIBUTOR", draft=Fal
     return {"number": 7, "node_id": "PR_node", "state": state, "draft": draft, "body": body,
             "author_association": association, "user": {"login": login, "type": kind},
             "labels": [{"name": n} for n in labels], "head": {
-                "sha": "abc123", "repo": {"full_name": "someone/misterdownloadmanager" if fork else REPO}}}
+                "sha": "abc123", "repo": {"full_name": "someone/narcicdm" if fork else REPO}}}
 
 
 class FakeGh:
@@ -215,7 +215,7 @@ class DryRun(unittest.TestCase):
         code, out = run(fake, apply=False)
         self.assertEqual(code, 1)
         self.assertEqual(fake.writes(), [])
-        self.assertIn("dry run: would POST repos/anefzaoui/misterdownloadmanager/issues/7/comments", out)
+        self.assertIn("dry run: would POST repos/anefzaoui/narcicdm/issues/7/comments", out)
         self.assertIn(pr_gate.MARKER, out)
 
     def test_treat_as_outside_is_for_dry_runs_only(self):

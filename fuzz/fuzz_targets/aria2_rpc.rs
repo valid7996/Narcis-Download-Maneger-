@@ -1,4 +1,4 @@
-//! What a program sends MDM's aria2 RPC (`mdm_aria2::rpc`: anyone who can reach its port can
+//! What a program sends Narcic DM's aria2 RPC (`mdm_aria2::rpc`: anyone who can reach its port can
 //! send it anything): a request, a batch or a multicall, read and answered with a stand-in app
 //! that holds a few downloads; and the GET form's three parameters. The answer is always JSON,
 //! and with no secret set nothing gets past the check to the app.

@@ -98,7 +98,7 @@ fn system_script_address() -> Option<String> {
     #[cfg(windows)]
     return crate::win32::system_proxy_script();
     // Linux desktops and macOS keep theirs in their own settings (GNOME's, KDE's, the network
-    // service's in macOS), each read its own way: not read yet. Their manual proxy reaches MDM
+    // service's in macOS), each read its own way: not read yet. Their manual proxy reaches Narcic DM
     // through the environment (`HTTPS_PROXY`) and, on macOS, the system's settings.
     #[cfg(not(windows))]
     None

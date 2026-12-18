@@ -29,14 +29,14 @@ pub const FRESH: Duration = Duration::from_secs(5);
 /// What was found.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Found {
-    /// The yt-dlp, ffmpeg and gallery-dl to use (the person's own, MDM's or the system's), as
+    /// The yt-dlp, ffmpeg and gallery-dl to use (the person's own, Narcic DM's or the system's), as
     /// `mdm_tools::installed` and its kin find them.
     pub ytdlp: Option<Installed>,
     pub ffmpeg: Option<Installed>,
     pub gallery: Option<Installed>,
-    /// MDM's own Node.js (`mdm_tools::node::installed`).
+    /// Narcic DM's own Node.js (`mdm_tools::node::installed`).
     pub node: Option<Installed>,
-    /// MDM's own newest yt-dlp and gallery-dl ready to run (`autoupdate::ready`): a download tried
+    /// Narcic DM's own newest yt-dlp and gallery-dl ready to run (`autoupdate::ready`): a download tried
     /// again after its helper was checked (#1544) runs that one.
     pub ytdlp_ready: Option<Installed>,
     pub gallery_ready: Option<Installed>,
@@ -267,7 +267,7 @@ impl Shared {
     }
 
     /// The first copy, waited for at most `limit` on the calling thread (a browser's look-up
-    /// that came in as MDM started, before the first read was in); None if it didn't come.
+    /// that came in as Narcic DM started, before the first read was in); None if it didn't come.
     pub fn wait_first(&self, limit: Duration) -> Option<Arc<Status>> {
         let st = self.state();
         let (st, _) = self
@@ -390,7 +390,7 @@ mod tests {
         }
     }
 
-    /// MDM's own copy of `tool` "installed" in `dir` as an install leaves it: its program in a
+    /// Narcic DM's own copy of `tool` "installed" in `dir` as an install leaves it: its program in a
     /// folder of its version, `current.json` naming it.
     fn install(dir: &Path, tool: &str, exe_name: &str) -> Installed {
         let folder = dir.join(tool).join("1.0");
@@ -432,7 +432,7 @@ mod tests {
         } else {
             "gallery-dl"
         };
-        // Whatever the system has, MDM's own copy goes first once installed.
+        // Whatever the system has, Narcic DM's own copy goes first once installed.
         assert_ne!(
             before
                 .found

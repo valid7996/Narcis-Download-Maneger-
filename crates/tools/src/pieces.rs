@@ -1,6 +1,6 @@
-//! A stream in pieces downloaded by MDM's engine (#769): HLS (yt-dlp's `m3u8_native`) and DASH
+//! A stream in pieces downloaded by Narcic DM's engine (#769): HLS (yt-dlp's `m3u8_native`) and DASH
 //! (`http_dash_segments`), brought in as yt-dlp's own downloaders for them (hlsnative,
-//! dashsegments) do, by MDM: the pieces listed (an HLS media playlist read as hlsnative reads it,
+//! dashsegments) do, by Narcic DM: the pieces listed (an HLS media playlist read as hlsnative reads it,
 //! DASH's from yt-dlp's `fragments`), downloaded several at once (as many as Options →
 //! Connection gives a file) over the engine's connections (proxy, network adapter, DNS), under
 //! the speed limits, each kept on disk once whole so that a stop goes on from the pieces there,
@@ -51,7 +51,7 @@ pub struct Key {
     pub iv: [u8; 16],
 }
 
-/// Why a playlist's pieces can't be MDM's to download.
+/// Why a playlist's pieces can't be Narcic DM's to download.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Unlisted {
     /// No end yet: a live stream still being recorded.
@@ -342,7 +342,7 @@ fn identity(p: &Piece) -> String {
 /// another stream's (yt-dlp chose another quality: the site offers a new one, #769), or another
 /// piece at the same place (the playlist changed). They are removed, and this list is written
 /// for the next run. How many went, and how many of the first pieces are still the same ones
-/// (what an earlier run joined of them still counts, [`Joiner`]). A folder an earlier MDM left
+/// (what an earlier run joined of them still counts, [`Joiner`]). A folder an earlier Narcic DM left
 /// without a list is taken as it is.
 fn forget_others(dir: &Path, tag: &str, pieces: &[Piece]) -> (usize, usize) {
     let now: Vec<String> = std::iter::once(format!("stream {tag}"))
@@ -1290,7 +1290,7 @@ fn retry_after(headers: &HeaderMap) -> Option<Duration> {
         .map(Duration::from_secs)
 }
 
-/// An answer on MDM's own connection or on the browser-like one (#1289).
+/// An answer on Narcic DM's own connection or on the browser-like one (#1289).
 enum Answer {
     Http(reqwest::Response),
     Browser(browserlike::Answer),
@@ -1360,7 +1360,7 @@ impl Run {
     }
 }
 
-/// `url` (its part `range`) asked on the connection the pieces go on: MDM's own, or the
+/// `url` (its part `range`) asked on the connection the pieces go on: Narcic DM's own, or the
 /// browser-like one once a piece needed it. A refusal as a program's (`refuses_programs`) is
 /// asked again the way a browser connects (#1289). The answer as it came, whatever its status;
 /// a refusal of the browser-like connection too is `PieceError::Refused`.

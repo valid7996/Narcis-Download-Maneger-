@@ -78,7 +78,7 @@ struct Ledger {
     version: u32,
     #[serde(default)]
     token: String,
-    /// Files MDM never deletes: present when the torrent was added (the person agreed to use
+    /// Files Narcic DM never deletes: present when the torrent was added (the person agreed to use
     /// them), or whose identity could not be had.
     #[serde(default)]
     protected: Vec<usize>,
@@ -225,7 +225,7 @@ fn root_of(path: &Path) -> Option<String> {
 }
 
 /// What looking at other downloads' files cost once, kept for a batch of checks: a start of
-/// MDM checks every finished torrent against every other one's files, and each look is an open
+/// Narcic DM checks every finished torrent against every other one's files, and each look is an open
 /// and a canonicalize.
 #[derive(Default)]
 pub struct ClaimCache(Mutex<HashMap<PathBuf, (PathBuf, Option<Identity>)>>);
@@ -439,11 +439,11 @@ impl Ownership {
         )
     }
 
-    /// A torrent added before ownership records, whose folder MDM made for it (or its one
-    /// file): everything already there was written by MDM's own engine, so it is taken as agreed
+    /// A torrent added before ownership records, whose folder Narcic DM made for it (or its one
+    /// file): everything already there was written by Narcic DM's own engine, so it is taken as agreed
     /// to, once, and never deleted through this record (such a torrent is deleted as it always
     /// was, by name). Without it, resuming a half-downloaded torrent or sharing a finished one
-    /// after an update would ask about MDM's own files. A record that exists is left alone.
+    /// after an update would ask about Narcic DM's own files. A record that exists is left alone.
     pub fn adopt_existing(&self, data: &Path, folder: &Path, dest: &Path) -> io::Result<()> {
         let lock = self.lock();
         let _held = lock.lock().unwrap_or_else(|e| e.into_inner());
@@ -565,7 +565,7 @@ impl Ownership {
     /// [`Self::prepare_consented`] for the files ticked (`wanted`, None: all). An unticked file
     /// is never made, nor one at its path opened unless it is ours (made for this torrent
     /// before, or agreed to): it goes in `parted`, and the engine keeps the pieces it shares
-    /// with ticked files in a parts file of MDM's own instead (`authorized_storage`).
+    /// with ticked files in a parts file of Narcic DM's own instead (`authorized_storage`).
     pub fn prepare_for(
         &self,
         data: &Path,
@@ -745,7 +745,7 @@ impl Ownership {
                             }
                             Err(_) => {
                                 // No identity on this filesystem: the file is never deleted
-                                // by MDM, and each start asks before writing to it.
+                                // by Narcic DM, and each start asks before writing to it.
                                 if protected.insert(claim.index) {
                                     new_protected.push(claim.index);
                                 }
@@ -878,7 +878,7 @@ impl Ownership {
         Ok(())
     }
 
-    /// Before MDM moves the files itself: which of them are still the objects it made or the
+    /// Before Narcic DM moves the files itself: which of them are still the objects it made or the
     /// person agreed to use (their identity matches the record). Only those may be re-recorded
     /// afterwards ([`Self::rebind`]): a file someone put in their place is not. Each comes with
     /// its length, which a move keeps, so that a different file put there between the check and
@@ -909,8 +909,8 @@ impl Ownership {
         Ok(ours)
     }
 
-    /// MDM has moved the files itself. A copy to another drive and the original deleted give a
-    /// file another volume and index, so the record would call MDM's own file a stranger's:
+    /// Narcic DM has moved the files itself. A copy to another drive and the original deleted give a
+    /// file another volume and index, so the record would call Narcic DM's own file a stranger's:
     /// record the identities the `verified` files have now, at their new place.
     pub fn rebind(
         &self,
@@ -954,9 +954,9 @@ impl Ownership {
         Ok(())
     }
 
-    /// A file or folder inside the torrent renamed on disk by MDM (Torrent → Files..., Rename,
+    /// A file or folder inside the torrent renamed on disk by Narcic DM (Torrent → Files..., Rename,
     /// #2738): `from` and `to` are its paths in the torrent's folder. The record follows it: the
-    /// files in it are claimed at their new paths, and each receipt (a file, a folder MDM made, a
+    /// files in it are claimed at their new paths, and each receipt (a file, a folder Narcic DM made, a
     /// file the person let it use) moves with it, its identity unchanged, as a rename in one
     /// folder keeps the object. Returns the claims as they are now. A torrent of one file has
     /// nothing inside to rename.
@@ -1069,8 +1069,8 @@ impl Ownership {
                 Ok(id) if id == receipt.identity => {
                     match remove_owned_torrent_file(&path, receipt.identity) {
                         // Android refuses an app the files another app made (its inode was
-                        // given to that file since, #2475): not MDM's, so it stays and is said
-                        // to stay, as any file MDM didn't make.
+                        // given to that file since, #2475): not Narcic DM's, so it stays and is said
+                        // to stay, as any file Narcic DM didn't make.
                         Err(e)
                             if cfg!(target_os = "android")
                                 && e.kind() == io::ErrorKind::PermissionDenied => {}
@@ -1080,7 +1080,7 @@ impl Ownership {
                         Ok(_) => {}
                     }
                 }
-                // The same on opening it to read what it is (Android doesn't let MDM open it).
+                // The same on opening it to read what it is (Android doesn't let Narcic DM open it).
                 Err(e)
                     if cfg!(target_os = "android")
                         && e.kind() == io::ErrorKind::PermissionDenied => {}
@@ -1128,7 +1128,7 @@ impl Ownership {
         if let Some(e) = failure {
             return Err(e);
         }
-        // What is still at the torrent's paths was not deleted: protected, not MDM's, or
+        // What is still at the torrent's paths was not deleted: protected, not Narcic DM's, or
         // another download's.
         Ok(self
             .paths(folder, dest)
@@ -1198,7 +1198,7 @@ pub fn delete_single_file(folder: &Path, dest: &Path, protected: &[PathBuf]) -> 
 }
 
 /// Delete a torrent added before ownership records, which has its own outer folder (the one
-/// MDM made for it): its files that are regular files in that folder, and the folders
+/// Narcic DM made for it): its files that are regular files in that folder, and the folders
 /// that empty, as deleting a torrent always did. Links, other downloads' files and anything
 /// that is not one of the torrent's stay.
 pub fn delete_outer_folder(bytes: &[u8], folder: &Path, protected: &[PathBuf]) -> io::Result<()> {
@@ -1276,7 +1276,7 @@ mod tests {
         }
     }
 
-    /// #2738: a folder inside the torrent renamed on disk by MDM stays MDM's: the files are
+    /// #2738: a folder inside the torrent renamed on disk by Narcic DM stays Narcic DM's: the files are
     /// handed over again at their new paths without a question, and Delete with files removes
     /// them there, and the folder, as it would have at the old paths.
     #[test]
@@ -1537,7 +1537,7 @@ mod tests {
         );
         own.rebind(tmp.path(), &ours, &moved, &here).unwrap();
         own.prepare(tmp.path(), &moved, &here)
-            .expect("MDM's own moved file needs no question");
+            .expect("Narcic DM's own moved file needs no question");
         own.delete(tmp.path(), &moved, &here, true, &[]).unwrap();
         assert!(!here.exists(), "and it is still the torrent's to delete");
     }
@@ -1557,7 +1557,7 @@ mod tests {
         assert_eq!(
             ours.iter().map(|o| o.0).collect::<Vec<_>>(),
             vec![1],
-            "only the file that is still MDM's"
+            "only the file that is still Narcic DM's"
         );
         own.rebind(tmp.path(), &ours, &root, &root).unwrap();
         own.delete(tmp.path(), &root, &root, true, &[]).unwrap();
@@ -2079,7 +2079,7 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         let root = tmp.path().join("Album");
         std::fs::create_dir_all(&root).unwrap();
-        // A half-downloaded torrent of an older MDM: the files are there, sized, non-empty.
+        // A half-downloaded torrent of an older Narcic DM: the files are there, sized, non-empty.
         std::fs::write(root.join("a.bin"), vec![1u8; 4096]).unwrap();
         std::fs::write(root.join("b.bin"), vec![2u8; 4096]).unwrap();
         let own = owner(&["a.bin", "b.bin"]);
@@ -2170,7 +2170,7 @@ mod tests {
     }
 
     /// A pipe at a claimed path must not be opened (it would wait for a writer for ever, and
-    /// the torrent would stay busy until MDM restarted); a folder MDM made has an identity.
+    /// the torrent would stay busy until Narcic DM restarted); a folder Narcic DM made has an identity.
     #[cfg(unix)]
     #[test]
     fn direct_a_pipe_at_a_path_is_not_opened_and_a_folder_has_an_identity() {
@@ -2207,7 +2207,7 @@ mod tests {
         let kept = own.delete(tmp.path(), &root, &root, false, &[]).unwrap();
         assert!(kept.is_empty(), "{kept:?}");
         drop(held);
-        // Every file and the folders MDM made went; the folder the person made stays, empty.
+        // Every file and the folders Narcic DM made went; the folder the person made stays, empty.
         assert_eq!(std::fs::read_dir(&root).unwrap().count(), 0);
     }
 

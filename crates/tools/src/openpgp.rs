@@ -1,5 +1,5 @@
 //! Just enough OpenPGP (RFC 9580, and RFC 4880 before it) to check a detached signature by one
-//! of the keys MDM pins: yt-dlp's (RSA) and MDM's own release key (Ed25519, in its legacy
+//! of the keys Narcic DM pins: yt-dlp's (RSA) and Narcic DM's own release key (Ed25519, in its legacy
 //! EdDSA form, algorithm 22). Both sign their checksum lists as binary documents with v4
 //! signatures; that, with SHA-256 or SHA-512, is all this understands, and anything else fails.
 //! The keys are built into the program, so their self-signatures aren't checked cryptographically,
@@ -606,7 +606,7 @@ fn left_pad(bytes: &[u8], len: usize) -> Option<Vec<u8>> {
     Some(padded)
 }
 
-/// A throwaway Ed25519 key made in a test, which signs as MDM's release key does (a v4 legacy
+/// A throwaway Ed25519 key made in a test, which signs as Narcic DM's release key does (a v4 legacy
 /// EdDSA key, detached v4 signatures of binary documents over SHA-256): lists signed in a test
 /// without any key kept on disk.
 #[cfg(test)]

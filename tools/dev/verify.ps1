@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  One command for MDM's standard verification: prints a ready `Verified:` / `Not verified:` block.
+  One command for Narcic DM's standard verification: prints a ready `Verified:` / `Not verified:` block.
 
 .DESCRIPTION
   Steps, in order, each timed, stopping at the first failure:
@@ -14,8 +14,8 @@
     website  only if website/ or docs/ changed: MDM_SITE_PREVIEW=1 tools/website/build.py
     smoke    a real download: the lab server on 127.0.0.1, then `mdm-app --cli get`, size and hash checked
 
-  It never leaves a server or MDM process running (try/finally, also on Ctrl+C), and deletes the
-  temporary folders it made. Everything listens on 127.0.0.1 only; MDM runs with its own
+  It never leaves a server or Narcic DM process running (try/finally, also on Ctrl+C), and deletes the
+  temporary folders it made. Everything listens on 127.0.0.1 only; Narcic DM runs with its own
   MDM_DATA_DIR. Nothing is downloaded from the internet by the smoke test.
 
 .PARAMETER Base
@@ -370,7 +370,7 @@ function Step-Smoke {
     if (-not $targetDir) { Stop-VerifyStep 'cargo metadata did not say where the build is' $log }
     $debug = Join-Path $targetDir 'debug'
     $lab = Join-Path $debug 'labserver.exe'
-    $app = Join-Path $debug 'misterdownloadmanager.exe'
+    $app = Join-Path $debug 'narcicdm.exe'
     foreach ($binary in $lab, $app) { if (-not (Test-Path -LiteralPath $binary)) { Stop-VerifyStep "the build has no $binary" } }
     $script:Facts.TargetDir = $targetDir
 
@@ -507,7 +507,7 @@ try {
     foreach ($child in @($script:Children)) { Stop-VerifyProcessTree $child }
     if ($script:Facts.ContainsKey('TargetDir')) {
         $prefix = [string]$script:Facts.TargetDir
-        foreach ($name in 'labserver', 'misterdownloadmanager') {
+        foreach ($name in 'labserver', 'narcicdm') {
             foreach ($stray in @(Get-Process -Name $name -ErrorAction SilentlyContinue)) {
                 try {
                     if ($stray.Path -and $stray.Path.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { Stop-VerifyProcessTree $stray }

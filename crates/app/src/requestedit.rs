@@ -36,7 +36,7 @@ pub fn add_headers(headers: &mut HeaderMap, agent: &mut Option<String>, list: &[
 }
 
 /// `agent` chosen by the user (a site rule's, a download's own): sent as it is, never another
-/// in its place (no fallback to MDM's former or own name when a site refuses it).
+/// in its place (no fallback to Narcic DM's former or own name when a site refuses it).
 pub fn choose_agent(opts: &mut mdm_engine::Options, agent: String) {
     opts.speak_as(agent);
     opts.agent_fallback = None;
@@ -206,7 +206,7 @@ impl RequestEdit {
                 Some(_) => Some(self.proxy_addr.trim().to_owned()),
                 None => {
                     return Err(crate::i18n::t(
-                        // i18n: a download's Connection settings: the proxy typed isn't an address MDM takes; the examples stay as they are
+                        // i18n: a download's Connection settings: the proxy typed isn't an address Narcic DM takes; the examples stay as they are
                         "Type the proxy as host:port, http://host:port or socks5://host:port",
                     )
                     .to_owned());
@@ -386,7 +386,7 @@ impl RequestEdit {
                 ui,
                 o + vec2(14.0, y + 3.0),
                 &mut self.browser_like,
-                // i18n: Site rule: check box; on, MDM connects the way a browser does from the first request to these sites, instead of only after a site turned it away ("this site lets only browsers through")
+                // i18n: Site rule: check box; on, Narcic DM connects the way a browser does from the first request to these sites, instead of only after a site turned it away ("this site lets only browsers through")
                 "Always connect the way a browser does",
                 enabled,
                 Some(o.x + right),
@@ -433,7 +433,7 @@ impl RequestEdit {
         }
         y += 31.0;
         if self.what == For::Rule {
-            // The proxy's login (#1960): kept with MDM's other secrets.
+            // The proxy's login (#1960): kept with Narcic DM's other secrets.
             let user_label = crate::i18n::t(labels[2]);
             let user_ink = if own_proxy {
                 LIGHT_TEXT()
@@ -576,8 +576,8 @@ fn header_error(e: &HeaderError) -> String {
         ),
         HeaderError::Reserved(n, name) => {
             return crate::i18n::fmt(
-                // i18n: Site rule / a download's Connection settings: a header MDM sets itself for each request (Range, Host…) can't be typed; {line} is the line's number, {name} the header's name
-                crate::i18n::t("Line {line}: Mister Download Manager sets {name} itself"),
+                // i18n: Site rule / a download's Connection settings: a header Narcic DM sets itself for each request (Range, Host…) can't be typed; {line} is the line's number, {name} the header's name
+                crate::i18n::t("Line {line}: Narcic DM sets {name} itself"),
                 &[("line", &n.to_string()), ("name", name)],
             );
         }
@@ -621,7 +621,7 @@ mod tests {
         assert_eq!(headers.get("x-own").unwrap(), "1", "replaces the rule's");
         assert!(
             headers.get("range").is_none(),
-            "MDM's own header isn't taken"
+            "Narcic DM's own header isn't taken"
         );
         assert!(
             headers.get("user-agent").is_none(),

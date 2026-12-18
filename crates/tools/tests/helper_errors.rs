@@ -36,7 +36,7 @@ fn through_a_missing_proxy() -> (Held, mdm_engine::Options) {
     (held, net)
 }
 
-/// Windows 7's build takes its yt-dlp from MDM's signed list instead: below.
+/// Windows 7's build takes its yt-dlp from Narcic DM's signed list instead: below.
 #[cfg(not(target_vendor = "win7"))]
 #[tokio::test]
 async fn ytdlp_names_the_server_and_the_failure() {
@@ -64,8 +64,8 @@ async fn gallery_dl_names_the_server_and_the_failure() {
     assert_eq!(e.network().map(|n| n.1), Some(Fault::Refused), "{e}");
 }
 
-/// ffmpeg is installed by MDM on Windows, on every processor (MDM's own build, #2316; elsewhere
-/// the system's is used, or one chosen in Helpers). Its first request is for MDM's list of
+/// ffmpeg is installed by Narcic DM on Windows, on every processor (Narcic DM's own build, #2316; elsewhere
+/// the system's is used, or one chosen in Helpers). Its first request is for Narcic DM's list of
 /// checked builds, on github.com.
 #[cfg(windows)]
 #[tokio::test]
@@ -84,7 +84,7 @@ async fn ffmpeg_names_the_server_and_the_failure() {
 }
 
 /// Windows 7's build: its yt-dlp (none of yt-dlp's own Windows builds starts there since
-/// 2024.11.04) comes from the maintainer's Windows 7 builds as MDM's signed list names them, so
+/// 2024.11.04) comes from the maintainer's Windows 7 builds as Narcic DM's signed list names them, so
 /// its first request is for that list, on github.com, as ffmpeg's is.
 #[cfg(target_vendor = "win7")]
 #[tokio::test]

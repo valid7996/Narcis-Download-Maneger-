@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -15,8 +15,8 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Android's pickers for the app's "..." buttons (`Platform.call("pick")`, crates/filedialog):
- * a folder (its tree turned into a path on the shared storage, which MDM writes to as it does
- * to Download) or a file to open (copied into the cache, as MDM can't read another app's file
+ * a folder (its tree turned into a path on the shared storage, which Narcic DM writes to as it does
+ * to Download) or a file to open (copied into the cache, as Narcic DM can't read another app's file
  * by its path). Called from a thread of the app's own, which waits here for the person's choice.
  */
 object Picker {
@@ -112,7 +112,7 @@ object Picker {
         null
     }
 
-    /** At most this much of another app's file is copied for MDM to read (a .torrent, a list). */
+    /** At most this much of another app's file is copied for Narcic DM to read (a .torrent, a list). */
     const val MAX_COPY = 16L shl 20
 
     /**

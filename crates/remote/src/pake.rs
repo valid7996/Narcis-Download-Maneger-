@@ -1,4 +1,4 @@
-//! Pairing that proves who's who (#2141): SPAKE2 over the code one MDM shows and the other
+//! Pairing that proves who's who (#2141): SPAKE2 over the code one Narcic DM shows and the other
 //! types, with both certificates' fingerprints bound into the key confirmation.
 //!
 //! The code never crosses the network. Each side derives the same key only if it used the same

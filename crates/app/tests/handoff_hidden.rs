@@ -15,7 +15,7 @@ use std::path::Path;
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_narcicdm");
 
 /// The app's log so far (every file of `logs/`).
 fn log(data: &Path) -> String {
@@ -92,7 +92,8 @@ fn hand_overs_while(away: &str) {
 
         second_launch(data, &["/show", away]);
         std::thread::sleep(Duration::from_millis(1500));
-        let magnet = "magnet:?xt=urn:btih:5b4f0c3a9e1d27f86c0b3a4e9d1f2a7c6e8b0d14&dn=MDM%20test";
+        let magnet =
+            "magnet:?xt=urn:btih:5b4f0c3a9e1d27f86c0b3a4e9d1f2a7c6e8b0d14&dn=Narcic DM%20test";
         second_launch(data, &[magnet]);
         wait_for(&mut app, data, "window opened: add-torrent", wait);
 
@@ -134,7 +135,7 @@ fn browser_hand_overs_while_minimized() {
     hand_overs_while("minimized");
 }
 
-/// #1333: MDM started by the native host with /fromhost boots hidden and opens only the dialog.
+/// #1333: Narcic DM started by the native host with /fromhost boots hidden and opens only the dialog.
 #[test]
 #[ignore = "opens the app's windows (off-screen): needs OpenGL or Direct3D; run with --ignored"]
 fn browser_hand_over_when_started_from_host() {

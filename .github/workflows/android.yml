@@ -291,7 +291,7 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" > /dev/null
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
 
-      # MDM's own ffmpeg for the emulator's ABI (cached by its recipe; built when it changed).
+      # Narcic DM's own ffmpeg for the emulator's ABI (cached by its recipe; built when it changed).
       - uses: ./.github/actions/ffmpeg-android
         with:
           abis: x86_64
@@ -349,7 +349,7 @@ jobs:
           apk=android/app/build/outputs/apk/$EDITION/debug/app-$EDITION-debug.apk
           ls -l "$apk"
           unzip -l "$apk" | grep -E 'lib/|AndroidManifest' | sort -k4
-          # Both editions carry the helpers, MDM's own ffmpeg among them (no zip of it, nor its
+          # Both editions carry the helpers, Narcic DM's own ffmpeg among them (no zip of it, nor its
           # licences missing); only the Play edition carries its frozen yt-dlp.
           unzip -l "$apk" | grep -q "/libmdm.so" || { echo "$apk lacks libmdm.so" >&2; exit 1; }
           for lib in libpython.so libqjs.so lib7zz.so; do
@@ -623,7 +623,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake libclang-dev
 
-      # MDM's own ffmpeg for each ABI built (cached by its recipe; built when it changed).
+      # Narcic DM's own ffmpeg for each ABI built (cached by its recipe; built when it changed).
       - uses: ./.github/actions/ffmpeg-android
         with:
           abis: ${{ env.ABIS }}

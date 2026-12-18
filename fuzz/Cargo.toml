@@ -31,7 +31,7 @@ serde_json = "1.0.154"
 url = "2.5.8"
 
 # What the top workspace patches, for the crates used here (see its Cargo.toml): librqbit and its
-# uTP from MDM's commits.
+# uTP from Narcic DM's commits.
 [patch.crates-io]
 librqbit = { git = "https://github.com/anefzaoui/rqbit.git", rev = "088b5c987a2ded11c0141cbe806e570d11e90c4f" }
 librqbit-bencode = { git = "https://github.com/anefzaoui/rqbit.git", rev = "088b5c987a2ded11c0141cbe806e570d11e90c4f" }

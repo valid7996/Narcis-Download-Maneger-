@@ -1,4 +1,4 @@
-//! HLS streams of real media through MDM's engine and the real yt-dlp and ffmpeg: MPEG-TS pieces
+//! HLS streams of real media through Narcic DM's engine and the real yt-dlp and ffmpeg: MPEG-TS pieces
 //! of several codecs (and fMP4 ones beside them), stopped and started again, joined, and made
 //! the MP4 a player opens, checked with ffprobe and a full decode.
 //!
@@ -264,7 +264,7 @@ fn alone(out: &Path, f: &Path) {
 }
 
 /// H.264 and AAC in MPEG-TS pieces, stopped part-way and started again (a new job, as after
-/// MDM restarts): it goes on from the pieces on disk and ends an MP4 that plays the whole 12 s;
+/// Narcic DM restarts): it goes on from the pieces on disk and ends an MP4 that plays the whole 12 s;
 /// fMP4 pieces beside it do too.
 #[test]
 #[ignore]

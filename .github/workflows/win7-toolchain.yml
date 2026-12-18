@@ -37,7 +37,7 @@ jobs:
   newest:
     name: newest nightly
     # The owner's repository only (a fork's copy would open issues in the fork for nothing).
-    if: github.repository == 'anefzaoui/misterdownloadmanager'
+    if: github.repository == 'anefzaoui/narcicdm'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -104,7 +104,7 @@ jobs:
       - name: Windows 7 has every function the programs import
         shell: pwsh
         run: |
-          $programs = "misterdownloadmanager", "misterdownloadmanager-nmhost", "misterdownloadmanager-cli", "misterdownloadmanager-mcp" |
+          $programs = "narcicdm", "narcicdm-nmhost", "narcicdm-cli", "narcicdm-mcp" |
             ForEach-Object { "target/$env:TARGET/release/$_.exe" }
           python tools/win7/imports.py check @programs
           if ($LASTEXITCODE) { throw "a program imports a function Windows 7 doesn't have" }

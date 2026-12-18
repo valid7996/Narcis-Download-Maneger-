@@ -1,11 +1,11 @@
-//! Mister Download Manager as an aria2 RPC server (#2171): programs that hand downloads to
+//! Narcic DM as an aria2 RPC server (#2171): programs that hand downloads to
 //! aria2 over its JSON-RPC (AriaNg and the other web front-ends, browser add-ons that send to
-//! aria2, NAS tools, scripts) hand them to MDM instead, with no change on their side.
+//! aria2, NAS tools, scripts) hand them to Narcic DM instead, with no change on their side.
 //!
 //! Built from aria2's public manual (its RPC interface), not from its code:
 //!
 //! * [`rpc`]: the requests and batches, the methods, the `token:` secret ([`rpc::Auth`]).
-//! * [`options`]: aria2's options read into MDM's (`dir`, `out`, `header`, `split`…).
+//! * [`options`]: aria2's options read into Narcic DM's (`dir`, `out`, `header`, `split`…).
 //! * [`notify`]: the WebSocket notifications, from what changed in the downloads.
 //! * The server (feature `server`): `/jsonrpc` over HTTP (POST, and GET with Base64 params) and
 //!   WebSocket, on `127.0.0.1` and, when the user allows the local network, the remote
@@ -13,7 +13,7 @@
 //!   aria2 RPC...).
 //!
 //! Every call goes to the app as an [`mdm_ipc::aria2::Ask`] through its command channel, and a
-//! download added so is like any other of MDM's (its category, queue, list and notices).
+//! download added so is like any other of Narcic DM's (its category, queue, list and notices).
 //! Security: docs/aria2-rpc.md#security.
 
 pub mod notify;
@@ -249,7 +249,7 @@ mod server {
     pub const AUTH_WAIT: Duration = Duration::from_secs(10);
 
     impl Server {
-        /// A server for the app behind `backend` (`version`: MDM's), off until
+        /// A server for the app behind `backend` (`version`: Narcic DM's), off until
         /// [`Server::apply`] turns it on.
         pub fn new(
             rt: tokio::runtime::Handle,

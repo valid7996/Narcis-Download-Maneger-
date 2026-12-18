@@ -4,7 +4,7 @@
 A program for Windows 7 must not import, statically, a function Windows 7 doesn't have: Windows
 refuses to start it ("The procedure entry point ... could not be located"). This reads the import
 tables of Windows programs (PE files, 32- and 64-bit; no other tool needed) and checks each
-imported function against `win7-imports.tsv`, the functions MDM's programs import with the first
+imported function against `win7-imports.tsv`, the functions Narcic DM's programs import with the first
 Windows version that has each, from Microsoft's documentation ("Minimum supported client") or,
 for what it doesn't document, a note saying where it comes from. A DLL has a row of its own (its
 function `*`): Windows 7 must have the DLL too (combase.dll, Windows 8's, exports functions

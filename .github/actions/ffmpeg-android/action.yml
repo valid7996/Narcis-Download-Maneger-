@@ -1,6 +1,6 @@
-name: MDM's ffmpeg for Android
+name: Narcic DM's ffmpeg for Android
 description: >-
-  MDM's own ffmpeg for the Android app (tools/ffmpeg/build.sh android-<abi>, #2349): each ABI's
+  Narcic DM's own ffmpeg for the Android app (tools/ffmpeg/build.sh android-<abi>, #2349): each ABI's
   zip from the cache, keyed by the recipe (tools/ffmpeg/build.sh and components.txt), or built
   here with the NDK the recipe names when the recipe changed. The zips end in <dir>/<abi>/, and
   MDM_ANDROID_FFMPEG names <dir> for the Gradle build (android/app/build.gradle.kts, slimFfmpeg)

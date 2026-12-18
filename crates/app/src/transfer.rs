@@ -2,7 +2,7 @@
 //! (`.ef2`), and downloads from either. IDM's import finds every web address in a file and shows
 //! them to check before they are added; so does ours (in Link grabber, grabber.rs). An `.ef2` file holds one block per
 //! download — `<`, the address, `referer: …` / `cookie: …` / `User-Agent: …` lines, `>` — so a
-//! list moves between IDM and MDM with its request context.
+//! list moves between IDM and Narcic DM with its request context.
 
 use crate::model::Item;
 use std::path::{Path, PathBuf};
@@ -350,7 +350,7 @@ impl Next {
 }
 
 /// Where the scheme before the "://" at `sep` starts: the letters right before it, or only
-/// their end when it is a scheme MDM downloads glued to a word (`Linkhttps://…`).
+/// their end when it is a scheme Narcic DM downloads glued to a word (`Linkhttps://…`).
 fn scheme_start(lower: &str, sep: usize) -> usize {
     let start = lower[..sep]
         .char_indices()
@@ -405,7 +405,7 @@ fn trim_address(cand: &str, before: Option<char>) -> &str {
     }
 }
 
-/// An http(s) or ftp(s) address MDM downloads, as the address bar writes it; `&amp;` read as
+/// An http(s) or ftp(s) address Narcic DM downloads, as the address bar writes it; `&amp;` read as
 /// `&` (an address copied out of a page's HTML).
 fn web_address(cand: &str) -> Option<String> {
     let cand = cand.replace("&amp;", "&");
@@ -426,9 +426,9 @@ fn magnet_link(cand: &str) -> Option<String> {
 pub enum Wrapped {
     /// Not a `thunder://`, `flashget://` or `qqdl://` link: read as it is written.
     No,
-    /// One of them: the address inside, which MDM downloads.
+    /// One of them: the address inside, which Narcic DM downloads.
     Address(String),
-    /// One of them without an address MDM downloads inside: nothing to download.
+    /// One of them without an address Narcic DM downloads inside: nothing to download.
     Unsupported,
 }
 
@@ -447,11 +447,11 @@ const WRAPPED_BASE64: base64::engine::GeneralPurpose = base64::engine::GeneralPu
 /// `[FLASHGET]<address>[FLASHGET]` (and sometimes `&<something>` after the base64), QQ the
 /// address alone. The scheme is read in any case; a `/` after the base64 is left out.
 ///
-/// Only an address MDM downloads comes out (http, https, ftp, a magnet link to a torrent).
+/// Only an address Narcic DM downloads comes out (http, https, ftp, a magnet link to a torrent).
 /// Base64 that can't be read, missing marks, bytes that are not UTF-8 (old links hold GBK
 /// text) and any other address inside are [`Wrapped::Unsupported`]. A wrapped link inside
 /// another is one of those too: a link is unwrapped once and never again, so no link can make
-/// MDM unwrap for ever.
+/// Narcic DM unwrap for ever.
 pub fn unwrapped(link: &str) -> Wrapped {
     let link = link.trim();
     let Some((scheme, rest)) = link.split_once("://") else {
@@ -644,7 +644,7 @@ mod tests {
 
     const MAGNET: &str = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Show";
 
-    /// #1782: each wrapper round each kind of address MDM downloads gives that address, alone
+    /// #1782: each wrapper round each kind of address Narcic DM downloads gives that address, alone
     /// and inside a sentence.
     #[test]
     fn a_wrapped_link_is_the_address_inside() {
@@ -724,7 +724,7 @@ mod tests {
         );
     }
 
-    /// #1782: a wrapper with nothing MDM downloads inside is not a download, and is not read
+    /// #1782: a wrapper with nothing Narcic DM downloads inside is not a download, and is not read
     /// as some other address either.
     #[test]
     fn a_wrapped_link_mdm_cannot_download_is_not_supported() {

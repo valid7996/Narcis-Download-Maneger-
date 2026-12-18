@@ -1,4 +1,4 @@
-//! Mister Download Manager's app as a library: `main.rs` is the desktop program that runs it.
+//! Narcic DM's app as a library: `main.rs` is the desktop program that runs it.
 
 mod app;
 mod archtest;
@@ -170,7 +170,7 @@ mod zippreview;
 /// `StartupWMClass=` names it (tools/installer/build-linux.sh, in the AppImage and the packages),
 /// so a window pinned to the taskbar or the dock is the launcher's, whatever name an AppImage
 /// manager gave the entry (#940). Also the entry's own name and the program's.
-pub const APP_ID: &str = "misterdownloadmanager";
+pub const APP_ID: &str = "narcicdm";
 
 /// A new window's builder: every window of ours starts from it, so each carries [`APP_ID`]
 /// (eframe gives the main window its app name, a dialog nothing). Without it a dialog had no
@@ -182,7 +182,7 @@ pub fn window_builder() -> egui::ViewportBuilder {
 }
 
 /// The main window's title (dialogs find their owner by it).
-pub const MAIN_TITLE: &str = concat!("Mister Download Manager ", env!("CARGO_PKG_VERSION"));
+pub const MAIN_TITLE: &str = concat!("Narcic DM ", env!("CARGO_PKG_VERSION"));
 
 /// The app icon (art/, made with ChatGPT; sizes by tools/icon/build_icon.py), for windows that
 /// show one as IDM's do: the 256 px size, which the system scales down for the title bar, the
@@ -199,7 +199,7 @@ pub fn app_icon() -> std::sync::Arc<egui::IconData> {
     app_picture()
 }
 
-/// The app icon's picture, the 256 px size, on every system: what MDM draws as a picture (the
+/// The app icon's picture, the 256 px size, on every system: what Narcic DM draws as a picture (the
 /// crash report window's heading). Not [`app_icon`], empty on macOS. The tray's icon takes the
 /// hand-made size it is drawn at instead (`tray::picture`, #1161).
 pub fn app_picture() -> std::sync::Arc<egui::IconData> {
@@ -373,11 +373,11 @@ const CLIPBOARD_WAIT: std::time::Duration = std::time::Duration::from_millis(500
 /// One use of the clipboard at a time in the whole process, egui's copy and paste included
 /// (the same lock, `egui_winit::clipboard::lock_system_clipboard`): Windows lets the threads
 /// of a process open it at the same time, and two reads at once (the clipboard monitor's and
-/// Add URL's) corrupted the heap and ended MDM (#629). None: the wait ran out.
+/// Add URL's) corrupted the heap and ended Narcic DM (#629). None: the wait ran out.
 fn clipboard_lock() -> Option<egui_winit::clipboard::SystemClipboardLock> {
     let lock = egui_winit::clipboard::lock_system_clipboard(CLIPBOARD_WAIT);
     if lock.is_none() {
-        tracing::warn!("clipboard: still in use elsewhere in MDM, not read or written");
+        tracing::warn!("clipboard: still in use elsewhere in Narcic DM, not read or written");
     }
     lock
 }
@@ -487,7 +487,7 @@ pub enum Start {
     /// In front, as a start by the user does.
     Shown,
     /// Started with the session (the startup entry's [`mdm_ipc::STARTUP`]): hidden, downloads,
-    /// queues and the Scheduler running. It stays in the notification area once MDM's icon is
+    /// queues and the Scheduler running. It stays in the notification area once Narcic DM's icon is
     /// there, or shows minimized if none comes (app.rs `at_login`, decided there alone).
     Session,
     /// Started hidden by the browser host or a background caller ([`mdm_ipc::FROM_HOST`], #1333):
@@ -518,14 +518,14 @@ fn can_hide() -> bool {
 }
 
 /// Whether the main window can wait hidden in the notification area (Options' tooltip): a tray
-/// shows MDM's icon (Linux: a tray host is there, #59) and the window can be hidden.
+/// shows Narcic DM's icon (Linux: a tray host is there, #59) and the window can be hidden.
 pub fn can_start_in_tray() -> bool {
     can_hide() && tray::available()
 }
 
 /// The desktop program (`main.rs`).
 pub fn main() -> std::process::ExitCode {
-    // Setup's check that MDM can run here (#2544): before anything of the app starts, so it
+    // Setup's check that Narcic DM can run here (#2544): before anything of the app starts, so it
     // opens no window and never touches the data folder.
     if selfcheck::asked() {
         return selfcheck::main();
@@ -538,11 +538,11 @@ pub fn main() -> std::process::ExitCode {
     // not. Linux and macOS have no such switch, only their own fixed limits (naming::Limits).
     #[cfg(windows)]
     mdm_engine::naming::set_long_paths(win32::long_paths_enabled());
-    // misterdownloadmanager-cli's commands (crates/cli): its launcher starts this program for
+    // narcicdm-cli's commands (crates/cli): its launcher starts this program for
     // them. Nothing of the app's runs: no window, instance, crash monitor or crash log.
-    // `misterdownloadmanager --version` (or `--help`) alone is the command line's too: it prints
+    // `narcicdm --version` (or `--help`) alone is the command line's too: it prints
     // and ends, instead of starting the app with whatever data folder it was given (#2650: a
-    // `--version` started a second MDM, whose "can't open its windows" box came after the first).
+    // `--version` started a second Narcic DM, whose "can't open its windows" box came after the first).
     let args_os: Vec<std::ffi::OsString> = std::env::args_os().collect();
     if let Some(cli) = mdm_cli::launched(args_os.clone()).or_else(|| info_only(&args_os)) {
         // On a thread with room for the command line's parser: its many commands (clap's
@@ -573,7 +573,7 @@ pub fn main() -> std::process::ExitCode {
             .and_then(|t| t.join().ok())
             .unwrap_or(std::process::ExitCode::FAILURE);
     }
-    // The Windows uninstaller, when the user chose to remove the data too: MDM's sign-ins leave
+    // The Windows uninstaller, when the user chose to remove the data too: Narcic DM's sign-ins leave
     // the system's keychain with it (#44).
     if std::env::args().nth(1).as_deref() == Some("--forget-sign-ins") {
         return secrets::forget_all();
@@ -640,18 +640,18 @@ fn info_only(args: &[std::ffi::OsString]) -> Option<mdm_cli::Launch> {
         })
 }
 
-/// How long MDM's end waits for its log's last lines (a disk that holds them longer loses them).
+/// How long Narcic DM's end waits for its log's last lines (a disk that holds them longer loses them).
 const LOG_AT_THE_END: std::time::Duration = std::time::Duration::from_secs(2);
 
 fn app() -> eframe::Result {
-    // MDM's crash monitor (crash.rs started it): the report window when the app crashes or
-    // freezes; it never becomes MDM's instance.
+    // Narcic DM's crash monitor (crash.rs started it): the report window when the app crashes or
+    // freezes; it never becomes Narcic DM's instance.
     let all: Vec<String> = std::env::args().collect();
     if let Some(m) = mdm_crash::MonitorArgs::parse(&all) {
         return crashui::monitor_main(m);
     }
 
-    // A windowed app has no console: record panics in %APPDATA%\misterdownloadmanager\crash.log.
+    // A windowed app has no console: record panics in %APPDATA%\narcicdm\crash.log.
     let default_hook = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
         if let Some(dir) = mdm_ipc::data_dir() {
@@ -714,7 +714,7 @@ fn app() -> eframe::Result {
     // the command goes to the channel; the start's mode once the window system is known (below).
     let at_login = cmd.as_ref().is_some_and(|c| c.startup);
     let from_host = cmd.as_ref().is_some_and(|c| c.hidden);
-    // This launch is MDM: its fonts are looked up while the rest starts (only the instance pays
+    // This launch is Narcic DM: its fonts are looked up while the rest starts (only the instance pays
     // for them, not a launch that hands its command over).
     theme::prepare_fonts();
     // And the file icons' themes (Linux: gsettings), off the window's thread.
@@ -722,7 +722,7 @@ fn app() -> eframe::Result {
     unix::prepare_file_icons();
     // What an earlier update set aside (old programs, a Mac's old app, downloaded files).
     update::tidy(after_update);
-    // The command channel opens now, before the window: the browser's host that started MDM
+    // The command channel opens now, before the window: the browser's host that started Narcic DM
     // waits for it, and what arrives meanwhile is handled at the first frame. Without it the
     // app still works; it just can't receive commands.
     let (tx, commands) = std::sync::mpsc::channel();
@@ -775,11 +775,7 @@ fn app() -> eframe::Result {
     // must reach a logger that exists (#1489).
     if let Some(data) = mdm_ipc::data_dir() {
         mdm_crash::logs::init(&data, mdm_crash::logs::APP);
-        tracing::info!(
-            "Mister Download Manager {} ({}) starting",
-            help::VERSION,
-            help::COMMIT
-        );
+        tracing::info!("Narcic DM {} ({}) starting", help::VERSION, help::COMMIT);
         // A save cut short by a crash or a power cut leaves its staging file beside the file
         // it was writing (craft-atomic's `.<name>.<pid>-<n>.craft_tmp`); the file itself is
         // whole. Those in the data folder go once they are an hour old: no save into it takes
@@ -817,11 +813,11 @@ fn app() -> eframe::Result {
     #[cfg(target_os = "linux")]
     unix::on_session_end(rt.handle(), wake_at_end);
     // Linux: the libraries the window loads when it opens (#265). Without them it can't open
-    // (winit stopped at start): MDM says what's missing, in its language, and how to install it.
+    // (winit stopped at start): Narcic DM says what's missing, in its language, and how to install it.
     #[cfg(target_os = "linux")]
     {
         i18n::set_lang(loaded.settings.language.as_deref());
-        // View → Window system's choice (#624): the same however MDM was started.
+        // View → Window system's choice (#624): the same however Narcic DM was started.
         unix::set_window_system_pick(loaded.settings.window_system);
         let ws = unix::window_system();
         if !ws.missing.is_empty() {
@@ -959,14 +955,14 @@ fn app() -> eframe::Result {
         )));
         // The look-ups the command channel answered and answers, the window's too.
         app.borrow_mut().share_lookups(menu);
-        // MDM started itself again after its graphics device was lost (renderer.rs
+        // Narcic DM started itself again after its graphics device was lost (renderer.rs
         // `start_again`, #2278): the downloads the last copy ran go on.
         // Shared as running until the first tick starts them: a copy that ends before then
         // hands them on again.
         let interrupted = interrupted::take();
         interrupted::share_running(interrupted.iter().copied());
         app.borrow_mut().resume_at_start(interrupted);
-        // The session's end saves as an Exit saves, and MDM ends. Windows (shut down, restart,
+        // The session's end saves as an Exit saves, and Narcic DM ends. Windows (shut down, restart,
         // sign out, an installer's Restart Manager): before Windows is answered. Linux (logout,
         // shutdown): logind's SIGTERM at the next frame (`Shared::logic`, heard since the start:
         // `unix::on_session_end`), or the X server going away (GNOME's ends at logout before the
@@ -1012,13 +1008,13 @@ fn app() -> eframe::Result {
     {
         #[cfg(target_vendor = "win7")]
         let template = i18n::t(
-            // i18n: Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-            "Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}",
+            // i18n: Windows 7: a message box when Narcic DM can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+            "Narcic DM can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Narcic DM again.\n\n{details}",
         );
         #[cfg(not(target_vendor = "win7"))]
         let template = i18n::t(
-            // i18n: Windows 10 and 11: a message box when Mister Download Manager can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-            "Mister Download Manager can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}",
+            // i18n: Windows 10 and 11: a message box when Narcic DM can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+            "Narcic DM can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Narcic DM again.\n\n{details}",
         );
         let details = short(&e.to_string(), 300);
         // Windows 7's build (#2651) and 32-bit Windows 10 and 11 (where WARP can't draw either):
@@ -1043,7 +1039,7 @@ fn app() -> eframe::Result {
             }
         }
         let text = i18n::fmt(template, &[("details", &details)]);
-        win32::message_box("Mister Download Manager", &text);
+        win32::message_box("Narcic DM", &text);
     }
     crash::clean_exit();
     result
@@ -1083,7 +1079,7 @@ impl eframe::App for Shared {
 
     /// Linux, a transparent main window (a theme's drawn chrome where a compositor runs, theme
     /// API step 8), and macOS's while a theme draws its title bar (step 9): cleared to nothing, so its corners' outside and its shadow's margin show what
-    /// is under the window; MDM paints the rest. Elsewhere eframe's own.
+    /// is under the window; Narcic DM paints the rest. Elsewhere eframe's own.
     fn clear_color(&self, visuals: &egui::Visuals) -> [f32; 4] {
         #[cfg(target_os = "linux")]
         if unix::csd::transparent() {
@@ -1101,7 +1097,7 @@ impl eframe::App for Shared {
 }
 
 /// The session ends: the app's end as an Exit's (`App::end_session`), within the time the
-/// system gives (Windows: 5 s before it says MDM keeps the computer from shutting down), and the
+/// system gives (Windows: 5 s before it says Narcic DM keeps the computer from shutting down), and the
 /// crash monitor told it's a clean one. The process ends right after (the caller): the app, when
 /// it could be reached, for what's left before.
 #[cfg(any(windows, target_os = "linux"))]
@@ -1227,7 +1223,7 @@ mod tests {
         );
     }
 
-    /// #1157: a read that waited out the lock (another use of the clipboard in MDM held it) is
+    /// #1157: a read that waited out the lock (another use of the clipboard in Narcic DM held it) is
     /// a read that failed, not an empty clipboard: the watch for copied links keeps what it saw.
     #[test]
     fn a_read_that_waits_out_the_lock_failed() {
@@ -1286,7 +1282,7 @@ mod tests {
     }
 
     /// #629, #1103 on Windows' real clipboard, a private one (win32.rs `private_clipboard`: the
-    /// person's is neither read nor written): MDM's reads (the clipboard monitor's, Add URL's) and
+    /// person's is neither read nor written): Narcic DM's reads (the clipboard monitor's, Add URL's) and
     /// writes, and egui's paste and copy in a text box, all at once from their threads for two
     /// seconds, and on until the reads have found a text and Copy… has written one a hundred
     /// times each (a busy machine does less in two seconds). Every read finds a whole text that

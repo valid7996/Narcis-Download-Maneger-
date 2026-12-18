@@ -1,6 +1,6 @@
 {
-  "name": "Mister Download Manager",
-  "short_name": "MDM",
+  "name": "Narcic DM",
+  "short_name": "Narcic DM",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

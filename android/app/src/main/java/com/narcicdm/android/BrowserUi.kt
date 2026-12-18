@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import android.content.Context
 import android.content.res.ColorStateList
@@ -19,7 +19,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
- * The browser's look: MDM's phone colours and sizes, the app's design tokens (`@color/mdm_*`,
+ * The browser's look: Narcic DM's phone colours and sizes, the app's design tokens (`@color/mdm_*`,
  * tools/android/phone-tokens.py), light or dark as the phone is.
  */
 class Tokens(val context: Context) {
@@ -156,7 +156,7 @@ class Tokens(val context: Context) {
 }
 
 /**
- * The browser's icons, MDM's own: vector drawables (res/drawable/glyph_*.xml) on a 24-unit grid
+ * The browser's icons, Narcic DM's own: vector drawables (res/drawable/glyph_*.xml) on a 24-unit grid
  * with 2-unit round strokes, as the app's own icons are drawn (crates/app/src/phone.rs, Ico),
  * in one colour, mirrored for right-to-left where they point (Back, Forward). Android draws a
  * vector drawable through its own cached picture of it, smooth at any density and on any
@@ -286,8 +286,8 @@ enum class Motion {
 
     /**
      * `activity` finished to show the screen under it as if that screen came this way: the
-     * browser leaving for MDM's screen, which is under it (another section: a fade; Download
-     * video, Add link: a push). Starting MDM's screen again instead (it is the task's root,
+     * browser leaving for Narcic DM's screen, which is under it (another section: a fade; Download
+     * video, Add link: a push). Starting Narcic DM's screen again instead (it is the task's root,
      * singleTask) ended the browser with no motion at all.
      */
     fun reveal(activity: android.app.Activity, rtl: Boolean) {
@@ -312,7 +312,7 @@ enum class Motion {
     }
 
     companion object {
-        const val EXTRA = "com.misterdownloadmanager.android.BROWSER_MOTION"
+        const val EXTRA = "com.narcicdm.android.BROWSER_MOTION"
 
         /** `name` as the app says it (`section`, `push`, `return`); a push when unknown. */
         fun of(name: String?): Motion = when (name) {

@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -250,7 +250,7 @@ object Startup {
     private fun copy(a: MainActivity) {
         try {
             val board = a.getSystemService(ClipboardManager::class.java)
-            board.setPrimaryClip(ClipData.newPlainText("MDM", details))
+            board.setPrimaryClip(ClipData.newPlainText("Narcic DM", details))
             // Android 13 and later confirm a copy themselves: a second message would repeat it.
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                 Toast.makeText(a, R.string.startup_copied, Toast.LENGTH_SHORT).show()
@@ -306,7 +306,7 @@ object Startup {
     private fun rawDiagnostics(a: MainActivity, m: StartupMachine): String {
         val time = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
         val sb = StringBuilder()
-        sb.append("Mister Download Manager ").append(BuildConfig.VERSION_NAME)
+        sb.append("Narcic DM ").append(BuildConfig.VERSION_NAME)
         if (BuildConfig.DEBUG) sb.append(" (debug)")
         sb.append('\n')
         sb.append("Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n")

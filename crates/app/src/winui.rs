@@ -238,7 +238,7 @@ pub fn galley(p: &Painter, font: FontId, s: &str, color: Color32) -> std::sync::
 }
 
 /// The banner atop a first-start window (the browser extension's offer, the video helpers):
-/// MDM's logo at the start side, a bold headline, and a muted subline that wraps. 84 px tall, and
+/// Narcic DM's logo at the start side, a bold headline, and a muted subline that wraps. 84 px tall, and
 /// taller by what a long translation's extra lines need: that extra is returned, for the window
 /// to add to its height and to move what is below the banner down by (it is known from the frame
 /// before: [`crate::dialogs::grow_extra`] under `key`).
@@ -1253,7 +1253,7 @@ pub fn wrap_lines_font(p: &Painter, font: FontId, s: &str, room: f32) -> Vec<Str
                     n = k + 1;
                 }
                 let latin = |k: usize| g[k].chars().all(|c| c.is_ascii_alphanumeric());
-                // Not inside a Latin word ("Mister Download Manager" in Japanese): before it.
+                // Not inside a Latin word ("Narcic DM" in Japanese): before it.
                 if n > 0
                     && n < g.len()
                     && latin(n - 1)
@@ -3013,7 +3013,7 @@ pub fn edit(ui: &mut Ui, rc: Rect, value: &mut String, enabled: bool, masked: bo
 }
 
 /// [`edit`] for a file name (Download video's File name, #2685): its line is laid out in the
-/// direction MDM draws text in ([`name_direction`]), not egui's, which takes the direction of the
+/// direction Narcic DM draws text in ([`name_direction`]), not egui's, which takes the direction of the
 /// first letter. An Arabic name in a left-to-right window was laid out right to left, its
 /// extension ahead of it at the box's left (`mp4.` before the name); now the name reads right to
 /// left inside a left-to-right line and its extension follows it on the right, as in the
@@ -3218,7 +3218,7 @@ fn edit_text_laid(
     } else {
         align
     };
-    // A file name's line in the direction MDM draws text in (#2685), as egui would lay it out
+    // A file name's line in the direction Narcic DM draws text in (#2685), as egui would lay it out
     // otherwise: aligned in the box, its spaces kept while typing, a line's height.
     let mut name_layouter = |ui: &Ui, buf: &dyn egui::TextBuffer, _wrap: f32| {
         let text = buf.as_str().to_owned();
@@ -3606,7 +3606,7 @@ fn readonly_box(
     }
 }
 
-/// `s` without the isolates MDM wraps a value in to keep its direction apart from the text
+/// `s` without the isolates Narcic DM wraps a value in to keep its direction apart from the text
 /// around it ([`crate::i18n::ltr`], [`crate::i18n::isolate`]: LRI, RLI, FSI, PDI): the value
 /// itself, for the clipboard. Only those: the older marks and overrides (U+200E/F, U+202A–202E)
 /// can be part of the value (a file name holding a right-to-left override) and are copied as
@@ -3828,7 +3828,7 @@ fn select_line(ui: &mut Ui, line: &SelectLine<'_>) -> (Response, Rect, bool) {
     } else {
         line.color
     };
-    // Ctrl+C: what is selected, or all of it ([`readonly_copy`]), through MDM's own clipboard
+    // Ctrl+C: what is selected, or all of it ([`readonly_copy`]), through Narcic DM's own clipboard
     // (an off-screen run never touches it).
     let copy = focused && ui.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Copy)));
     if copy {
@@ -5540,7 +5540,7 @@ pub fn multiline_readonly(ui: &mut Ui, rc: Rect, value: &str, id: &str) -> Respo
         let ctx = ui.ctx().clone();
         let text_id = ui.unique_id().with("text");
         let focused = ui.memory(|m| m.has_focus(text_id));
-        // Ctrl+C: what is selected, or all of it, through MDM's own clipboard.
+        // Ctrl+C: what is selected, or all of it, through Narcic DM's own clipboard.
         if focused && ui.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Copy))) {
             crate::copy_text(&ctx, readonly_copy(&ctx, text_id, value));
         }
@@ -6828,7 +6828,7 @@ pub fn auto_repeat(ui: &Ui, resp: &Response) -> bool {
 
 /// A browser's logo before its name (the extension's window, the first start's setup, Options'
 /// browser list), in English rect `rc` (mirrored in a right-to-left interface): the browser
-/// `name` (as MDM lists it) and, when known, its `program` tell which (browsericons.rs). One MDM
+/// `name` (as Narcic DM lists it) and, when known, its `program` tell which (browsericons.rs). One Narcic DM
 /// has none for gets a neutral globe in `ink`, never another browser's logo.
 pub fn browser_icon(
     ui: &Ui,
@@ -6847,7 +6847,7 @@ pub fn browser_icon(
 pub const MARK: f32 = 16.0;
 
 /// The icon before a drop-down list's item (#2008: [`combo_light_icons`], [`combo_icon`],
-/// [`drop_list_icons`]): the same icon the thing has elsewhere in MDM.
+/// [`drop_list_icons`]): the same icon the thing has elsewhere in Narcic DM.
 #[derive(Clone, PartialEq)]
 pub enum ItemIcon {
     /// A small icon by key: a category's or a queue's, as the Categories tree and the
@@ -6858,7 +6858,7 @@ pub enum ItemIcon {
 }
 
 /// Draws `icon` in the screen rect `rc` ([`MARK`] points square) on whole pixels; `ink` colours a
-/// one-colour icon (a browser MDM has no logo for). Greyed when not `enabled`, as its label is.
+/// one-colour icon (a browser Narcic DM has no logo for). Greyed when not `enabled`, as its label is.
 pub fn item_icon(ui: &Ui, p: &Painter, icon: &ItemIcon, rc: Rect, ink: Color32, enabled: bool) {
     use egui::emath::GuiRounding as _;
     let rc = rc.round_to_pixels(ui.ctx().pixels_per_point());
@@ -7035,7 +7035,7 @@ pub fn marked_text_right(
 
 /// A download's status icon before its status (#2008: the download list's Status column, the
 /// notification area's panel, the Scheduler's files), [`MARK`] points square at English `min`:
-/// the active theme's own `st-*` icon where its set has one, else MDM's
+/// the active theme's own `st-*` icon where its set has one, else Narcic DM's
 /// (`crate::icons::StatusIcon`, in the state's colour). `on_selection`: drawn on a selected
 /// row's accent fill, where a one-colour icon takes the selection's text colour.
 pub fn status_icon(
@@ -7548,7 +7548,7 @@ impl egui::Plugin for PickStarter {
 /// It starts once every menu is closed (#615): a menu item is chosen in a frame that still
 /// draws its menu, whose window closes only at the end of the next frame. On macOS the dialog
 /// runs in a modal loop on the app's main thread (rfd hands it there), which began before that
-/// frame: the menu's window stayed on top of every window until MDM quit. Every system dialog
+/// frame: the menu's window stayed on top of every window until Narcic DM quit. Every system dialog
 /// starts here, so every menu item that opens one closes its menus first, on every system. And
 /// each is counted open while it runs (`crash::system_dialog`): the freeze watchdog doesn't take
 /// the time macOS's window thread spends in it for a frozen window (#1192).
@@ -8262,7 +8262,7 @@ pub fn combo_light_named(
 
 /// [`combo_light`] whose items start with `icons` (one per item, by index; none past its end),
 /// on its face and in its list (#2008): Options' category, Download Later's queue, Sites Logins'
-/// browser. The same icon each thing has elsewhere in MDM.
+/// browser. The same icon each thing has elsewhere in Narcic DM.
 pub fn combo_light_icons(
     ui: &mut Ui,
     rc: Rect,
@@ -10263,7 +10263,7 @@ pub mod caption {
         FRAME_CLIP.with(|c| c.set(Some((window, [t, t, b, b]))));
     }
 
-    /// The frame MDM draws round a window where no system frame is (client-side decorations,
+    /// The frame Narcic DM draws round a window where no system frame is (client-side decorations,
     /// theme API step 8; docs/themes.md): `f`'s rings round `window` (points, the window inside
     /// its shadow's margin) from the frame's own boxes (`FrameApply::strips`, as every system
     /// paints them), and its painted shadow in the margin between `window` and `outer` (the whole
@@ -12860,7 +12860,7 @@ example.org"; // values typed in, not texts to translate
         }
     }
 
-    /// D2527 review: Copy takes off only the isolates MDM wraps a value in; a value that holds a
+    /// D2527 review: Copy takes off only the isolates Narcic DM wraps a value in; a value that holds a
     /// right-to-left override (or a mark of its own) is copied byte for byte. (One the value
     /// leaves open gets its closing PDF from the isolate around it, [`crate::i18n::ltr`], so it
     /// can't spill over the text after it: a value shown as it is keeps even that.)

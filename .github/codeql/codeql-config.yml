@@ -1,6 +1,6 @@
 # CodeQL's configuration (codeql.yml reads it for every language).
 #
-# Left out: code that is not MDM's, and code that never ships and only exists to test what does.
+# Left out: code that is not Narcic DM's, and code that never ships and only exists to test what does.
 # Everything else is analysed, with every query: the app, the engine and the other crates, the
 # browser extension, the website's own scripts and the workflows. The crates' unit and
 # integration tests stay in too; their alerts are dismissed one by one.

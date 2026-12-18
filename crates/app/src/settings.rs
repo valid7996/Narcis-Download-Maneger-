@@ -227,11 +227,11 @@ pub struct Settings {
     /// Show the "Download complete" dialog (Options → Downloads).
     pub show_complete: bool,
     /// Download complete snoozed until then (unix seconds; its window's Snooze menu, #741):
-    /// `show_complete` stays as it is. A snooze until MDM restarts is not saved.
+    /// `show_complete` stays as it is. A snooze until Narcic DM restarts is not saved.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub complete_snoozed_until: Option<i64>,
     /// Options → Downloads: "Don't show pop-ups while a full-screen app or presentation is
-    /// running" (#1773, hold.rs): Download complete and MDM's other windows that come up by
+    /// running" (#1773, hold.rs): Download complete and Narcic DM's other windows that come up by
     /// themselves wait while a full-screen game, app or video, a presentation or the locked
     /// screen is on, and show when the user is back. On by default, for lists saved before it
     /// too.
@@ -270,22 +270,22 @@ pub struct Settings {
     /// View → Dark Mode support (IDM 6.37): follow Windows' dark app mode; off = always light.
     pub dark_mode_support: bool,
     /// View → Always dark (#60): dark whatever the system says (a desktop that reports no
-    /// preference, or a dark MDM on a light desktop).
+    /// preference, or a dark Narcic DM on a light desktop).
     pub always_dark: bool,
     /// The look (#45): a built-in theme's id ("classic", the default) or a theme file's name in
     /// the data folder's `themes` folder (crate::themefile).
     pub theme: String,
     /// View → Draw with (#89): OpenGL or Direct3D (Windows only), used from the next start.
-    /// None: MDM's default (`renderer::DEFAULT`), which may change.
+    /// None: Narcic DM's default (`renderer::DEFAULT`), which may change.
     pub renderer: Option<crate::renderer::Api>,
     /// View → Draw with → Software (#2729): a software renderer draws from the next start (Mesa's
     /// llvmpipe or Direct3D 12 on WARP on Windows, Vulkan on lavapipe on Linux), for a graphics
-    /// driver that draws MDM wrongly. Off by default; `renderer` is kept for when it's turned off.
+    /// driver that draws Narcic DM wrongly. Off by default; `renderer` is kept for when it's turned off.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub software_drawing: bool,
     /// View → Window system (Linux, in a Wayland session that also runs XWayland, #624): X11
-    /// (XWayland) or Wayland, used from the next start, however MDM is started (its menu entry,
-    /// the browser's helper, the session's autostart). None: MDM decides at each start
+    /// (XWayland) or Wayland, used from the next start, however Narcic DM is started (its menu entry,
+    /// the browser's helper, the session's autostart). None: Narcic DM decides at each start
     /// (`unix::window_system`). `MDM_WAYLAND=1` or `0` overrides it for one start.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub window_system: Option<WindowSystemPick>,
@@ -343,7 +343,7 @@ pub struct Settings {
     /// show this again": their ids (selfcheck.rs `NEEDS`). Still checked and logged; not shown.
     /// One found there again leaves the list: a new problem shows.
     pub start_checks_off: Vec<String>,
-    /// What of MDM's is kept elsewhere because its own folder can't be written (#2544,
+    /// What of Narcic DM's is kept elsewhere because its own folder can't be written (#2544,
     /// mdm_ipc::writable): the helpers' folder. Used again at the next start, forgotten once the
     /// folder can be written again.
     pub moved_places: Vec<mdm_ipc::writable::Moved>,
@@ -353,25 +353,25 @@ pub struct Settings {
     pub clipboard_autostart: bool,
     /// General: Minimize hides the main window, and a download's progress window, to the
     /// notification area, as closing the main window does (#63). On by default (the
-    /// maintainer's choice), for existing lists too. Only where a tray shows MDM's icon.
+    /// maintainer's choice), for existing lists too. Only where a tray shows Narcic DM's icon.
     pub minimize_to_tray: bool,
-    /// General: closing the main window keeps MDM running, hidden in the notification area (else
+    /// General: closing the main window keeps Narcic DM running, hidden in the notification area (else
     /// closing quits). On by default, for existing lists too, in every copy. Only where a tray
-    /// shows MDM's icon.
+    /// shows Narcic DM's icon.
     pub close_to_tray: bool,
     /// General (macOS): "Hide the Dock icon when closing the main window": hidden to the menu
-    /// bar, MDM leaves the Dock too, while the menu bar shows its icon. Off by default (#1125:
+    /// bar, Narcic DM leaves the Dock too, while the menu bar shows its icon. Off by default (#1125:
     /// the Dock icon is the way back when the menu bar's icon is hidden or off).
     pub hide_dock_on_close: bool,
     /// General: "Show downloads when the notification area icon is clicked" (#1365): a click on
     /// the icon shows the downloads panel (traypanel.rs), a double click the window; unticked,
     /// the click shows the window again or hides it there, as before. Ticked for a new list; a
     /// list saved before it reads unticked (the field's own default), so nobody's click changes
-    /// under them. Only where a tray shows MDM's icon.
+    /// under them. Only where a tray shows Narcic DM's icon.
     #[serde(default)]
     pub tray_panel: bool,
     /// General: a private (incognito) window's downloads are written to the saved list like any
-    /// other, so they survive MDM closing or restarting (their cookies stay in memory, as every
+    /// other, so they survive Narcic DM closing or restarting (their cookies stay in memory, as every
     /// download's do); unticked, they live in memory only, as the browser keeps them. On by
     /// default (#1581: a finished download that left the list a day later looked lost). Saved
     /// as `keep_private_list`: the lists before #1581 saved `keep_private_downloads: false`,
@@ -464,8 +464,8 @@ pub struct Settings {
     pub queue_panel_later: bool,
     pub queue_panel_batch: bool,
     pub ignore_mtime: bool,
-    /// Options → Downloads: "Exit MDM when all downloads finish" (#2487): once a download finishes
-    /// and nothing is left to download, MDM exits (torrents only sharing don't keep it open).
+    /// Options → Downloads: "Exit Narcic DM when all downloads finish" (#2487): once a download finishes
+    /// and nothing is left to download, Narcic DM exits (torrents only sharing don't keep it open).
     /// Off.
     pub exit_when_all_done: bool,
     /// Options → Connection: "Retries when a download fails" (#2694): a download that failed
@@ -479,7 +479,7 @@ pub struct Settings {
     /// "User-Agent for manually added downloads": the user's, or empty for the automatic one
     /// (the default browser's, #668: `mdm_engine::agent::automatic`). Saved before #668 as
     /// Internet Explorer 11's, the default then: read as empty (`own_user_agent`), which an older
-    /// MDM reads as its default again.
+    /// Narcic DM reads as its default again.
     #[serde(deserialize_with = "automatic_agent")]
     pub user_agent: String,
     /// Connection: per-server connection limits (server, number), in their order: the first
@@ -562,7 +562,7 @@ pub struct Settings {
     /// Sounds: download complete, download failed, queue started, queue stopped/finished.
     pub sounds: [(bool, String); 4],
     /// The local automation API (beyond IDM): status queries over the command channel. Off by
-    /// default; `misterdownloadmanager-cli api on` turns it on.
+    /// default; `narcicdm-cli api on` turns it on.
     pub automation_api: bool,
     /// Options → Remote (#141, beyond IDM): paired phones and computers on the local network
     /// add and control downloads (crates/remote). Off by default.
@@ -573,7 +573,7 @@ pub struct Settings {
     /// one address (`mdm_remote::addrs::chosen`).
     pub remote_listen: String,
     /// Options → Remote → aria2 RPC... (#2171, beyond IDM): programs that speak aria2's RPC
-    /// (AriaNg, browser add-ons that send to aria2, scripts) hand downloads to MDM
+    /// (AriaNg, browser add-ons that send to aria2, scripts) hand downloads to Narcic DM
     /// (crates/aria2). Off by default.
     pub aria2_on: bool,
     /// Its port (aria2's own, 6800, by default).
@@ -594,7 +594,7 @@ pub struct Settings {
     /// (#2577): until then a finished torrent waits, not shared, and the question comes up. False
     /// in lists saved before it too, so everyone is asked once.
     pub torrent_share_asked: bool,
-    /// Whether MDM asked about Windows Firewall (#1663, firewall.rs): answered Allow or Not now
+    /// Whether Narcic DM asked about Windows Firewall (#1663, firewall.rs): answered Allow or Not now
     /// (closed unanswered, it asks again at the next torrent). Torrent settings has the same
     /// choice any time.
     pub torrent_firewall_asked: bool,
@@ -608,8 +608,8 @@ pub struct Settings {
     /// Torrent settings → "Pause sharing on metered connections" (#2577): mobile data, a phone's
     /// hotspot, a Wi-Fi marked as metered (on a phone: anything but Wi-Fi). On by default.
     pub torrent_metered_pause: bool,
-    /// Torrent settings' "Open magnet links and .torrent files with Mister Download Manager":
-    /// the system opens them with MDM (D-018: opt-in, current user), and the browser hands a
+    /// Torrent settings' "Open magnet links and .torrent files with Narcic DM":
+    /// the system opens them with Narcic DM (D-018: opt-in, current user), and the browser hands a
     /// .torrent download over (#1058: off, it stays with the browser for the user's own torrent
     /// client). None: never decided, settled once at the first start (`settle_torrent_handler`)
     /// and saved. Saved as `torrent_handler`, which mdm_ipc::capture::CaptureRules reads (None
@@ -628,7 +628,7 @@ pub struct Settings {
     pub torrent_save_file: bool,
     /// Torrent settings → "Leave magnet links to another program" (#2669): off by default. On,
     /// the browser add-on leaves magnet links to the browser (`CaptureRules::takes_magnets`,
-    /// which reads it under the same name) and MDM stops being what the system opens them with
+    /// which reads it under the same name) and Narcic DM stops being what the system opens them with
     /// (`win32::set_torrent_handlers` / `unix::set_torrent_handlers`); .torrent files stay as
     /// the switch above has them, as when TORRENT is taken out of File types.
     pub torrent_no_magnets: bool,
@@ -740,14 +740,14 @@ pub struct Settings {
     /// yt-dlp reads on this computer when the extension passed none (yt-dlp's name: `firefox`,
     /// `chrome`...; empty: off, the default), and its profile (a name or a folder; empty: the
     /// browser's last used). A settings file from before has neither: off. `file` (#2691): the
-    /// cookie file `video_cookies_file` names instead (an older MDM reads it as off).
+    /// cookie file `video_cookies_file` names instead (an older Narcic DM reads it as off).
     pub video_cookies: String,
     pub video_cookies_profile: String,
     /// Options → Sites Logins → Cookies for video sites → From a file (#2691): the person's own
     /// cookie file (Netscape `cookies.txt` or a JSON export), only ever read. Empty: none.
     pub video_cookies_file: String,
     /// Options → Sites Logins → Use my yt-dlp config file: yt-dlp also reads its own config
-    /// file, and MDM's arguments still win over it. Off; a settings file from before has none:
+    /// file, and Narcic DM's arguments still win over it. Off; a settings file from before has none:
     /// off.
     pub ytdlp_config: bool,
     /// Options → Archives (#37): extract an archive when its download completes (a Link grabber
@@ -761,7 +761,7 @@ pub struct Settings {
     /// files come out, so only they need room (large downloads on a nearly full disk). Off.
     pub extract_in_place: bool,
     /// Options → Archives → Use another program... (#1525): the 7-Zip command line program
-    /// chosen for 7z and RAR archives (PeaZip's own, a portable copy); empty: the one MDM
+    /// chosen for 7z and RAR archives (PeaZip's own, a portable copy); empty: the one Narcic DM
     /// finds (`extractq::seven_zip_for`).
     pub seven_zip_path: String,
     /// Into a folder named after the archive: 0 when it holds several things at its top (smart),
@@ -819,15 +819,15 @@ pub struct Settings {
     pub cnl_on: bool,
     /// Click'n'Load: the sites asked about, each allowed (true) or blocked, by host.
     pub cnl_sites: Vec<(String, bool)>,
-    /// Settings this version doesn't know, as they were read (#1891): a newer MDM's, from its
+    /// Settings this version doesn't know, as they were read (#1891): a newer Narcic DM's, from its
     /// list or from imported settings (settingsio.rs). Written back as they came, so they are
-    /// there once MDM is updated, and an older copy opening a newer list doesn't drop them.
-    /// Names no MDM reads any more ([`RETIRED`]) are dropped as they're read.
+    /// there once Narcic DM is updated, and an older copy opening a newer list doesn't drop them.
+    /// Names no Narcic DM reads any more ([`RETIRED`]) are dropped as they're read.
     #[serde(flatten, deserialize_with = "without_retired")]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
-/// Setting names no MDM reads any more (each says so where it was replaced): read into nothing,
+/// Setting names no Narcic DM reads any more (each says so where it was replaced): read into nothing,
 /// so the next save drops them and an import never carries them.
 pub const RETIRED: &[&str] = &["delete_files_too", "keep_private_downloads", "ftp_pasv"];
 
@@ -842,7 +842,7 @@ fn without_retired<'de, D: serde::Deserializer<'de>>(
 
 /// Options → File types defaults (IDM 6.42), shared with the browser host (mdm_ipc::capture).
 pub use mdm_ipc::capture::{DEFAULT_AUTO_TYPES, DEFAULT_EXCLUDED_SITES};
-/// The browsers IDM 6.42 lists, plus Firefox's forks MDM tells apart (#41; capture::browser_named),
+/// The browsers IDM 6.42 lists, plus Firefox's forks Narcic DM tells apart (#41; capture::browser_named),
 /// all captured on.
 pub const BROWSERS: [&str; 12] = [
     "Apple Safari",          // not translated: a product name
@@ -1173,7 +1173,7 @@ impl Settings {
             "proxy".into(),
             &|| {
                 format!(
-                    "Mister Download Manager: {} {}:{}",
+                    "Narcic DM: {} {}:{}",
                     // i18n: the proxy's password in the system's keychain (Credential Manager, the keyring): its name there, followed by the proxy's address
                     crate::i18n::t("proxy server"),
                     self.proxy_host,
@@ -1186,7 +1186,7 @@ impl Settings {
             "aria2/token".into(),
             &|| {
                 format!(
-                    "Mister Download Manager: {}",
+                    "Narcic DM: {}",
                     // i18n: the aria2 RPC's secret (Options → Remote → aria2 RPC) in the system's keychain (Credential Manager, the keyring): its name there
                     crate::i18n::t("aria2 RPC secret")
                 )
@@ -1197,7 +1197,7 @@ impl Settings {
             "archives/passwords".into(),
             &|| {
                 format!(
-                    "Mister Download Manager: {}",
+                    "Narcic DM: {}",
                     // i18n: the list of archive passwords in the system's keychain (Credential Manager, the keyring): its name there
                     crate::i18n::t("archive passwords")
                 )
@@ -1207,7 +1207,7 @@ impl Settings {
         for (a, d) in self.debrid_accounts.iter().zip(&mut disk.debrid_accounts) {
             d.secret = kept(
                 format!("debrid/{}", a.id),
-                &|| format!("Mister Download Manager: {} ({})", a.service.name(), a.user),
+                &|| format!("Narcic DM: {} ({})", a.service.name(), a.user),
                 &a.secret,
             );
         }
@@ -1223,7 +1223,7 @@ impl Settings {
                 ),
                 &|| {
                     format!(
-                        "Mister Download Manager: {} {} ({})",
+                        "Narcic DM: {} {} ({})",
                         crate::i18n::t("proxy server"),
                         rule.proxy.as_deref().unwrap_or_default(),
                         rule.site.trim()
@@ -1241,7 +1241,7 @@ impl Settings {
 {user}"
                     ))
                 ),
-                &|| format!("Mister Download Manager: {site} ({user})"),
+                &|| format!("Narcic DM: {site} ({user})"),
                 pw,
             );
         }
@@ -1319,7 +1319,7 @@ pub fn remember(list: &mut Vec<String>, value: &str) {
     list.truncate(HISTORY);
 }
 
-/// A saved "User-Agent for manually added downloads": MDM's former default (Internet Explorer
+/// A saved "User-Agent for manually added downloads": Narcic DM's former default (Internet Explorer
 /// 11's, before #668) or nothing is the automatic one (empty).
 fn automatic_agent<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
     let saved = String::deserialize(d)?;
@@ -1572,7 +1572,7 @@ impl Settings {
     }
 
     /// Whether [`Self::proxy`] is the system's settings ("Use system settings", or the
-    /// browser's proxy with no proxy of MDM's own): the system's script is then watched for.
+    /// browser's proxy with no proxy of Narcic DM's own): the system's script is then watched for.
     pub fn follows_system(&self) -> bool {
         match self.proxy_mode {
             1 => true,
@@ -1607,7 +1607,7 @@ impl Settings {
     }
 
     /// Why a download from the browser can't start (#42): its proxy asks for a login that the
-    /// VPN or proxy extension gives, which MDM can't have. Going around it would show the
+    /// VPN or proxy extension gives, which Narcic DM can't have. Going around it would show the
     /// user's own address, so the download stops and says so.
     /// A site rule's proxy for the download's address (#1960) is the user's choice for that site:
     /// nothing is refused then.
@@ -1618,7 +1618,7 @@ impl Settings {
     ) -> Option<String> {
         let rule_says = self.site_settings(url).proxy.is_some();
         (self.proxy_from_browser && context.proxy_login && !rule_says).then(|| {
-            // i18n: an error: the browser's VPN or proxy extension logs in to its proxy itself, and MDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
+            // i18n: an error: the browser's VPN or proxy extension logs in to its proxy itself, and Narcic DM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
             crate::i18n::t(
                 "the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks",
             )
@@ -1898,7 +1898,7 @@ pub fn dns_choice(
     })
 }
 
-/// The proxy MDM's own downloads go through (its helpers, its updates, a crash report's
+/// The proxy Narcic DM's own downloads go through (its helpers, its updates, a crash report's
 /// symbols): Options → Proxy / Socks, kept in step by the app ([`share_proxy`]); Windows' own
 /// settings in a process without them (the crash monitor).
 static OWN_PROXY: std::sync::RwLock<Option<mdm_engine::Proxy>> = std::sync::RwLock::new(None);
@@ -1980,7 +1980,7 @@ pub fn sound_language() -> Option<String> {
     mdm_tools::resolve::language_code(&l)
 }
 
-/// The network adapter MDM's connections go through now (#35).
+/// The network adapter Narcic DM's connections go through now (#35).
 pub fn own_route() -> mdm_engine::Route {
     OWN_ROUTE.read().unwrap().clone()
 }
@@ -2073,7 +2073,7 @@ impl Settings {
     }
 }
 
-/// How MDM downloads its own files: its engine, as itself, through the user's proxy, DNS and
+/// How Narcic DM downloads its own files: its engine, as itself, through the user's proxy, DNS and
 /// network adapter.
 pub fn own_net() -> mdm_engine::Options {
     let proxy = OWN_PROXY
@@ -2259,8 +2259,8 @@ mod tests {
     }
 
     /// #668: the User-Agent for links added by hand is the default browser's unless one is set.
-    /// Saved before, MDM's former default (Internet Explorer 11's) or nothing reads as automatic;
-    /// automatic is saved empty, which an older MDM reads as its own default again.
+    /// Saved before, Narcic DM's former default (Internet Explorer 11's) or nothing reads as automatic;
+    /// automatic is saved empty, which an older Narcic DM reads as its own default again.
     #[test]
     fn the_user_agent_is_automatic_unless_one_is_set() {
         use super::Settings;
@@ -2729,7 +2729,7 @@ mod tests {
             let changed = s.settle_torrent_handler(installer, || registered);
             (s.torrent_associations, changed)
         };
-        // Never decided: MDM opens .torrent files now (the installer's task, an earlier tick,
+        // Never decided: Narcic DM opens .torrent files now (the installer's task, an earlier tick,
         // an all-users association) → on; it doesn't → off.
         assert_eq!(settle(undecided(), None, true), (Some(true), true));
         assert_eq!(settle(undecided(), None, false), (Some(false), true));

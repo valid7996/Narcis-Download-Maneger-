@@ -7,14 +7,14 @@
 //! first, then as yt-dlp's own ([`try_agents`]). The one that worked is remembered for the site
 //! (its registrable domain) and tried first the next time; it is forgotten when it stops working.
 //!
-//! The list is `data/user-agents.json` in MDM's repository, which a daily workflow rebuilds from
+//! The list is `data/user-agents.json` in Narcic DM's repository, which a daily workflow rebuilds from
 //! Chrome's and Firefox's release feeds (`tools/useragents/update.py`). The app ships a copy
 //! ([`built_in`]) and, once a day at most and only when a video is looked up, fetches the current
 //! one ([`refresh_soon`]): no cookies, its ETag, a short wait. Every entry is checked
 //! ([`valid`]); a missing, unreachable or malformed file leaves the one kept before, else the
 //! built-in one.
 //!
-//! What is kept (the downloaded list, the sites' identities) lives in MDM's tools folder, once
+//! What is kept (the downloaded list, the sites' identities) lives in Narcic DM's tools folder, once
 //! the app or the command line turned it on ([`use_tools_folder`]); without it (tests, other
 //! programs), look-ups still try the built-in list but nothing is fetched or remembered.
 
@@ -111,7 +111,7 @@ pub fn built_in() -> List {
     parse(BUILT_IN).expect("data/user-agents.json is a valid list")
 }
 
-/// Where the list in use came from (said in MDM's log with each look-up that tries it).
+/// Where the list in use came from (said in Narcic DM's log with each look-up that tries it).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Source {
     /// Fetched from [`LIST_URL`]; the day a browser in it last changed.
@@ -147,7 +147,7 @@ static REFRESHING: AtomicBool = AtomicBool::new(false);
 /// Reads and writes of the kept files, one at a time.
 static FILES: Mutex<()> = Mutex::new(());
 
-/// Keep the fetched list and the sites' identities in MDM's tools folder (the app and the
+/// Keep the fetched list and the sites' identities in Narcic DM's tools folder (the app and the
 /// command line; cheap when already on).
 pub fn use_tools_folder() {
     let mut folder = FOLDER.lock().unwrap_or_else(|e| e.into_inner());
@@ -300,7 +300,7 @@ enum Fetch {
     Body(String, Option<String>),
 }
 
-/// GET `url` through MDM's own connection (the user's proxy, DNS and adapter), with no cookies
+/// GET `url` through Narcic DM's own connection (the user's proxy, DNS and adapter), with no cookies
 /// (`hop_client`: no jar) and `etag` as If-None-Match, within [`FETCH_TIMEOUT`].
 fn fetch(url: &str, etag: Option<&str>, net: &mdm_engine::Options) -> Result<Fetch, String> {
     let url = url::Url::parse(url).map_err(|e| e.to_string())?;

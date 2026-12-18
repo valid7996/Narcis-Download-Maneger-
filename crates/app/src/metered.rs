@@ -71,7 +71,7 @@ pub fn system() -> Option<NetState> {
     }
     // macOS tells whether a path is "expensive" (a phone's hotspot) or "constrained" (Low Data
     // Mode) only through Network.framework's NWPathMonitor, a C API with blocks and no Rust
-    // binding among MDM's: not told, so nothing counts as metered there.
+    // binding among Narcic DM's: not told, so nothing counts as metered there.
     #[cfg(not(any(windows, target_os = "android", target_os = "linux")))]
     {
         None

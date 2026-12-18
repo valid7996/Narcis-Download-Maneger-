@@ -1,10 +1,10 @@
 """release.yml's signing policy and publish's check of unsigned files.
 
 The `Signing policy` step's own script, read from .github/workflows/release.yml, runs under bash
-with the environment GitHub gives it: a pushed tag on MDM's repository with the SignPath token
+with the environment GitHub gives it: a pushed tag on REPO's repository with the SignPath token
 chooses release-signing unless the repository variable RELEASE_SIGNING is exactly `off`, which
 chooses none (an unsigned release). tools/release/check_signed.py --unsigned-ok, publish's check
-for files built without SignPath, lets them through on MDM's repository only in that case.
+for files built without SignPath, lets them through on REPO's repository only in that case.
 
     python -I -m unittest discover -s tools/release/tests -v
 """
@@ -26,7 +26,7 @@ WORKFLOW = ROOT / ".github" / "workflows" / "release.yml"
 sys.path.insert(0, str(HERE.parent))
 import check_signed  # noqa: E402
 
-MDM = "anefzaoui/misterdownloadmanager"
+REPO = "anefzaoui/narcicdm"
 BASH = shutil.which("bash")
 
 
@@ -65,7 +65,7 @@ class SigningPolicyStep(unittest.TestCase):
     def setUpClass(cls):
         cls.script = run_script("Signing policy")
 
-    def choose(self, *, event="push", ref="refs/tags/v0.6.0", repo=MDM, token="set",
+    def choose(self, *, event="push", ref="refs/tags/v0.6.0", repo=REPO, token="set",
                unsigned="", release_signing=None, version="0.6.0") -> tuple[int, str, str]:
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
@@ -133,10 +133,10 @@ class SigningPolicyStep(unittest.TestCase):
 
 class UnsignedOk(unittest.TestCase):
     def test_mdm_repository_needs_the_variable_off(self):
-        self.assertTrue(check_signed.unsigned_ok(MDM, "off")[0])
+        self.assertTrue(check_signed.unsigned_ok(REPO, "off")[0])
         for value in ("", "on", "OFF", "false", " off"):
             with self.subTest(value=value):
-                self.assertFalse(check_signed.unsigned_ok(MDM, value)[0])
+                self.assertFalse(check_signed.unsigned_ok(REPO, value)[0])
 
     def test_fork_publishes_as_before(self):
         self.assertTrue(check_signed.unsigned_ok("someone/fork", "")[0])
@@ -150,9 +150,9 @@ class UnsignedOk(unittest.TestCase):
                               env=env, capture_output=True, text=True)
 
     def test_command(self):
-        self.assertEqual(self.run_main(MDM, "off").returncode, 0)
-        self.assertEqual(self.run_main(MDM, None).returncode, 1)
-        self.assertEqual(self.run_main(MDM, "").returncode, 1)
+        self.assertEqual(self.run_main(REPO, "off").returncode, 0)
+        self.assertEqual(self.run_main(REPO, None).returncode, 1)
+        self.assertEqual(self.run_main(REPO, "").returncode, 1)
         self.assertEqual(self.run_main("someone/fork", None).returncode, 0)
 
 

@@ -1,12 +1,12 @@
 #!/bin/bash
-# MDM on macOS, shown on GitHub's macOS runner (.github/workflows/macos-showcase.yml): an MDM of
+# Narcic DM on macOS, shown on GitHub's macOS runner (.github/workflows/macos-showcase.yml): an Narcic DM of
 # its own (its own data folder and download folder) with a list that looks used, from its own lab
-# server at a neutral address; every window opened through MDM's own command line (`/show`),
-# light and dark (the system's appearance, which MDM follows), the style themes, the menu bar
+# server at a neutral address; every window opened through Narcic DM's own command line (`/show`),
+# light and dark (the system's appearance, which Narcic DM follows), the style themes, the menu bar
 # item, and a short screen recording. Nothing personal is on a runner; nothing of another
 # program shows but macOS's own menu bar and wallpaper.
 #
-#   showcase.sh <Mister Download Manager.app> <labserver program> <out folder>
+#   showcase.sh <Narcic DM.app> <labserver program> <out folder>
 #
 # <out>/runner.txt says what the runner had (macOS, processor, displays, what this process may
 # do); <out>/light, <out>/dark: the windows (screencapture -l: one window, at the display's own
@@ -19,7 +19,7 @@ set -u
 APP=$1; LABSRV=$2; OUT=$3
 WORK="$HOME/Demo"
 rm -rf "$WORK"; mkdir -p "$WORK" "$OUT"
-MDM_EXE="$APP/Contents/MacOS/misterdownloadmanager"
+MDM_EXE="$APP/Contents/MacOS/narcicdm"
 . "$(dirname "$0")/lib.sh"
 SHADOW=1
 
@@ -57,14 +57,14 @@ fill_list() {
            podcast-episode-42.mp3:38M rust-1.99.1-aarch64-apple-darwin.tar.xz:92M \
            open-data-2026.csv:12M "ubuntu-26.04-desktop-arm64.iso:6G:?rate=1M"; do
     IFS=: read -r name size q <<< "$f"
-    # A demo .zip comes from /zipgen (a valid stored ZIP of that size), not /gen (random bytes): MDM tests every finished archive and would show the random one Damaged.
+    # A demo .zip comes from /zipgen (a valid stored ZIP of that size), not /gen (random bytes): Narcic DM tests every finished archive and would show the random one Damaged.
     route=gen; case $name in *.zip) route=zipgen ;; esac
     mdm /d "$BASE/$route/$size/$name${q:-}" /p "$WORK/Downloads" /n
     sleep 0.4
   done
 }
 
-# The menu bar item (MDM's icon where Windows has its notification area), from the right of the
+# The menu bar item (Narcic DM's icon where Windows has its notification area), from the right of the
 # menu bar. Its panel and menu aren't taken: on the runners a click posted there (left, right, or
 # System Events' "show menu") opens neither, three rounds of tries in a row.
 menu_bar_item() { # <dir>
@@ -87,9 +87,9 @@ for mode in light dark; do
   park; sleep 1
   screen "$dir/screen-main.png"
   shoot "$MAIN" "$dir/main.png"
-  # (Early, while MDM has little to do: System Events asks MDM itself where its item is.)
+  # (Early, while Narcic DM has little to do: System Events asks Narcic DM itself where its item is.)
   [ "$mode" = light ] && menu_bar_item "$dir"
-  # View → Theme open (MDM's own menus: the main window and the menus, from the screen).
+  # View → Theme open (Narcic DM's own menus: the main window and the menus, from the screen).
   mdm /show menu:3:theme; sleep 2
   read -r x y w h < <(bounds "$MAIN")
   read -r ux uy uw uh < <(menus_union "$x" "$y" "$w" "$h")
@@ -125,9 +125,9 @@ for mode in light dark; do
   mdm_exit; echo "exit after /exit: $EXIT_SECONDS s ($mode, progress window open)" >>"$OUT/runner.txt"
 done
 
-# MDM in front (activated, not clicked: a click would hand the keys back), then Cmd+N must open
-# a window of MDM's own (Add URL): it goes to the main window's first responder (Cmd+N is no
-# key equivalent of MDM's menu bar). Then that window is closed, for the next check.
+# Narcic DM in front (activated, not clicked: a click would hand the keys back), then Cmd+N must open
+# a window of Narcic DM's own (Add URL): it goes to the main window's first responder (Cmd+N is no
+# key equivalent of Narcic DM's menu bar). Then that window is closed, for the next check.
 # <when, for the line>
 keys_check() {
   local before count opened new nx ny nw nh
@@ -162,10 +162,10 @@ keys_check() {
   fi
 }
 
-# ---- The title bars MDM draws (the style themes) in a long language (German) and a right-to-left
+# ---- The title bars Narcic DM draws (the style themes) in a long language (German) and a right-to-left
 # one (Arabic: the buttons at the bar's left), light. Then, in Emerald (Windows 11's buttons, 46
-# points each from the window's end: Close, Maximize, Minimize), MDM's own Maximize must zoom the
-# main window and restore it, and its Minimize take it off the screen: the bar MDM draws gets the
+# points each from the window's end: Close, Maximize, Minimize), Narcic DM's own Maximize must zoom the
+# main window and restore it, and its Minimize take it off the screen: the bar Narcic DM draws gets the
 # clicks, not AppKit's.
 for lang in de ar; do
   dir="$OUT/lang-$lang"; mkdir -p "$dir"
@@ -174,7 +174,7 @@ for lang in de ar; do
   mdm_settings "$DATA" "$WORK/Downloads" light "$extra,\"language\":\"$lang\"" "$columns"
   mdm_start "$dir/mdm.log" || { log "$lang: no window"; continue; }
   sleep 8; park
-  # The keys' probe (below) before any switch: Cmd+N must open MDM's Add URL window here already.
+  # The keys' probe (below) before any switch: Cmd+N must open Narcic DM's Add URL window here already.
   [ "$lang" = de ] && keys_check "before any switch (Classic)"
   for t in luna aero aqua adwaita metro emerald classic; do
     mdm /show "theme:$t"; sleep 2.5; park
@@ -188,7 +188,7 @@ for lang in de ar; do
       mdm /show "theme:$t"; sleep 2.5
       keys_check "right after the switch to $t"
     done
-    # Emerald, MDM in front.
+    # Emerald, Narcic DM in front.
     mdm /show "theme:emerald"; sleep 2.5; mt activate "$PID" >/dev/null; sleep 1; park
     read -r x y w h < <(bounds "$MAIN")
     if [ -n "${h:-}" ]; then
@@ -197,17 +197,17 @@ for lang in de ar; do
       read -r x2 y2 w2 h2 < <(bounds "$MAIN")
       shoot "$MAIN" "$dir/main-emerald-zoomed.png"
       if [ "${w2:-0}" -gt "$w" ]; then
-        echo "PASS title bar: MDM's Maximize zoomed the main window ($w x $h -> $w2 x $h2)" >>"$OUT/runner.txt"
+        echo "PASS title bar: Narcic DM's Maximize zoomed the main window ($w x $h -> $w2 x $h2)" >>"$OUT/runner.txt"
         mt click "$((x2 + w2 - 69))" "$((y2 + 16))"; sleep 2.5
         read -r x y w h < <(bounds "$MAIN")
       else
-        echo "FAIL title bar: MDM's Maximize left the main window at $w x $h (now ${w2:-?} x ${h2:-?})" >>"$OUT/runner.txt"
+        echo "FAIL title bar: Narcic DM's Maximize left the main window at $w x $h (now ${w2:-?} x ${h2:-?})" >>"$OUT/runner.txt"
       fi
       mt click "$((x + w - 115))" "$((y + 16))"; sleep 2
       if [ -n "$(bounds "$MAIN")" ]; then
-        echo "FAIL title bar: MDM's Minimize left the main window on the screen" >>"$OUT/runner.txt"
+        echo "FAIL title bar: Narcic DM's Minimize left the main window on the screen" >>"$OUT/runner.txt"
       else
-        echo "PASS title bar: MDM's Minimize took the main window off the screen" >>"$OUT/runner.txt"
+        echo "PASS title bar: Narcic DM's Minimize took the main window off the screen" >>"$OUT/runner.txt"
       fi
     else
       echo "FAIL title bar: no main window to click" >>"$OUT/runner.txt"
@@ -216,8 +216,8 @@ for lang in de ar; do
   mdm_exit
 done
 
-# ---- Starting in a drawn look: Luna saved, MDM started three times. Each start's main window
-# is pictured as soon as it shows, its log says the bar is MDM's, and its size and place stay
+# ---- Starting in a drawn look: Luna saved, Narcic DM started three times. Each start's main window
+# is pictured as soon as it shows, its log says the bar is Narcic DM's, and its size and place stay
 # what the last run saved (a drawn bar must not grow or shrink the window at each start).
 dir="$OUT/restart"; mkdir -p "$dir"
 appearance light
@@ -229,10 +229,10 @@ for n in 1 2 3; do
   shoot "$MAIN" "$dir/main-$n.png"
   read -r x y w h < <(bounds "$MAIN")
   echo "${w:-?} x ${h:-?} at ${x:-?},${y:-?}" >>"$dir/sizes.txt"
-  if [ "$(grep -c "macOS: the title bar is MDM's" "$DATA/logs/mdm.log" 2>/dev/null)" -ge "$n" ]; then
-    echo "PASS restart $n in Luna: the bar is MDM's from the start (${w:-?} x ${h:-?})" >>"$OUT/runner.txt"
+  if [ "$(grep -c "macOS: the title bar is Narcic DM's" "$DATA/logs/mdm.log" 2>/dev/null)" -ge "$n" ]; then
+    echo "PASS restart $n in Luna: the bar is Narcic DM's from the start (${w:-?} x ${h:-?})" >>"$OUT/runner.txt"
   else
-    echo "FAIL restart $n in Luna: the log doesn't say the bar is MDM's" >>"$OUT/runner.txt"
+    echo "FAIL restart $n in Luna: the log doesn't say the bar is Narcic DM's" >>"$OUT/runner.txt"
   fi
   mdm_exit
 done

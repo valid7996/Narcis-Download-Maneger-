@@ -62,13 +62,13 @@ pub fn describe(e: &Error) -> String {
         ),
         Error::DriveGone => t("the drive or network share is no longer available").to_owned(),
         Error::PathTooLong(path) => path_too_long(path),
-        // i18n: why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
+        // i18n: why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; Narcic DM's browser extension then hands the real file back to Narcic DM
         Error::GotWebPage => t(
-            "the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to MDM",
+            "the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to Narcic DM",
         )
         .to_owned(),
         Error::NotTheFile { size, sent } => fmt(
-            // i18n: why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when MDM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
+            // i18n: why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when Narcic DM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
             t(
                 "the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): Alt+click the link to let the browser download it",
             ),
@@ -131,13 +131,13 @@ pub fn describe(e: &Error) -> String {
 pub fn zip_problem(p: &mdm_engine::remotezip::Problem) -> String {
     use mdm_engine::remotezip::Problem as P;
     match p {
-        // i18n: Zip preview (#1775): the server doesn't send parts of a file (HTTP ranges), so MDM can't fetch only some files from inside a ZIP; the whole archive still downloads
+        // i18n: Zip preview (#1775): the server doesn't send parts of a file (HTTP ranges), so Narcic DM can't fetch only some files from inside a ZIP; the whole archive still downloads
         P::NoRanges => t("the server can't send parts of the ZIP, so its files can't be downloaded one by one: download the whole archive").to_owned(),
-        // i18n: Zip preview (#1775): the address isn't a ZIP archive whose list of files MDM can read on the server
-        P::NotZip => t("this isn't a ZIP archive MDM can look inside on the server: download the whole file").to_owned(),
+        // i18n: Zip preview (#1775): the address isn't a ZIP archive whose list of files Narcic DM can read on the server
+        P::NotZip => t("this isn't a ZIP archive Narcic DM can look inside on the server: download the whole file").to_owned(),
         // i18n: Zip preview (#1775): a ZIP split over several files (volumes): its files can't be fetched one by one
         P::Spanned => t("this ZIP is split over several files, so its files can't be downloaded one by one: download every part").to_owned(),
-        // i18n: Zip preview (#1775): the ZIP's list of files (its table of contents) is larger than MDM reads from a server
+        // i18n: Zip preview (#1775): the ZIP's list of files (its table of contents) is larger than Narcic DM reads from a server
         P::TooBig => t("this ZIP's list of files is too large to read from the server: download the whole archive").to_owned(),
         // i18n: Zip preview (#1775): the ZIP's list of files (its table of contents) doesn't add up
         P::Damaged(_) => t("this ZIP's list of files is damaged: download the whole archive").to_owned(),
@@ -146,8 +146,8 @@ pub fn zip_problem(p: &mdm_engine::remotezip::Problem) -> String {
         // i18n: why a file can't be taken out of a ZIP on its server (#1775): it is encrypted (password-protected) in the ZIP
         P::Encrypted => t("this file is encrypted in the ZIP: download the whole archive and open it with its password").to_owned(),
         P::Method(m) => fmt(
-            // i18n: why a file can't be taken out of a ZIP on its server (#1775): it is compressed with a method MDM doesn't unpack there; {method} is the method's name (BZIP2, LZMA, Deflate64…)
-            t("this file is packed in a way MDM can't unpack from the server ({method}): download the whole archive"),
+            // i18n: why a file can't be taken out of a ZIP on its server (#1775): it is compressed with a method Narcic DM doesn't unpack there; {method} is the method's name (BZIP2, LZMA, Deflate64…)
+            t("this file is packed in a way Narcic DM can't unpack from the server ({method}): download the whole archive"),
             &[("method", &ltr(&mdm_engine::remotezip::method_name(*m)))],
         ),
         // i18n: why a file can't be taken out of a ZIP on its server (#1775): the ZIP no longer holds it
@@ -201,7 +201,7 @@ pub fn certificate(refusal: &CertRefusal) -> String {
                     // i18n: why a download failed: the site's security certificate expired on {date} (YYYY-MM-DD)
                     return crate::i18n::fmt(
                         t(
-                            "the site's security certificate expired on {date}, so MDM can't be sure it's the real site (your browser warns about it too)",
+                            "the site's security certificate expired on {date}, so Narcic DM can't be sure it's the real site (your browser warns about it too)",
                         ),
                         &[("date", date)],
                     );
@@ -210,7 +210,7 @@ pub fn certificate(refusal: &CertRefusal) -> String {
             CertProblem::Untrusted if info.self_signed => {
                 // i18n: why a download failed: the site's security certificate is self-signed
                 return t(
-                    "the site's security certificate is self-signed, so MDM can't be sure it's the real site (your browser warns about it too)",
+                    "the site's security certificate is self-signed, so Narcic DM can't be sure it's the real site (your browser warns about it too)",
                 )
                 .to_owned();
             }
@@ -220,7 +220,7 @@ pub fn certificate(refusal: &CertRefusal) -> String {
     match refusal.problem {
         // i18n: why a download failed: the site's security certificate (what proves a secure, HTTPS, site is the one it says) is past its end date. Browsers warn about the same site
         CertProblem::Expired => t(
-            "the site's security certificate has expired, so MDM can't be sure it's the real site (your browser warns about it too)",
+            "the site's security certificate has expired, so Narcic DM can't be sure it's the real site (your browser warns about it too)",
         ),
         // i18n: why a download failed: the site's security certificate's validity hasn't begun; usually this computer's date or time is wrong
         CertProblem::NotYetValid => t(
@@ -228,23 +228,23 @@ pub fn certificate(refusal: &CertRefusal) -> String {
         ),
         // i18n: why a download failed: the site's security certificate was signed by the site itself or by an issuer this computer doesn't trust. Browsers warn about the same site
         CertProblem::Untrusted => t(
-            "the site's security certificate isn't trusted (it's self-signed or from an unknown issuer), so MDM can't be sure it's the real site (your browser warns about it too)",
+            "the site's security certificate isn't trusted (it's self-signed or from an unknown issuer), so Narcic DM can't be sure it's the real site (your browser warns about it too)",
         ),
         // i18n: why a download failed: the site's security certificate was made for other site names than the one in the address
         CertProblem::WrongName => t(
-            "the site's security certificate is for another site name, so MDM can't be sure it's the real site (your browser warns about it too)",
+            "the site's security certificate is for another site name, so Narcic DM can't be sure it's the real site (your browser warns about it too)",
         ),
         CertProblem::Revoked => {
             // i18n: why a download failed: the issuer of the site's security certificate took it back
-            t("the site's security certificate was revoked by its issuer, so MDM won't trust it")
+            t("the site's security certificate was revoked by its issuer, so Narcic DM won't trust it")
         }
         // i18n: why a download failed: the site's security certificate is made for other uses than a website (its "extended key usage" leaves out web servers)
         CertProblem::NotForWebsites => t(
-            "the site's security certificate isn't made for websites, so MDM can't be sure it's the real site",
+            "the site's security certificate isn't made for websites, so Narcic DM can't be sure it's the real site",
         ),
         // i18n: why a download failed: the site's security certificate was refused for another reason (a bad signature, a broken certificate)
         CertProblem::Other => t(
-            "the site's security certificate was refused, so MDM can't be sure it's the real site",
+            "the site's security certificate was refused, so Narcic DM can't be sure it's the real site",
         ),
     }
     .to_owned()
@@ -263,16 +263,16 @@ pub fn service(service: &str, fault: &mdm_engine::ServiceFault) -> String {
         F::AccountBlocked => t("{service}: the account is locked or not activated"),
         // i18n: a debrid service's error: the account has no premium (or it ended)
         F::NotPremium => t("{service}: this needs a premium account"),
-        // i18n: a debrid service's error: it can't reach the file's host now; MDM retries later
+        // i18n: a debrid service's error: it can't reach the file's host now; Narcic DM retries later
         F::HostDown => {
-            t("{service} can't reach this file host right now; MDM will try again later")
+            t("{service} can't reach this file host right now; Narcic DM will try again later")
         }
         // i18n: a debrid service's error: the account's limit (traffic) for this host is used up
         F::LimitReached => t("{service}: your limit for this file host is used up for now"),
         // i18n: a debrid service's error: too many downloads at once through the account
-        F::TooManyActive => {
-            t("{service}: too many downloads at once through your account; MDM will try again")
-        }
+        F::TooManyActive => t(
+            "{service}: too many downloads at once through your account; Narcic DM will try again",
+        ),
         // i18n: a debrid service's error: it refuses this computer's address (a VPN or a server address)
         F::IpRefused => t("{service} refuses this connection (a VPN or server address?)"),
         // i18n: a debrid service's error: the file is gone from its host
@@ -281,8 +281,10 @@ pub fn service(service: &str, fault: &mdm_engine::ServiceFault) -> String {
         F::FileRefused => t("{service} won't give this file"),
         // i18n: a debrid service's error: the file has a password
         F::PasswordNeeded => t("{service}: this file is password-protected"),
-        // i18n: a debrid service's error: too many requests; MDM waits and retries
-        F::TooManyRequests(_) => t("{service} asks to slow down; MDM will try again in a minute"),
+        // i18n: a debrid service's error: too many requests; Narcic DM waits and retries
+        F::TooManyRequests(_) => {
+            t("{service} asks to slow down; Narcic DM will try again in a minute")
+        }
         // i18n: a debrid service's error: it isn't answering
         F::ServiceDown => t("{service} is not responding; try again later"),
         // i18n: a debrid service's error: it can't get the torrent sent to it (nobody shares it any more, or its magnet link can't be read)
@@ -352,7 +354,7 @@ fn refusal(r: &Refusal) -> String {
             &[("site", &ltr(site))],
         ),
         Refusal::NotTaken { site } => fmt(
-            // i18n: a download's error: a video site kept answering MDM's request for the file with its download page again; {site} = the site's name (LuluStream)
+            // i18n: a download's error: a video site kept answering Narcic DM's request for the file with its download page again; {site} = the site's name (LuluStream)
             t("{site} didn't give the file this time: try again in a moment"),
             &[("site", &ltr(site))],
         ),
@@ -449,130 +451,130 @@ pub fn tools(e: &mdm_tools::Error) -> String {
             version,
             oldest,
         } => fmt(
-            // i18n: error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one MDM can use
-            t("{name} {version} is too old: MDM needs {oldest} or newer"),
+            // i18n: error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one Narcic DM can use
+            t("{name} {version} is too old: Narcic DM needs {oldest} or newer"),
             &[("name", name), ("version", version), ("oldest", oldest)],
         ),
         E::Busy(name) => fmt(
-            // i18n: error: a helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is being downloaded already, by MDM's automatic update or another copy of MDM; {name} = its name
+            // i18n: error: a helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is being downloaded already, by Narcic DM's automatic update or another copy of Narcic DM; {name} = its name
             t("{name} is being downloaded already: try again in a moment"),
             &[("name", name)],
         ),
         E::FfmpegList(why) => ffmpeg_list(why),
         E::MesaList(why) => mesa_list(why),
         E::YtDlpList(why) => ytdlp_list(why),
-        // i18n: error: the Google Play version of MDM downloads no helper program (yt-dlp, ffmpeg...); they come with the app and are updated with it
+        // i18n: error: the Google Play version of Narcic DM downloads no helper program (yt-dlp, ffmpeg...); they come with the app and are updated with it
         E::Frozen => {
             t("this version's helpers come with the app and are updated with it").to_owned()
         }
     }
 }
 
-/// Why MDM's list of the software renderers it checked (Mesa's llvmpipe, #476) let none in, in
+/// Why Narcic DM's list of the software renderers it checked (Mesa's llvmpipe, #476) let none in, in
 /// the interface language.
 fn mesa_list(why: &mdm_tools::ffmpeg::ListError) -> String {
     use mdm_tools::ffmpeg::ListError as L;
     match why {
         L::Unavailable(e) => fmt(
-            // i18n: error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-            t("MDM's list of checked software renderers could not be downloaded: {error}"),
+            // i18n: error installing Mesa's software renderer (it draws Narcic DM's windows where there is no graphics card): Narcic DM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+            t("Narcic DM's list of checked software renderers could not be downloaded: {error}"),
             &[("error", &tools(e))],
         ),
         L::Unsigned => t(
-            // i18n: error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
-            "MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed",
+            // i18n: error installing Mesa's software renderer: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
+            "Narcic DM's list of checked software renderers isn't signed by Narcic DM's key, so nothing was installed",
         )
         .to_owned(),
         L::Older { .. } => t(
-            // i18n: error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
-            "MDM's list of checked software renderers is older than one already used, so nothing was installed",
+            // i18n: error installing Mesa's software renderer: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
+            "Narcic DM's list of checked software renderers is older than one already used, so nothing was installed",
         )
         .to_owned(),
         L::Unreadable(detail) => fmt(
-            // i18n: error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
-            t("MDM's list of checked software renderers can't be read ({detail})"),
+            // i18n: error installing Mesa's software renderer: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
+            t("Narcic DM's list of checked software renderers can't be read ({detail})"),
             &[("detail", detail)],
         ),
         L::NoBuild(_) => t(
-            // i18n: error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
-            "MDM's list of checked software renderers has none for this computer",
+            // i18n: error installing Mesa's software renderer: the list of builds Narcic DM accepts has none for this computer's system and processor
+            "Narcic DM's list of checked software renderers has none for this computer",
         )
         .to_owned(),
         L::NotListed => t(
-            // i18n: error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
-            "the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed",
+            // i18n: error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds Narcic DM accepts (its checksum differs), so it was thrown away
+            "the downloaded software renderer isn't the build Narcic DM's list of checked builds names, so it wasn't installed",
         )
         .to_owned(),
     }
 }
 
-/// Why MDM's list of the yt-dlp builds for Windows 7 it checked (Windows 7's build of MDM,
+/// Why Narcic DM's list of the yt-dlp builds for Windows 7 it checked (Windows 7's build of Narcic DM,
 /// mdm_tools' `win7`) let none in, in the interface language.
 fn ytdlp_list(why: &mdm_tools::ffmpeg::ListError) -> String {
     use mdm_tools::ffmpeg::ListError as L;
     match why {
         L::Unavailable(e) => fmt(
-            // i18n: error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-            t("MDM's list of checked yt-dlp builds could not be downloaded: {error}"),
+            // i18n: error installing yt-dlp on Windows 7: Narcic DM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+            t("Narcic DM's list of checked yt-dlp builds could not be downloaded: {error}"),
             &[("error", &tools(e))],
         ),
         L::Unsigned => t(
-            // i18n: error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
-            "MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed",
+            // i18n: error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
+            "Narcic DM's list of checked yt-dlp builds isn't signed by Narcic DM's key, so yt-dlp wasn't installed",
         )
         .to_owned(),
         L::Older { .. } => t(
-            // i18n: error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
-            "MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed",
+            // i18n: error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
+            "Narcic DM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed",
         )
         .to_owned(),
         L::Unreadable(detail) => fmt(
-            // i18n: error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
-            t("MDM's list of checked yt-dlp builds can't be read ({detail})"),
+            // i18n: error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
+            t("Narcic DM's list of checked yt-dlp builds can't be read ({detail})"),
             &[("detail", detail)],
         ),
         L::NoBuild(_) => t(
-            // i18n: error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
-            "MDM's list of checked yt-dlp builds has none for this computer",
+            // i18n: error installing yt-dlp on Windows 7: the list of builds Narcic DM accepts has none for this computer's processor
+            "Narcic DM's list of checked yt-dlp builds has none for this computer",
         )
         .to_owned(),
         L::NotListed => t(
-            // i18n: error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
-            "the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed",
+            // i18n: error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds Narcic DM accepts (its checksum differs), so it was thrown away
+            "the downloaded yt-dlp isn't the build Narcic DM's list of checked builds names, so it wasn't installed",
         )
         .to_owned(),
     }
 }
 
-/// Why MDM's list of the ffmpeg builds it checked let none in, in the interface language.
+/// Why Narcic DM's list of the ffmpeg builds it checked let none in, in the interface language.
 fn ffmpeg_list(why: &mdm_tools::ffmpeg::ListError) -> String {
     use mdm_tools::ffmpeg::ListError as L;
     match why {
         L::Unavailable(e) => fmt(
-            // i18n: error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-            t("MDM's list of checked ffmpeg builds could not be downloaded: {error}"),
+            // i18n: error installing ffmpeg: Narcic DM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+            t("Narcic DM's list of checked ffmpeg builds could not be downloaded: {error}"),
             &[("error", &tools(e))],
         ),
         L::Unsigned => t(
-            // i18n: error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
-            "MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed",
+            // i18n: error installing ffmpeg: the list of builds Narcic DM accepts doesn't carry Narcic DM's own signature
+            "Narcic DM's list of checked ffmpeg builds isn't signed by Narcic DM's key, so ffmpeg wasn't installed",
         )
         .to_owned(),
         L::Older { .. } => t(
-            // i18n: error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
-            "MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed",
+            // i18n: error installing ffmpeg: the list of builds Narcic DM accepts is older than one this copy of Narcic DM already used (it never goes back to an older list)
+            "Narcic DM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed",
         )
         .to_owned(),
         L::Unreadable(detail) => fmt(
-            // i18n: error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
-            t("MDM's list of checked ffmpeg builds can't be read ({detail})"),
+            // i18n: error installing ffmpeg: the list of builds Narcic DM accepts couldn't be read; {detail} = the technical detail, in English
+            t("Narcic DM's list of checked ffmpeg builds can't be read ({detail})"),
             &[("detail", detail)],
         ),
-        // i18n: error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
-        L::NoBuild(_) => t("MDM's list of checked ffmpeg builds has none for this computer").to_owned(),
+        // i18n: error installing ffmpeg: the list of builds Narcic DM accepts has none for this computer's system and processor
+        L::NoBuild(_) => t("Narcic DM's list of checked ffmpeg builds has none for this computer").to_owned(),
         L::NotListed => t(
-            // i18n: error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
-            "the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed",
+            // i18n: error installing ffmpeg: the file downloaded isn't the build named in the list of builds Narcic DM accepts (its checksum differs), so it was thrown away
+            "the downloaded ffmpeg isn't the build Narcic DM's list of checked builds names, so it wasn't installed",
         )
         .to_owned(),
     }
@@ -587,7 +589,7 @@ fn reach(host: &str, fault: mdm_engine::fault::Fault, cause: Option<&str>) -> St
         && let Some(proxy) = own_proxy()
     {
         return fmt(
-            // i18n: a helper (yt-dlp, ffmpeg) couldn't be downloaded: the proxy set in Options ({proxy}, its address) didn't let MDM connect
+            // i18n: a helper (yt-dlp, ffmpeg) couldn't be downloaded: the proxy set in Options ({proxy}, its address) didn't let Narcic DM connect
             t("could not connect through the proxy {proxy}"),
             &[("proxy", &ltr(&proxy))],
         );
@@ -764,7 +766,7 @@ fn http(e: &reqwest::Error) -> String {
                 W::Lost => t("the connection to {host} was lost while receiving data"),
                 // i18n: a download failed: the secure (HTTPS) connection to its server ({host}) failed
                 W::Secure => t("the secure connection to {host} failed"),
-                // i18n: a download failed: MDM couldn't open a connection to its server ({host})
+                // i18n: a download failed: Narcic DM couldn't open a connection to its server ({host})
                 W::CannotConnect => t("cannot connect to {host}"),
                 W::Redirects => t("too many redirects"),
                 // i18n: a download failed: the connection to its server ({host}) failed, for the reason in brackets after it
@@ -946,7 +948,7 @@ mod tests {
         assert!(tools_advice(&disk, "yt-dlp").is_none());
     }
 
-    /// Windows 7's yt-dlp, refused by MDM's list: each refusal says the list (or the build) is
+    /// Windows 7's yt-dlp, refused by Narcic DM's list: each refusal says the list (or the build) is
     /// why, and what to do; one that couldn't be fetched names the server and why.
     #[test]
     fn windows_7_ytdlp_refused_by_its_list_says_why() {
@@ -958,13 +960,13 @@ mod tests {
         })));
         let text = tools(&gone);
         assert!(
-            text.starts_with("MDM's list of checked yt-dlp builds could not be downloaded")
+            text.starts_with("Narcic DM's list of checked yt-dlp builds could not be downloaded")
                 && text.contains("github.com")
                 && text.contains("404"),
             "the list's download failure isn't worded as expected"
         );
         for (why, says) in [
-            (L::Unsigned, "isn't signed by MDM's key"),
+            (L::Unsigned, "isn't signed by Narcic DM's key"),
             (
                 L::Older { got: 4, seen: 5 },
                 "is older than one already used",
@@ -999,14 +1001,14 @@ mod tests {
         })));
         let text = tools(&gone);
         assert!(
-            text.starts_with("MDM's list of checked ffmpeg builds could not be downloaded")
+            text.starts_with("Narcic DM's list of checked ffmpeg builds could not be downloaded")
                 && text.contains("github.com")
                 && text.contains("404"),
             "the list's download failure isn't worded as expected"
         );
         assert!(tools_advice(&gone, "ffmpeg").unwrap().contains("ffmpeg"));
         for (why, says) in [
-            (L::Unsigned, "isn't signed by MDM's key"),
+            (L::Unsigned, "isn't signed by Narcic DM's key"),
             (
                 L::Older { got: 4, seen: 5 },
                 "is older than one already used",

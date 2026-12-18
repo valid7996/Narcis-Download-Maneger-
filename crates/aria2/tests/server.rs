@@ -265,7 +265,7 @@ async fn only_a_program_here_chooses_any_folder() {
     )
     .await;
     post(s.port, &add, &[("origin", "https://ariang.example")]).await;
-    // The app is told: a program may choose any folder; an add-on or a page only MDM's own.
+    // The app is told: a program may choose any folder; an add-on or a page only Narcic DM's own.
     assert_eq!(*s.app.locals.lock().unwrap(), vec![true, false, false]);
     s.server.stop();
 }

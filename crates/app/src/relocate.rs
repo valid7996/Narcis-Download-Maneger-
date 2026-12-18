@@ -10,7 +10,7 @@
 //! 3. the old part file (after a copy) and the old resume state are deleted.
 //!
 //! A resume state at the new place therefore means a whole part file is there with it. A move
-//! that fails undoes what it did, so the download stays where it was, whole; one that MDM's end
+//! that fails undoes what it did, so the download stays where it was, whole; one that Narcic DM's end
 //! cut short is finished or undone by [`settle`] at the next start, by that same rule. Only the
 //! download's own `.mdm.part` and `.mdm.json` are ever touched, never a finished file.
 
@@ -98,7 +98,7 @@ fn fits(to: &Path, len: u64, disk: &Disk) -> Result<(), String> {
     }
 }
 
-/// Whether a finished file's move may still land ([`move_file`], `mover.rs`): open until MDM's
+/// Whether a finished file's move may still land ([`move_file`], `mover.rs`): open until Narcic DM's
 /// end closes it, just before the list is written for the last time, so no file changes place
 /// after the list has said where it is.
 #[derive(Default)]
@@ -110,13 +110,13 @@ impl Gate {
     pub fn land<T>(&self, land: impl FnOnce() -> Result<T, String>) -> Result<T, String> {
         let closed = self.0.lock().unwrap_or_else(|e| e.into_inner());
         if *closed {
-            // Only in the log: MDM is quitting, nobody is shown this.
-            return Err("MDM is closing".into());
+            // Only in the log: Narcic DM is quitting, nobody is shown this.
+            return Err("Narcic DM is closing".into());
         }
         land()
     }
 
-    /// No move lands from now on (MDM's end).
+    /// No move lands from now on (Narcic DM's end).
     pub fn close(&self) {
         *self.0.lock().unwrap_or_else(|e| e.into_inner()) = true;
     }
@@ -124,7 +124,7 @@ impl Gate {
 
 /// Move a finished file to `to` (its name too): a rename on the same drive, else a copy (when it
 /// fits) under a temporary name beside `to` (`<name>.mdm.part`, held with `to`), which takes `to`'s
-/// name only once it is whole, then the original deleted. A copy cut short (MDM closed, a drive
+/// name only once it is whole, then the original deleted. A copy cut short (Narcic DM closed, a drive
 /// unplugged) never leaves a short file under the final name. A copy whose original can't go
 /// (open in another program) is taken back: the file stays in one place. The folder is made if it
 /// isn't there. The file lands (the rename, or the whole copy taking its name) only through
@@ -259,7 +259,7 @@ pub fn move_unfinished(old: &Path, new: &Path, had_data: bool, disk: &Disk) -> R
     Ok(())
 }
 
-/// Where an unfinished download is after a move that MDM's end cut short (it was found with
+/// Where an unfinished download is after a move that Narcic DM's end cut short (it was found with
 /// [`crate::model::Item::move_from`] at start): its new place when its resume state was written
 /// there (its part file came before it, whole), and what is left of it at the old place goes;
 /// else its old place, and what the move had put at the new one is taken back. Only the
@@ -478,7 +478,7 @@ mod tests {
         assert!(to.parent().unwrap().is_dir());
     }
 
-    /// MDM ended during a move (the list names both places): the next start finds where it
+    /// Narcic DM ended during a move (the list names both places): the next start finds where it
     /// is by the files, and clears the other place of them.
     #[test]
     fn a_move_cut_short_is_settled_by_its_files() {
@@ -505,7 +505,7 @@ mod tests {
         std::fs::write(state_path(&old), b"{}").unwrap();
         assert_eq!(settle(&old, &new, &Disk::REAL), new);
         assert_at(&new, &old);
-        // All done before MDM ended (only the list's last save missing).
+        // All done before Narcic DM ended (only the list's last save missing).
         assert_eq!(settle(&old, &new, &Disk::REAL), new);
         assert_at(&new, &old);
     }
@@ -540,7 +540,7 @@ mod tests {
         assert!(!to.exists() && !part_path(&to).exists());
     }
 
-    /// Once MDM's end has closed the gate (its list written for the last time), a copy under way
+    /// Once Narcic DM's end has closed the gate (its list written for the last time), a copy under way
     /// doesn't take its new name: the file stays where the list says it is.
     #[test]
     fn a_copy_that_ends_after_the_gate_closed_doesnt_land() {

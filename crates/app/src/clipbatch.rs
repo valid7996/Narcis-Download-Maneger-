@@ -189,7 +189,7 @@ mod tests {
 
     /// #1782: copied `thunder://`, `flashget://` and `qqdl://` links are the addresses wrapped
     /// in them: rows in Link grabber, a pattern when it is one numbered address, and nothing
-    /// when what is inside is not something MDM downloads.
+    /// when what is inside is not something Narcic DM downloads.
     #[test]
     fn wrapped_links_are_the_addresses_inside() {
         use base64::Engine as _;
@@ -245,7 +245,7 @@ mod tests {
                 "{wrapped}"
             );
         }
-        // Nothing MDM downloads inside: no links, as for any text without one.
+        // Nothing Narcic DM downloads inside: no links, as for any text without one.
         let mut not: Vec<String> = Vec::new();
         not.extend(wrappers("ed2k://|file|a.iso|733468672|0123456789ABCDEF|/"));
         not.extend(wrappers("file:///C:/x.zip"));

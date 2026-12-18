@@ -1,7 +1,7 @@
 # Build, lint and test main and every pull request: Windows and Linux, which must pass, and the
 # experimental macOS build (its failures are reported but don't fail the run). Windows 7's build
 # (windows-7 below) is built and its imports checked on every pull request too. The other processors
-# MDM is published for (Windows on ARM and Linux on ARM on GitHub's ARM runners; 32-bit Windows on
+# Narcic DM is published for (Windows on ARM and Linux on ARM on GitHub's ARM runners; 32-bit Windows on
 # the x64 runner, whose 64-bit Windows runs its tests too) on main, nightly and when run by hand
 # only: on every pull request they would add about an hour of runners, and their caches would push
 # x64's out of the repository's 10 GB. A pull request never saves their caches, as it never runs
@@ -253,7 +253,7 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           cargo build --release -p mdm-nmhost
-          tools/safari/selftest.sh target/release/misterdownloadmanager-nmhost
+          tools/safari/selftest.sh target/release/narcicdm-nmhost
 
   # Windows 7 SP1's build (docs/windows-7.md): Rust's win7 targets with the pinned nightly and its
   # rust-src (tools/win7/toolchain.txt, -Zbuild-std through tools/win7/cargo.ps1). GitHub has no
@@ -320,7 +320,7 @@ jobs:
       - name: Windows 7 has every function the programs import
         shell: pwsh
         run: |
-          $programs = "misterdownloadmanager", "misterdownloadmanager-nmhost", "misterdownloadmanager-cli", "misterdownloadmanager-mcp" |
+          $programs = "narcicdm", "narcicdm-nmhost", "narcicdm-cli", "narcicdm-mcp" |
             ForEach-Object { "target/$env:TARGET/release/$_.exe" }
           python tools/win7/imports.py check @programs
           if ($LASTEXITCODE) { throw "a program imports a function Windows 7 doesn't have" }

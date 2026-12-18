@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -94,7 +94,7 @@ object Platform {
             "keychain" -> keychain(a.orEmpty(), b.orEmpty(), c.orEmpty(), d)
             // The Scheduler's start time (`a`: "at,start", seconds since 1970, UTC; `b` the
             // queue; `c` its notices' words), or none (null): `exact` (an alarm clock's, which
-            // starts the queue with MDM closed), `inexact` (Alarms & reminders not allowed: a
+            // starts the queue with Narcic DM closed), `inexact` (Alarms & reminders not allowed: a
             // notice at the start offers it) or `off`.
             "wakeAt" -> "ok:" + Alarms.wakeAt(app, a, b, c)
             // The queue's start has passed and nothing runs: the service the alarm started goes.
@@ -102,9 +102,9 @@ object Platform {
                 Alarms.dueEnd(app)
                 "ok:"
             }
-            // Whether Settings → Alarms & reminders allows MDM's exact alarms: 1 or 0.
+            // Whether Settings → Alarms & reminders allows Narcic DM's exact alarms: 1 or 0.
             "exactAlarms" -> "ok:" + if (Alarms.exactAllowed(app)) "1" else "0"
-            // That settings page, for MDM, from the queue that has a start time.
+            // That settings page, for Narcic DM, from the queue that has a start time.
             "exactAlarmsAsk" -> if (Alarms.ask(activity.get() ?: app)) "ok:" else "err:no settings page"
             "keepAwake" -> if (Locks.hold(app, a)) {
                 if (a != null) Transfers.start(app, a) else Transfers.stop(app)
@@ -346,7 +346,7 @@ object Opener {
             // The download's own folder in Files (M15), else Android's Downloads.
             "folder" -> folderIntent(target) ?: Intent(DownloadManager.ACTION_VIEW_DOWNLOADS)
             // Settings → Notifications: Android's own settings of the app's notifications.
-            // Android's "Open by default" for MDM (its links: web pages, magnets), M13.
+            // Android's "Open by default" for Narcic DM (its links: web pages, magnets), M13.
             "open-by-default" -> if (Build.VERSION.SDK_INT >= 31) {
                 Intent(android.provider.Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS, Uri.parse("package:${context.packageName}"))
             } else {

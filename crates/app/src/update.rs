@@ -1,7 +1,7 @@
 //! Updating in place (Help → Check for updates → Update now): this copy's release file, fetched
 //! and checked in the background (`mdm_tools::update`: the release's signed checksum list), then
 //! put where this copy is, on a thread of its own too (unpacking, `tar`, `hdiutil`, `ditto`: the
-//! window's thread waits for none of them, #222). MDM closes for it; the new copy starts with
+//! window's thread waits for none of them, #222). Narcic DM closes for it; the new copy starts with
 //! `/updated`, waits for the old one to be gone, and removes what the update set aside.
 
 use std::path::{Path, PathBuf};
@@ -18,11 +18,11 @@ pub const UPDATED: &str = "/updated";
 /// What follows once the file is in place.
 #[derive(Debug)]
 pub enum Next {
-    /// MDM closes once this has started: the new copy (or the installer, which starts it).
+    /// Narcic DM closes once this has started: the new copy (or the installer, which starts it).
     /// Started on the worker, but only when not cancelled meanwhile ([`Job::drop`]: closing the
     /// window starts nothing).
     Restart,
-    /// Handed to the system's package installer (a .deb or .rpm): MDM stays open.
+    /// Handed to the system's package installer (a .deb or .rpm): Narcic DM stays open.
     Opened,
 }
 
@@ -212,7 +212,7 @@ fn apply(install: Install, file: &Path, cancelled: &AtomicBool) -> Result<Next, 
         Ok(Next::Restart)
     };
     match install {
-        // The installer closes MDM itself (/exit), installs where it was (the same install
+        // The installer closes Narcic DM itself (/exit), installs where it was (the same install
         // mode), and starts it again (/relaunch, tools/installer/mdm.iss).
         Install::Installer => {
             if cancelled.load(Ordering::Acquire) {
@@ -366,16 +366,16 @@ mod tests {
 
     const X64: Option<Arch> = Some(Arch::X64);
 
-    /// The `.old` files an older MDM's update left go at the restart it ends with, and at no
-    /// other: not at an ordinary start, nor at the restart of an update this MDM made, when one
+    /// The `.old` files an older Narcic DM's update left go at the restart it ends with, and at no
+    /// other: not at an ordinary start, nor at the restart of an update this Narcic DM made, when one
     /// beside the program is a copy the person kept.
     #[test]
     fn old_names_go_only_after_an_older_versions_update() {
         let root = tempfile::tempdir().unwrap();
         let (dir, updates) = (root.path().join("app"), root.path().join("updates"));
-        let old = dir.join("misterdownloadmanager.exe.old");
+        let old = dir.join("narcicdm.exe.old");
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::write(dir.join("misterdownloadmanager.exe"), "new").unwrap();
+        std::fs::write(dir.join("narcicdm.exe"), "new").unwrap();
         std::fs::write(&old, "old").unwrap();
         tidy_programs(&dir, None, true);
         std::fs::create_dir_all(updates.join(UNPACKED)).unwrap();
@@ -385,7 +385,7 @@ mod tests {
         assert!(old.exists());
         tidy_programs(&dir, Some(&updates), true);
         assert!(!old.exists());
-        assert!(dir.join("misterdownloadmanager.exe").exists());
+        assert!(dir.join("narcicdm.exe").exists());
     }
 
     #[test]
@@ -397,16 +397,16 @@ mod tests {
                 .collect()
         };
         let full = a(&[
-            "MisterDownloadManager-0.2.2-setup.exe",
+            "NarcicDM-0.2.2-setup.exe",
             "SHA256SUMS.txt",
             "SHA256SUMS.txt.sig",
         ]);
         assert_eq!(
             asset_on(Install::Installer, X64, "0.2.2", &full).as_deref(),
-            Some("MisterDownloadManager-0.2.2-setup.exe")
+            Some("NarcicDM-0.2.2-setup.exe")
         );
         // An unsigned release, another kind's file, a build from source: no.
-        let unsigned = a(&["MisterDownloadManager-0.2.2-setup.exe", "SHA256SUMS.txt"]);
+        let unsigned = a(&["NarcicDM-0.2.2-setup.exe", "SHA256SUMS.txt"]);
         assert_eq!(asset_on(Install::Installer, X64, "0.2.2", &unsigned), None);
         assert_eq!(asset_on(Install::PortableZip, X64, "0.2.2", &full), None);
         assert_eq!(asset_on(Install::Source, X64, "0.2.2", &full), None);
@@ -423,9 +423,9 @@ mod tests {
                 .map(|n| (n.to_string(), format!("https://x/{n}")))
                 .collect()
         };
-        let old = "MisterDownloadManager-0.3.0-linux-x86_64-experimental.AppImage";
-        let new = "MisterDownloadManager-0.3.0-linux-x86_64.AppImage";
-        let deb = "MisterDownloadManager-0.3.0-linux-x86_64.deb";
+        let old = "NarcicDM-0.3.0-linux-x86_64-experimental.AppImage";
+        let new = "NarcicDM-0.3.0-linux-x86_64.AppImage";
+        let deb = "NarcicDM-0.3.0-linux-x86_64.deb";
         for (assets, want) in [
             (release(&[old]), Some(old)),
             (release(&[new, deb]), Some(new)),
@@ -452,19 +452,19 @@ mod tests {
     #[test]
     fn each_processor_takes_its_own_file() {
         let names = [
-            "MisterDownloadManager-1.0.0-setup.exe",
-            "MisterDownloadManager-1.0.0-setup-arm64.exe",
-            "MisterDownloadManager-1.0.0-setup-x86.exe",
-            "MisterDownloadManager-1.0.0-portable.zip",
-            "MisterDownloadManager-1.0.0-portable-arm64.zip",
-            "MisterDownloadManager-1.0.0-portable-x86.zip",
-            "MisterDownloadManager-1.0.0-x64.zip",
-            "MisterDownloadManager-1.0.0-arm64.zip",
-            "MisterDownloadManager-1.0.0-x86.zip",
-            "MisterDownloadManager-1.0.0-linux-x86_64.AppImage",
-            "MisterDownloadManager-1.0.0-linux-arm64.AppImage",
-            "MisterDownloadManager-1.0.0-linux-x86_64.deb",
-            "MisterDownloadManager-1.0.0-linux-arm64.deb",
+            "NarcicDM-1.0.0-setup.exe",
+            "NarcicDM-1.0.0-setup-arm64.exe",
+            "NarcicDM-1.0.0-setup-x86.exe",
+            "NarcicDM-1.0.0-portable.zip",
+            "NarcicDM-1.0.0-portable-arm64.zip",
+            "NarcicDM-1.0.0-portable-x86.zip",
+            "NarcicDM-1.0.0-x64.zip",
+            "NarcicDM-1.0.0-arm64.zip",
+            "NarcicDM-1.0.0-x86.zip",
+            "NarcicDM-1.0.0-linux-x86_64.AppImage",
+            "NarcicDM-1.0.0-linux-arm64.AppImage",
+            "NarcicDM-1.0.0-linux-x86_64.deb",
+            "NarcicDM-1.0.0-linux-arm64.deb",
             "SHA256SUMS.txt",
             "SHA256SUMS.txt.sig",
         ];
@@ -489,7 +489,7 @@ mod tests {
         ] {
             assert_eq!(
                 asset_on(install, arch, "1.0.0", &assets).as_deref(),
-                Some(format!("MisterDownloadManager-1.0.0-{want}").as_str()),
+                Some(format!("NarcicDM-1.0.0-{want}").as_str()),
                 "{install:?} {arch:?}"
             );
         }
@@ -523,18 +523,18 @@ mod tests {
     #[test]
     fn windows_7_copies_take_windows_7_files_only() {
         let names = [
-            "MisterDownloadManager-1.0.0-setup.exe",
-            "MisterDownloadManager-1.0.0-setup-x86.exe",
-            "MisterDownloadManager-1.0.0-setup-win7-x64.exe",
-            "MisterDownloadManager-1.0.0-setup-win7-x86.exe",
-            "MisterDownloadManager-1.0.0-portable.zip",
-            "MisterDownloadManager-1.0.0-portable-x86.zip",
-            "MisterDownloadManager-1.0.0-portable-win7-x64.zip",
-            "MisterDownloadManager-1.0.0-portable-win7-x86.zip",
-            "MisterDownloadManager-1.0.0-x64.zip",
-            "MisterDownloadManager-1.0.0-x86.zip",
-            "MisterDownloadManager-1.0.0-win7-x64.zip",
-            "MisterDownloadManager-1.0.0-win7-x86.zip",
+            "NarcicDM-1.0.0-setup.exe",
+            "NarcicDM-1.0.0-setup-x86.exe",
+            "NarcicDM-1.0.0-setup-win7-x64.exe",
+            "NarcicDM-1.0.0-setup-win7-x86.exe",
+            "NarcicDM-1.0.0-portable.zip",
+            "NarcicDM-1.0.0-portable-x86.zip",
+            "NarcicDM-1.0.0-portable-win7-x64.zip",
+            "NarcicDM-1.0.0-portable-win7-x86.zip",
+            "NarcicDM-1.0.0-x64.zip",
+            "NarcicDM-1.0.0-x86.zip",
+            "NarcicDM-1.0.0-win7-x64.zip",
+            "NarcicDM-1.0.0-win7-x86.zip",
             "SHA256SUMS.txt",
             "SHA256SUMS.txt.sig",
         ];
@@ -557,7 +557,7 @@ mod tests {
         ] {
             assert_eq!(
                 asset_of(install, arch, win7, "1.0.0", &assets).as_deref(),
-                Some(format!("MisterDownloadManager-1.0.0-{want}").as_str()),
+                Some(format!("NarcicDM-1.0.0-{want}").as_str()),
                 "{install:?} {arch:?} Windows 7: {win7}"
             );
         }

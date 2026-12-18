@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MDM's version, from its one source: Cargo.toml's `[workspace.package] version`.
+"""Narcic DM's version, from its one source: Cargo.toml's `[workspace.package] version`.
 
 Every script that needs the version (the installers, the add-on's packing, the release workflows,
 the website) asks this file instead of reading Cargo.toml itself, and gets the form it needs:
@@ -52,12 +52,12 @@ TOP = 65535
 
 
 class Version:
-    """A version in MDM's format (X.Y.Z or X.Y.Z-pre.N)."""
+    """A version in Narcic DM's format (X.Y.Z or X.Y.Z-pre.N)."""
 
     def __init__(self, text: str):
         m = FORMAT.fullmatch(text)
         if not m:
-            raise ValueError(f"{text!r} isn't a version MDM uses: X.Y.Z or X.Y.Z-pre.N "
+            raise ValueError(f"{text!r} isn't a version Narcic DM uses: X.Y.Z or X.Y.Z-pre.N "
                              "(numbers of at most four digits, no leading zeros, N from 1)")
         self.major, self.minor, self.patch = (int(g) for g in m.groups()[:3])
         self.pre = int(m.group(4)) if m.group(4) else None

@@ -24,7 +24,7 @@
 //! whose folder isn't on this computer, saves to its category's folder here instead. Nothing in the list changes, a running download
 //! least of all, and nothing is removed. The settings come in only when the person ticks
 //! "Also import the settings", and then through Options' own import review, each change seen
-//! before it is made. A backup from a newer MDM is read as far as this one understands it; one
+//! before it is made. A backup from a newer Narcic DM is read as far as this one understands it; one
 //! it can't read at all says so.
 
 use std::collections::{HashMap, HashSet};
@@ -39,7 +39,7 @@ use crate::settings::Settings;
 /// The format written now: `"mdm_list_backup": 1`. A file with a higher number is read as far as
 /// it goes.
 pub const FORMAT: u64 = 1;
-/// The key that says a file is MDM's list backup, its format's number.
+/// The key that says a file is Narcic DM's list backup, its format's number.
 const TAG: &str = "mdm_list_backup";
 /// The file's name proposed by Export.
 pub const FILE_NAME: &str = "mdm-download-list.json";
@@ -114,7 +114,7 @@ pub fn export(items: &[Item], queues: &[Queue], settings: &Settings) -> String {
 pub struct Incoming {
     /// Its format's number.
     pub format: u64,
-    /// The MDM that wrote it, as it says.
+    /// The Narcic DM that wrote it, as it says.
     pub version: Option<String>,
     pub items: Vec<Item>,
     pub queues: Vec<Queue>,
@@ -122,7 +122,7 @@ pub struct Incoming {
     /// Its settings as Options' export writes them (a text for Options' import review); None
     /// when it has none.
     pub settings: Option<String>,
-    /// Rows this MDM couldn't read (a newer MDM's): left out.
+    /// Rows this Narcic DM couldn't read (a newer Narcic DM's): left out.
     pub unread: usize,
     /// The rows' folders that are on this computer ([`Incoming::look_up`], beside the window's
     /// thread); None until looked up: every folder is taken as here.
@@ -150,7 +150,7 @@ impl Incoming {
         self.folders_here = Some(here);
     }
 
-    /// Whether a newer MDM wrote it: a newer format, or a newer version.
+    /// Whether a newer Narcic DM wrote it: a newer format, or a newer version.
     pub fn newer(&self) -> bool {
         self.format > FORMAT
             || self
@@ -165,11 +165,11 @@ impl Incoming {
 pub enum Refused {
     /// Nothing in it.
     Empty,
-    /// Something else than MDM's list backup.
+    /// Something else than Narcic DM's list backup.
     NotBackup,
     /// Larger than a backup could be ([`MAX_BYTES`]).
     TooLarge,
-    /// A newer MDM's, and none of its downloads reads here: that MDM's version, as it says.
+    /// A newer Narcic DM's, and none of its downloads reads here: that Narcic DM's version, as it says.
     Newer(String),
 }
 
@@ -181,7 +181,7 @@ impl Refused {
             Refused::Empty => crate::i18n::t("There is nothing to import: the file is empty.").into(),
             // i18n: Import download list: the file picked is something else than a download list saved with Tasks → Export → Download list backup...
             Refused::NotBackup => crate::i18n::t(
-                "This file isn't a Mister Download Manager download list. Save one with Tasks → Export → Download list backup... in the other MDM.",
+                "This file isn't a Narcic DM download list. Save one with Tasks → Export → Download list backup... in the other Narcic DM.",
             )
             .into(),
             // i18n: Import download list: the file picked is far larger than a download list could be (over 512 MB)
@@ -189,9 +189,9 @@ impl Refused {
                 crate::i18n::t("This file is too large to be a download list.").into()
             }
             Refused::Newer(version) => crate::i18n::fmt(
-                // i18n: Import download list: the file was saved by a newer version of MDM whose list this one can't read; {version} = that version, like 0.9.0
+                // i18n: Import download list: the file was saved by a newer version of Narcic DM whose list this one can't read; {version} = that version, like 0.9.0
                 crate::i18n::t(
-                    "This download list was saved by a newer Mister Download Manager ({version}), and this version can't read its downloads. Update MDM, then import it again.",
+                    "This download list was saved by a newer Narcic DM ({version}), and this version can't read its downloads. Update Narcic DM, then import it again.",
                 ),
                 &[("version", &crate::i18n::ltr(version))],
             ),
@@ -474,7 +474,7 @@ pub fn plan(
     }
 }
 
-/// Whether queue `q` starts without anyone pressing Start: at MDM's start, at a time, on a
+/// Whether queue `q` starts without anyone pressing Start: at Narcic DM's start, at a time, on a
 /// date.
 fn starts_by_itself(q: &Queue) -> bool {
     let s = &q.schedule;
@@ -618,7 +618,7 @@ fn fallback_name(i: &Item) -> String {
 }
 
 /// Whether `name` is a file name an imported download may have: one plain name (no folder,
-/// drive or stream in it, no trailing dot or space), not a device's (CON, NUL, COM1...): as MDM
+/// drive or stream in it, no trailing dot or space), not a device's (CON, NUL, COM1...): as Narcic DM
 /// itself names a file.
 pub(crate) fn plain_file_name(name: &str) -> bool {
     mdm_engine::folder::plain_name(name)
@@ -895,9 +895,9 @@ impl ImportWindow {
         let total = self.incoming.items.len() as u64;
         let holds = tn(
             total,
-            // i18n: Import download list: what the file holds; {file} = its name; {version} = the MDM that saved it (like 0.6.0); {n} = how many downloads
-            "{file} was saved by Mister Download Manager {version} and holds {n} download.",
-            "{file} was saved by Mister Download Manager {version} and holds {n} downloads.",
+            // i18n: Import download list: what the file holds; {file} = its name; {version} = the Narcic DM that saved it (like 0.6.0); {n} = how many downloads
+            "{file} was saved by Narcic DM {version} and holds {n} download.",
+            "{file} was saved by Narcic DM {version} and holds {n} downloads.",
         );
         let mut out = vec![fmt(
             &holds,
@@ -956,9 +956,9 @@ impl ImportWindow {
         if self.incoming.unread > 0 {
             out.push(tn(
                 self.incoming.unread as u64,
-                // i18n: Import download list: rows of a newer MDM's list this version can't read: left out
-                "{n} download was saved by a newer MDM in a way this version can't read: it is left out.",
-                "{n} downloads were saved by a newer MDM in a way this version can't read: they are left out.",
+                // i18n: Import download list: rows of a newer Narcic DM's list this version can't read: left out
+                "{n} download was saved by a newer Narcic DM in a way this version can't read: it is left out.",
+                "{n} downloads were saved by a newer Narcic DM in a way this version can't read: they are left out.",
             ));
         }
         // i18n: Import download list: what an import never does
@@ -1132,7 +1132,7 @@ mod tests {
     }
 
     /// A list with a download in every state, the user's categories, queues, settings and every
-    /// kind of sign-in MDM keeps.
+    /// kind of sign-in Narcic DM keeps.
     fn home() -> (Vec<Item>, Vec<Queue>, Settings) {
         let mut items = vec![
             row(

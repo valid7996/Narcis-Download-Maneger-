@@ -241,13 +241,13 @@ def check_loopback(tree: Tree) -> Iterator[Finding]:
                               "a test or tool server that may listen beyond 127.0.0.1", line)
 
 
-# ---- #9 a started MDM has its own data folder ------------------------------------------------
+# ---- #9 a started Narcic DM has its own data folder ------------------------------------------------
 
 LAUNCH = re.compile(
-    r"CARGO_BIN_EXE_misterdownloadmanager(?:-cli)?\b(?!-)"
+    r"CARGO_BIN_EXE_narcicdm(?:-cli)?\b(?!-)"
     r"|cargo\s+run\b[^\n]*?-p\s+mdm-(?:app|cli)\b"
-    r"|[\\/](?:debug|release)[\\/]misterdownloadmanager(?:-cli)?(?:\.exe)?\b(?!-)"
-    r"|MacOS[\\/]misterdownloadmanager(?:-cli)?\b(?!-)")
+    r"|[\\/](?:debug|release)[\\/]narcicdm(?:-cli)?(?:\.exe)?\b(?!-)"
+    r"|MacOS[\\/]narcicdm(?:-cli)?\b(?!-)")
 DATA_DIR = re.compile(r"MDM_DATA_DIR|--data\b")
 LAUNCH_EXT = (".rs", ".py", ".mjs", ".js", ".cjs", ".ps1", ".psm1", ".sh")
 
@@ -262,7 +262,7 @@ def check_data_dir(tree: Tree) -> Iterator[Finding]:
         for n, line in enumerate(text.splitlines(), 1):
             if LAUNCH.search(line):
                 yield Finding("data-dir", path, n,
-                              "starts MDM, and the file never sets MDM_DATA_DIR (or --data)", line)
+                              "starts Narcic DM, and the file never sets MDM_DATA_DIR (or --data)", line)
                 break
 
 
@@ -689,7 +689,7 @@ PRIVATE_PATHS = [
     ("a developer key folder's absolute path",
      re.compile(r"(?i)(?:(?<![\w$%])[a-z]:|/home/[^/\s]+|/Users/[^/\s]+)[\\/][^\s\"'`]*?\.mdm-dev\b")),
     ("a file in the repository's git-ignored key folder",
-     re.compile(r"(?:^|[\s\"'`(=,])(?:\.[\\/])?k[\\/](?=[\w.-])|misterdownloadmanager[\\/]k[\\/]")),
+     re.compile(r"(?:^|[\s\"'`(=,])(?:\.[\\/])?k[\\/](?=[\w.-])|narcicdm[\\/]k[\\/]")),
 ]
 
 
@@ -985,7 +985,7 @@ RULES = [
          "listen on 127.0.0.1 (Rust `127.0.0.1:0`, Node `.listen(port, \"127.0.0.1\")`, Python "
          "`(\"127.0.0.1\", port)`); an address that is only a value under test is marked."),
     Rule("data-dir", check_data_dir,
-         "an MDM started without its own data folder reads and rewrites the real user's settings "
+         "an Narcic DM started without its own data folder reads and rewrites the real user's settings "
          "and download list.",
          "set MDM_DATA_DIR to a folder of the script's or test's own (or pass --data <folder>); "
          "a file that only names the program, or starts something else, is marked."),
@@ -1042,7 +1042,7 @@ RULES = [
          "used in another sense is fine, this is a reminder only.",
          diff=True, level="warning"),
     Rule("bidi-join", check_bidi_join,
-         "in a right-to-left language, text MDM doesn't translate (a site's error, a name, an "
+         "in a right-to-left language, text Narcic DM doesn't translate (a site's error, a name, an "
          "address, a size) joined to a translated sentence takes the sentence's direction: an "
          "English error's brackets move to its other end, a size's number to the wrong side of "
          "its unit.",

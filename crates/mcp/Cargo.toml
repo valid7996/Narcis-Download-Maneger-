@@ -9,7 +9,7 @@ authors.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "misterdownloadmanager-mcp"
+name = "narcicdm-mcp"
 path = "src/main.rs"
 
 [dependencies]
@@ -28,5 +28,5 @@ tempfile.workspace = true
 workspace = true
 
 [target.'cfg(windows)'.build-dependencies]
-# Embeds MDM's icon and version info in the program (build.rs).
+# Embeds Narcic DM's icon and version info in the program (build.rs).
 mdm-version = { workspace = true, features = ["winres"] }

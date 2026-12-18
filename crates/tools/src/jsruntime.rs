@@ -9,10 +9,10 @@
 //! 2. one already on the computer, in yt-dlp's order (`proc::system_js_runtimes`), once it has
 //!    answered with a version yt-dlp can use (Deno 2.3, Node.js 22, Bun 1.2.11 or newer; QuickJS
 //!    once it runs) and, for Node.js, one its project still supports ([`node_end_of_life`]: past
-//!    its end of life MDM's own, kept up to date, is used instead). The trade-off: a supported
+//!    its end of life Narcic DM's own, kept up to date, is used instead). The trade-off: a supported
 //!    Node.js of the computer's is used as it is, updated by whoever installed it;
-//! 3. MDM's own Node.js (`node`), downloaded and checked against Node.js's signed checksums;
-//! 4. MDM's own Deno, which earlier versions of MDM installed: used until its Node.js is in
+//! 3. Narcic DM's own Node.js (`node`), downloaded and checked against Node.js's signed checksums;
+//! 4. Narcic DM's own Deno, which earlier versions of Narcic DM installed: used until its Node.js is in
 //!    place, then removed ([`retire_deno`]). A Deno the person installed is never touched.
 //!
 //! Windows 7's build has no Node.js to install (Node.js stopped running on Windows 7 with its
@@ -120,7 +120,7 @@ pub enum Origin {
     Chosen,
     /// It was on the computer already.
     System,
-    /// MDM's own copy (Node.js, the Deno earlier versions installed, or Windows 7's QuickJS).
+    /// Narcic DM's own copy (Node.js, the Deno earlier versions installed, or Windows 7's QuickJS).
     Own,
 }
 
@@ -237,10 +237,10 @@ const fn days(y: i64, m: i64, d: i64) -> u64 {
 }
 
 /// When each Node.js major line reaches its end of life (nodejs.org's release schedule, as of
-/// this MDM release): even lines are long-term supported for 30 months, odd ones for 8. Past it,
-/// a computer's Node.js of that line is passed over (MDM's own, kept to a supported release, is
+/// this Narcic DM release): even lines are long-term supported for 30 months, odd ones for 8. Past it,
+/// a computer's Node.js of that line is passed over (Narcic DM's own, kept to a supported release, is
 /// used); the line to move to is returned, for the message. A line not listed (newer than this
-/// MDM) is taken as supported.
+/// Narcic DM) is taken as supported.
 fn node_end_of_life(version: &str, day: u64) -> Option<&'static str> {
     let major: u64 = version.split('.').next()?.parse().ok()?;
     let (end, next) = match major {
@@ -316,7 +316,7 @@ pub fn choose(dir: &Path, exe: &Path) -> Result<Runtime, Error> {
 /// The runtimes yt-dlp supports, by name, for a message.
 pub const ANY: &str = "Node.js, Deno, Bun or QuickJS";
 
-/// Back to the runtime MDM finds or installs.
+/// Back to the runtime Narcic DM finds or installs.
 pub fn forget(dir: &Path) -> Result<(), Error> {
     crate::chosen::forget_runtime(dir)
 }
@@ -343,13 +343,13 @@ pub(crate) fn first_usable(
         })
 }
 
-/// The computer's own runtime, MDM's aside, for yt-dlp at `ytdlp` (a runtime beside MDM's own
+/// The computer's own runtime, Narcic DM's aside, for yt-dlp at `ytdlp` (a runtime beside Narcic DM's own
 /// yt-dlp counts too, per yt-dlp's EJS guide).
 pub fn system(ytdlp: Option<&Path>) -> Option<Runtime> {
     first_usable(crate::proc::system_js_runtimes(ytdlp), ask)
 }
 
-/// MDM's own runtime in the tools folder `dir`: its Node.js, else the Deno an earlier version
+/// Narcic DM's own runtime in the tools folder `dir`: its Node.js, else the Deno an earlier version
 /// installed; either only in a version yt-dlp can use ([`old_enough`]). In Windows 7's build, the
 /// QuickJS that came with its yt-dlp ([`crate::win7::quickjs`]).
 pub fn own(dir: &Path) -> Option<Runtime> {
@@ -370,8 +370,8 @@ pub fn own(dir: &Path) -> Option<Runtime> {
         .or_else(|| crate::deno::installed(dir).and_then(|i| of(Kind::Deno, i)))
 }
 
-/// The QuickJS that came with Windows 7's yt-dlp in the tools folder `dir`, as MDM's own runtime
-/// (not asked: MDM's signed list named it, as it names yt-dlp).
+/// The QuickJS that came with Windows 7's yt-dlp in the tools folder `dir`, as Narcic DM's own runtime
+/// (not asked: Narcic DM's signed list named it, as it names yt-dlp).
 fn own_quickjs(dir: &Path) -> Option<Runtime> {
     crate::win7::quickjs(dir).map(|exe| Runtime {
         kind: Kind::QuickJs,
@@ -420,13 +420,13 @@ pub(crate) fn pick(
     chosen.or_else(system).or_else(own)
 }
 
-/// Whether MDM installs a runtime of its own here (Node.js has a build for this system and
+/// Whether Narcic DM installs a runtime of its own here (Node.js has a build for this system and
 /// processor).
 pub fn available() -> bool {
     crate::node::available()
 }
 
-/// Install MDM's own Node.js (or update it), then remove the Deno an earlier version of MDM
+/// Install Narcic DM's own Node.js (or update it), then remove the Deno an earlier version of Narcic DM
 /// installed, which it replaces.
 pub async fn install_latest(
     dir: &Path,
@@ -438,8 +438,8 @@ pub async fn install_latest(
     Ok(node)
 }
 
-/// Remove MDM's own Deno (`<tools>/deno`, a folder only MDM makes, never a Deno the person
-/// installed, which lives elsewhere) once MDM's own Node.js is in place and no run uses that
+/// Remove Narcic DM's own Deno (`<tools>/deno`, a folder only Narcic DM makes, never a Deno the person
+/// installed, which lives elsewhere) once Narcic DM's own Node.js is in place and no run uses that
 /// Deno. Left for later (the next start or check) while one does.
 pub fn retire_deno(dir: &Path) -> bool {
     if crate::node::installed(dir).is_none() {
@@ -519,7 +519,7 @@ mod tests {
         let r = Runtime {
             kind: Kind::Node,
             exe: PathBuf::from(
-                r"C:\Users\A B\AppData\Roaming\misterdownloadmanager\tools\node\26.13.1\node.exe",
+                r"C:\Users\A B\AppData\Roaming\narcicdm\tools\node\26.13.1\node.exe",
             ),
             version: Some("26.13.1".into()),
             from: Origin::Own,
@@ -543,7 +543,7 @@ mod tests {
         }
     }
 
-    /// The order: the person's choice, then the computer's, then MDM's own; a system runtime
+    /// The order: the person's choice, then the computer's, then Narcic DM's own; a system runtime
     /// that is too old or doesn't answer is passed over for the next one in yt-dlp's order.
     #[test]
     fn the_runtime_is_chosen_in_order() {
@@ -596,8 +596,8 @@ mod tests {
         );
     }
 
-    /// A computer's Node.js past its line's end of life is passed over for MDM's own; one still
-    /// supported, or of a line newer than this MDM knows, is used.
+    /// A computer's Node.js past its line's end of life is passed over for Narcic DM's own; one still
+    /// supported, or of a line newer than this Narcic DM knows, is used.
     #[test]
     fn node_past_its_end_of_life_is_passed_over() {
         assert_eq!(days(1970, 1, 1), 0);
@@ -634,7 +634,7 @@ mod tests {
         assert!(judge(Kind::Deno, v("2.5.6"), days(2035, 1, 1)).is_ok());
     }
 
-    /// MDM's own copy counts only in a version yt-dlp can use.
+    /// Narcic DM's own copy counts only in a version yt-dlp can use.
     #[test]
     fn mdms_own_copy_too_old_is_not_used() {
         let dir = tempfile::tempdir().unwrap();
@@ -655,7 +655,7 @@ mod tests {
         assert_eq!(own(dir.path()), None);
     }
 
-    /// A Deno MDM installed that the person then chose as their runtime stays.
+    /// A Deno Narcic DM installed that the person then chose as their runtime stays.
     #[test]
     fn a_chosen_deno_in_mdms_folder_is_not_removed() {
         let dir = tempfile::tempdir().unwrap();
@@ -694,7 +694,7 @@ mod tests {
         assert!(!deno.exe.exists());
     }
 
-    /// Told without running anything: a chosen runtime, or MDM's own when the computer has no
+    /// Told without running anything: a chosen runtime, or Narcic DM's own when the computer has no
     /// runtime the folders show.
     #[test]
     fn the_runtime_is_told_without_asking_when_it_can() {
@@ -716,7 +716,7 @@ mod tests {
         assert_eq!(probes(), before);
     }
 
-    /// MDM's own: its Node.js, else the Deno an earlier version installed; once Node.js is in
+    /// Narcic DM's own: its Node.js, else the Deno an earlier version installed; once Node.js is in
     /// place that Deno is removed, and nothing else in the tools folder is. Windows 7's build
     /// never uses either as its own runtime (only the QuickJS beside its yt-dlp), but retires
     /// the Deno all the same.
@@ -747,7 +747,7 @@ mod tests {
         let deno = put("deno", "2.5.0", "deno");
         std::fs::create_dir_all(d.join("yt-dlp")).unwrap();
         assert_eq!(mine(), expected(Kind::Deno, &deno.exe));
-        // Without MDM's Node.js, its Deno stays.
+        // Without Narcic DM's Node.js, its Deno stays.
         assert!(!retire_deno(d));
         assert!(deno.exe.is_file());
         let node = put("node", "26.13.1", "node");

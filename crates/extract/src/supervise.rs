@@ -1,5 +1,5 @@
 //! Running 7-Zip or HatchZip as its own program, watched while it runs. One loop for every place
-//! MDM runs one (extracting, testing an archive, extracting in place):
+//! Narcic DM runs one (extracting, testing an archive, extracting in place):
 //! - a cancel set before it starts means it never starts;
 //! - a cancel set while it runs ends it (killed, then waited for), within a fraction of a second;
 //! - what it wrote is looked at every so often while it runs (and once more when it has ended), and

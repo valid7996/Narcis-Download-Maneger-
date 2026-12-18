@@ -116,7 +116,7 @@ def raw_name(take: str) -> str:
 def shoot(shots: list[dict], bin_dir: Path, work: str | None, extra: list[str], lang: str = "en") -> None:
     if os.name != "nt":
         sys.exit("shoot runs on Windows (tools/lab/docs-shots.ps1); `build` works anywhere")
-    exe = bin_dir / "misterdownloadmanager.exe"
+    exe = bin_dir / "narcicdm.exe"
     server = bin_dir / "labserver.exe"
     for p in (exe, server):
         if not p.is_file():
@@ -618,7 +618,7 @@ def main() -> int:
     m = ap.add_argument_group("matrix")
     m.add_argument("--themes", default="", help="matrix: these themes (commas); every theme when empty")
     m.add_argument("--modes", default="light,dark", help="matrix: light, dark or both")
-    m.add_argument("--renderer", default="default", help="matrix: MDM_RENDERER values (commas); default: MDM's own choice")
+    m.add_argument("--renderer", default="default", help="matrix: MDM_RENDERER values (commas); default: Narcic DM's own choice")
     m.add_argument("--zoom", default="1,1.25", help="matrix: display scales (commas)")
     m.add_argument("--states", default="rest", help="matrix: rest, hover:<button>, pressed:<button> (close, maximize, minimize, tray), comma-separated")
     # Also shoot and build: one language, a preview into target/shots/<lang>/ (the docs' pictures

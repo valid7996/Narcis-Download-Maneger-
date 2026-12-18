@@ -266,7 +266,7 @@ function fakeApi({
     // The browser's language: German here.
     i18n: {
       getMessage: (key, subs = []) => {
-        if (key === "menu") return "Mit Mister Download Manager herunterladen";
+        if (key === "menu") return "Mit Narcic DM herunterladen";
         const m = enMessages[key];
         if (!m) return "";
         let text = m.message;
@@ -427,7 +427,7 @@ const ok = (what) => {
   const cookies = calls.find((c) => c[0] === "cookies");
   assert.deepEqual(cookies[1], { url: "https://x/a.zip", storeId: "firefox-container-2" });
   const native = calls.find((c) => c[0] === "native");
-  assert.equal(native[1], "com.misterdownloadmanager.host");
+  assert.equal(native[1], "com.narcicdm.host");
   const m = native[2];
   assert.deepEqual(
     [m.url, m.referrer, m.cookies, m.filename, m.size, m.mime, m.userAgent, m.v],
@@ -474,10 +474,10 @@ const ok = (what) => {
   await settle();
   assert.deepEqual(natives(calls), []);
   assert.deepEqual(steps(calls), []);
-  // Said, for MDM's log, under its own key and without an address.
+  // Said, for Narcic DM's log, under its own key and without an address.
   assert.deepEqual(notices(calls), [{ why: "file-type", name: "page.html", site: "x" }]);
   assert.ok(!calls.some((c) => c[0] === "native" && c[2].declined && "url" in c[2]));
-  ok("a type not listed stays with the browser, and MDM's log hears why");
+  ok("a type not listed stays with the browser, and Narcic DM's log hears why");
 }
 
 // Chrome: incognito downloads use the incognito store; the address asked for goes as the
@@ -531,7 +531,7 @@ const ok = (what) => {
 // DetermineFilename and DeterminerCallback): no valid suggestion goes as an empty name with no
 // conflict action, which counts as a name; a name the browser refuses is emptied after the
 // answer is counted, and only an empty name with "uniquify" is no name at all. The newest
-// extension's name wins (here MDM's, updated after Save In was installed).
+// extension's name wins (here Narcic DM's, updated after Save In was installed).
 {
   const answer = (s) => {
     const valid = s && typeof s === "object" && typeof s.filename === "string" && s.filename.length > 0;
@@ -563,7 +563,7 @@ const ok = (what) => {
     await settle();
     assert.notEqual(mdm, "none", `${what}: answered, the download doesn't wait`);
     const want = other ? other.filename : creator;
-    assert.equal(determined(creator, other ? [other, mdm] : [mdm]), want, `${what}: MDM's answer gives no name of its own`);
+    assert.equal(determined(creator, other ? [other, mdm] : [mdm]), want, `${what}: Narcic DM's answer gives no name of its own`);
   }
   // The model, checked: Chromium's own cases.
   assert.equal(determined("Pic/a.jpg", [undefined]), "", "suggest() empties the creator's name");
@@ -571,9 +571,9 @@ const ok = (what) => {
   assert.equal(determined("", [undefined, { filename: "Pic/b.jpg" }]), "Pic/b.jpg", "an older suggest() loses");
   ok("Chrome: a download left alone keeps another extension's name and folder (#578)");
 
-  // #2896: one MDM takes keeps that name too. Chromium's item names the download as the browser
+  // #2896: one Narcic DM takes keeps that name too. Chromium's item names the download as the browser
   // would (its address, its answer), never the name another extension asked for: that one is
-  // the browser's only once every listener answered, as `filename` in downloads.onChanged. MDM
+  // the browser's only once every listener answered, as `filename` in downloads.onChanged. Narcic DM
   // answers with no name, waits for it, then offers the download under it. A page's download is
   // still taken at its name, as before.
   const slides = "https://slides.test/export?deck=7";
@@ -609,7 +609,7 @@ const ok = (what) => {
     listeners.downloadChanged({ id: 99, filename: { previous: "", current: "C:\\dl\\x.zip" } });
     await settle();
     assert.equal(natives(calls).length, 1);
-    // Another extension's download MDM doesn't take (declined): it goes on.
+    // Another extension's download Narcic DM doesn't take (declined): it goes on.
   }
   {
     const { api, calls, listeners } = fakeApi({ firefox: false, types: "PDF", reply: { ok: false } });
@@ -621,7 +621,7 @@ const ok = (what) => {
     assert.deepEqual(natives(calls).map((m) => m.filename), ["Deck 02.pdf"]);
     assert.deepEqual(steps(calls), ["pause", "resume"], "declined by the app: the browser's again");
   }
-  ok("Chrome: another extension's download MDM takes keeps that extension's name (#2896)");
+  ok("Chrome: another extension's download Narcic DM takes keeps that extension's name (#2896)");
 }
 
 // Firefox: a small file finished before it could be stopped: the browser's copy is removed.
@@ -648,7 +648,7 @@ const ok = (what) => {
   ok("the app's file types decide, asked once");
 }
 
-// Mister Download Manager not installed (no host): everything stays with the browser, and the
+// Narcic DM not installed (no host): everything stays with the browser, and the
 // toolbar button says something is wrong.
 {
   const { api, calls, listeners, store } = fakeApi({ firefox: false, host: false });
@@ -959,7 +959,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
     assert.deepEqual(last[1].removeRuleIds, [1, 2], `${what}: the old rules go`);
     assert.equal(last[1].addRules.length > 0, honoured, `${what}: the opened-types rule ${honoured ? "set" : "not set"}`);
     if (!honoured) assert.equal(pageBecomesDownload(last[1].addRules, page), false, `${what}: a page stays a page`);
-    // A PDF the browser downloads anyway (its server's attachment) is still MDM's, named as the
+    // A PDF the browser downloads anyway (its server's attachment) is still Narcic DM's, named as the
     // browser named it: never a guess from its address once the rule isn't there.
     const before = natives(calls).length;
     listeners.determining({ id: 900, url: "https://cdn.test/f/report.pdf", finalUrl: "https://cdn.test/f/report.pdf", filename: "report.pdf", mime: "application/pdf", referrer: "https://site.test/", totalBytes: 1 << 20 }, () => {});
@@ -973,7 +973,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
 
 // #948: the rule leaves an attachment alone (its server's name stays the browser's). A file it
 // made a download, which Chromium then names after its address (`main.mkv`, an inline answer's own
-// name dropped with the header), goes to MDM as only a guess: MDM names it from the server's answer.
+// name dropped with the header), goes to Narcic DM as only a guess: Narcic DM names it from the server's answer.
 // A name of the browser's own, or a type the rule doesn't take, stays a name.
 {
   const { api, calls, listeners } = fakeApi({ firefox: false, types: "MKV MP4 ZIP" });
@@ -1014,7 +1014,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
 }
 
 // #2715: a browser's name that says nothing (a long hash) gives way to its page's title: the
-// hand-off marks it a guess and sends the title, so MDM names it from the server's answer, or the
+// hand-off marks it a guess and sends the title, so Narcic DM names it from the server's answer, or the
 // title when that names nothing, instead of saving the hash.
 {
   const tab = { id: 5, url: "https://watch.test/film", title: "The Real Film | Watch", incognito: false };
@@ -1059,7 +1059,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
   ok("#2715 a hash-named browser download is named by its page's title");
 }
 
-// Right-click → Download with Mister Download Manager: handed over as an explicit request, so
+// Right-click → Download with Narcic DM: handed over as an explicit request, so
 // the host takes any link (an .html page here); a failure opens the help page's section.
 {
   const { api, calls, listeners } = fakeApi({ firefox: false });
@@ -1076,7 +1076,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
   await failing.listeners.menu({ menuItemId: "mdm-link", linkUrl: "https://x/a.zip", pageUrl: "https://x/" }, {});
   await settle();
   assert.ok(failing.calls.some((c) => c[0] === "openTab" && c[1].endsWith("#not-running")));
-  // #2025: right-click Download with MDM on a magnet link sends it explicitly even with torrents off.
+  // #2025: right-click Download with Narcic DM on a magnet link sends it explicitly even with torrents off.
   const magnet = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Show";
   const offTorrents = fakeApi({ firefox: false, rules: { torrents: false } });
   load(offTorrents.api, false);
@@ -1202,21 +1202,21 @@ ok("a pre-release add-on nudges only an app older than the latest release");
   // Another click: another batch.
   const again = await run(long);
   assert.notEqual(again.sent[0].linksPart.batch, sent[0].linksPart.batch);
-  // A part refused (MDM quit meanwhile): no more parts, and the help page says why.
+  // A part refused (Narcic DM quit meanwhile): no more parts, and the help page says why.
   let answered = 0;
   ({ sent, tabs } = await run(long, () => (++answered === 3 ? { ok: false, why: "not-running" } : { ok: true })));
   assert.equal(sent.length, 3);
-  assert.deepEqual(tabs, ["https://misterdownloadmanager.com/help/browser-help.html#not-running"]);
+  assert.deepEqual(tabs, ["https://narcicdm.com/help/browser-help.html#not-running"]);
   // A link longer than a whole message: the others go, and the help page says one was left out.
   const huge = `https://x.test/${"x".repeat(MAX)}`;
   ({ sent, tabs } = await run([...long, huge]));
   assert.deepEqual(sent.flatMap((m) => m.links), long);
-  assert.deepEqual(tabs, ["https://misterdownloadmanager.com/help/browser-help.html#too-large"]);
+  assert.deepEqual(tabs, ["https://narcicdm.com/help/browser-help.html#too-large"]);
   // Only such links: nothing goes, too large.
   let store;
   ({ sent, tabs, store } = await run([huge]));
   assert.deepEqual(sent, []);
-  assert.deepEqual(tabs, ["https://misterdownloadmanager.com/help/browser-help.html#too-large"]);
+  assert.deepEqual(tabs, ["https://narcicdm.com/help/browser-help.html#too-large"]);
   assert.equal(store.status.why, "too-large");
   ok("Download all links: a list at the limit whole, past it in parts the host takes, failures explained");
 }
@@ -1506,7 +1506,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
 // The button's qualities: an app whose rules say it looks videos up (`videoLookup`, kept with the
 // status) gets the click as a lookup, never with `video` or a top-level `url` (an older host
 // refuses such a message and does nothing), with the cookies of what yt-dlp is given; its answer
-// goes back to the page as `lookup`. Without that (an older app, another MDM chosen, an answer
+// goes back to the page as `lookup`. Without that (an older app, another Narcic DM chosen, an answer
 // that isn't a lookup's) the page gets {fallback: true}: the click as it always was.
 {
   const ask = (listeners, m, sender) => new Promise((r) => listeners.message(m, sender, (x) => r(JSON.parse(JSON.stringify(x)))));
@@ -1519,7 +1519,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
     await settle();
     assert.equal(store.status.videoLookup, true, "kept from the answer to rules");
     const r = await ask(listeners, { type: "video-lookup", src: "https://cdn.test/v/clip.mp4", title: "A story's film", url: "https://news.test/story", at: { x: 1, y: 1 } }, sender);
-    // `show`: the address MDM lists its download under, for the button's "Show" (#703).
+    // `show`: the address Narcic DM lists its download under, for the button's "Show" (#703).
     assert.deepEqual(r, { lookup: { state: "pending", token: "t1" }, show: "https://cdn.test/v/clip.mp4" });
     const m = natives(calls).find((x) => x.videoLookup);
     assert.deepEqual([m.video, m.url], [undefined, undefined], "no `video`, no top-level `url`");
@@ -1560,7 +1560,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
     assert.deepEqual(await ask(listeners, { type: "video-lookup", src: "https://cdn.test/v/clip.mp4" }, sender), { fallback: true });
     assert.deepEqual(lookups(calls), []);
   }
-  // Another MDM chosen: none of the three goes to the host, nor to the other MDM.
+  // Another Narcic DM chosen: none of the three goes to the host, nor to the other Narcic DM.
   {
     const { api, calls, listeners, store } = fakeApi({ firefox: false, rules: { videoLookup: true }, lookup: () => ({ ok: true, lookup: { state: "pending", token: "t1" } }) });
     load(api, false);
@@ -1571,9 +1571,9 @@ ok("a pre-release add-on nudges only an app older than the latest release");
       assert.deepEqual(await ask(listeners, m, sender), { fallback: true }, m.type);
     }
     assert.deepEqual(lookups(calls), []);
-    assert.deepEqual(fetched, [], "nothing to the other MDM");
+    assert.deepEqual(fetched, [], "nothing to the other Narcic DM");
   }
-  // The ability kept from before, an older host or app now (MDM went back a version): its answer
+  // The ability kept from before, an older host or app now (Narcic DM went back a version): its answer
   // has no `lookup`. Not kept as able, its rules asked again, the click as it was; the next click
   // sends no lookup at all. A refused message is no broken connection.
   {
@@ -1611,7 +1611,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
       [{ token: "t1", choice: 0, storeId: "firefox-private" }, true, undefined, undefined],
       "the tab's window and container, not the page's say",
     );
-    // Browser picks contain only the lookup token and selected row; settings control confirmation in MDM.
+    // Browser picks contain only the lookup token and selected row; settings control confirmation in Narcic DM.
     await ask(listeners, { type: "video-pick", token: "t1", choice: 0, startNow: false }, sender);
     const directPick = natives(calls).filter((x) => x.videoPick).at(-1).videoPick;
     assert.deepEqual(directPick, { token: "t1", choice: 0, storeId: "firefox-container-2" });
@@ -1654,8 +1654,8 @@ ok("a pre-release add-on nudges only an app older than the latest release");
     assert.equal(calls.filter((c) => c[0] === "dnr").length, rules, "the rule for PDFs and music untouched");
     assert.equal(store.status.videoLookup, true, "still able");
   }
-  // #703: the button's own actions. "Show" (MDM's window, the download selected), "Turn on" (the
-  // site off the list, at once here too), "Get MDM" and "Open post" (a tab next to this one; a post
+  // #703: the button's own actions. "Show" (Narcic DM's window, the download selected), "Turn on" (the
+  // site off the list, at once here too), "Get Narcic DM" and "Open post" (a tab next to this one; a post
   // only on this page's site), a plain file sent as a file. None of them has a top-level `url`.
   {
     const { api, calls, listeners } = fakeApi({ firefox: false, rules: { videoLookup: true } });
@@ -1675,7 +1675,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
     await ask(listeners, { type: "open-post", url: "https://news.test/p/1" }, from);
     assert.deepEqual(await ask(listeners, { type: "open-post", url: "https://elsewhere.test/p/1" }, from), { ok: false }, "a post on this page's site only");
     assert.deepEqual(opened, [
-      { url: "https://misterdownloadmanager.com/download", openerTabId: 5, index: 3 },
+      { url: "https://narcicdm.com/download", openerTabId: 5, index: 3 },
       { url: "https://news.test/p/1", openerTabId: 5, index: 3 },
     ]);
     // A plain file: `direct` with it, and `show` back for "Show".
@@ -1694,7 +1694,7 @@ ok("a pre-release add-on nudges only an app older than the latest release");
     await ask(listeners, { type: "video", url: "https://news.test/story", direct: true, src: "blob:https://news.test/x" }, from);
     assert.equal(natives(calls).filter((x) => x.video).at(-1).direct, undefined);
   }
-  ok("video button: qualities looked up by the app, picked in the page; else the window, as before; Show, Turn on, Get MDM, Open post, a plain file");
+  ok("video button: qualities looked up by the app, picked in the page; else the window, as before; Show, Turn on, Get Narcic DM, Open post, a plain file");
 }
 
 // The title a video is named by when yt-dlp knows it only by its address goes without the site's
@@ -3048,7 +3048,7 @@ function samplePage(html) {
 // #1458: Kwai's video page (our own sample of its player's shape: no real account or video) plays
 // its video's plain MP4 in a <video src>, a signed `?tag=` after it, the next one ready below it.
 // Each names the page (which yt-dlp can't read: it has no Kwai reader), and its own file goes with
-// it as the click's download (video.js lookOf: a plain file, not a stream): MDM downloads that
+// it as the click's download (video.js lookOf: a plain file, not a stream): Narcic DM downloads that
 // file, the page its Referer, rather than looking the file up as a page.
 {
   const file = (n) => `https://aws-br-cdn.kwai.net/upic/2026/11/18/20/BMjAyNjExMTgy_b_Bsample${n}.mp4?tag=1-1795051555-s-0-sample${n}-8830deb705ea7edb`;
@@ -3894,7 +3894,7 @@ function videoButton({ stored = {}, location, iframes, videos, audios = [], answ
 
   // Its <audio> plays a blob: (the page fetched the sound and plays it from memory, no controls,
   // in a player bar): its look-up asks what the tab played for a sound first, which needs no
-  // look-up from the app (MDM 0.5.2 has none: its window got the page, which yt-dlp can't read);
+  // look-up from the app (Narcic DM 0.5.2 has none: its window got the page, which yt-dlp can't read);
   // the page only when the tab played nothing that fits.
   const R = "https://calls.test/api/recording/42";
   const fetched = { ...audio, currentSrc: "blob:https://calls.test/0b6f", controls: false, played: { length: 1 }, duration: 115 };
@@ -4174,7 +4174,7 @@ function videoButton({ stored = {}, location, iframes, videos, audios = [], answ
   assert.deepEqual([f.result, f.asked.length], [null, 1]);
   // The background's other answers.
   assert.deepEqual((await follow(pending, [{ late: true }])).result, { state: "late" });
-  assert.deepEqual((await follow(pending, [{ fallback: true }])).result, { state: "use-window", token: "t1" }, "another MDM chosen meanwhile");
+  assert.deepEqual((await follow(pending, [{ fallback: true }])).result, { state: "use-window", token: "t1" }, "another Narcic DM chosen meanwhile");
   assert.deepEqual((await follow(pending, [{ ok: false }])).result, { state: "gone" });
   assert.equal((await follow(pending, [{ ok: false, gone: true }])).result, null, "the extension gone");
   f = await follow({ state: "pending" }, []);
@@ -4223,13 +4223,13 @@ function videoButton({ stored = {}, location, iframes, videos, audios = [], answ
   assert.deepEqual(act({ fallback: true }, true), { act: "window" });
   assert.equal(act({ ok: false, gone: true }, true), null);
   // #852: the app's word on what the look-up lacked, shown with the qualities: its text, and a
-  // link to MDM's own help page only (never another address a page could slip in).
+  // link to Narcic DM's own help page only (never another address a page could slip in).
   const { noticeOf } = make(["noticeOf"], "{ noticeOf }");
-  const help = "https://misterdownloadmanager.com/de/help/video.html#javascript-runtime";
+  const help = "https://narcicdm.com/de/help/video.html#javascript-runtime";
   const notice = { text: "YouTube needs a JavaScript runtime", link: "How to install one", url: help };
   assert.deepEqual(noticeOf({ ...ready, notice }), notice);
   assert.deepEqual(noticeOf({ state: "failed", reason: "no-choices", notice }), notice);
-  for (const url of ["javascript:alert(1)", "https://misterdownloadmanager.com.evil.test/", "http://misterdownloadmanager.com/help/", 7]) {
+  for (const url of ["javascript:alert(1)", "https://narcicdm.com.evil.test/", "http://narcicdm.com/help/", 7]) {
     assert.deepEqual(noticeOf({ ...ready, notice: { ...notice, url } }), { text: notice.text, link: "", url: "" }, String(url));
   }
   for (const n of [undefined, null, "words", { text: "" }, { text: 7 }, { link: "x", url: help }]) {
@@ -4948,7 +4948,7 @@ function videoButton({ stored = {}, location, iframes, videos, audios = [], answ
   load(api, false);
   await listeners.installed({ reason: "update" });
   const item = calls.find((c) => c[0] === "menu-item")[1];
-  assert.equal(item.title, "Mit Mister Download Manager herunterladen");
+  assert.equal(item.title, "Mit Narcic DM herunterladen");
   const dir = new URL("../../extension/_locales/", import.meta.url);
   const english = JSON.parse(readText(new URL("en/messages.json", dir)));
   for (const locale of readdirSync(dir)) {
@@ -5600,7 +5600,7 @@ const ask = (listeners) => (m, sender) => new Promise((r) => listeners.message(m
   assert.deepEqual(natives(calls).map((m) => m.proxy), [undefined, undefined, undefined, undefined, "http://10.0.0.9:3128"]);
   ok("Firefox: loopback addresses skip its proxy settings' proxy, as Firefox itself does");
 }
-// A type the app doesn't take: the browser goes on (its dialog shows), MDM's log hears why once,
+// A type the app doesn't take: the browser goes on (its dialog shows), Narcic DM's log hears why once,
 // and the download after the dialog isn't paused or asked again.
 {
   const { api, calls, listeners } = fakeApi({ firefox: true });
@@ -5739,7 +5739,7 @@ const ask = (listeners) => (m, sender) => new Promise((r) => listeners.message(m
   dl(33, "https://cdn.test/c.zip", "https://www.files.test/page");
   await settle();
   assert.equal(suggested, 3);
-  assert.deepEqual(natives(chrome.calls), [], "nothing offered to MDM");
+  assert.deepEqual(natives(chrome.calls), [], "nothing offered to Narcic DM");
   dl(34, "https://elsewhere.test/d.zip", "https://elsewhere.test/");
   await settle();
   assert.deepEqual(natives(chrome.calls).map((m) => m.url), ["https://elsewhere.test/d.zip"], "another site's still taken");
@@ -5838,7 +5838,7 @@ const ask = (listeners) => (m, sender) => new Promise((r) => listeners.message(m
     calls.length = 0;
     await send({ type: "bypass", url: "https://site.test/dl/10" }, page);
     assert.ok(!(await kept({ id: 64, url: "https://other.test/e.zip", referrer: "https://other.test/page", filename: "e.zip" })), "another site's");
-    // Ten seconds on, a download from the page the link was on is MDM's again; the link's own
+    // Ten seconds on, a download from the page the link was on is Narcic DM's again; the link's own
     // address stays the browser's for a minute (#1494), then it is forgotten too.
     clock.t += 10001;
     assert.ok(!(await kept({ id: 65, url: "https://files.test/token/f.zip", referrer: "https://site.test/files", filename: "f.zip" })), "the page's, later");
@@ -5850,7 +5850,7 @@ const ask = (listeners) => (m, sender) => new Promise((r) => listeners.message(m
     // page opened in the tab, its script ran (half a minute, a box ticked) and loaded the address
     // again, which is the file now: the browser's. Or the check sent to the file elsewhere, from
     // its page (its referrer: the link's address with the check's token added): the browser's,
-    // once. A download from the page the link was on that late is MDM's.
+    // once. A download from the page the link was on that late is Narcic DM's.
     calls.length = 0;
     await send({ type: "bypass", url: "https://site.test/get?id=8" }, page);
     clock.t += 30000;
@@ -5880,7 +5880,7 @@ const ask = (listeners) => (m, sender) => new Promise((r) => listeners.message(m
     await send({ type: "bypass", url: "https://site.test/thanks?f=c" }, page);
     assert.deepEqual(await held(listeners, answer("https://cdn.test/c.zip", zip, { requestId: "r3" })), {}, "a script's, same tab");
     assert.deepEqual(natives(calls), []);
-    // That click's leave is used: the next download in the tab is MDM's.
+    // That click's leave is used: the next download in the tab is Narcic DM's.
     assert.deepEqual(await held(listeners, answer("https://cdn.test/d.zip", zip, { requestId: "r4" })), { cancel: true });
     assert.equal(natives(calls).length, 1);
     // The download Firefox itself makes of it (a save with browser.altClickSave, a script's
@@ -5950,11 +5950,11 @@ for (const [id, url] of [
   );
   await settle();
   assert.ok(suggested, `the browser keeps Telegram Web's download (${url})`);
-  assert.equal(natives(calls).length, 0, "nothing offered to MDM");
+  assert.equal(natives(calls).length, 0, "nothing offered to Narcic DM");
 }
 ok("#1345 Chromium: Telegram Web's service-worker downloads stay in the browser");
 // #2706: WeTransfer's Download button hands its service worker an address with the transfer's
-// details (`?id=`), which MDM asks WeTransfer's API with: offered to MDM. The worker's own key
+// details (`?id=`), which Narcic DM asks WeTransfer's API with: offered to Narcic DM. The worker's own key
 // (`/download/local-bartender/<key>`, an end-to-end encrypted transfer's) means nothing outside
 // this browser: the browser keeps it.
 {
@@ -5980,11 +5980,11 @@ ok("#1345 Chromium: Telegram Web's service-worker downloads stay in the browser"
     );
     await settle();
   }
-  assert.deepEqual(natives(calls).map((m) => m.url), [button], "only the address with the transfer's details goes to MDM");
+  assert.deepEqual(natives(calls).map((m) => m.url), [button], "only the address with the transfer's details goes to Narcic DM");
   assert.ok(kept.some(([url, value]) => url === own && value), "the browser keeps the worker's own address");
-  ok("#2706 Chromium: WeTransfer's button address goes to MDM, the worker's own key stays in the browser");
+  ok("#2706 Chromium: WeTransfer's button address goes to Narcic DM, the worker's own key stays in the browser");
 }
-// #2322: Drive's Print tab needs its PDF response, even when MDM normally takes PDFs.
+// #2322: Drive's Print tab needs its PDF response, even when Narcic DM normally takes PDFs.
 {
   const viewer = "https://doc-0a-1b.apps-viewer.googleusercontent.com/viewer/secure/pdf/page/print.pdf";
   const shard = viewer.replace(".apps-viewer.", "-apps-viewer.");
@@ -6010,7 +6010,7 @@ ok("#1345 Chromium: Telegram Web's service-worker downloads stay in the browser"
   ok("#2322: Drive print previews stay in the tab while ordinary PDFs are captured");
 }
 // #603: only a tokenized Colab runtime-proxy transfer stays with the browser. A normal
-// download linked from a Colab notebook is still offered to MDM.
+// download linked from a Colab notebook is still offered to Narcic DM.
 {
   const { api, calls, listeners } = fakeApi({ firefox: false });
   load(api, false);
@@ -6051,7 +6051,7 @@ ok("#1345 Chromium: Telegram Web's service-worker downloads stay in the browser"
   );
   await settle();
   assert.equal(natives(calls).length, 1, "ordinary notebook links remain capturable");
-  ok("#603 Chromium: a GitHub file linked from Colab is still handed to MDM");
+  ok("#603 Chromium: a GitHub file linked from Colab is still handed to Narcic DM");
 }
 {
   const { api, calls, listeners } = fakeApi({ firefox: true });
@@ -6101,7 +6101,7 @@ ok("#1345 Chromium: Telegram Web's service-worker downloads stay in the browser"
     () => {},
   );
   await settle();
-  assert.equal(natives(calls).length, 1, "a token on a non-proxy host must not bypass MDM");
+  assert.equal(natives(calls).length, 1, "a token on a non-proxy host must not bypass Narcic DM");
   ok("#603 Chromium: tokenized non-Colab URLs remain capturable");
 }
 {
@@ -6121,7 +6121,7 @@ ok("#1345 Chromium: Telegram Web's service-worker downloads stay in the browser"
     () => {},
   );
   await settle();
-  assert.equal(natives(calls).length, 1, "a proxy host without its token must not bypass MDM");
+  assert.equal(natives(calls).length, 1, "a proxy host without its token must not bypass Narcic DM");
   ok("#603 Chromium: an un-tokenized Colab host remains capturable");
 }
 
@@ -6142,7 +6142,7 @@ ok("#1345 Chromium: Telegram Web's service-worker downloads stay in the browser"
   assert.ok(en.popup_proxy && en.popup_proxy_title && en.popup_proxy_title_chromium, "the switch's texts");
   ok("manifests: proxy optional in Firefox, required in Chrome; the popup's switch in each");
 }
-// Another MDM (#157): the file types caught for it are the app's defaults, and every message
+// Another Narcic DM (#157): the file types caught for it are the app's defaults, and every message
 // the pairing can end with is there.
 {
   const capture = readText("../../crates/ipc/src/capture.rs");
@@ -6154,9 +6154,9 @@ ok("#1345 Chromium: Telegram Web's service-worker downloads stay in the browser"
     assert.ok(english[`remote_${why}`], `remote_${why}`);
   }
   assert.ok(english.status_remote, "status_remote");
-  ok("another MDM: the app's file types, every pairing message");
+  ok("another Narcic DM: the app's file types, every pairing message");
 }
-// Another MDM (#157): multiple servers, migration from a single remote, switching, forget, and 401 pruning.
+// Another Narcic DM (#157): multiple servers, migration from a single remote, switching, forget, and 401 pruning.
 {
   const { api, listeners, store } = fakeApi({ firefox: false });
   load(api, false);
@@ -6258,12 +6258,12 @@ ok("#1345 Chromium: Telegram Web's service-worker downloads stay in the browser"
   assert.deepEqual(store.remotes, [{ url: "https://server-a.test:8463/", token: "token-a-new" }], "re-paired server A kept");
   assert.deepEqual(store.remote, { url: "https://server-a.test:8463/", token: "token-a-new" });
 
-  ok("another MDM: multiple servers, migration, switching, forget, and 401 pruning");
+  ok("another Narcic DM: multiple servers, migration, switching, forget, and 401 pruning");
 }
-// Another MDM chosen (#157): only a download becomes one there (its api/add), each once; every
-// other message is this computer's MDM's or nobody's, and no remote call. The video button's
-// "may it show here" went to api/add too: pointing at videos added the page to the other MDM's
-// list every few seconds. With and without an MDM on this computer to ask.
+// Another Narcic DM chosen (#157): only a download becomes one there (its api/add), each once; every
+// other message is this computer's Narcic DM's or nobody's, and no remote call. The video button's
+// "may it show here" went to api/add too: pointing at videos added the page to the other Narcic DM's
+// list every few seconds. With and without an Narcic DM on this computer to ask.
 for (const here of [true, false]) {
   const clock = { t: Date.now() };
   class FakeDate extends Date {
@@ -6283,7 +6283,7 @@ for (const here of [true, false]) {
     [`${R}api/add`]: { status: 200, body: JSON.stringify({ ok: true }) },
     [`${R}api/act`]: { status: 200, body: JSON.stringify({ done: [4] }) },
   };
-  // What reached the other MDM since `from`: [path, what was sent].
+  // What reached the other Narcic DM since `from`: [path, what was sent].
   const remoteCalls = (from) =>
     fetched.slice(from).filter(([u]) => u.startsWith(R)).map(([u]) => {
       const path = u.slice(R.length);
@@ -6310,7 +6310,7 @@ for (const here of [true, false]) {
     ["bypass", () => send({ type: "bypass", url: "https://x.test/a.zip" }, page), []],
     ["drive-frame-pointer", () => send({ type: "drive-frame-pointer" }, page), []],
     // The popup's: its state, its switches, its media list; a download's button goes to the
-    // other MDM's own api/act.
+    // other Narcic DM's own api/act.
     ["state", () => send({ type: "state" }, popup), []],
     ["pause", () => send({ type: "pause", paused: false }, popup), []],
     ["exclude-site", () => send({ type: "exclude-site", host: "tube.test" }, popup), []],
@@ -6334,11 +6334,11 @@ for (const here of [true, false]) {
     const from = fetched.length;
     await act();
     await settle();
-    assert.deepEqual(remoteCalls(from), want, `${kind}, ${here ? "an MDM here too" : "no MDM here"}`);
+    assert.deepEqual(remoteCalls(from), want, `${kind}, ${here ? "an Narcic DM here too" : "no Narcic DM here"}`);
   }
   // Regression: pointing at videos for a while (the page asks again every few seconds, each
-  // answer kept PANEL_KEEP_MS) never adds anything to the other MDM; the button shows, as this
-  // computer's Options say, or as they are at first when there's no MDM here to ask.
+  // answer kept PANEL_KEEP_MS) never adds anything to the other Narcic DM; the button shows, as this
+  // computer's Options say, or as they are at first when there's no Narcic DM here to ask.
   clock.t += 6000;
   const from = fetched.length;
   const asked = natives(calls).filter((m) => m.panel).length;
@@ -6346,9 +6346,9 @@ for (const here of [true, false]) {
     assert.deepEqual(await send({ type: "panel" }, page), { on: true, compact: false });
     clock.t += 6000;
   }
-  assert.deepEqual(remoteCalls(from), [], "the panel question never reaches the other MDM");
-  assert.equal(natives(calls).filter((m) => m.panel).length - asked, here ? 5 : 0, "asked of this computer's MDM, when there is one");
-  // A site this computer's Options keep the button off: off with another MDM chosen too.
+  assert.deepEqual(remoteCalls(from), [], "the panel question never reaches the other Narcic DM");
+  assert.equal(natives(calls).filter((m) => m.panel).length - asked, here ? 5 : 0, "asked of this computer's Narcic DM, when there is one");
+  // A site this computer's Options keep the button off: off with another Narcic DM chosen too.
   if (here) {
     const off = fakeApi({ firefox: false, panelOn: false });
     load(off.api, false);
@@ -6361,9 +6361,9 @@ for (const here of [true, false]) {
   assert.ok(/const REMOTE_ADD = new Set\(\["file", "video", "links"\]\);/.test(code), "the whitelist");
   assert.equal((code.match(/"api\/add"/g) || []).length, 1, "api/add sent from one place");
   assert.equal((code.match(/remoteSend\(/g) || []).length, 2, "remoteSend called from `download` only");
-  ok(`another MDM: only downloads reach its api/add, the button's question never (${here ? "an MDM here too" : "no MDM here"})`);
+  ok(`another Narcic DM: only downloads reach its api/add, the button's question never (${here ? "an Narcic DM here too" : "no Narcic DM here"})`);
 }
-// Back to this computer: the same downloads and questions as before, all to its MDM.
+// Back to this computer: the same downloads and questions as before, all to its Narcic DM.
 {
   const film = "https://tube.test/watch?v=1";
   const tab = { id: 5, index: 2, url: film, title: "A film - Tube", incognito: false };
@@ -6385,9 +6385,9 @@ for (const here of [true, false]) {
     [["panel", film], ["video", film], ["file", "https://dl.test/f.zip"], ["links", ["https://x/1.zip", "https://x/2.zip"]]],
   );
   assert.deepEqual(fetched.slice(from).filter(([u]) => /\/api\//.test(u)), [], "nothing to any remote control");
-  ok("this computer: the button's question, Download video and a download go to its MDM");
+  ok("this computer: the button's question, Download video and a download go to its Narcic DM");
 }
-// Another MDM: remote links capped, filtered, notice reported, early stop on unreachable, 401 unpair, and file without url.
+// Another Narcic DM: remote links capped, filtered, notice reported, early stop on unreachable, 401 unpair, and file without url.
 {
   const film = "https://tube.test/watch?v=1";
   const tab = { id: 5, index: 2, url: film, title: "A film - Tube", incognito: false };
@@ -6413,7 +6413,7 @@ for (const here of [true, false]) {
     assert.equal(store.status.notice, "Links sent: 100, 10 left out");
     assert.ok(calls.some((c) => c[0] === "badge" && c[1] === ""), "badge count left out on remote send");
     assert.ok(calls.some((c) => c[0] === "title" && c[1] === "Links sent: 100, 10 left out"), "title shows notice");
-    // Nice to have: cookies not read for remote MDM
+    // Nice to have: cookies not read for remote Narcic DM
     assert.equal(calls.filter((c) => c[0] === "cookies").length, 0, "cookies omitted for remote links");
   }
 
@@ -6495,7 +6495,7 @@ for (const here of [true, false]) {
     assert.equal(store.remote, null, "active server cleared on 401");
   }
 
-  // 5. File message without a url with a server chosen goes to this computer's MDM.
+  // 5. File message without a url with a server chosen goes to this computer's Narcic DM.
   {
     const { api, calls, store } = fakeApi({ firefox: false, tabs: { 5: tab } });
     const ctx = load(api, false);
@@ -6507,7 +6507,7 @@ for (const here of [true, false]) {
     await settle();
     assert.equal(fetched.slice(from).filter(([u]) => u.includes("api/add")).length, 0, "nothing to remote");
     const nativeFiles = natives(calls).filter((m) => m.file);
-    assert.equal(nativeFiles.length, 1, "sent to this computer's MDM");
+    assert.equal(nativeFiles.length, 1, "sent to this computer's Narcic DM");
 
     // Notice dropped at next download, singular for 1 link
     await ctx.noteLinksNotice({ sent: 1, refused: 0, leftOut: 0 });
@@ -6528,7 +6528,7 @@ for (const here of [true, false]) {
   }
 
   delete served[`${R}api/add`];
-  ok("another MDM: remote links capped, filtered, notice reported, early stop on unreachable, 401 unpair, and file without url");
+  ok("another Narcic DM: remote links capped, filtered, notice reported, early stop on unreachable, 401 unpair, and file without url");
 }
 // Safari has no downloads API: the extension still starts, and a link page.js holds (a file type
 // Options lists) is offered to the app as a browser's download is; the app taking it is told to
@@ -6542,7 +6542,7 @@ for (const here of [true, false]) {
   const m = natives(calls)[0];
   assert.deepEqual([m.url, m.filename, m.referrer, m.cookies], ["https://x.test/files/a.zip", "a.zip", "https://page.test/dl", "sid=1"]);
   assert.ok(!("explicit" in m), "Options' rules apply, as for the browser's own downloads");
-  // Not a listed type: the click goes on, and MDM's log hears why.
+  // Not a listed type: the click goes on, and Narcic DM's log hears why.
   calls.length = 0;
   assert.deepEqual(await send({ type: "link", url: "https://x.test/page.html" }, sender), { taken: false });
   await settle();
@@ -7160,7 +7160,7 @@ const MP4 = (() => {
     bar: 0.25,
     busy: false,
   });
-  // No size: how much came, a bar that can't measure; another MDM's row without `left`: from its speed.
+  // No size: how much came, a bar that can't measure; another Narcic DM's row without `left`: from its speed.
   assert.deepEqual(st({ status: "Downloading", downloaded: 5 * MB, speed: MB }), { text: "5 MB · 1 MB/s", tone: "", bar: null, busy: true });
   assert.equal(st({ status: "Downloading", size: 10 * MB, downloaded: 4 * MB, speed: MB }).text, "4 MB of 10 MB · 1 MB/s · 0:06 left");
   assert.equal(st({ status: "Downloading", downloaded: 0, speed: 0 }).text, "Starting...");
@@ -7173,12 +7173,12 @@ const MP4 = (() => {
   assert.deepEqual(st({ status: "Complete", size: 1, exists: false }), { text: "File deleted or moved", tone: "muted" });
   assert.deepEqual(st({ status: "Error", error: "the server refused the connection" }), { text: "Failed: the server refused the connection", tone: "bad" });
   assert.deepEqual(st({ status: "Error" }), { text: "Failed", tone: "bad" });
-  // The buttons: this computer's file, another MDM's (nothing that needs the file here), running, gone, failed.
+  // The buttons: this computer's file, another Narcic DM's (nothing that needs the file here), running, gone, failed.
   const on = (a) => Object.entries(a).filter(([, v]) => v).map(([k]) => k).sort();
   const d = { status: "Complete", exists: true, url: "https://files.example.com/a.zip", redownload: true };
   assert.deepEqual(on(ctx.actionsOf(d, { local: true, share: true })), ["again", "copyFile", "copyLink", "del", "folder", "open", "remove", "share"]);
   assert.deepEqual(on(ctx.actionsOf(d, { local: true, share: false })), ["again", "copyFile", "copyLink", "del", "folder", "open", "remove"], "no share sheet (Linux)");
-  assert.deepEqual(on(ctx.actionsOf(d, { local: false, share: true })), ["copyLink", "remove"], "another MDM's: nothing that needs the file here");
+  assert.deepEqual(on(ctx.actionsOf(d, { local: false, share: true })), ["copyLink", "remove"], "another Narcic DM's: nothing that needs the file here");
   assert.deepEqual(on(ctx.actionsOf({ ...d, status: "Downloading", redownload: false }, { local: true })), ["copyLink", "folder", "pause"]);
   assert.deepEqual(on(ctx.actionsOf({ ...d, exists: false }, { local: true, share: true })), ["again", "copyLink", "folder", "remove"]);
   assert.deepEqual(on(ctx.actionsOf({ ...d, status: "Error", redownload: false }, { local: false })), ["copyLink", "remove", "resume"]);
@@ -7200,7 +7200,7 @@ const MP4 = (() => {
 }
 
 // #1613: a copy loaded by hand says so in its popup, with its browser's store; the store's copy,
-// a policy's, one another program installed (Chrome adding the store's copy from MDM's setup)
+// a policy's, one another program installed (Chrome adding the store's copy from Narcic DM's setup)
 // and "other" say nothing. popup-ui.js installNote, and popup.js showInstall as the popup runs it
 // (management.getSelf, which needs no "management" permission; none in Safari).
 {
@@ -7263,7 +7263,7 @@ const MP4 = (() => {
   ok("#1613 a copy loaded by hand says it won't update itself, with its store; the store's, a policy's or a sideloaded one says nothing");
 }
 
-// Another MDM's list cut to the popup's view as the app cuts its own (mdm_ipc RecentAnswer::of,
+// Another Narcic DM's list cut to the popup's view as the app cuts its own (mdm_ipc RecentAnswer::of,
 // its test recent_view_filters_counts_and_limits: the same downloads, the same answers).
 {
   const { api } = fakeApi({ firefox: false });
@@ -7299,7 +7299,7 @@ const MP4 = (() => {
   // The same cases as the app's own test.
   const rust = readText("../../crates/ipc/src/api.rs");
   assert.ok(rust.includes('row(4, "report-2.zip", "Downloading")') && rust.includes('ask("done", "REPORT", 50)'), "the app's test has the same cases");
-  ok("#1496 another MDM's list: the same view as the app's");
+  ok("#1496 another Narcic DM's list: the same view as the app's");
 }
 
 // A popup's port (as popup-downloads.js opens it): what it is sent, and what it can do.
@@ -7331,7 +7331,7 @@ const until = async (what, ms, check) => {
   }
 };
 
-// This computer's MDM: one native port for the list (not a helper per question), the file type
+// This computer's Narcic DM: one native port for the list (not a helper per question), the file type
 // icons sent once, the toolbar button's count while something runs, the buttons' messages; a
 // page's script can't ask; the port closes once nothing runs and the popup is closed.
 {
@@ -7387,7 +7387,7 @@ const until = async (what, ms, check) => {
   ok("#1496 this computer's list: one port, icons once, the count, the buttons; never for a page");
 }
 
-// MDM not running, an older helper (which refuses the question), a button that can't: said so,
+// Narcic DM not running, an older helper (which refuses the question), a button that can't: said so,
 // and the browser still counts as connected.
 {
   const replies = [{ ok: false, appState: "off" }, { ok: false, why: "refused", error: "not an http(s) or ftp(s) URL" }];
@@ -7404,10 +7404,10 @@ const until = async (what, ms, check) => {
   assert.equal(store.status && store.status.why, null, "still connected");
   assert.deepEqual(await popupAsk(listeners, { type: "download-act", act: "copy-file", id: 3 }), { ok: false, why: "missing" });
   p.close();
-  ok("#1496 MDM not running, an older helper, a button refused: said, still connected");
+  ok("#1496 Narcic DM not running, an older helper, a button refused: said, still connected");
 }
 
-// Another MDM (#157): its remote control's list cut to the view, no icons, nothing that needs
+// Another Narcic DM (#157): its remote control's list cut to the view, no icons, nothing that needs
 // the file here; pause, resume and remove go to its API.
 {
   const { api, listeners } = fakeApi({ firefox: false, nativePort: true });
@@ -7445,7 +7445,7 @@ const until = async (what, ms, check) => {
   p.close();
   delete served["https://srv.test:8463/api/list"];
   delete served["https://srv.test:8463/api/act"];
-  ok("#1496 another MDM's list: its view, no icons, only what its remote control does");
+  ok("#1496 another Narcic DM's list: its view, no icons, only what its remote control does");
 }
 
 // The permissions don't grow for the list: the popup copies a link and asks the app for the rest.
@@ -7623,7 +7623,7 @@ const until = async (what, ms, check) => {
   assert.deepEqual([sent[0].referrer, sent[0].private, typeof sent[0].cookies], [page, false, "string"]);
   assert.deepEqual(f.calls.filter((c) => c[0] === "openTab"), []);
   assert.deepEqual(await popupAsk(f.listeners, { type: "images-send", tab: 9, links: ["data:x"] }), { ok: false, why: "none" });
-  // MDM not running: the answer says why, and the help page's section opens, as for the menu.
+  // Narcic DM not running: the answer says why, and the help page's section opens, as for the menu.
   f = run({ pageImages: frames, reply: { ok: false, why: "not-running" } });
   await settle();
   const failed = await popupAsk(f.listeners, { type: "images-send", tab: 9, links: [`${page}p1.jpg`] });
@@ -8166,7 +8166,7 @@ const until = async (what, ms, check) => {
     hand(listeners, 801);
     // Opened as the job starts, before the app (answering in 150 ms) was asked.
     assert.equal(silent().length, 1, "an old worker holds a port while the app is asked");
-    assert.equal(silent()[0].name, "com.misterdownloadmanager.host", "to the host");
+    assert.equal(silent()[0].name, "com.narcicdm.host", "to the host");
     assert.equal(natives(calls).length, 0, "before the app answered");
     await until("the download handed over", 10000, () => natives(calls).length === 1);
     const answered = Date.now();

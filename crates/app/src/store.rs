@@ -1,4 +1,4 @@
-//! The download list on disk: `%APPDATA%\misterdownloadmanager\downloads.json`, written with craft-atomic.
+//! The download list on disk: `%APPDATA%\narcicdm\downloads.json`, written with craft-atomic.
 //! Also holds the list's column layout (order, widths, visibility, sort).
 //!
 //! Generations: `downloads.json.bak` is the list before the last save; `.1.bak` and `.2.bak`
@@ -198,7 +198,7 @@ pub(crate) fn load_from(p: &Path, mut empty: Loaded) -> Loaded {
                 // The page it came from is sent again (#795): the browser's other context
                 // (cookies, User-Agent) is memory only.
                 i.context.referer = i.referer.clone();
-                // A list an older MDM saved dropped the layout of a torrent saved straight in
+                // A list an older Narcic DM saved dropped the layout of a torrent saved straight in
                 // Save to; its address still says so. Its folder is shared, never its own.
                 if let Some(t) = &mut i.torrent {
                     if crate::torrents::url_marks_direct(&i.url) {
@@ -481,7 +481,7 @@ fn write(p: &Path, json: &[u8]) -> std::io::Result<()> {
 }
 
 /// Saves the list on a thread of its own. The write ends with a flush to the disk, which waited
-/// for every byte a big download had written meanwhile: on the window's thread it froze MDM for
+/// for every byte a big download had written meanwhile: on the window's thread it froze Narcic DM for
 /// seconds (a crash report caught it: "freeze in store::save"). The newest list waiting replaces
 /// an older one not yet written. Any file the window keeps saving goes the same way
 /// ([`Saver::writing`]): Windows holding every write on C: for a shadow copy held the window
@@ -617,7 +617,7 @@ impl Saver {
             .take()
     }
 
-    /// Wait until nothing is waiting or being written (MDM closing), or until `deadline` (the
+    /// Wait until nothing is waiting or being written (Narcic DM closing), or until `deadline` (the
     /// session ending, which can't wait for a disk that holds its writes). True when all of it
     /// was written.
     pub fn flush_until(&self, deadline: Option<std::time::Instant>) -> bool {
@@ -1028,7 +1028,7 @@ mod tests {
         let s = load_from(&p, empty()).settings;
         assert_eq!(s.auto_types, mdm_ipc::capture::DEFAULT_AUTO_TYPES);
         assert!(
-            mdm_ipc::capture::type_listed(&s.auto_types, "MDM-0.3.0.dmg")
+            mdm_ipc::capture::type_listed(&s.auto_types, "Narcic DM-0.3.0.dmg")
                 && mdm_ipc::capture::type_listed(&s.auto_types, "mdm_0.3.0_amd64.deb")
         );
         let edited = format!("{old} NZB");
@@ -1148,7 +1148,7 @@ mod tests {
     }
 
     /// #2116: a download interrupted by crash/force-close reloads Stopped with its last saved
-    /// active_ms unchanged, no live session, and no time added while MDM was closed.
+    /// active_ms unchanged, no live session, and no time added while Narcic DM was closed.
     #[test]
     fn crashed_downloading_item_reloads_stopped_with_same_active_ms() {
         let dir = tempfile::tempdir().unwrap();
@@ -1180,7 +1180,7 @@ mod tests {
     fn vault_on(mem: &Arc<Memory>) -> Arc<Vault> {
         Arc::new(Vault::new(
             Box::new(mem.clone()),
-            "MDM-test-unit",
+            "Narcic DM-test-unit",
             "cafe0001",
             true,
             false,
@@ -1237,7 +1237,7 @@ mod tests {
         files
     }
 
-    /// `f` with a setting's value this build doesn't know (a newer MDM's, a hand edit): its bytes.
+    /// `f` with a setting's value this build doesn't know (a newer Narcic DM's, a hand edit): its bytes.
     fn made_unreadable(f: &Path) -> Vec<u8> {
         let mut v: serde_json::Value = serde_json::from_slice(&std::fs::read(f).unwrap()).unwrap();
         v["settings"]["view"] = "ViewThisBuildDoesntKnow".into();

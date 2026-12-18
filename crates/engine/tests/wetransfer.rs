@@ -155,7 +155,7 @@ async fn a_transfer_that_is_gone_says_so() {
 }
 
 /// A link whose security hash isn't the transfer's: WeTransfer refuses it (403, "No download
-/// access", for the file and for what became of the transfer), and MDM says to open it in the
+/// access", for the file and for what became of the transfer), and Narcic DM says to open it in the
 /// browser, without retrying.
 #[tokio::test]
 async fn a_wrong_security_hash_needs_the_browser() {

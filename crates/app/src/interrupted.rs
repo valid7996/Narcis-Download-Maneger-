@@ -1,6 +1,6 @@
-//! The downloads that were running when MDM ended without stopping them, saved beside the list
+//! The downloads that were running when Narcic DM ended without stopping them, saved beside the list
 //! (`resume.json`) to go on at the next start. Android ends the app itself (the activity closed,
-//! the app swiped away, the process killed). On every system MDM ends itself to start again when
+//! the app swiped away, the process killed). On every system Narcic DM ends itself to start again when
 //! its window's graphics device is lost (a driver reset or update: renderer.rs `start_again`,
 //! #2278): the downloads aren't the window's, and the new copy carries them on.
 
@@ -92,8 +92,8 @@ fn take_in(path: &Path) -> Vec<u64> {
 }
 
 /// The queues running when Android ended the app (`resume-queues.json`), to run on at the next
-/// start with their downloads: a queue the Scheduler started while MDM was closed goes on when
-/// MDM's screen opens, which starts the app again in a new process (#2515).
+/// start with their downloads: a queue the Scheduler started while Narcic DM was closed goes on when
+/// Narcic DM's screen opens, which starts the app again in a new process (#2515).
 #[cfg_attr(not(target_os = "android"), allow(dead_code))]
 fn queues_file() -> Option<PathBuf> {
     mdm_ipc::data_dir().map(|d| d.join("resume-queues.json"))

@@ -1,6 +1,6 @@
 [package]
 name = "mdm-torrent"
-description = "BitTorrent and magnet downloads for Mister Download Manager (librqbit, D-014)"
+description = "BitTorrent and magnet downloads for Narcic DM (librqbit, D-014)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -18,7 +18,7 @@ librqbit-dualstack-sockets = "0.7.0"
 # The TCP probe of that port, dual-stack as librqbit's listener but without its address reuse
 # (lib.rs, `tcp_free`, #1589); already in the tree.
 socket2.workspace = true
-# The TLS setup of the session's HTTP clients (trackers, UPnP), MDM's own: a system without CA
+# The TLS setup of the session's HTTP clients (trackers, UPnP), Narcic DM's own: a system without CA
 # certificates still starts a session (mdm_engine::tls).
 mdm-engine.workspace = true
 flate2.workspace = true
@@ -28,7 +28,7 @@ reqwest.workspace = true
 # Reading librqbit's saved session (session.json) before it starts (lib.rs).
 serde_json.workspace = true
 thiserror.workspace = true
-# MDM's log: where the session listens (lib.rs).
+# Narcic DM's log: where the session listens (lib.rs).
 tracing.workspace = true
 tokio.workspace = true
 # The blocklist file's URL, and trackers' hosts (lib.rs, trackers.rs).

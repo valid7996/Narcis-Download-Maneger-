@@ -25,11 +25,11 @@ for lang in $LANGS; do
 done
 mkdir -p "$OUT"
 
-PKG=com.misterdownloadmanager.android.debug
-ACTIVITY=com.misterdownloadmanager.android.MainActivity
-TEST=com.misterdownloadmanager.android.TEST_DOWNLOAD
+PKG=com.narcicdm.android.debug
+ACTIVITY=com.narcicdm.android.MainActivity
+TEST=com.narcicdm.android.TEST_DOWNLOAD
 LAB=http://10.0.2.2:8090
-# Every adb call bounded, `wait_for`, MDM's transfer job.
+# Every adb call bounded, `wait_for`, Narcic DM's transfer job.
 . "$(dirname "$0")/../android/device.sh"
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -50,7 +50,7 @@ shot() {
 }
 night() { adb shell cmd uimode night "$1" > /dev/null; sleep 4; }
 
-# A link handed to MDM as a browser's Share hands it: the "Add a link" sheet opens for it.
+# A link handed to Narcic DM as a browser's Share hands it: the "Add a link" sheet opens for it.
 share() {
   adb shell am start -n "$PKG/$ACTIVITY" -a android.intent.action.SEND -t text/plain \
     --es android.intent.extra.TEXT "$(device_arg "$1")" > /dev/null
@@ -87,12 +87,12 @@ fresh_in() {
   adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME > /dev/null
   if ! wait_for 30 screens_stopped; then
     adb shell dumpsys activity -a activities > "$OUT/$lang-activities-at-teardown.txt" 2>&1 || true
-    fail "MDM's screen didn't stop 30 s after the home screen came ($lang; see $lang-activities-at-teardown.txt)"
+    fail "Narcic DM's screen didn't stop 30 s after the home screen came ($lang; see $lang-activities-at-teardown.txt)"
   fi
   adb shell am force-stop "$PKG" || true
   adb shell pm clear "$PKG" > /dev/null
   # The last language's files, so these keep their names (and the emulator its room).
-  adb shell rm -rf /sdcard/Download/MisterDownloadManager
+  adb shell rm -rf /sdcard/Download/NarcicDM
   adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
   printf '{"next_id":1,"items":[],"settings":{"language":"%s","language_asked":true,"helpers_asked":true,"extension_never_ask":true,"show_progress":false}}' "$lang" > "$OUT/.seed.json"
   adb push "$OUT/.seed.json" /data/local/tmp/mdm-seed.json > /dev/null

@@ -1,6 +1,6 @@
 # Releasing
 
-How MDM's version is set, and what a release changes. [GOVERNANCE.md](GOVERNANCE.md) says who
+How Narcic DM's version is set, and what a release changes. [GOVERNANCE.md](GOVERNANCE.md) says who
 releases; [android/RELEASING.md](android/RELEASING.md) has the Android app's own steps.
 
 ## One version, in one place
@@ -23,7 +23,7 @@ Each system takes the version in the form it accepts. For `0.6.0-pre.1` and `0.6
 
 | Form | `0.6.0-pre.1` | `0.6.0` | Where |
 |---|---|---|---|
-| display | `0.6.0-pre.1` | `0.6.0` | About, the title, `misterdownloadmanager-mcp --version`, the files' names, Apps & features, Android's versionName |
+| display | `0.6.0-pre.1` | `0.6.0` | About, the title, `narcicdm-mcp --version`, the files' names, Apps & features, Android's versionName |
 | win4 | `0.5.65535.1` | `0.6.0.0` | the programs' and the setup's Windows file version |
 | deb, rpm | `0.6.0~pre.1` | `0.6.0` | the `.deb` and `.rpm` packages |
 | addon | `0.5.65535.1` | `0.6.0` | the browser add-on's manifest `version` |

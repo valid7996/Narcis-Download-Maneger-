@@ -1,5 +1,5 @@
-//! MDM's own statistics record (#2434): one line for each download that finished, failed or
-//! was removed before it finished, in `statistics.jsonl` in MDM's data folder. The Statistics
+//! Narcic DM's own statistics record (#2434): one line for each download that finished, failed or
+//! was removed before it finished, in `statistics.jsonl` in Narcic DM's data folder. The Statistics
 //! window (statswin.rs) reads it, so its history stays after downloads leave the list. It
 //! never leaves the computer: nothing here sends anything anywhere.
 //!
@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use chrono::{Datelike, NaiveDate, TimeZone};
 use serde::{Deserialize, Serialize};
 
-/// The record's file name, in MDM's data folder.
+/// The record's file name, in Narcic DM's data folder.
 pub const FILE: &str = "statistics.jsonl";
 
 /// How a download's run ended, as the record keeps it.
@@ -177,7 +177,7 @@ pub fn reason_text(key: &str) -> String {
     .to_owned()
 }
 
-/// The record's path in MDM's data folder.
+/// The record's path in Narcic DM's data folder.
 pub fn path() -> Option<PathBuf> {
     mdm_ipc::data_dir().map(|d| d.join(FILE))
 }
@@ -253,7 +253,7 @@ pub fn delete_after_options(was_on: bool, on: bool, delete: bool) -> bool {
     was_on && !on && delete
 }
 
-/// Empties MDM's record ([`clear`] at [`path`]).
+/// Empties Narcic DM's record ([`clear`] at [`path`]).
 pub fn reset() -> std::io::Result<()> {
     match path() {
         Some(p) => clear(&p),
@@ -654,7 +654,7 @@ mod tests {
 
     /// A line cut short (a crash mid-write), a line edited into nonsense and a line of an
     /// unknown outcome are skipped and counted; every good line around them still counts, and
-    /// a line from a newer MDM with fields this one doesn't know reads.
+    /// a line from a newer Narcic DM with fields this one doesn't know reads.
     #[test]
     fn unreadable_lines_are_skipped_and_counted() {
         let good = serde_json::to_string(&entry(5, Outcome::Finished, 7, None, "a.org")).unwrap();

@@ -293,8 +293,8 @@ impl App {
         // i18n: the phone's Settings → Connection: the section of the User-Agent, the DNS, the proxy, the sites' logins and rules, the accounts
         kit::section_header(ui, crate::i18n::t("Network"));
         let ua = if s.user_agent.trim().is_empty() {
-            // i18n: the phone's Settings → Connection: no User-Agent of the user's own is set (MDM's own is sent)
-            crate::i18n::t("MDM's own").to_owned()
+            // i18n: the phone's Settings → Connection: no User-Agent of the user's own is set (Narcic DM's own is sent)
+            crate::i18n::t("Narcic DM's own").to_owned()
         } else {
             s.user_agent.trim().to_owned()
         };
@@ -431,7 +431,7 @@ impl App {
             }
         }
         kit::divider(ui, kit::dp::MARGIN);
-        // i18n: the phone's Settings → Proxy / Socks: the in-app browser's own proxy for the downloads it hands to MDM, when they fail without it
+        // i18n: the phone's Settings → Proxy / Socks: the in-app browser's own proxy for the downloads it hands to Narcic DM, when they fail without it
         let r = Row::new(crate::i18n::t(
             "Use the browser's proxy for the downloads it catches",
         ))
@@ -574,7 +574,7 @@ impl App {
             |s| s.grabber_hide_pages = !s.grabber_hide_pages,
         );
         // Not on Android: Click'n'Load (a page posting its links to 127.0.0.1:9666) needs a
-        // desktop browser on the same computer; a phone's apps can't reach MDM that way.
+        // desktop browser on the same computer; a phone's apps can't reach Narcic DM that way.
         let (depth_label, types_label) = folder_labels();
         value_row(
             ui,
@@ -1438,7 +1438,7 @@ impl App {
                 ui,
                 &crate::i18n::fmt(
                     crate::i18n::t(
-                        "Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).",
+                        "Type this code at {page} and allow Narcic DM; waiting for you (the code expires in {time}).",
                     ),
                     &[
                         ("page", &crate::i18n::ltr(page)),
@@ -1612,7 +1612,7 @@ fn linked_line(ui: &mut Ui, id: egui::Id, parts: &[(&str, bool)]) -> Option<usiz
 }
 
 impl App {
-    /// Settings → About, on a phone: MDM's icon, name and version (a tap copies it, as bug
+    /// Settings → About, on a phone: Narcic DM's icon, name and version (a tap copies it, as bug
     /// reports ask for it), what it is, who makes it (its maintainer and its contributors,
     /// each a link), then its links as rows: updates, help, the website, the source, the
     /// licenses, the privacy policy and a problem to report.
@@ -1622,7 +1622,7 @@ impl App {
         // The head: the icon, the name, the version.
         let name = kit::layout(
             ui,
-            crate::i18n::t("Mister Download Manager"),
+            crate::i18n::t("Narcic DM"),
             kit::Type::TitleLarge.font(),
             t.on_surface,
             w - 2.0 * kit::dp::MARGIN - 64.0,
@@ -1720,7 +1720,7 @@ impl App {
         if kit::row(ui, id("updates"), &r).clicked() {
             self.run(Cmd::CheckUpdates, None, &ui.ctx().clone());
         }
-        // Help: its own page (quick answers, then the guide in MDM's browser).
+        // Help: its own page (quick answers, then the guide in Narcic DM's browser).
         let r = Row::new(crate::i18n::t("Help")).icon(Ico::Info);
         if kit::row(ui, id("help"), &r).clicked() {
             self.run(Cmd::HelpPage("README.md"), None, &ui.ctx().clone());

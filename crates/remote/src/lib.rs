@@ -1,16 +1,16 @@
-//! Mister Download Manager's remote control (#141): a phone or another computer on the local
+//! Narcic DM's remote control (#141): a phone or another computer on the local
 //! network adds downloads and torrents, sees the list and controls it, from a small web page
-//! MDM serves over HTTPS. Off by default (Options → Remote).
+//! Narcic DM serves over HTTPS. Off by default (Options → Remote).
 //!
 //! * One command path: every request becomes an [`mdm_ipc::Command`] marked `remote`, handed to
 //!   the app through its command channel ([`mdm_ipc::Sink`]) and answered by the app as the
 //!   automation API is: downloads added this way get the categories, queues, limits, adapter
 //!   and kill switch of any other.
-//! * Paired devices only: a code shown in MDM pairs a device ([`pairing`]), which gets a token of
+//! * Paired devices only: a code shown in Narcic DM pairs a device ([`pairing`]), which gets a token of
 //!   its own ([`devices`]), removable in Options.
 //! * Local network only: one listener per local network address ([`addrs`]), never all at once.
 //! * HTTPS with a certificate made once and kept ([`tls`]); plain `http://` is redirected.
-//! * Send to device (#2141): this MDM pairs with another one's remote control and hands it
+//! * Send to device (#2141): this Narcic DM pairs with another one's remote control and hands it
 //!   downloads, as addresses or as files ([`client`], [`files`]); the MDMs on the network are
 //!   found by DNS-SD ([`discovery`]), which only lists them.
 //!
@@ -49,7 +49,7 @@ pub struct Config {
     /// Names besides the addresses a request may be sent to (`Host`): a server's name in DNS,
     /// a reverse proxy's.
     pub hosts: Vec<String>,
-    /// This MDM's name for the others (#2141): the one it pairs under, announces and gives in
+    /// This Narcic DM's name for the others (#2141): the one it pairs under, announces and gives in
     /// `GET /api/about` (the computer's, a phone's model).
     pub name: String,
     /// This build's edition: what it downloads from (edition.rs).
@@ -127,7 +127,7 @@ pub struct PageTexts {
 }
 
 /// The app's translations for the page: given the browser's languages (`de-DE,de,en`), the
-/// texts in the best one MDM has.
+/// texts in the best one Narcic DM has.
 pub type Texts = Arc<dyn Fn(&str) -> PageTexts + Send + Sync>;
 
 /// The remote control: one per app, cheap to clone.
@@ -169,7 +169,7 @@ pub type Mark = Arc<dyn Fn(&std::path::Path, Option<&str>) + Send + Sync>;
 /// A result coming: None until it is there.
 pub type Pending<T> = Arc<Mutex<Option<T>>>;
 
-/// What to send another MDM (#2141).
+/// What to send another Narcic DM (#2141).
 #[derive(Clone, Debug)]
 pub enum What {
     /// A download's address, with what its request needs.
@@ -183,10 +183,10 @@ pub enum What {
     },
 }
 
-/// A download being sent to another MDM.
+/// A download being sent to another Narcic DM.
 #[derive(Clone)]
 pub struct Job {
-    /// The MDM's id here and its name.
+    /// The Narcic DM's id here and its name.
     pub peer: String,
     pub peer_name: String,
     pub what: What,
@@ -196,7 +196,7 @@ pub struct Job {
     pub result: Pending<Result<Option<u64>, client::Error>>,
 }
 
-/// The names this MDM's certificate is made for, besides the addresses it listens on: the
+/// The names this Narcic DM's certificate is made for, besides the addresses it listens on: the
 /// computer's and `localhost`, and its local network addresses now.
 fn own_names() -> Vec<String> {
     let mut names = vec!["localhost".to_owned()];
@@ -396,8 +396,8 @@ impl Remote {
             .collect()
     }
 
-    /// Pair with the MDM at `address` with the code it shows (`pin`: its certificate's
-    /// fingerprint when known, a QR code's): the paired MDM, or why not.
+    /// Pair with the Narcic DM at `address` with the code it shows (`pin`: its certificate's
+    /// fingerprint when known, a QR code's): the paired Narcic DM, or why not.
     pub fn pair_with(
         &self,
         address: &str,
@@ -409,7 +409,7 @@ impl Remote {
         let (address, code, pin) = (address.to_owned(), code.to_owned(), pin.map(str::to_owned));
         let name = self.inner.state.lock().unwrap().config.name.clone();
         self.inner.rt.spawn(async move {
-            // This MDM's own certificate, named in the exchange (made now if the remote
+            // This Narcic DM's own certificate, named in the exchange (made now if the remote
             // control never ran).
             let dir = inner.dir.clone();
             let own = tokio::task::spawn_blocking(move || {
@@ -432,7 +432,7 @@ impl Remote {
         slot
     }
 
-    /// Unpair from the MDM `id`: on its side when it answers, and here at once.
+    /// Unpair from the Narcic DM `id`: on its side when it answers, and here at once.
     pub fn forget_peer(&self, id: &str) {
         let Some(peer) = self.inner.peers.lock().unwrap().remove(id) else {
             return;
@@ -442,10 +442,10 @@ impl Remote {
             .spawn(async move { client::forget(&peer).await });
     }
 
-    /// Send `what` to the MDM `id`: an address goes as it is unless that MDM's edition doesn't
+    /// Send `what` to the Narcic DM `id`: an address goes as it is unless that Narcic DM's edition doesn't
     /// download it ([`client::Error::Refuses`]: the caller downloads it here and sends the
-    /// file). Its edition is asked first; an MDM that moved to another address is looked for on
-    /// the network; one that unpaired this MDM is forgotten here.
+    /// file). Its edition is asked first; an Narcic DM that moved to another address is looked for on
+    /// the network; one that unpaired this Narcic DM is forgotten here.
     pub fn send(&self, id: &str, what: What) -> Option<Job> {
         let peer = self.inner.peers.lock().unwrap().get(id)?;
         let job = Job {
@@ -533,7 +533,7 @@ impl Inner {
                 })
                 .await;
             }
-            // Each address found, tried with the certificate pinned: only the paired MDM shows
+            // Each address found, tried with the certificate pinned: only the paired Narcic DM shows
             // it (and says the same install id).
             for url in found.into_iter().flat_map(|f| f.urls) {
                 if url == peer.url {

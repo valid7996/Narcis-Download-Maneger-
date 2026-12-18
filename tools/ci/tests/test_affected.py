@@ -239,7 +239,7 @@ class OtherJobs(unittest.TestCase):
             self.assertEqual(run(f).outputs()["store"], "true", f)
         # Android runs, the audit doesn't: Kotlin, the app's Rust, the build tools; nor a full run
         # for something else (a Cargo.lock bump, another workflow).
-        for f in ("android/app/src/main/java/com/misterdownloadmanager/android/MainActivity.kt",
+        for f in ("android/app/src/main/java/com/narcicdm/android/MainActivity.kt",
                   "android/app/src/main/res/values/colors.xml", "crates/app/src/phonekit.rs",
                   "tools/android/build-android.mjs", "Cargo.lock", ".github/workflows/ci.yml"):
             o = run(f).outputs()
@@ -254,9 +254,9 @@ class OtherJobs(unittest.TestCase):
 
 class Content(unittest.TestCase):
     def test_a_help_link_anywhere_is_the_apps(self):
-        diff = {"crates/mcp/src/lib.rs": ['+    let u = "https://misterdownloadmanager.com/help/x.html";']}
+        diff = {"crates/mcp/src/lib.rs": ['+    let u = "https://narcicdm.com/help/x.html";']}
         self.assertIn("mdm-app", run("crates/mcp/src/lib.rs", diff=diff).affected)
-        diff = {"extension/popup.js": ['+  open("https://misterdownloadmanager.com/help/");']}
+        diff = {"extension/popup.js": ['+  open("https://narcicdm.com/help/");']}
         self.assertIn("mdm-app", run("extension/popup.js", diff=diff).affected)
 
 

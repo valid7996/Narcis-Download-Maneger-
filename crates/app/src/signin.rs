@@ -1,6 +1,6 @@
 //! Download video's sign-in on a phone: a site that lets only signed-in viewers have a video
-//! (Instagram's reels, a private video) is signed in to in MDM's own browser, never with
-//! credentials MDM asks for. "Signed in, try again" then takes the cookies the browser's normal
+//! (Instagram's reels, a private video) is signed in to in Narcic DM's own browser, never with
+//! credentials Narcic DM asks for. "Signed in, try again" then takes the cookies the browser's normal
 //! tabs send to that one site (Android's CookieManager, `Browser.kt`'s `cookies`), keeps them in
 //! the app's private files as a Netscape cookie file for that site alone, and looks the page up
 //! again with them, as the desktop's browser add-on passes a page's cookies on: the same cookie

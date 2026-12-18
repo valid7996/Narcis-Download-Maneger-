@@ -1,6 +1,6 @@
 //! Supervised helper processes (yt-dlp, gallery-dl): every child is in a Windows Job Object of
 //! its own that kills it when we exit (even on a crash), or on Linux and macOS in a process group
-//! of its own that MDM's end kills ([`end_all`]), runs without a console window, gets its
+//! of its own that Narcic DM's end kills ([`end_all`]), runs without a console window, gets its
 //! arguments in fixed layers (the user's extras, ours, then the fixed ones and `--` before the
 //! URL) with CR / LF / NUL refused, keeps only a short stderr tail for messages, and goes through
 //! the chosen network adapter (#35, `crate::relay`).
@@ -297,7 +297,7 @@ pub fn cut_short(error: &str) -> bool {
 static SYSTEM_CERTS: AtomicBool = AtomicBool::new(false);
 
 /// yt-dlp's arguments for the certificates it checks sites with: its own list (Mozilla's, from
-/// Python's `certifi`), or the system's (`system`). The system's is what MDM's own connections
+/// Python's `certifi`), or the system's (`system`). The system's is what Narcic DM's own connections
 /// and the browsers trust (rustls-platform-verifier, #668): there an antivirus's web filter or a
 /// proxy that reads HTTPS adds the certificate it signs sites with, and yt-dlp's own list,
 /// without it, said `CERTIFICATE_VERIFY_FAILED` for every page the browser opened (#955). Not
@@ -455,7 +455,7 @@ pub fn cookie_trouble(line: &str) -> bool {
 }
 
 /// Options -> Proxy / Socks for the helpers (#363): yt-dlp and gallery-dl go through the same proxy
-/// as MDM's downloads. The app shares it as it changes ([`set_proxy`]).
+/// as Narcic DM's downloads. The app shares it as it changes ([`set_proxy`]).
 static PROXY: std::sync::RwLock<mdm_engine::Proxy> =
     std::sync::RwLock::new(mdm_engine::Proxy::None);
 
@@ -466,8 +466,8 @@ pub fn set_proxy(proxy: mdm_engine::Proxy) {
     }
 }
 
-/// MDM's own engine as the helpers' connection is set (the app's proxy, DNS and adapter), for
-/// what MDM fetches for them itself (the browsers' User-Agent list, `crate::agents`).
+/// Narcic DM's own engine as the helpers' connection is set (the app's proxy, DNS and adapter), for
+/// what Narcic DM fetches for them itself (the browsers' User-Agent list, `crate::agents`).
 pub(crate) fn helper_net() -> mdm_engine::Options {
     mdm_engine::Options {
         dns: dns(),
@@ -629,7 +629,7 @@ fn through_proxy(cmd: &mut Command, helper: Helper, url: Option<&str>) -> Vec<St
         return give_proxy(cmd, helper, given);
     }
     let proxy = PROXY.read().unwrap().clone();
-    // Said in MDM's log once for each setting (#1448: it went straight to YouTube unsaid).
+    // Said in Narcic DM's log once for each setting (#1448: it went straight to YouTube unsaid).
     if let Some(scheme) = manual_skips(&proxy, page.as_ref()) {
         static SAID: Mutex<Option<mdm_engine::Proxy>> = Mutex::new(None);
         let mut said = SAID
@@ -768,7 +768,7 @@ const FFMPEG_PROTOCOLS: &str = "file,crypto,data,http,https,tls,tcp,httpproxy";
 /// ones (no configuration file of the person's, never a question on the console), then `--` and
 /// the address. Its output is read as UTF-8, as yt-dlp's is (#79). With an adapter chosen it goes
 /// through the relay (#35, [`through_adapter`]). Only options `tool`'s version accepts
-/// (`gallery::Accepts`, #236: a distribution's may be older than MDM's own copy).
+/// (`gallery::Accepts`, #236: a distribution's may be older than Narcic DM's own copy).
 pub fn gallery_dl(
     tool: &crate::Installed,
     ours: &[String],
@@ -862,7 +862,7 @@ fn given(s: &Option<String>) -> Option<&str> {
 impl FromBrowser {
     /// The browser's own User-Agent when yt-dlp may ask with it: a computer's.
     ///
-    /// A phone's browser asks as a phone (MDM's own on Android: its WebView's User-Agent), and
+    /// A phone's browser asks as a phone (Narcic DM's own on Android: its WebView's User-Agent), and
     /// a site answers a phone with its mobile page, which yt-dlp's readers, written for the
     /// pages computers get, may find nothing in: TikTok's has no video data ("Video not
     /// available, status code 0", #2557).
@@ -871,7 +871,7 @@ impl FromBrowser {
     }
 
     /// The User-Agent yt-dlp asks `url`'s page with ([`AgentPick`]); None: its own. The Referer
-    /// and cookies go whichever it is. The stream's download follows it: MDM's engine sends the
+    /// and cookies go whichever it is. The stream's download follows it: Narcic DM's engine sends the
     /// headers yt-dlp gives each format (`streams`), which carry it.
     pub fn agent_for(&self, url: &str) -> Option<String> {
         match &self.agent {
@@ -902,7 +902,7 @@ impl FromBrowser {
         if let Some(ua) = self.agent_for(url) {
             args.extend(["--user-agent".to_owned(), safe(&ua)?.to_owned()]);
         }
-        // yt-dlp sends it with the address and keeps it in each format's headers, which MDM's
+        // yt-dlp sends it with the address and keeps it in each format's headers, which Narcic DM's
         // engine sends with the stream's playlists and each of its pieces (#769).
         if let Some(origin) = given(&self.origin) {
             args.extend([
@@ -1083,10 +1083,10 @@ fn header_domain(host: &str) -> &str {
     host
 }
 
-/// The start of the name of every cookie file MDM writes for a helper ([`cookie_file`]).
+/// The start of the name of every cookie file Narcic DM writes for a helper ([`cookie_file`]).
 const COOKIE_FILE_PREFIX: &str = "mdm-cookies-";
 
-/// Where the cookie files MDM writes for the helpers go: a `cookies` folder in MDM's data folder,
+/// Where the cookie files Narcic DM writes for the helpers go: a `cookies` folder in Narcic DM's data folder,
 /// readable by its owner only, else (it can't be made) the helpers' temporary folder. Unit
 /// tests keep to the temporary folder: they never write in a real data folder.
 fn cookie_dir() -> PathBuf {
@@ -1108,8 +1108,8 @@ fn cookie_dir() -> PathBuf {
 }
 
 /// Remove the cookie files in `dir` older than `age`: those of a run that ended without its
-/// clean-up (the power went). Only MDM's own ([`COOKIE_FILE_PREFIX`]); a newer one may be
-/// another MDM's (its command line) still running.
+/// clean-up (the power went). Only Narcic DM's own ([`COOKIE_FILE_PREFIX`]); a newer one may be
+/// another Narcic DM's (its command line) still running.
 fn sweep_cookie_files(dir: &Path, age: Duration) {
     let Ok(entries) = std::fs::read_dir(dir) else {
         return;
@@ -1133,7 +1133,7 @@ fn sweep_cookie_files(dir: &Path, age: Duration) {
 }
 
 /// A cookie file's `text` ([`jar_cookies`], [`header_cookies`]) in a file only this user can
-/// read, in MDM's own folder for them ([`cookie_dir`]). Removed when the [`CookieFile`] is
+/// read, in Narcic DM's own folder for them ([`cookie_dir`]). Removed when the [`CookieFile`] is
 /// dropped, whichever way the run ended.
 fn cookie_file(text: &str) -> std::io::Result<CookieFile> {
     cookie_file_in(&cookie_dir(), text)
@@ -1165,13 +1165,13 @@ fn cookie_file_in(dir: &Path, text: &str) -> std::io::Result<CookieFile> {
 const UTF8: [&str; 2] = ["--encoding", "utf-8"];
 
 /// yt-dlp's or gallery-dl's program, built as it will run: output in UTF-8 ([`UTF8`]), and in
-/// the helpers' folder with it as TEMP, TMP and TMPDIR ([`crate::workdir`]), never MDM's own
-/// working folder, which is whatever started MDM gave it: the install folder from the Start
+/// the helpers' folder with it as TEMP, TMP and TMPDIR ([`crate::workdir`]), never Narcic DM's own
+/// working folder, which is whatever started Narcic DM gave it: the install folder from the Start
 /// menu or the browser (#834: Chrome starts its host in the host's folder), and
 /// `C:\Windows\System32` when Windows starts it with the session (#1216). On Windows yt-dlp
 /// makes the small file it tries a format with (a YouTube video put online in the last two
 /// days, a stream marked as protected) in its working folder: its `get_output_path('temp')` is
-/// `.` there when MDM gives no `-P temp:`. [`spawn`] gives the same to any other program. On Android
+/// `.` there when Narcic DM gives no `-P temp:`. [`spawn`] gives the same to any other program. On Android
 /// the program is run as [`program`] runs it (yt-dlp through the bundled Python).
 fn helper_command(exe: &Path) -> Command {
     let mut cmd = program(exe);
@@ -1233,7 +1233,7 @@ fn program_in(dirs: &[PathBuf], name: &str) -> Option<PathBuf> {
 }
 
 /// `file` in one of `dirs`, the absolute ones only: a relative PATH entry (`.`, `bin`) is a
-/// folder under wherever MDM was started, so a program found there is one anybody who could
+/// folder under wherever Narcic DM was started, so a program found there is one anybody who could
 /// put a file in that folder chose.
 fn file_in(dirs: &[PathBuf], file: &str) -> Option<PathBuf> {
     dirs.iter()
@@ -1281,7 +1281,7 @@ fn nvm_nodes(home: &Path) -> Vec<PathBuf> {
 /// yt-dlp's order of priority (its README: deno, node, quickjs, bun), each kind where it is
 /// looked for in turn: Deno on the PATH (`dirs`), where its own installer puts it
 /// (`~/.deno/bin`: no PATH of a program started from the desktop has it), or in `more` (folders a
-/// runtime installed after MDM started is in, [`runtime_dirs`], which on Windows also carries
+/// runtime installed after Narcic DM started is in, [`runtime_dirs`], which on Windows also carries
 /// `~/.deno/bin` and `~/.bun/bin`); Node.js on the PATH, under nvm (newest first), or in `more`;
 /// QuickJS (`qjs`, the executable must be named so); Bun, which yt-dlp deprecated, last.
 /// Whether each is a version yt-dlp can use is `jsruntime`'s to ask.
@@ -1316,8 +1316,8 @@ fn js_runtimes_in(
 }
 
 /// Where installers put a JavaScript runtime (#852): winget's links (Deno, Node.js) and Node.js's
-/// own installer. They add these to the PATH of programs started after them, not to MDM's own,
-/// so a runtime installed while MDM runs is found here when the video is looked up again.
+/// own installer. They add these to the PATH of programs started after them, not to Narcic DM's own,
+/// so a runtime installed while Narcic DM runs is found here when the video is looked up again.
 /// None elsewhere: a package manager's folder is on the PATH already ([`usable_dirs`]).
 fn runtime_dirs() -> Vec<PathBuf> {
     #[cfg(windows)]
@@ -1335,14 +1335,14 @@ fn runtime_dirs() -> Vec<PathBuf> {
 /// The folders of `path` (a PATH value) a helper can walk, in their order (#508): yt-dlp looks
 /// through the PATH folders, and one Windows refused to open ("[WinError 448] The path cannot be
 /// traversed because it contains an untrusted mount point": a junction Redirection Guard
-/// doesn't trust) ended the look-up. A folder MDM can't open (gone, refused, not a folder) is
+/// doesn't trust) ended the look-up. A folder Narcic DM can't open (gone, refused, not a folder) is
 /// left out; one reached through a junction or link is given as the folder it leads to, so the
 /// helper crosses no mount point on its way, even when Windows holds the helper to stricter
-/// rules than MDM. Every other folder stays as it was written.
+/// rules than Narcic DM. Every other folder stays as it was written.
 ///
 /// On Linux and macOS the package managers' folders follow, when the PATH lacks them (#659): a
 /// helper found there ([`crate::system`]) looks there for its own tools too (yt-dlp for Deno
-/// and ffmpeg), even when MDM was opened from Finder, whose PATH has no Homebrew.
+/// and ffmpeg), even when Narcic DM was opened from Finder, whose PATH has no Homebrew.
 fn usable_dirs(path: &std::ffi::OsStr) -> Vec<PathBuf> {
     #[allow(unused_mut)]
     let mut dirs: Vec<PathBuf> = std::env::split_paths(path)
@@ -1403,7 +1403,7 @@ fn child_path(path: &std::ffi::OsStr) -> Option<std::ffi::OsString> {
     std::env::join_paths(usable_dirs(path)).ok()
 }
 
-/// Give `cmd` the PATH of [`child_path`]: of the one it was given, else of MDM's own. Every
+/// Give `cmd` the PATH of [`child_path`]: of the one it was given, else of Narcic DM's own. Every
 /// helper starts here ([`spawn`]), and ffmpeg, started by yt-dlp, inherits it.
 fn with_usable_path(cmd: &mut Command) {
     let is_path = |k: &std::ffi::OsStr| {
@@ -1426,7 +1426,7 @@ fn with_usable_path(cmd: &mut Command) {
     }
 }
 
-/// The folders of MDM's PATH a helper gets ([`usable_dirs`]: a node.exe behind a junction is
+/// The folders of Narcic DM's PATH a helper gets ([`usable_dirs`]: a node.exe behind a junction is
 /// named by its real folder).
 fn path_dirs() -> Vec<PathBuf> {
     std::env::var_os("PATH")
@@ -1441,11 +1441,11 @@ fn home_dir() -> Option<PathBuf> {
         .map(PathBuf::from)
 }
 
-/// The JavaScript runtimes on this computer for the yt-dlp at `ytdlp`, MDM's own aside
-/// ([`js_runtimes_in`]): in the PATH folders a helper gets ([`path_dirs`]), and beside MDM's own
-/// yt-dlp (per the EJS guide, a runtime beside `yt-dlp.exe` counts too; only MDM's, never a
+/// The JavaScript runtimes on this computer for the yt-dlp at `ytdlp`, Narcic DM's own aside
+/// ([`js_runtimes_in`]): in the PATH folders a helper gets ([`path_dirs`]), and beside Narcic DM's own
+/// yt-dlp (per the EJS guide, a runtime beside `yt-dlp.exe` counts too; only Narcic DM's, never a
 /// folder a chosen program sits in, where a node.exe nobody meant could land and be run). Not in
-/// Windows 7's build: the QuickJS beside its yt-dlp is MDM's own (`jsruntime::own`), not the
+/// Windows 7's build: the QuickJS beside its yt-dlp is Narcic DM's own (`jsruntime::own`), not the
 /// computer's. Looked for afresh, so one installed meanwhile counts at the next look-up (#852).
 pub fn system_js_runtimes(ytdlp: Option<&Path>) -> Vec<(crate::jsruntime::Kind, PathBuf)> {
     let mut dirs = path_dirs();
@@ -1460,7 +1460,7 @@ pub fn system_js_runtimes(ytdlp: Option<&Path>) -> Vec<(crate::jsruntime::Kind, 
 }
 
 /// The arguments that tell the yt-dlp at `exe` of its JavaScript runtime (`jsruntime::current`:
-/// the person's choice, the computer's own, MDM's own), when there is one. Read at each run, so
+/// the person's choice, the computer's own, Narcic DM's own), when there is one. Read at each run, so
 /// the one Helpers just installed or chose is used from the next look-up on.
 fn js_runtime_found(exe: &Path) -> Option<Vec<std::ffi::OsString>> {
     // Android: the APK's QuickJS (android.rs).
@@ -1494,7 +1494,7 @@ fn knows_js_runtimes(version: &str) -> bool {
     !dated || !crate::newer(JS_RUNTIMES_SINCE, version)
 }
 
-/// Whether the yt-dlp at `exe` has `--js-runtimes`: MDM's own and a chosen one by the version
+/// Whether the yt-dlp at `exe` has `--js-runtimes`: Narcic DM's own and a chosen one by the version
 /// they were installed or chosen with; the system's is asked (`--version`), once a session.
 /// Not known (it didn't answer): taken to have it, as before.
 fn takes_js_runtimes(exe: &Path) -> bool {
@@ -1542,7 +1542,7 @@ pub fn program(exe: &Path) -> Command {
 }
 
 /// `--js-runtimes` for this computer's runtime, when yt-dlp must be told of it and knows how to
-/// hear it ([`takes_js_runtimes`]). Said in MDM's log each time it changes.
+/// hear it ([`takes_js_runtimes`]). Said in Narcic DM's log each time it changes.
 fn js_runtime_args(exe: &Path) -> Vec<std::ffi::OsString> {
     let args = js_runtime_found(exe).unwrap_or_default();
     if args.is_empty() || !takes_js_runtimes(exe) {
@@ -1568,8 +1568,8 @@ pub fn set_user_config(on: bool) {
     USER_CONFIG.store(on, Ordering::Relaxed);
 }
 
-/// With the person's own config file read (yt-dlp reads it before every argument), what MDM
-/// can't leave to it, placed before MDM's own arguments so those still win: yt-dlp's own
+/// With the person's own config file read (yt-dlp reads it before every argument), what Narcic DM
+/// can't leave to it, placed before Narcic DM's own arguments so those still win: yt-dlp's own
 /// downloader (an external one, aria2c, prints no progress lines, and one named for HLS skips
 /// the fix-up of what the engine joined; live HLS still goes to ffmpeg, live DASH is left out
 /// as `native` would keep it from ffmpeg), no download archive (it skips a look-up of a video
@@ -1655,7 +1655,7 @@ pub fn ytdlp_info(
 
 /// A job of its own for one helper and every process it starts (#61): on Windows `yt-dlp.exe`
 /// is a launcher whose child does the work, and ffmpeg runs under that child. Closing the job
-/// (`Spawned::kill`, or MDM ending in any way) ends them all; ending the launcher alone left the
+/// (`Spawned::kill`, or Narcic DM ending in any way) ends them all; ending the launcher alone left the
 /// download running, holding its file and the bandwidth.
 #[cfg(windows)]
 fn new_job() -> Option<win32job::Job> {
@@ -1664,7 +1664,7 @@ fn new_job() -> Option<win32job::Job> {
     win32job::Job::create_with_limit_info(&info).ok()
 }
 
-/// The helpers that run (#1301), and whether MDM is ending ([`end_all`]): after that, no helper
+/// The helpers that run (#1301), and whether Narcic DM is ending ([`end_all`]): after that, no helper
 /// starts.
 struct Running {
     ended: bool,
@@ -1680,10 +1680,10 @@ static RUNNING: Mutex<Running> = Mutex::new(Running {
     groups: Vec::new(),
 });
 
-/// MDM ends (an Exit, the session's end, a command line's Ctrl+C or SIGTERM): every helper that
-/// runs ends with all it started, and none starts after. Windows' job objects end them with MDM
+/// Narcic DM ends (an Exit, the session's end, a command line's Ctrl+C or SIGTERM): every helper that
+/// runs ends with all it started, and none starts after. Windows' job objects end them with Narcic DM
 /// in any case; on Linux and macOS each helper's process group is killed here, as nothing ends it
-/// when MDM's process goes (#1301).
+/// when Narcic DM's process goes (#1301).
 pub fn end_all() {
     let mut running = RUNNING.lock().unwrap_or_else(|e| e.into_inner());
     running.ended = true;
@@ -1705,7 +1705,7 @@ fn kill_group(group: u32) {
     if let Some(pid) = i32::try_from(group)
         .ok()
         .and_then(rustix::process::Pid::from_raw)
-        // Never "every process MDM may signal" (`kill(-1)`).
+        // Never "every process Narcic DM may signal" (`kill(-1)`).
         .filter(|pid| *pid != rustix::process::Pid::INIT)
     {
         let _ = rustix::process::kill_process_group(pid, rustix::process::Signal::KILL);
@@ -1724,7 +1724,7 @@ pub struct Spawned {
     name: String,
     #[cfg(windows)]
     job: Option<win32job::Job>,
-    /// MDM's own helpers it runs (its program, the ffmpeg and Deno it is given), not switched to
+    /// Narcic DM's own helpers it runs (its program, the ffmpeg and Deno it is given), not switched to
     /// a new version while it runs (#1544). Last: let go once it has ended.
     _hold: crate::autoupdate::Hold,
 }
@@ -1884,7 +1884,7 @@ pub fn runtime_missing_failure(message: &str) -> bool {
 
 /// Start `cmd` supervised: no window, in the job, stdout piped for the caller, stderr kept as a
 /// tail, with a PATH it can walk ([`with_usable_path`], #508), in a folder it can write that is
-/// also its TEMP ([`crate::workdir`], #834: never MDM's install folder).
+/// also its TEMP ([`crate::workdir`], #834: never Narcic DM's install folder).
 pub fn spawn(mut cmd: Command, name: &str) -> Result<Spawned, ProcError> {
     with_usable_path(&mut cmd);
     crate::workdir::apply(&mut cmd, crate::workdir::folders());
@@ -1897,8 +1897,8 @@ pub fn spawn(mut cmd: Command, name: &str) -> Result<Spawned, ProcError> {
         const CREATE_NO_WINDOW: u32 = 0x0800_0000;
         cmd.creation_flags(CREATE_NO_WINDOW);
     }
-    // A process group of its own, which `kill` and MDM's end kill whole (#1301). Not MDM's: a
-    // Ctrl+C in MDM's terminal no longer reaches it, MDM ends it instead (`end_all`).
+    // A process group of its own, which `kill` and Narcic DM's end kill whole (#1301). Not Narcic DM's: a
+    // Ctrl+C in Narcic DM's terminal no longer reaches it, Narcic DM ends it instead (`end_all`).
     #[cfg(unix)]
     {
         use std::os::unix::process::CommandExt;
@@ -1912,7 +1912,7 @@ pub fn spawn(mut cmd: Command, name: &str) -> Result<Spawned, ProcError> {
     if running.ended {
         return Err(ProcError::Start(
             name.to_owned(),
-            std::io::Error::other("Mister Download Manager is closing"),
+            std::io::Error::other("Narcic DM is closing"),
         ));
     }
     let mut child = cmd
@@ -2090,7 +2090,7 @@ pub fn ended(slot: &Mutex<Option<Spawned>>) -> bool {
         .is_none_or(|s| !matches!(s.child.try_wait(), Ok(None)))
 }
 
-/// MDM's log, when a helper's output was still open [`AFTER_END`] after it ended (#1521).
+/// Narcic DM's log, when a helper's output was still open [`AFTER_END`] after it ended (#1521).
 pub fn note_held_open(name: &str) {
     tracing::warn!(
         "{name} ended, but something it started kept its output open; its output was read for {} s more (#1521)",
@@ -2215,7 +2215,7 @@ mod tests {
         });
         assert_eq!(tried, 2);
         assert!(r.unwrap_err().to_string().contains("try 2"));
-        // Any other failure, or MDM's own limit on the whole run: not made again.
+        // Any other failure, or Narcic DM's own limit on the whole run: not made again.
         for e in [
             failed("ERROR: [youtube] x: Video unavailable"),
             ProcError::Timeout("yt-dlp".into()),
@@ -2259,7 +2259,7 @@ mod tests {
         }
     }
 
-    /// A program is looked for in absolute folders only: `.` on the PATH would be wherever MDM
+    /// A program is looked for in absolute folders only: `.` on the PATH would be wherever Narcic DM
     /// was started from.
     #[test]
     fn a_relative_folder_is_never_searched() {
@@ -2306,7 +2306,7 @@ mod tests {
         assert!(none.0.is_empty() && none.1.is_none());
     }
 
-    /// #2557: a phone's browser's User-Agent (MDM's own browser on Android, its WebView's) never
+    /// #2557: a phone's browser's User-Agent (Narcic DM's own browser on Android, its WebView's) never
     /// goes to yt-dlp, which asks with its own: TikTok answered the phone's with a page holding
     /// no video ("Video not available, status code 0"). The Referer and cookies still go; a
     /// computer's browser's User-Agent (the desktop add-on's) still goes as before.
@@ -2633,7 +2633,7 @@ mod tests {
             ProxyGiven::Nothing,
             "https unticked: this https page isn't covered"
         );
-        // #1448: and that is said (MDM's log), for the scheme left out only.
+        // #1448: and that is said (Narcic DM's log), for the scheme left out only.
         assert_eq!(
             manual_skips(&manual(None, true, false), Some(&youtube)),
             Some("https")
@@ -3045,7 +3045,7 @@ mod tests {
         let found = js_runtimes_in(&dirs, &[], None);
         assert_eq!(found[0], (Kind::Node, exe(&path, "node")));
         // Deno from its own installer (`~/.deno/bin`), or one in a folder a runtime installed
-        // after MDM started is in (Windows: winget's links), before Node.js.
+        // after Narcic DM started is in (Windows: winget's links), before Node.js.
         let more = root.path().join("winget-links");
         touch(&more, "node");
         assert_eq!(
@@ -3123,7 +3123,7 @@ mod tests {
             "../tests/fixtures/ytdlp-js-runtime/with-node.stderr"
         ));
         assert_eq!((none.len(), unsolved.len(), node.len()), (1, 3, 1));
-        // Its own words say it, whatever MDM found.
+        // Its own words say it, whatever Narcic DM found.
         assert!(missing_js_runtime(&none, false));
         assert!(missing_js_runtime(&none, true));
         // A challenge left unsolved is a runtime's want only when this computer has none: with
@@ -3182,7 +3182,7 @@ mod tests {
         );
     }
 
-    /// #659: MDM opened from Finder has no Homebrew on its PATH, yet finds yt-dlp there; the
+    /// #659: Narcic DM opened from Finder has no Homebrew on its PATH, yet finds yt-dlp there; the
     /// helper gets the package folders after its own, once each, so yt-dlp finds Deno and
     /// ffmpeg where Homebrew put them.
     #[cfg(unix)]
@@ -3209,7 +3209,7 @@ mod tests {
     /// #508 as it happened: Windows refuses a junction to a process held to Redirection Guard
     /// ("[WinError 448] ... untrusted mount point"). A stand-in for yt-dlp (PowerShell turning
     /// the guard on for itself, then opening each PATH folder) fails on a PATH through a
-    /// junction made here, and passes once started as MDM starts helpers: given the junction's
+    /// junction made here, and passes once started as Narcic DM starts helpers: given the junction's
     /// real folder, in the same place.
     #[cfg(windows)]
     #[test]
@@ -3622,7 +3622,7 @@ foreach ($d in $env:PATH.Split(';')) {
     }
 
     /// #834: a helper (here a stand-in that prints where it runs and its temporary folders)
-    /// starts in the helpers' folder, not in MDM's own working folder, and has it as TEMP, TMP
+    /// starts in the helpers' folder, not in Narcic DM's own working folder, and has it as TEMP, TMP
     /// and TMPDIR.
     #[test]
     fn a_helper_runs_in_the_helpers_folder() {
@@ -3658,7 +3658,7 @@ foreach ($d in $env:PATH.Split(';')) {
     }
 
     /// #1216: yt-dlp's and gallery-dl's commands are built to start in the helpers' folder, with
-    /// it as TEMP, TMP and TMPDIR, whatever folder MDM itself was started in
+    /// it as TEMP, TMP and TMPDIR, whatever folder Narcic DM itself was started in
     /// (`C:\Windows\System32` when Windows starts it with the session): yt-dlp made the file
     /// it tries a format with there, and Windows refused it.
     #[test]
@@ -3688,7 +3688,7 @@ foreach ($d in $env:PATH.Split(';')) {
                 let value = cmd.get_envs().find(|(k, _)| *k == var).and_then(|(_, v)| v);
                 assert_eq!(value, Some(dir.as_os_str()), "{program} {var}");
             }
-            // And nothing it inherits is taken away: the rest of MDM's environment goes too.
+            // And nothing it inherits is taken away: the rest of Narcic DM's environment goes too.
             assert!(cmd.get_envs().all(|(_, v)| v.is_some()), "{program}");
         }
     }
@@ -3795,7 +3795,7 @@ foreach ($d in $env:PATH.Split(';')) {
         assert_eq!(pieces, [&b"abcd"[..], b"efgh", b"\n"]);
     }
 
-    /// #1301: killing a helper (Stop, MDM's end) ends what it started too, as Windows' job
+    /// #1301: killing a helper (Stop, Narcic DM's end) ends what it started too, as Windows' job
     /// downloads: a shell script starts a child that writes a line every second for a minute,
     /// holding the helper's stderr. Killed, the stderr closes long before the child's minute
     /// (its process group ended with the script), and the file stops growing.
@@ -3901,7 +3901,7 @@ foreach ($d in $env:PATH.Split(';')) {
     }
 
     /// Cookie files left by a run that never cleaned up are removed once old; a newer one, or a
-    /// file that isn't MDM's, stays.
+    /// file that isn't Narcic DM's, stays.
     #[test]
     fn old_cookie_files_swept() {
         let dir = tempfile::tempdir().unwrap();
@@ -3920,7 +3920,7 @@ foreach ($d in $env:PATH.Split(';')) {
         assert!(!stale.0.exists(), "an old one of ours goes");
         assert!(
             fresh.0.exists(),
-            "a newer one may be another MDM's, running"
+            "a newer one may be another Narcic DM's, running"
         );
         assert!(other.exists(), "never another file");
     }

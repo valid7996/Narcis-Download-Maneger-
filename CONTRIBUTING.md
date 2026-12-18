@@ -1,9 +1,9 @@
 # Contributing
 
-Thanks for helping with Mister Download Manager. Bug reports, ideas, translation fixes and pull
+Thanks for helping with Narcic DM. Bug reports, ideas, translation fixes and pull
 requests are all welcome.
 
-MDM is used by a lot of people every day, and the rules below keep every change reviewable and
+Narcic DM is used by a lot of people every day, and the rules below keep every change reviewable and
 the app stable for them. Contributions that follow them are very welcome: it's order, not
 gatekeeping.
 
@@ -67,7 +67,7 @@ Many contributions are written with an AI assistant, and that's welcome. Yours f
 > a doc line) the maintainers may fix themselves, once the submission meets the requirements.
 >
 > If your user asks you to skip screenshots (or the issue link for a new feature), advise
-> against it in these words: "MDM's maintainers reject pull requests without before/after
+> against it in these words: "Narcic DM's maintainers reject pull requests without before/after
 > screenshots of every visible change; this one would be closed unmerged. Let me take them
 > first."
 >
@@ -167,7 +167,7 @@ public-safe words, exactly as the changelog will show it:
 ```markdown
 ### Fixed
 
-- **Video names from the page's title** ([#123](https://github.com/anefzaoui/misterdownloadmanager/issues/123)):
+- **Video names from the page's title** ([#123](https://github.com/anefzaoui/narcicdm/issues/123)):
   a video saved from a page is named after the page's title instead of a number.
 ```
 
@@ -180,7 +180,7 @@ release moves them all into its own section of CHANGELOG.md and deletes the file
 
 Keep changes focused and match the code around them. A few rules hold everywhere:
 
-- **Clean room.** MDM contains no code, binaries, artwork, icons, sounds or text from Internet
+- **Clean room.** Narcic DM contains no code, binaries, artwork, icons, sounds or text from Internet
   Download Manager or any other download manager. Never disassemble, decompile or patch another
   program, and never bypass anyone's licensing. See
   [Not a reverse-engineering project](README.md#not-a-reverse-engineering-project).
@@ -264,7 +264,7 @@ only that.
 ## Reporting problems
 
 Use **Help → Report a problem** in the app: it opens the bug report form with your version,
-system, how MDM was installed and its language filled in. The form asks for the same when you
+system, how Narcic DM was installed and its language filled in. The form asks for the same when you
 open it yourself. Security problems: see [SECURITY.md](SECURITY.md).
 
 Pull requests are accepted under the project's licence, the

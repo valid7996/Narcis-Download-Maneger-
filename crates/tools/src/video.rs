@@ -6,7 +6,7 @@
 //! download chosen in the browser's quality menu, which takes the look-up the menu was made from
 //! ([`Preloaded`]): the page is then read once for the menu and the download together.
 //!
-//! The bytes come down through MDM's engine (#769, [`crate::streams`]): yt-dlp chooses the
+//! The bytes come down through Narcic DM's engine (#769, [`crate::streams`]): yt-dlp chooses the
 //! formats, the engine downloads each stream into the file yt-dlp looks for, then yt-dlp merges
 //! them, saves the subtitles and the metadata as after its own download. What the engine can't
 //! download (a live stream, RTMP…) yt-dlp downloads itself, as before.
@@ -40,7 +40,7 @@ pub struct Progress {
     /// Subtitles that didn't come with the video, once it is done (#68): the video is saved all
     /// the same.
     pub sub_problems: Vec<SubProblem>,
-    /// While MDM's engine downloads the streams (#769): its segments, connections and server.
+    /// While Narcic DM's engine downloads the streams (#769): its segments, connections and server.
     pub engine: Option<crate::streams::View>,
     /// Why yt-dlp downloads this one itself (#769), once a run has found out.
     pub helper: Option<crate::streams::Helper>,
@@ -106,7 +106,7 @@ impl Progress {
 pub enum NoPreview {
     /// Nothing of it is on the disk yet (yt-dlp reads the page, the first piece is coming).
     NotYet,
-    /// yt-dlp downloads it itself (a live stream, a protected one...): its file isn't MDM's to
+    /// yt-dlp downloads it itself (a live stream, a protected one...): its file isn't Narcic DM's to
     /// open before the end.
     Helper(crate::streams::Helper),
     /// Its stream comes as one file, not in pieces: only a stream in pieces (HLS, DASH) is
@@ -480,7 +480,7 @@ fn sub_cookie_header(url: &reqwest::Url, browser: &proc::FromBrowser) -> Option<
     (!pairs.is_empty()).then(|| pairs.join("; "))
 }
 
-/// Scratch subtitle file in MDM's temporary folder, removed on drop if not moved out.
+/// Scratch subtitle file in Narcic DM's temporary folder, removed on drop if not moved out.
 struct SubScratch(PathBuf);
 
 impl SubScratch {
@@ -842,7 +842,7 @@ pub fn set_cover(on: bool) {
 
 /// The video's thumbnail put into `f`, the sound alone saved (#1962): the picture the site gives
 /// for the video (`thumbs`, best first, from the run's look-up), brought in through the
-/// download's own network settings (`engine`), put in by MDM's `ffmpeg` without encoding the
+/// download's own network settings (`engine`), put in by Narcic DM's `ffmpeg` without encoding the
 /// sound again ([`crate::cover`]). Whatever stands in the way, the file stays as it was saved,
 /// and the log says why.
 fn add_cover(
@@ -882,7 +882,7 @@ fn add_cover(
 }
 
 /// The chapters a video's page lists, put into the file (#827): `--embed-chapters` on yt-dlp's
-/// last run, the one that merges and fixes the file up (after MDM's engine too). Only with ffmpeg,
+/// last run, the one that merges and fixes the file up (after Narcic DM's engine too). Only with ffmpeg,
 /// which writes them, and for a video or the sound as the site has it, not a conversion to MP3,
 /// Opus or FLAC. A video without chapters is left as it is.
 fn chapter_args(chapters: bool, ffmpeg: bool, converted: bool) -> Vec<String> {
@@ -1225,7 +1225,7 @@ impl InfoSlot {
 }
 
 /// The browser's quality menu's look-up for the download chosen there (its first run only):
-/// the look-up, and the choice as the menu offered it (MDM's selector, its label, untranslated,
+/// the look-up, and the choice as the menu offered it (Narcic DM's selector, its label, untranslated,
 /// and whether the menu's list had merged qualities). The page yt-dlp read must offer that very
 /// choice, or the run looks the page up itself.
 pub struct Preloaded {
@@ -1277,10 +1277,10 @@ const SUBTITLES: [&str; 10] = [
 /// Whether `rest`, a file name after `<stem>.` (lower case), is one yt-dlp writes for a download
 /// saved as `<stem>.%(ext)s`: an unfinished run's (`<ext>.part`, `<ext>.ytdl`,
 /// `<ext>.part-Frag<N>[.part]`, each also for one stream of a merged choice as `f<id>.<ext>…`,
-/// that stream once whole, `f<id>.<ext>`, and a merge's `temp.<ext>`; MDM's engine's part file
+/// that stream once whole, `f<id>.<ext>`, and a merge's `temp.<ext>`; Narcic DM's engine's part file
 /// and resume state for such a stream, `f<id>.<ext>.mdm.part` and `.mdm.json`, #769); with
 /// `outputs`, also the finished file (`<ext>`) and its subtitles (`<language>.<srt|vtt…>`).
-/// Nothing else: another download's files (MDM's own `.mdm.part`), a file merely named alike.
+/// Nothing else: another download's files (Narcic DM's own `.mdm.part`), a file merely named alike.
 fn yt_dlp_leftover(rest: &str, outputs: bool) -> bool {
     let media = |s: &str| MEDIA.contains(&s);
     let word = |s: &str| {
@@ -1356,7 +1356,7 @@ pub struct VideoJob {
 }
 
 /// A live stream's recording, stopped and saved ([`VideoJob::save`]): yt-dlp is ended as a Stop
-/// ends it (it records with ffmpeg, which leaves the recording an MPEG-TS `.part`), then MDM's
+/// ends it (it records with ffmpeg, which leaves the recording an MPEG-TS `.part`), then Narcic DM's
 /// ffmpeg makes that `.part` into the MP4 kept.
 struct Recorder {
     /// Set once by `save` (or as a recording yt-dlp finished itself is made an MP4,
@@ -1364,15 +1364,15 @@ struct Recorder {
     /// starts again, and a Stop changes nothing. Read and set with the progress locked, so it
     /// and the state change together.
     saving: std::sync::atomic::AtomicBool,
-    /// MDM's ffmpeg makes a file yt-dlp left as MPEG-TS an MP4 ([`remade`]): the job isn't over
+    /// Narcic DM's ffmpeg makes a file yt-dlp left as MPEG-TS an MP4 ([`remade`]): the job isn't over
     /// until it is done, whatever a Stop said meanwhile ([`VideoJob::progress`]), so nothing
     /// starts on its files before then.
     finishing: std::sync::atomic::AtomicBool,
     /// [`Recorder::finishing`] for a live stream's recording yt-dlp finished (from its `MDMF` to
-    /// the download done): shown as being saved ([`VideoJob::live_state`]), so MDM's own stops
+    /// the download done): shown as being saved ([`VideoJob::live_state`]), so Narcic DM's own stops
     /// spare it as they spare a save.
     live_finishing: std::sync::atomic::AtomicBool,
-    /// MDM's ffmpeg, which makes the recording an MP4; without it the recording is kept as the
+    /// Narcic DM's ffmpeg, which makes the recording an MP4; without it the recording is kept as the
     /// MPEG-TS it is.
     ffmpeg: Option<PathBuf>,
 }
@@ -1434,7 +1434,7 @@ fn removed(path: &Path) -> std::io::Result<()> {
 
 /// What yt-dlp records a live stream into, in `dir` for `<stem>.%(ext)s`: its unfinished files
 /// (`<stem>.<ext>.part`, a stream's `<stem>.f<id>.<ext>.part`), not the fragments of a stream
-/// in pieces nor MDM's engine's own. In name order.
+/// in pieces nor Narcic DM's engine's own. In name order.
 fn recordings(dir: &Path, stem: &str) -> Vec<PathBuf> {
     let mut parts: Vec<PathBuf> = own_files(dir, stem, false)
         .into_iter()
@@ -1470,7 +1470,7 @@ fn is_ts(path: &Path) -> bool {
 }
 
 /// A name for a recording kept in `dir`: `<stem>.<ext>` (when `plain`) if free, else
-/// `<stem> (recording N).<ext>`, the first free. Never MDM's own numbering, `<stem> (N)`, which
+/// `<stem> (recording N).<ext>`, the first free. Never Narcic DM's own numbering, `<stem> (N)`, which
 /// another download of the same name takes (and its files with it).
 fn recording_name(dir: &Path, stem: &str, ext: &str, plain: bool) -> std::io::Result<PathBuf> {
     let plain = plain.then(|| dir.join(format!("{stem}.{ext}")));
@@ -1640,7 +1640,7 @@ enum Saved {
 
 /// A live stream's recording stopped and saved ([`VideoJob::save`]), yt-dlp ended: its `.part`
 /// files (MPEG-TS; a stream's each, when yt-dlp recorded the picture and the sound apart) made
-/// into one `<stem>.mp4` by MDM's `ffmpeg` ([`remuxed`]), named `<stem> (recording N).mp4` when
+/// into one `<stem>.mp4` by Narcic DM's `ffmpeg` ([`remuxed`]), named `<stem> (recording N).mp4` when
 /// the name is taken. A recording is removed only when the MP4 is known to hold all of it
 /// ([`whole`]); otherwise it is kept beside the MP4, a TS one as `<stem> (recording N).ts` (never
 /// `<stem>.ts`, which would be taken for the download's own file), and the log says so: a part
@@ -1956,7 +1956,7 @@ fn defragmented(f: PathBuf, ffmpeg: &Path, progress: &Mutex<Progress>) -> PathBu
     f
 }
 
-/// ffprobe beside `ffmpeg` (MDM's ffmpeg comes with it): its name with `ffprobe` for `ffmpeg`,
+/// ffprobe beside `ffmpeg` (Narcic DM's ffmpeg comes with it): its name with `ffprobe` for `ffmpeg`,
 /// else `ffprobe` there. None when it isn't there.
 fn ffprobe_of(ffmpeg: &Path) -> Option<PathBuf> {
     let name = name_of(ffmpeg);
@@ -2079,7 +2079,7 @@ const NOT_WHOLE: &str = "The MP4 doesn't hold all of the recording (it plays sho
 
 /// Whether `f` is MPEG-TS under an MP4's name (`.mp4`, `.m4a`), a file of its own (never a
 /// link): what yt-dlp's ffmpeg records a live stream as, renamed so when the stream ends, and
-/// what MDM's engine joins an HLS stream's pieces into, for yt-dlp's fix-up.
+/// what Narcic DM's engine joins an HLS stream's pieces into, for yt-dlp's fix-up.
 fn ts_in_mp4(f: &Path) -> bool {
     let ext = f
         .extension()
@@ -2094,7 +2094,7 @@ fn ts_in_mp4(f: &Path) -> bool {
 enum Remade {
     /// It couldn't be renamed out of the way (why): left as it was.
     Unmoved(String),
-    /// Made an MP4 by MDM's ffmpeg, under the file's own name; the MPEG-TS removed, or kept as
+    /// Made an MP4 by Narcic DM's ffmpeg, under the file's own name; the MPEG-TS removed, or kept as
     /// `<stem> (recording N).ts` when the MP4 may not hold all of it ([`whole`]).
     Mp4(PathBuf, Option<PathBuf>),
     /// No usable MP4 (ffmpeg failed, or made too little): the MPEG-TS, as
@@ -2103,7 +2103,7 @@ enum Remade {
 }
 
 /// `f`, MPEG-TS under an MP4's name ([`ts_in_mp4`]), made an MP4 as a saved recording is, never
-/// in its place: first renamed out of the way to `<stem> (recording N).ts` (whatever ends MDM
+/// in its place: first renamed out of the way to `<stem> (recording N).ts` (whatever ends Narcic DM
 /// from there leaves all of it under that name), then copied by `ffmpeg` into an MP4 under `f`'s
 /// own name, now free ([`remuxed`]); the MPEG-TS is removed only when the MP4 holds all of it
 /// ([`whole`]). Nothing is removed when anything fails, nor renamed over.
@@ -2192,7 +2192,7 @@ fn remade_after_run(f: &Path, made: Remade, progress: &Mutex<Progress>) -> PathB
     }
 }
 
-/// While MDM's ffmpeg makes a file an MP4 ([`Recorder::finishing`]); over when dropped.
+/// While Narcic DM's ffmpeg makes a file an MP4 ([`Recorder::finishing`]); over when dropped.
 struct Finishing<'a>(&'a Recorder);
 
 impl Drop for Finishing<'_> {
@@ -2203,12 +2203,12 @@ impl Drop for Finishing<'_> {
 
 /// Before each run of a video: a file of ours left as MPEG-TS under an MP4's name
 /// (`<stem>.mp4`, `<stem>.m4a`: a live stream's recording yt-dlp finished while its run failed,
-/// or with no MDM to see it end; MDM's engine's HLS pieces, joined for yt-dlp's fix-up) would be
+/// or with no Narcic DM to see it end; Narcic DM's engine's HLS pieces, joined for yt-dlp's fix-up) would be
 /// taken as whole by the engine and fixed up in its place by yt-dlp (`--fixup force`), unchecked:
 /// [`remade`] first, the job shown as joining (`merging`) until then, a Stop said once it is
 /// over. All of it in the MP4: the MP4 is the file. Maybe not: the recording is kept as
 /// `<stem> (recording N).ts`, the MP4 made of it removed (a copy of what is kept), and the
-/// download starts over. No usable MP4, or no ffmpeg of MDM's (an ffmpeg yt-dlp finds would
+/// download starts over. No usable MP4, or no ffmpeg of Narcic DM's (an ffmpeg yt-dlp finds would
 /// change it unchecked): the recording kept aside the same way. One that can't be kept aside:
 /// nothing starts, and the error names it.
 fn remade_before_run(
@@ -2309,7 +2309,7 @@ fn kept_before_run(
 }
 
 /// The options a live stream's run turns off, in case the person's own yt-dlp config asks them
-/// (MDM asks none of them then): each changes a finished file in its place, and `-k` keeps no
+/// (Narcic DM asks none of them then): each changes a finished file in its place, and `-k` keeps no
 /// original of those. A post-processor that config adds by name (`--use-postprocessor`) isn't
 /// turned off.
 const LIVE_UNCHANGED: [&str; 7] = [
@@ -2330,7 +2330,7 @@ struct LiveRun {
 
 /// yt-dlp's arguments `ours` for a live stream's run, told to leave the recording as it is once
 /// the stream ends: its fix-up (`FixupM3u8`) would make the MPEG-TS an MP4 in place of the only
-/// copy, unchecked, and MDM does that itself as Stop and save does ([`finished_live`]). No fix-up
+/// copy, unchecked, and Narcic DM does that itself as Stop and save does ([`finished_live`]). No fix-up
 /// (`--fixup never`, in place of the engine's `--fixup force`: the last one counts, and the
 /// person's config comes first), no subtitles nor chapters put into the file (subtitles asked
 /// into it are saved beside it, `--write-subs`), and `-k`: an original a post-processor would
@@ -2365,8 +2365,8 @@ fn live_args(ours: &[String]) -> (Vec<String>, bool) {
 }
 
 /// A live stream's recording yt-dlp finished itself (the stream ended while it recorded), told
-/// to change nothing in it ([`live_args`]): `f`, the file it said, made an MP4 by MDM ([`remade`],
-/// as Stop and save makes one) when it is the MPEG-TS recorded, under an MP4's name, and MDM has
+/// to change nothing in it ([`live_args`]): `f`, the file it said, made an MP4 by Narcic DM ([`remade`],
+/// as Stop and save makes one) when it is the MPEG-TS recorded, under an MP4's name, and Narcic DM has
 /// ffmpeg. All of it runs while the job says it is being saved (the caller set it so before
 /// yt-dlp was ended), and a Stop or a Save changes nothing, as during a save. What `-k` kept,
 /// which a post-processor would have removed: an original an audio extraction (`-x`) or the
@@ -2696,7 +2696,7 @@ fn supervise(
     for _ in 0..5 {
         let page = preloaded.take();
         // Being saved: no run after it, another look-up neither. Before each run, a file of ours
-        // yt-dlp left as MPEG-TS is made an MP4 with a check first: neither MDM's engine nor
+        // yt-dlp left as MPEG-TS is made an MP4 with a check first: neither Narcic DM's engine nor
         // yt-dlp's fix-up takes it as it is.
         let ended = if recorder.saving() {
             Attempt::Save(None)
@@ -3186,7 +3186,7 @@ struct Ran {
 /// `live`: a live stream's run. From the moment yt-dlp says it finished the file (`MDMF`), or
 /// once it ended, the job isn't over until what comes after it is done
 /// ([`Recorder::finishing`]): a Stop from then on is said only then, so nothing starts on the
-/// recording while MDM makes its MP4 ([`finished_live`]); one after `MDMF` doesn't undo the
+/// recording while Narcic DM makes its MP4 ([`finished_live`]); one after `MDMF` doesn't undo the
 /// file yt-dlp finished. `cut`: a part's (#1662).
 #[allow(clippy::too_many_arguments)]
 fn run(
@@ -3222,7 +3222,7 @@ fn run(
             return Ok(None);
         }
         let spawned = proc::ytdlp_info(exe, &[], ours, file, url).and_then(|mut cmd| {
-            // A part read through MDM's server (#1662): ffmpeg goes to 127.0.0.1 straight, never
+            // A part read through Narcic DM's server (#1662): ffmpeg goes to 127.0.0.1 straight, never
             // through a proxy yt-dlp hands it (the network adapter's relay, Options' proxy).
             if cut.is_some_and(|c| c.server.is_some()) {
                 cmd.env("no_proxy", "127.0.0.1,localhost");
@@ -3268,14 +3268,14 @@ fn run(
                 *merged.lock().unwrap() = None;
                 let mut p = progress.lock().unwrap();
                 p.merging = None;
-                // A live stream's recording finished by yt-dlp: whatever comes now, MDM goes on
+                // A live stream's recording finished by yt-dlp: whatever comes now, Narcic DM goes on
                 // with it to the end (`finished_live`).
                 if live && p.state != State::Stopped {
                     recorder.set_live_finishing();
                 }
             } else if let Some(rest) = line.strip_prefix("MDMC ") {
                 // Only a path in the download's folder, named `<stem> - ...`, is kept: a path
-                // MDM didn't make is never deleted with the download.
+                // Narcic DM didn't make is never deleted with the download.
                 if let Ok(paths) = serde_json::from_str::<Vec<String>>(rest.trim())
                     && let Some((dir, stem)) = template_of(ours)
                 {
@@ -3305,7 +3305,7 @@ fn run(
                 && quality.as_deref().is_some_and(several_streams)
             {
                 // Several streams: ffmpeg joins them now (#736). Told by this run's `MDMQ`, not
-                // by the meter: when MDM's engine downloaded the streams (#769) there is none,
+                // by the meter: when Narcic DM's engine downloaded the streams (#769) there is none,
                 // and that is how most videos come down.
                 *merged.lock().unwrap() = Some(merge_file(Path::new(rest.trim())));
                 progress.lock().unwrap().merging = Some(None);
@@ -3710,7 +3710,7 @@ fn attempt(
         return failed(format!("Cannot write the video information: {e}"), rerouted);
     }
     let _cleanup = Remove(file.clone());
-    // A part (#1662): yt-dlp's ffmpeg cuts it, reading through MDM's connections when the
+    // A part (#1662): yt-dlp's ffmpeg cuts it, reading through Narcic DM's connections when the
     // engine runs (`partserve`).
     let mut cut = None;
     if let Some(pr) = part {
@@ -3731,7 +3731,7 @@ fn attempt(
         }
         None => ours,
     };
-    // MDM's engine downloads the streams (#769); yt-dlp then finds them in place.
+    // Narcic DM's engine downloads the streams (#769); yt-dlp then finds them in place.
     let mut by_engine = false;
     // A live stream, as this run finds it (the page says so, or the engine), never as an
     // earlier run did: this run's yt-dlp records it.
@@ -3758,7 +3758,7 @@ fn attempt(
             Engined::Failed(error) => return failed(error, rerouted),
         }
     }
-    // A live stream's recording is left as it is by yt-dlp once the stream ends: MDM makes the
+    // A live stream's recording is left as it is by yt-dlp once the stream ends: Narcic DM makes the
     // MP4 of it, with a check (`finished_live`).
     let live = live.then(|| {
         let (args, beside) = live_args(ours);
@@ -3809,7 +3809,7 @@ fn attempt(
         Ok(None) => return Attempt::Stopped,
         Err(e) => return failed(e, rerouted),
     };
-    // What MDM's connections met, in its words rather than ffmpeg's (an I/O error).
+    // What Narcic DM's connections met, in its words rather than ffmpeg's (an I/O error).
     let mut ran = ran;
     if let Some(why) = cut.as_ref().and_then(|c| c.server.as_ref()?.failure())
         && !ran.status.as_ref().is_ok_and(|s| s.success())
@@ -3839,7 +3839,7 @@ fn attempt(
             }
         },
         // A live stream's recording yt-dlp said it finished (a Stop after that ended it, or it
-        // failed after the move): the file is there, whole, for MDM to make the MP4 of.
+        // failed after the move): the file is there, whole, for Narcic DM to make the MP4 of.
         (_, Some(f)) if live.is_some() && f.is_file() => f,
         // `--ignore-errors` (subtitles asked) lets yt-dlp end well with no file: the file
         // itself is the proof.
@@ -4056,7 +4056,7 @@ pub(crate) struct PartRun {
 }
 
 /// A run of a part as prepared: what it adds to yt-dlp's arguments (an exact cut's encoders),
-/// MDM's server its ffmpeg reads through (with MDM's engine), and its size as far as told.
+/// Narcic DM's server its ffmpeg reads through (with Narcic DM's engine), and its size as far as told.
 struct Cut {
     args: Vec<String>,
     server: Option<crate::partserve::PartServer>,
@@ -4066,7 +4066,7 @@ struct Cut {
 /// A run of a part on the page looked up into `file` (`info`, its servers as this run moved
 /// them): yt-dlp's choice of formats, the exact cut's encoders for what it makes, the part's
 /// size (`expected`, the window's estimate, else its share of the chosen formats'), and, with
-/// MDM's `engine`, the server each chosen stream is read through (a file over HTTP, an HLS
+/// Narcic DM's `engine`, the server each chosen stream is read through (a file over HTTP, an HLS
 /// playlist; another kind ffmpeg reads itself), its address in the page in their place. `Err(None)`:
 /// stopped meanwhile.
 #[allow(clippy::too_many_arguments)]
@@ -4164,7 +4164,7 @@ fn prepare_part(
     if server.is_some() {
         note(
             progress,
-            "ffmpeg reads the part through MDM's connections".into(),
+            "ffmpeg reads the part through Narcic DM's connections".into(),
         );
     }
     let mut p = progress.lock().unwrap();
@@ -4180,7 +4180,7 @@ fn prepare_part(
     })
 }
 
-/// MDM's server for a part's chosen `formats` (#1662, [`crate::partserve`]): each one over HTTP
+/// Narcic DM's server for a part's chosen `formats` (#1662, [`crate::partserve`]): each one over HTTP
 /// (a file, an HLS playlist) is read through it, its address in the page looked up into `file`
 /// (`info`) made the server's. None when none can be. `page`: yt-dlp, the page's address and the
 /// browser's context, for an address that dies, asked again as the engine's streams are.
@@ -4267,7 +4267,7 @@ fn ends_near(size: Option<u64>, part: &crate::part::Part, duration: Option<f64>)
     Some((end + len / 10.0) as u64 + (1 << 20))
 }
 
-/// A part's progress while its ffmpeg runs (#1662): what MDM's server brought in, or (ffmpeg
+/// A part's progress while its ffmpeg runs (#1662): what Narcic DM's server brought in, or (ffmpeg
 /// reading by itself) the size of the file it writes, against the part's size, every quarter
 /// second; held short of the whole while it runs. Ends when the reading does.
 fn watch_cut(
@@ -4312,7 +4312,7 @@ fn watch_cut(
     }
 }
 
-/// MDM's engine for a video's streams (#769): the engine itself, the arguments yt-dlp chooses
+/// Narcic DM's engine for a video's streams (#769): the engine itself, the arguments yt-dlp chooses
 /// the formats with (`choose`), and the download's engine part under way.
 pub(crate) struct ByEngine {
     engine: crate::streams::Engine,
@@ -4528,7 +4528,7 @@ fn template_text(s: &str) -> String {
     s.replace('%', "%%")
 }
 
-/// yt-dlp's speed when it downloads by itself (#708; MDM's engine downloads every other video,
+/// yt-dlp's speed when it downloads by itself (#708; Narcic DM's engine downloads every other video,
 /// #769): at most `rate` bytes/s.
 pub fn limit_args(rate: Option<u64>) -> Vec<String> {
     rate.map(|r| vec!["--limit-rate".into(), r.to_string()])
@@ -4552,7 +4552,7 @@ const QUALITY: &str = "video:MDMQ %(format_id)s %(resolution)s";
 /// The longest line of yt-dlp's read as one ([`proc::Output`]); its lines are a path at most.
 const MAX_LINE: usize = 1024 * 1024;
 
-/// MDM's own helpers among `helpers` (yt-dlp's program, ffmpeg's) and its own JavaScript
+/// Narcic DM's own helpers among `helpers` (yt-dlp's program, ffmpeg's) and its own JavaScript
 /// runtime, held for a whole video download (#1544): none is switched to a new version (nor its
 /// old Deno removed, #1570) between its runs. File calls (the runtime's `current.json`, each
 /// helper's lock file opened and locked, waiting while a switch writes `current.json`): made on
@@ -4577,7 +4577,7 @@ impl VideoJob {
     /// choice was shown with (every stream), so the progress starts from the whole. `browser`:
     /// what the browser's request for the page carried (proc::FromBrowser). `subs`: the
     /// subtitles to save with it (#68; none for a sound alone, which has no picture to put them
-    /// on). `engine`: MDM's engine, which downloads the streams yt-dlp finds (#769; its options'
+    /// on). `engine`: Narcic DM's engine, which downloads the streams yt-dlp finds (#769; its options'
     /// speed limit is the download's); without it, or for what it can't download, yt-dlp does.
     #[allow(clippy::too_many_arguments)]
     pub fn start(
@@ -4858,7 +4858,7 @@ impl VideoJob {
             choose,
             current: current.clone(),
         });
-        // MDM's own yt-dlp and ffmpeg (and its JavaScript runtime), held by the job's own thread
+        // Narcic DM's own yt-dlp and ffmpeg (and its JavaScript runtime), held by the job's own thread
         // before its first run ([`hold_helpers`]).
         let helpers: Vec<PathBuf> = [Some(exe), ffmpeg]
             .into_iter()
@@ -4925,7 +4925,7 @@ impl VideoJob {
     }
 
     /// Its progress. Stopped only once the engine's download has saved where it stopped, and
-    /// MDM's ffmpeg has made the MP4 it was making ([`Recorder::finishing`]): a start again
+    /// Narcic DM's ffmpeg has made the MP4 it was making ([`Recorder::finishing`]): a start again
     /// before then would find the stream still held, or its files being made.
     pub fn progress(&self) -> Progress {
         let mut p = self.progress.lock().unwrap().clone();
@@ -4938,7 +4938,7 @@ impl VideoJob {
 
     /// Stop (the partial file stays; starting again continues it). Nothing while a live
     /// stream's recording is being saved ([`VideoJob::save`], or once yt-dlp finished it,
-    /// [`finished_live`]): it ends saved. While MDM's ffmpeg makes an earlier recording an MP4
+    /// [`finished_live`]): it ends saved. While Narcic DM's ffmpeg makes an earlier recording an MP4
     /// before a run ([`remade_before_run`]), the job stops once that is done.
     pub fn stop(&self) {
         {
@@ -5161,7 +5161,7 @@ mod tests {
 
     /// A video download's files that "overwrite" (a duplicate added again) removes: exactly what
     /// yt-dlp leaves for its stem, the finished file and subtitles only with `outputs`; never a
-    /// file merely named alike, another stem's, or MDM's own part files.
+    /// file merely named alike, another stem's, or Narcic DM's own part files.
     #[test]
     fn a_videos_own_files_are_exactly_yt_dlps() {
         let dir = tempfile::tempdir().unwrap();
@@ -5318,7 +5318,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let format = std::env::var("MDM_LIVE_FORMAT").unwrap_or_else(|_| "worstaudio".into());
         let ffmpeg = std::env::var("MDM_LIVE_FFMPEG").ok().map(PathBuf::from);
-        // MDM's engine downloads the streams (#769), unless MDM_LIVE_YTDLP_ALONE is set.
+        // Narcic DM's engine downloads the streams (#769), unless MDM_LIVE_YTDLP_ALONE is set.
         let rt = tokio::runtime::Runtime::new().unwrap();
         let engine =
             std::env::var_os("MDM_LIVE_YTDLP_ALONE")
@@ -6448,7 +6448,7 @@ mod tests {
         }
     }
 
-    /// MDM's own yt-dlp at `version`, current in the tools folder `d`: its program.
+    /// Narcic DM's own yt-dlp at `version`, current in the tools folder `d`: its program.
     fn own_ytdlp(d: &Path, version: &str) -> PathBuf {
         let root = crate::autoupdate::Tool::YtDlp.root(d);
         let folder = root.join(version);
@@ -6562,7 +6562,7 @@ mod tests {
         p.events.iter().map(|(_, t)| t.clone()).collect()
     }
 
-    /// A recording saved without MDM's ffmpeg is kept as the MPEG-TS it is, named out of MDM's
+    /// A recording saved without Narcic DM's ffmpeg is kept as the MPEG-TS it is, named out of Narcic DM's
     /// numbering when its name is taken; one that isn't MPEG-TS stays where it is; nothing
     /// recorded is a Stop, and a file yt-dlp finished itself is the download's.
     #[test]
@@ -6634,7 +6634,7 @@ mod tests {
 
     /// Before a live stream is recorded again, an earlier recording is kept aside as
     /// `<stem> (recording N).ts` (the log says so); one that isn't MPEG-TS stops yt-dlp from
-    /// starting. Neither this download's files nor another's of a name MDM numbered.
+    /// starting. Neither this download's files nor another's of a name Narcic DM numbered.
     #[test]
     fn an_earlier_recording_is_kept_aside() {
         let progress = Mutex::new(Progress::default());
@@ -6713,7 +6713,7 @@ mod tests {
 
     /// A live stream's earlier run left empty files (stopped before the recorder's first block):
     /// removed before it records again, none that holds anything, none with yt-dlp's resume state
-    /// beside it, none of MDM's own (`.mdm.part`) nor of another download's name.
+    /// beside it, none of Narcic DM's own (`.mdm.part`) nor of another download's name.
     #[test]
     fn an_earlier_runs_empty_recording_is_removed_and_nothing_else() {
         let progress = Mutex::new(Progress::default());
@@ -6775,7 +6775,7 @@ mod tests {
             ["The earlier recording was kept as Talk (recording 1).ts"]
         );
         // yt-dlp's resume state beside it (its own download in pieces, a stream's too), a DASH
-        // stream's part (MP4), MDM's engine's part, one not MPEG-TS, an empty one: all left
+        // stream's part (MP4), Narcic DM's engine's part, one not MPEG-TS, an empty one: all left
         // alone.
         std::fs::write(&part, ts(1000)).unwrap();
         std::fs::write(d.join("Talk.mp4.ytdl"), b"{}").unwrap();
@@ -6878,7 +6878,7 @@ mod tests {
 
     /// MPEG-TS under an MP4's name, by its content and its name only: never a `.ts`, nor
     /// another download's or a stream's file. Before a run it is kept aside (nothing lost, the
-    /// download starts over) without MDM's ffmpeg or with one that fails, an `.m4a` too; one that
+    /// download starts over) without Narcic DM's ffmpeg or with one that fails, an `.m4a` too; one that
     /// can't be kept aside stops the run, as it is. Once yt-dlp finished a recording it is the
     /// download's `<stem>.ts`.
     #[test]
@@ -7144,7 +7144,7 @@ mod tests {
     }
 
     /// Real ffmpeg: `MDM_LIVE_FFMPEG=<ffmpeg> cargo test -p mdm-tools real_ -- --ignored
-    /// --nocapture` (ffprobe beside it, as MDM's ffmpeg has it). `args` for ffmpeg, which must end
+    /// --nocapture` (ffprobe beside it, as Narcic DM's ffmpeg has it). `args` for ffmpeg, which must end
     /// well.
     fn ffmpeg_made(ffmpeg: &Path, args: &[&str], out: &Path) {
         let made = std::process::Command::new(ffmpeg)

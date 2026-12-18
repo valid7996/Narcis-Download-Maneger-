@@ -109,7 +109,7 @@ def files_of(data, prefix):
 
 
 def without_changes(text):
-    """lib.rs without MDM's header comment and arms; the arms taken out, in order."""
+    """lib.rs without Narcic DM's header comment and arms; the arms taken out, in order."""
     lines = text.splitlines(keepends=True)
     i = 0
     while i < len(lines) and lines[i].startswith("//"):

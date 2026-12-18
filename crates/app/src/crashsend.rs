@@ -59,7 +59,7 @@ fn is_release(s: &Session, debug: bool) -> bool {
         && s.install != mdm_tools::update::Install::Source.label()
 }
 
-/// MDM's own network (Options → Proxy / Socks and DNS, as its updates and symbols go) to the
+/// Narcic DM's own network (Options → Proxy / Socks and DNS, as its updates and symbols go) to the
 /// relay.
 fn client(url: &str) -> Option<reqwest::Client> {
     let url = url::Url::parse(url).ok()?;

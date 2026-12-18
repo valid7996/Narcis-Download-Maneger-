@@ -1,6 +1,6 @@
-//! A web page MDM reads: its links for Link grabber (`mdm_engine::html::links`) and the videos
+//! A web page Narcic DM reads: its links for Link grabber (`mdm_engine::html::links`) and the videos
 //! it declares (`mdm_engine::html::declared_videos`, JSON-LD, Open Graph, Twitter's card), and
-//! the one MDM would follow (`mdm_tools::declared::chosen`).
+//! the one Narcic DM would follow (`mdm_tools::declared::chosen`).
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;

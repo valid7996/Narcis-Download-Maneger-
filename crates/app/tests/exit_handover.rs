@@ -1,5 +1,5 @@
 //! Issue #1651: `/exit` (a second launch's, as the installer and Tasks → Exit send it) sometimes
-//! didn't quit MDM while a dialog was open or the main window was minimized, and a hand-over
+//! didn't quit Narcic DM while a dialog was open or the main window was minimized, and a hand-over
 //! could reach the app twice (a "Duplicate download link" no second `/d` asked for). The real
 //! app, off the screens (MDM_OFFSCREEN), with a data folder and a download folder of its own:
 //! `/exit` in each window state must arrive and quit it, and many `/d` sent at once, with a
@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_narcicdm");
 
 /// The app's log so far (every file of `logs/`).
 fn log(data: &Path) -> String {
@@ -107,7 +107,8 @@ fn quits_within(app: &mut Child, wait: Duration) -> bool {
     false
 }
 
-const MAGNET: &str = "magnet:?xt=urn:btih:5b4f0c3a9e1d27f86c0b3a4e9d1f2a7c6e8b0d14&dn=MDM%20test";
+const MAGNET: &str =
+    "magnet:?xt=urn:btih:5b4f0c3a9e1d27f86c0b3a4e9d1f2a7c6e8b0d14&dn=Narcic DM%20test";
 
 /// `/exit` after `before` (second launches, each waited for by its window's line), five times.
 fn exit_after(before: &[(&[&str], Option<&str>)]) {
@@ -136,7 +137,7 @@ fn exit_after(before: &[(&[&str], Option<&str>)]) {
         );
         assert!(
             quit,
-            "round {round}: MDM didn't quit 15 s after /exit:\n{text}"
+            "round {round}: Narcic DM didn't quit 15 s after /exit:\n{text}"
         );
     }
 }
@@ -205,7 +206,10 @@ fn exit_while_the_channel_is_full() {
             text.contains("command Exit"),
             "round {round}: /exit never arrived:\n{text}"
         );
-        assert!(quit, "round {round}: MDM didn't quit after /exit:\n{text}");
+        assert!(
+            quit,
+            "round {round}: Narcic DM didn't quit after /exit:\n{text}"
+        );
     }
 }
 
@@ -263,7 +267,7 @@ fn many_downloads_at_once_each_arrive_once() {
         std::panic::resume_unwind(e);
     }
     let text = log(&data);
-    assert!(quit, "MDM didn't quit after /exit:\n{text}");
+    assert!(quit, "Narcic DM didn't quit after /exit:\n{text}");
     assert!(
         !text.contains("window opened: duplicate"),
         "a Duplicate download link opened:\n{text}"

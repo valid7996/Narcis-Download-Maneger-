@@ -1,4 +1,4 @@
-//! Files handed over by a paired MDM (#2141): what it sends instead of an address this MDM's
+//! Files handed over by a paired Narcic DM (#2141): what it sends instead of an address this Narcic DM's
 //! edition doesn't download, or a download it finished. Started with the file's name, size and
 //! SHA-256 (`POST /api/file`); sent piece by piece, each at the length held so far (`PUT
 //! /api/file/<id>?at=`), so a handover cut off goes on from there, after a restart too; then

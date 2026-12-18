@@ -27,7 +27,7 @@ const MAIN_RECT_PX: &str = "mdm-main-rect-px";
 /// every screen whatever its scale (#1311).
 pub fn publish_main_rect(ctx: &egui::Context) {
     let outer = ctx.input(|i| i.viewport().outer_rect);
-    // Linux, X11: the outline the window shows, as MDM knows it (winit's frame around the
+    // Linux, X11: the outline the window shows, as Narcic DM knows it (winit's frame around the
     // window can lag a change of decorations, and a drawn frame's shadow isn't the window).
     #[cfg(target_os = "linux")]
     let outer = crate::unix::csd::main_outline(ctx).or(outer);
@@ -638,7 +638,7 @@ pub fn keep_theme(
                     if lifted {
                         tracing::info!("window {title:?} shown behind another program's: lifted");
                     }
-                    // Lifted, it is the key window of an active MDM already. No `focus` on top:
+                    // Lifted, it is the key window of an active Narcic DM already. No `focus` on top:
                     // winit's activates the whole app again, which brought the main window up.
                     TRIES
                 }
@@ -702,7 +702,7 @@ pub const FILE_INFO: &str = "file-info";
 
 /// A window that must be on the screen and isn't (hidden, not minimized): shown again after a
 /// moment, however it got that way, directly: winit believes it is still visible and ignores
-/// `Visible(true)`. The other platforms have nothing to ask: MDM's windows have no owner there,
+/// `Visible(true)`. The other platforms have nothing to ask: Narcic DM's windows have no owner there,
 /// and the window manager doesn't say whether it shows a window.
 #[cfg(windows)]
 fn keep_on_screen(ctx: &egui::Context, key: egui::Id, title: &str) {
@@ -968,7 +968,7 @@ enum Kind {
     },
 }
 
-/// Interactive dialogs (`Plain` and `Question`) activate MDM and come forward when shown on
+/// Interactive dialogs (`Plain` and `Question`) activate Narcic DM and come forward when shown on
 /// macOS; passive `Notice` windows (`Download complete`) stay non-activating so typing in another
 /// program is never interrupted.
 fn dialog_activates_on_open(kind: Kind) -> bool {
@@ -1508,7 +1508,7 @@ fn toggle_maximized(ctx: &egui::Context, hwnd: Option<isize>) {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FrameInput {
     /// A right-click on the title bar: the window menu, at the pointer (`unix::csd` asks the
-    /// window manager for its own; else MDM shows one).
+    /// window manager for its own; else Narcic DM shows one).
     Menu(Pos2),
 }
 
@@ -1518,7 +1518,7 @@ pub fn window_filled(ctx: &egui::Context) -> bool {
     ctx.input(|i| i.viewport().maximized == Some(true) || i.viewport().fullscreen == Some(true))
 }
 
-/// A window whose title bar and frame MDM draws where the window manager doesn't frame it
+/// A window whose title bar and frame Narcic DM draws where the window manager doesn't frame it
 /// (client-side decorations: Linux; theme API step 8). On Windows the frame's hit test does all
 /// of this (win32::set_caption_hits). Through egui's portable viewport commands, so the window
 /// manager moves and sizes the window (its snapping and tiling keep working):
@@ -1754,7 +1754,7 @@ impl AddUrl {
         }
     }
 
-    /// The clipboard's text in the box, when it is an address MDM downloads and the box is
+    /// The clipboard's text in the box, when it is an address Narcic DM downloads and the box is
     /// still empty (nothing typed or picked meanwhile).
     fn fill_from_clipboard(&mut self, clip: &str) {
         let clip = clip.trim();
@@ -2380,7 +2380,7 @@ pub(crate) struct PlaceAsk {
     /// The place the early download already has, when there is one (#597): its own part and
     /// state files beside exactly this path are its own, not other data.
     pub own: Option<PathBuf>,
-    /// A name MDM gave: numbered on when it is taken there (`naming::destination`). A typed one
+    /// A name Narcic DM gave: numbered on when it is taken there (`naming::destination`). A typed one
     /// only has its folder looked at (its download is numbered as it starts if it is taken).
     pub number: bool,
 }
@@ -2454,7 +2454,7 @@ impl SaveAsPlace {
         self.own = own;
     }
 
-    /// `name` in `dir` as MDM names it: Save As's text for now (fitted, not numbered: no wait
+    /// `name` in `dir` as Narcic DM names it: Save As's text for now (fitted, not numbered: no wait
     /// for the disk), its free numbered name asked for.
     pub fn name_in(&mut self, dir: &Path, name: &str) -> String {
         let shown = display_path(&mdm_engine::naming::guess(dir, name));
@@ -2490,7 +2490,7 @@ impl SaveAsPlace {
     }
 
     /// Each frame, never waiting: once the answer has come for what Save As (`save_as`) still
-    /// shows, a name MDM gave takes its free numbered name; whether its folder is there. None
+    /// shows, a name Narcic DM gave takes its free numbered name; whether its folder is there. None
     /// while it hasn't come, or when Save As was typed over since.
     pub fn follow(&mut self, save_as: &mut String) -> Option<bool> {
         let (ask, shown, asked) = self.asking.as_mut()?;
@@ -2546,7 +2546,7 @@ pub struct FileInfo {
     /// … category on last selected" says.
     pub remember: bool,
     url_text: String,
-    /// The URL box holds no address MDM downloads: Start and Later wait.
+    /// The URL box holds no address Narcic DM downloads: Start and Later wait.
     url_bad: bool,
     /// Save As has been given the focus (once, when the dialog opens).
     focused: bool,
@@ -2579,7 +2579,7 @@ pub struct FileInfo {
     pub context: mdm_ipc::Command,
     /// Start or Later held while the folder is looked at, and asked to be created when missing.
     asking: FolderGate<Start>,
-    /// Save As's name was typed by the user (its keys), not given by MDM or the Save dialog
+    /// Save As's name was typed by the user (its keys), not given by Narcic DM or the Save dialog
     /// since (#1447): a file already there under it is asked about as Start or Later is
     /// pressed (`replacing`), not numbered without a word.
     typed: bool,
@@ -2636,7 +2636,7 @@ pub struct FileInfo {
     /// file (its edition doesn't download the address: it is downloaded here first). The app
     /// sets it each frame; none: no Send to button (and never in a phone's layout).
     pub peers: Vec<(String, bool)>,
-    /// The MDM picked in Send to (by its place in `peers`): the app sends the address there
+    /// The Narcic DM picked in Send to (by its place in `peers`): the app sends the address there
     /// (`Closed`), or adds the download here and hands its file over once done (`Done`).
     pub send_to: Option<usize>,
     /// Certificates allowed for this download only ("Continue once", #1964).
@@ -2899,7 +2899,7 @@ impl FileInfo {
     }
 
     /// The account that takes the address appeared or changed (the services' host lists are
-    /// read when MDM starts, and Options may change them while the dialog is open): looked up
+    /// read when Narcic DM starts, and Options may change them while the dialog is open): looked up
     /// again its way. A download the browser had started keeps the browser's answer, and goes
     /// directly unless the line is ticked.
     fn follow_route(&mut self, ctx: &egui::Context) {
@@ -2914,7 +2914,7 @@ impl FileInfo {
         }
     }
 
-    /// The URL box changed: a new address MDM downloads is the one to download (looked up
+    /// The URL box changed: a new address Narcic DM downloads is the one to download (looked up
     /// again; its file name too, unless Save As was edited); anything else holds Start and
     /// Later back.
     fn url_edited(&mut self, ctx: &egui::Context) {
@@ -3000,7 +3000,7 @@ impl FileInfo {
         // Fitted to the new folder too (#28): a deeper one leaves a long name less room.
         self.save_as = self.place.name_in(folder, &name);
         self.edited = true;
-        // MDM's name in that folder now: numbered there when taken.
+        // Narcic DM's name in that folder now: numbered there when taken.
         self.typed = false;
     }
 
@@ -3141,7 +3141,7 @@ impl FileInfo {
         });
         Some(match answer.flatten() {
             Some(r) => r,
-            // i18n: tooltip of Download File Info's greyed Preview button while MDM asks the server whether it can look inside the ZIP (#1775)
+            // i18n: tooltip of Download File Info's greyed Preview button while Narcic DM asks the server whether it can look inside the ZIP (#1775)
             None => Err(crate::i18n::t("Looking inside the ZIP...").to_owned()),
         })
     }
@@ -3333,7 +3333,7 @@ impl FileInfo {
         self.given_dir.is_some()
     }
 
-    /// The folder Save As puts a name MDM gives in: the command line's `/p` folder (#2633),
+    /// The folder Save As puts a name Narcic DM gives in: the command line's `/p` folder (#2633),
     /// else `c`'s ([`Self::folder_of`]).
     fn start_folder(&self, c: Category) -> PathBuf {
         self.given_dir.clone().unwrap_or_else(|| self.folder_of(c))
@@ -3345,7 +3345,7 @@ impl FileInfo {
     }
 
     /// Whether Save As's folder is there, as looked at off the window's thread for the name it
-    /// shows now (None: not known yet). A name MDM gave has its free numbered name by then.
+    /// shows now (None: not known yet). A name Narcic DM gave has its free numbered name by then.
     pub fn folder_found(&mut self) -> Option<bool> {
         self.place.folder(&mut self.save_as)
     }
@@ -3354,7 +3354,7 @@ impl FileInfo {
     /// held while the disk is looked at (`exists`, off the window's thread), then the duplicate
     /// question about it (`show`). Overwrite: the download replaces that file as it completes
     /// ([`Self::replaces`], as the Save dialog's Replace? does); numbered name: as before, the
-    /// download is numbered as it starts; Cancel: back to the dialog. A name MDM gave, and the
+    /// download is numbered as it starts; Cancel: back to the dialog. A name Narcic DM gave, and the
     /// early download's own place (its file finished behind the dialog), ask nothing.
     fn ask_replace(
         &mut self,
@@ -4030,7 +4030,7 @@ impl FileInfo {
         out
     }
 
-    /// Why Start Download and Download Later are held back now: an address MDM doesn't download,
+    /// Why Start Download and Download Later are held back now: an address Narcic DM doesn't download,
     /// or a Save As that names no file (empty, a folder, or the profile folder it made).
     pub(crate) fn start_blocked(&self, ctx: &egui::Context) -> Option<&'static str> {
         let name_bad = {
@@ -4071,7 +4071,7 @@ impl FileInfo {
 
     /// Save As names a file whose path, with the part and state files saved beside it while it
     /// downloads, is past the system's limits (#1102): checked as it is typed, since its
-    /// download would fail at 0%. A name MDM gives is already fitted (`naming::guess`).
+    /// download would fail at 0%. A name Narcic DM gives is already fitted (`naming::guess`).
     fn name_too_long(&self) -> bool {
         let dest = self.dest();
         dest.file_name().is_some() && !mdm_engine::naming::path_fits(&dest)
@@ -4080,7 +4080,7 @@ impl FileInfo {
     /// Download File Info on a phone: the phone design's "Add a link" sheet, rising from the
     /// bottom. The address with Paste; the file's card (its type, name and size; the pencil
     /// renames it in a dialog, in its folder); Save to (its category's folder, a tap picks
-    /// another category); ZIP preview when it can be had; then Download later and MDM's green
+    /// another category); ZIP preview when it can be had; then Download later and Narcic DM's green
     /// Start download. A tap above the sheet or Back cancels, as Cancel does.
     fn phone_window(
         &mut self,
@@ -4579,7 +4579,7 @@ fn cancel_waiting(ctx: &egui::Context, n: usize, nth: Nth) -> Outcome<bool> {
     question_nth(
         ctx,
         "cancel-waiting",
-        "Mister Download Manager",
+        "Narcic DM",
         [374.0, 100.0 + extra],
         false,
         winui::BG(),
@@ -4686,7 +4686,7 @@ fn not_enough_space(ctx: &egui::Context, text: &str, nth: Nth) -> Outcome<()> {
     question_nth(
         ctx,
         "not-enough-space",
-        "Mister Download Manager",
+        "Narcic DM",
         [374.0, 100.0 + extra],
         false,
         winui::BG(),
@@ -5076,7 +5076,7 @@ pub struct Complete {
     pub opening: Option<crate::launch::Asked<PathBuf, bool>>,
     /// Snooze picked a time (#741): the window closes, and no other opens until then.
     pub snooze: Option<crate::finish::SnoozeFor>,
-    /// The file was dragged out of the box to a place MDM couldn't learn (#869): Open and Open
+    /// The file was dragged out of the box to a place Narcic DM couldn't learn (#869): Open and Open
     /// folder say so.
     pub moved_away: bool,
     /// How long it downloaded (#2433), milliseconds of active time; None for a download from
@@ -5303,7 +5303,7 @@ impl Complete {
                 // Drag handle: white box with a 1 px #828790 border; drag it to drop the file into
                 // Explorer, a mail or a chat (IDM 5.05). The drop target decides, as for a file
                 // dragged in Explorer: moved on the same drive (or with Shift), copied to another
-                // (or with Ctrl), and MDM's download follows a move (#869). Windows only: dragging
+                // (or with Ctrl), and Narcic DM's download follows a move (#869). Windows only: dragging
                 // a file out to another app goes through OLE there; Linux and macOS have no such
                 // drag built yet (no drag source in their window library), so the handle isn't
                 // shown there and nothing is moved: Open folder is the way to the file.
@@ -5656,7 +5656,7 @@ impl GroupDone {
                     unreachable!("three buttons")
                 };
                 let folder = btn(ui, folder_at, "Open folder", ButtonKind::Default);
-                // i18n: button: shows these downloads in MDM's list, selected
+                // i18n: button: shows these downloads in Narcic DM's list, selected
                 let list = btn(ui, list_at, "Show in list", ButtonKind::Normal);
                 // i18n: verb: closes this window
                 let close = btn(ui, close_at, "Close", ButtonKind::Normal);
@@ -5781,7 +5781,7 @@ impl SpeedSettings {
                     ui,
                     o + vec2(11.0, 86.0),
                     &mut self.on_startup,
-                    "Always turn on Speed Limiter on Mister Download Manager startup",
+                    "Always turn on Speed Limiter on Narcic DM startup",
                     true,
                 );
                 // Beyond IDM: a limit for all downloads together.
@@ -6212,8 +6212,8 @@ impl LimitNotice {
 /// download's own "Turn off computer when done" turned the computer off 30 s after that one
 /// finished, and the others still running were cut off), saying how many; then, for Turn off, a
 /// 30 s countdown that can be cancelled (or skipped) before the computer shuts down, sleeps or
-/// hibernates, and a 10 s one before MDM exits (#2487: Options → Downloads' "Exit MDM when all
-/// downloads finish" would otherwise end MDM the moment the last download finished, with no
+/// hibernates, and a 10 s one before Narcic DM exits (#2487: Options → Downloads' "Exit Narcic DM when all
+/// downloads finish" would otherwise end Narcic DM the moment the last download finished, with no
 /// way out). Hang up acts once the wait is over, without a countdown, as before. IDM's own
 /// prompt is [unknown] (lab); turning a computer off unannounced is not acceptable.
 pub struct WhenDoneCountdown {
@@ -6235,7 +6235,7 @@ pub enum WhenDoneStep {
 
 impl WhenDoneCountdown {
     pub const SECONDS: u64 = 30;
-    /// The countdown before MDM exits (#2487): long enough to see it and press Cancel.
+    /// The countdown before Narcic DM exits (#2487): long enough to see it and press Cancel.
     pub const EXIT_SECONDS: u64 = 10;
 
     pub fn new(w: crate::queue::WhenDone) -> Self {
@@ -6321,8 +6321,8 @@ impl WhenDoneCountdown {
                         &all,
                     ),
                     (None, true) => {
-                        // i18n: the Exit when done window, under "Waiting for 2 downloads to finish.": after they finish, MDM closes
-                        crate::i18n::t("After that, Mister Download Manager will exit.").to_owned()
+                        // i18n: the Exit when done window, under "Waiting for 2 downloads to finish.": after they finish, Narcic DM closes
+                        crate::i18n::t("After that, Narcic DM will exit.").to_owned()
                     }
                     (None, false) => {
                         // i18n: the Hang up modem when done window, under "Waiting for 2 downloads to finish.": after they finish, the dial-up connection is ended
@@ -6336,8 +6336,8 @@ impl WhenDoneCountdown {
                 let n = seconds(left_of(step));
                 let sentence = match self.w.turn_off {
                     None => {
-                        // i18n: the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps MDM open
-                        crate::i18n::t("Mister Download Manager will exit in {n} seconds.")
+                        // i18n: the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps Narcic DM open
+                        crate::i18n::t("Narcic DM will exit in {n} seconds.")
                     }
                     Some(TurnOff::Sleep) => {
                         crate::i18n::t("The computer will go to sleep in {n} seconds.")
@@ -6389,7 +6389,7 @@ impl WhenDoneCountdown {
         question(
             ctx,
             "turn-off",
-            "Mister Download Manager",
+            "Narcic DM",
             [width, 100.0 + extra],
             false,
             winui::LIGHT_BG(),
@@ -6414,7 +6414,7 @@ impl WhenDoneCountdown {
                 // one pushes Cancel right.
                 // Exit's countdown acts with "Exit now", Turn off's with "Turn off now".
                 let now_label = if self.w.turn_off.is_none() {
-                    // i18n: button, the Exit when done window's countdown (#2487): MDM exits at once
+                    // i18n: button, the Exit when done window's countdown (#2487): Narcic DM exits at once
                     crate::i18n::mark("Exit now")
                 } else {
                     crate::i18n::mark("Turn off now")
@@ -6491,7 +6491,7 @@ fn left_of(step: WhenDoneStep) -> std::time::Duration {
 /// Never set for users.
 const TEST_TURN_OFF: &str = "MDM_TEST_TURN_OFF";
 
-/// Whether a "when done" power action (`what`) stays undone, logged only: a test's copy of MDM
+/// Whether a "when done" power action (`what`) stays undone, logged only: a test's copy of Narcic DM
 /// ([`TEST_TURN_OFF`], [`crate::hands_off`]).
 pub fn power_held_for_test(what: &str) -> bool {
     let file = std::env::var_os(TEST_TURN_OFF).filter(|v| !v.is_empty());
@@ -6669,7 +6669,7 @@ impl ConfirmDelete {
                 let text = if n == 1 && self.unfinished {
                     crate::i18n::t(
                         "The selected download is not complete. Are you sure you want to delete
-it from Mister Download Manager list of downloads?",
+it from Narcic DM list of downloads?",
                     )
                     .to_owned()
                 } else if n == 1 {
@@ -6677,7 +6677,7 @@ it from Mister Download Manager list of downloads?",
                     let name = self.name.clone();
                     crate::i18n::fmt(
                         crate::i18n::t(
-                            "Are you sure you want to delete \"{name}\" from Mister Download Manager list of downloads?",
+                            "Are you sure you want to delete \"{name}\" from Narcic DM list of downloads?",
                         ),
                         // A file name keeps its own direction (an Arabic one reads right to left).
                         &[("name", &crate::i18n::isolate(&name))],
@@ -6689,8 +6689,8 @@ it from Mister Download Manager list of downloads?",
                         // i18n: never shown for a single download
                         &crate::i18n::tn(
                             n,
-                            "Are you sure you want to delete {n} download from Mister Download Manager list of downloads?",
-                            "Are you sure you want to delete these {n} downloads from Mister Download Manager list of downloads?",
+                            "Are you sure you want to delete {n} download from Narcic DM list of downloads?",
+                            "Are you sure you want to delete these {n} downloads from Narcic DM list of downloads?",
                         ),
                         &[("n", &crate::i18n::integer(n))],
                     )
@@ -7228,7 +7228,7 @@ pub fn raise(ctx: &egui::Context, viewport: ViewportId) {
         #[cfg(target_os = "macos")]
         {
             // macOS: the window alone, as when it opened (`unix::macos_bring_window_forward`).
-            // Activating MDM and winit's focus brought every window of MDM forward with it: the
+            // Activating Narcic DM and winit's focus brought every window of Narcic DM forward with it: the
             // browser's same address again put the main window in front of the browser, behind
             // its Download File Info (#1825). A window not on screen as it is (minimized, its
             // title not known yet) comes back as before.
@@ -7244,12 +7244,12 @@ pub fn raise(ctx: &egui::Context, viewport: ViewportId) {
     }
 }
 
-/// Bring `viewport`'s window to the front with the keyboard: every window of MDM comes forward
+/// Bring `viewport`'s window to the front with the keyboard: every window of Narcic DM comes forward
 /// through here (a test holds the line), never by egui's `Focus` command. On Windows winit
 /// carries that command out with a made-up Left Alt press and release (`SendInput`, to get past
 /// Windows' foreground lock), and every program listening for Alt across the system heard it:
-/// a push-to-talk key went off when the browser asked MDM for a window (#1645). There the
-/// window comes forward MDM's own way once it shows ([`focus_pending`], each frame), with the
+/// a push-to-talk key went off when the browser asked Narcic DM for a window (#1645). There the
+/// window comes forward Narcic DM's own way once it shows ([`focus_pending`], each frame), with the
 /// right to the foreground the browser's native host or a second launch passed on, else joined
 /// to the input of the window in front; a refusal even then flashes its taskbar button, as
 /// Windows means a program in the background to ask. Linux and macOS: winit's focus, which sends
@@ -7379,7 +7379,7 @@ fn tell_turn_off_failed(why: String) {
 pub enum DraggedOut {
     /// Moved there (the shell said where).
     Moved(PathBuf),
-    /// Gone from its place, to somewhere MDM couldn't learn (a program that took it, the
+    /// Gone from its place, to somewhere Narcic DM couldn't learn (a program that took it, the
     /// Recycle Bin).
     MovedAway,
 }
@@ -7420,7 +7420,7 @@ pub fn dragged_out() -> Vec<Followed> {
 /// Windows: OLE's drag, which offers a move too ([`crate::win32::drag_files_out`]). Linux (X11
 /// and XWayland: XDND) and macOS (AppKit's dragging session): the files' addresses
 /// ([`file_urls`]) as a copy, so the download keeps its file and nothing is followed
-/// ([`crate::unix::drag_files_out`]); MDM's own Wayland windows have none (winit gives no drag
+/// ([`crate::unix::drag_files_out`]); Narcic DM's own Wayland windows have none (winit gives no drag
 /// source there, the function says why). Android has no drag of files between apps from a list:
 /// Share is the way there.
 #[cfg(any(windows, target_os = "linux", target_os = "macos"))]
@@ -7474,7 +7474,7 @@ fn drag_downloads_out_ole(
     }
 }
 
-/// The files of a drag out of MDM as file addresses (`file:///home/me/Downloads/a%20b.zip`), one
+/// The files of a drag out of Narcic DM as file addresses (`file:///home/me/Downloads/a%20b.zip`), one
 /// for each file, in the order given: what XDND's `text/uri-list` and AppKit's pasteboard carry
 /// (Windows' drag carries the paths themselves). A path that can't be one (not absolute) is left
 /// out.
@@ -7591,7 +7591,7 @@ pub fn open_file(path: &Path) {
 }
 
 /// [`open_file`] for a download: `moved_away`, its file was dragged out of Download complete to
-/// a place MDM couldn't learn (#869), which is said when it isn't there.
+/// a place Narcic DM couldn't learn (#869), which is said when it isn't there.
 pub fn open_download(path: &Path, moved_away: bool) {
     let path = path.to_owned();
     crate::launch::spawn("open file", move || {
@@ -7646,20 +7646,20 @@ pub fn open_download_now(path: &Path, moved_away: bool) -> bool {
     })
 }
 
-/// Why a download's file isn't where MDM saved it, when it was dragged out of Download complete
-/// (#869) or the list (#1210) to a place MDM couldn't learn.
+/// Why a download's file isn't where Narcic DM saved it, when it was dragged out of Download complete
+/// (#869) or the list (#1210) to a place Narcic DM couldn't learn.
 fn moved_away_text(path: &Path) -> String {
     let name = crate::i18n::isolate(&path.file_name().unwrap_or_default().to_string_lossy());
     crate::i18n::fmt(
         crate::i18n::t(
-            "{file} was moved elsewhere by dragging it out of MDM, and MDM couldn't learn where. Look for it where you dropped it.",
+            "{file} was moved elsewhere by dragging it out of Narcic DM, and Narcic DM couldn't learn where. Look for it where you dropped it.",
         ),
         &[("file", &name)],
     )
 }
 
 /// Hand the downloaded file `path` to `hand` (which opens it, or shows a chooser for it), or say
-/// why not: moved or deleted since (`moved_away`: dragged out to a place MDM couldn't learn,
+/// why not: moved or deleted since (`moved_away`: dragged out to a place Narcic DM couldn't learn,
 /// #869), or `hand`'s error. True when it was handed over. Waits for `hand`, so it runs on a
 /// thread other than the window's.
 /// The file no app could open, last (the phone's "Open" message offers Share and Open folder).
@@ -7704,7 +7704,7 @@ pub fn show_in_folder(path: &Path) {
 }
 
 /// [`show_in_folder`] for a download: `moved_away`, its file was dragged out of Download
-/// complete to a place MDM couldn't learn (#869): when it isn't there, that is said instead of
+/// complete to a place Narcic DM couldn't learn (#869): when it isn't there, that is said instead of
 /// opening the folder it left.
 pub fn show_download_in_folder(path: &Path, moved_away: bool) {
     let path = path.to_owned();
@@ -7777,7 +7777,7 @@ pub fn open_download_with(path: &Path, moved_away: bool) {
                     std::io::Error::from_raw_os_error(hr).to_string()
                 })
             }
-            // Linux and macOS have no chooser MDM can call for a file: the desktop's opener
+            // Linux and macOS have no chooser Narcic DM can call for a file: the desktop's opener
             // (xdg-open, which goes through the desktop portal in a sandbox, or macOS's `open`)
             // opens it with the program set for its type, which the user changes there.
             #[cfg(all(not(windows), not(target_os = "android")))]
@@ -7794,7 +7794,7 @@ pub fn open_download_with(path: &Path, moved_away: bool) {
 }
 
 /// A finished download's file to Android's share sheet (another app, a message, nearby
-/// devices). Android only: the desktop's systems have no share sheet MDM calls this way, and the
+/// devices). Android only: the desktop's systems have no share sheet Narcic DM calls this way, and the
 /// menu offers it only there.
 pub fn share_download(path: &Path, moved_away: bool) {
     let path = path.to_owned();
@@ -9293,8 +9293,8 @@ fn ensure_folder_with<T>(
     .map(|(v, _)| v)
 }
 
-/// A missing download folder made at once, without the Create folder question, when it is MDM's
-/// own: on Android, a folder in MDM's own `Download/MisterDownloadManager` (its category folders,
+/// A missing download folder made at once, without the Create folder question, when it is Narcic DM's
+/// own: on Android, a folder in Narcic DM's own `Download/NarcicDM` (its category folders,
 /// made the first time one is used). Any other (a path typed in the desktop's layout on a tablet,
 /// a picked folder gone since) is asked about. None: not tried; Some(Err): tried, and why it
 /// failed (the question shows it).
@@ -9314,7 +9314,7 @@ fn made_without_asking(folder: &Path) -> Option<Result<(), String>> {
     })
 }
 
-/// Whether `folder` is MDM's own download folder or one in it (Android's).
+/// Whether `folder` is Narcic DM's own download folder or one in it (Android's).
 #[cfg(target_os = "android")]
 fn mdm_own_folder(folder: &Path) -> bool {
     crate::android::downloads_dir().is_some_and(|own| folder.starts_with(own))
@@ -9336,7 +9336,7 @@ pub type ReplaceGate<T> = Gate<T, bool, Duplicate>;
 /// duplicate question about that file ([`Duplicate::file`], shown by `show`). Its overwrite
 /// answer gives `true` (the download replaces the file as it completes, `Item::replace_file`),
 /// its numbered name `false` (numbered as the download starts, as before); Cancel goes back to
-/// the dialog. A name MDM gave (not `typed`) passes as it is, numbered as it starts if taken.
+/// the dialog. A name Narcic DM gave (not `typed`) passes as it is, numbered as it starts if taken.
 /// `gate` lives in the dialog, across frames.
 pub fn ensure_replace_asked<T>(
     ctx: &egui::Context,
@@ -9348,7 +9348,7 @@ pub fn ensure_replace_asked<T>(
     show: impl FnOnce(&mut Duplicate, &egui::Context) -> Outcome<usize>,
 ) -> Outcome<(T, bool)> {
     if !typed && gate.idle() {
-        // Nothing to ask about a name MDM gave: no look at the disk either.
+        // Nothing to ask about a name Narcic DM gave: no look at the disk either.
         return out.map(|v| (v, false));
     }
     gate.pass(
@@ -10467,7 +10467,10 @@ mod tests {
             "in front now, still on its own"
         );
         forget_window(&ctx, ViewportId::from_hash_of("owned-test"), key);
-        assert!(owned_by_main(&ctx, key, || true), "opened from MDM: owned");
+        assert!(
+            owned_by_main(&ctx, key, || true),
+            "opened from Narcic DM: owned"
+        );
         assert!(owned_by_main(&ctx, key, || panic!("asked again")));
     }
 
@@ -10761,7 +10764,7 @@ mod tests {
         assert_eq!(fill("magnet:?xt=urn:btih:ab"), "magnet:?xt=urn:btih:ab");
         assert_eq!(fill("some words"), "");
         assert_eq!(fill("mailto:a@b.example"), "");
-        // #1782: a wrapped link is shown as the address inside it; one with nothing MDM
+        // #1782: a wrapped link is shown as the address inside it; one with nothing Narcic DM
         // downloads inside is not taken.
         assert_eq!(
             fill("thunder://QUFodHRwOi8vZGwuZXhhbXBsZS5jb20vZmlsZXMvc2V0dXAuZXhlWlo="),
@@ -10878,7 +10881,7 @@ mod tests {
                         ui.painter().text(
                             origin + vec2(10.0, 10.0),
                             egui::Align2::LEFT_TOP,
-                            "Mister Download Manager",
+                            "Narcic DM",
                             egui::FontId::proportional(12.0),
                             egui::Color32::BLACK,
                         );
@@ -11505,7 +11508,7 @@ mod tests {
         assert_eq!(fi.replaces(), Some(taken));
     }
 
-    /// #1447: what asks nothing. A typed name no file has; a name MDM gave, even one a file has
+    /// #1447: what asks nothing. A typed name no file has; a name Narcic DM gave, even one a file has
     /// by now (numbered as it starts, as before, and let go in the same frame: no look at the
     /// disk); the name of the download started early behind the dialog (#597: its own file).
     #[test]
@@ -11522,7 +11525,7 @@ mod tests {
         assert!(matches!(out, Some(Outcome::Done(Start::Now))));
         assert_eq!(fi.replaces(), None);
 
-        // MDM's name (a category or folder chosen gives it again), the file there meanwhile.
+        // Narcic DM's name (a category or folder chosen gives it again), the file there meanwhile.
         fi.set_category(Category::General);
         fi.save_as = display_path(&taken);
         let ctx = egui::Context::default();

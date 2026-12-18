@@ -17,10 +17,10 @@ python tools/shots/make.py check
 `make.py` (no step named: `shoot`, then `build`) runs `tools/lab/docs-shots.ps1` twice, light
 then dark, with every window the list needs:
 
-- its own MDM (its own data folder and download folder, `MDM_DATA_DIR`), off the screens
+- its own Narcic DM (its own data folder and download folder, `MDM_DATA_DIR`), off the screens
   (`MDM_OFFSCREEN=1`: no window, taskbar button, tray icon or sound on the screen) and its own lab
   server, whose neutral files fill the list;
-- each window opened by MDM's own command line (`/show <window>`), never by a click or a key;
+- each window opened by Narcic DM's own command line (`/show <window>`), never by a click or a key;
 - each window's controls read from its accessibility tree (`tools/lab/ui-rects.ps1`), so the
   list rings and numbers controls by name and a moved button needs no new coordinates.
 
@@ -135,13 +135,13 @@ changed; the contact sheet boxes them in magenta too.
   (MDM_RENDERER's names) narrow or widen the run. `--no-shoot` makes the sheets again from the
   raw pictures (`target/shots/matrix/raw/`); `--base <folder>` compares with an earlier run
   instead of shooting a base.
-- The host's pictures are taken off the screens (`tools/lab/docs-shots.ps1`: MDM's own instance,
-  its own data folder, nothing clicked or typed). They hold what MDM paints: Windows 10's and 11's
+- The host's pictures are taken off the screens (`tools/lab/docs-shots.ps1`: Narcic DM's own instance,
+  its own data folder, nothing clicked or typed). They hold what Narcic DM paints: Windows 10's and 11's
   border, rounded corners and shadow are the system's, drawn on the screen only.
 - Another system's pictures, with its own frame, come in with `--import <name>=<folder>`, the
   folder holding `light/` and `dark/`, each with `m-<theme>.png` (the main window) and
   `d-<theme>.png` (About), as that system's screen shows them: Windows 7 Basic and Classic (no
-  composition: MDM paints the frame), a Linux desktop (its window manager's frame). Each lab
+  composition: Narcic DM paints the frame), a Linux desktop (its window manager's frame). Each lab
   machine's own runner takes them; `--import win7-classic=<folder> --no-host` makes its sheets.
 
 - `--states rest,hover:close,pressed:close` adds the caption buttons under the pointer and
@@ -151,11 +151,11 @@ changed; the contact sheet boxes them in magenta too.
 - `--compare-renderers` sets each `--renderer`'s pictures beside the first one's, the same build
   (`host-opengl-vs-default-z125.png` and its `-diff.png`); `summary.txt` lists each crop that
   differs, with how many pixels and by how much, and how many of them are in the title bar (the
-  crops' first 32 points); the rest is the window's content. The title bars MDM composes on
+  crops' first 32 points); the rest is the window's content. The title bars Narcic DM composes on
   the processor (docs/themes.md) must come out the same from every renderer. `--renderer llvmpipe` needs
   `--mesa <folder>`, a folder with Mesa's `opengl32.dll` and `libgallium_wgl.dll`: each run's
-  data folder is a new one, which takes that Mesa as its own, and the run stops if MDM draws
-  with anything else (without Mesa, MDM would draw with WARP). Off the screens, though, a
+  data folder is a new one, which takes that Mesa as its own, and the run stops if Narcic DM draws
+  with anything else (without Mesa, Narcic DM would draw with WARP). Off the screens, though, a
   window drawn by Mesa on Windows isn't in its pictures after its first frames (the main window
   stays as it started, a dialog is black): its rows come from a screen, a virtual machine's
   (`--import`).

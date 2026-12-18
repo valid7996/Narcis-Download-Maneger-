@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -48,7 +48,7 @@ interface TabScreen {
 
 /**
  * The open tabs, outliving the screen (its WebViews are given to the next screen when Android
- * makes the activity again, or MDM's own screen comes in front). At most [LIVE] tabs keep their
+ * makes the activity again, or Narcic DM's own screen comes in front). At most [LIVE] tabs keep their
  * page loaded: the others keep their history and scroll (WebView's saved state) and load again
  * when chosen, so a phone with many tabs doesn't run out of memory.
  */
@@ -566,7 +566,7 @@ class BrowserTab(val private: Boolean, var url: String, var title: String = "") 
             tab.screen?.pickFiles(filePathCallback, fileChooserParams) ?: false
 
         override fun onGeolocationPermissionsShowPrompt(origin: String, callback: android.webkit.GeolocationPermissions.Callback) {
-            // MDM asks for no location: a page gets none.
+            // Narcic DM asks for no location: a page gets none.
             callback.invoke(origin, false, false)
         }
 
@@ -644,7 +644,7 @@ class BrowserTab(val private: Boolean, var url: String, var title: String = "") 
             })();
         """.trimIndent()
 
-        /** Whether the page plays a video (a player MDM's video window can look up). */
+        /** Whether the page plays a video (a player Narcic DM's video window can look up). */
         val PLAYER_JS = """
             (function(){ if (!window.MdmShield) return;
               function look() {

@@ -150,7 +150,7 @@ class Release(unittest.TestCase):
         cases = [
             (("0.2.0-pre.1",), {}, "a pre-release is never released"),
             (("0.1.0",), {}, "already has `## [0.1.0]`"),
-            (("v0.2.0",), {}, "isn't a version MDM uses"),
+            (("v0.2.0",), {}, "isn't a version Narcic DM uses"),
             (("0.2.0", "--date", "24.12.2026"), {}, "YYYY-MM-DD"),
             (("0.2.0",), {"bad.md": "### Fixes\n\n- x\n"}, "changes/bad.md:1:"),
         ]

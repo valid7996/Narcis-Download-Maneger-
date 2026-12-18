@@ -1,4 +1,4 @@
-//! #668: a site whose bot check refuses MDM's own connection (`Error::BotCheck`) is asked once
+//! #668: a site whose bot check refuses Narcic DM's own connection (`Error::BotCheck`) is asked once
 //! more the way a browser connects, and the download goes on through that connection only. The
 //! lab server's `browser_only` fault stands in for the bot check: it refuses, with Cloudflare's
 //! `cf-mitigated: challenge`, every request without the headers browsers send (`Sec-Fetch-Mode`).
@@ -72,7 +72,7 @@ async fn a_bot_check_is_passed_the_way_a_browser_connects() {
         .expect("the browser-like connection gets through");
     same_content(&out.path, 668, 3 << 20);
     let log = settled_log(&s).await;
-    // MDM's own request first, refused; then the browser-like connection's.
+    // Narcic DM's own request first, refused; then the browser-like connection's.
     assert_eq!(log[0].outcome, "fault:browser_only", "{log:?}");
     assert!(log[0].sec_fetch_mode.is_none());
     let through: Vec<_> = log[1..].iter().collect();
@@ -257,7 +257,7 @@ async fn a_look_gets_past_the_bot_check_too() {
 }
 
 /// #954: a look and a download that got through only on the browser-like connection tell their
-/// server: its address, and the round trip of MDM's own connection, which the bot check refused
+/// server: its address, and the round trip of Narcic DM's own connection, which the bot check refused
 /// at the same server.
 #[tokio::test]
 async fn through_the_browser_like_connection_the_server_is_told() {
@@ -325,7 +325,7 @@ async fn stop_ends_it() {
 }
 
 /// Over HTTPS the lab's bot check looks at the TLS handshake itself, as real ones do: a plain
-/// client that sends a browser's headers is still refused; MDM's own request is refused, and the
+/// client that sends a browser's headers is still refused; Narcic DM's own request is refused, and the
 /// browser-like connection, whose handshake is Chrome's, gets the file.
 #[tokio::test]
 async fn over_https_the_handshake_itself_is_what_gets_through() {
@@ -485,7 +485,7 @@ async fn a_second_refusal_stays_the_bot_check() {
 }
 
 /// #1494: a challenge that wants its script run (Cloudflare's "Just a moment..."; the lab's
-/// `js_challenge`) refuses every connection MDM makes, since MDM runs no script: the download
+/// `js_challenge`) refuses every connection Narcic DM makes, since Narcic DM runs no script: the download
 /// fails with the bot check's refusal (Alt+click leaves it to the browser, which runs it). With
 /// the cookie the browser got for passing it, the same address gives the file.
 #[tokio::test]
@@ -526,7 +526,7 @@ async fn a_challenge_to_run_in_a_browser_stays_the_bot_check() {
     same_content(&out.path, 1494, 64 << 10);
 }
 
-/// FileHippo's way (#630): 412 Precondition Failed, empty, to whatever isn't a browser. MDM's
+/// FileHippo's way (#630): 412 Precondition Failed, empty, to whatever isn't a browser. Narcic DM's
 /// first request carries no precondition, so that 412 can only refuse the program: it is asked
 /// once more the way a browser connects too, and the file comes.
 #[tokio::test]
@@ -615,7 +615,7 @@ async fn the_browser_like_connection_downloads_on_several_connections() {
             .filter(|e| e.outcome.starts_with("fault:"))
             .count(),
         1,
-        "only MDM's own first request was refused: {log:?}"
+        "only Narcic DM's own first request was refused: {log:?}"
     );
     for e in &log[1..] {
         assert!(e.sec_fetch_mode.is_some(), "{e:?}");
@@ -739,7 +739,7 @@ async fn parts_ignored_leave_it_on_one_connection() {
 
 /// #1494: the browser-like connection sends one User-Agent, the download's, even when the
 /// download's headers carry it (a site's own, a caller's): two would tell a program apart from
-/// a browser. A server that answers MDM's own request with Cloudflare's challenge and keeps the
+/// a browser. A server that answers Narcic DM's own request with Cloudflare's challenge and keeps the
 /// browser-like request's header lines as they came.
 #[tokio::test]
 async fn the_browser_like_connection_sends_one_user_agent() {
@@ -845,7 +845,7 @@ async fn the_browser_like_connection_asks_the_other_family_after_a_403() {
     let out = dl.wait().await;
     let log = settled_log(&s).await;
     assert_eq!(out.expect("downloads over IPv4").size, 1 << 20, "{log:?}");
-    // MDM's own request (the bot check), the browser-like one over IPv6 (the link's 403), then
+    // Narcic DM's own request (the bot check), the browser-like one over IPv6 (the link's 403), then
     // everything over IPv4.
     let outcomes: Vec<&str> = log.iter().take(2).map(|e| e.outcome.as_str()).collect();
     assert_eq!(
@@ -861,7 +861,7 @@ async fn the_browser_like_connection_asks_the_other_family_after_a_403() {
 }
 
 /// #1778: a site rule's "always the browser-like connection" asks that way from the first
-/// request: a bot check that lets only browsers through never sees MDM's own connection, and the
+/// request: a bot check that lets only browsers through never sees Narcic DM's own connection, and the
 /// download, its look (`probe_kept`) and its resume all go through it.
 #[tokio::test]
 async fn a_site_rule_asks_the_browser_way_from_the_first_request() {

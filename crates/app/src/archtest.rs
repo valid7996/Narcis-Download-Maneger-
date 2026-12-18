@@ -3,12 +3,12 @@
 //! with Options → Archives → "Test archives when their download completes" (on, up to a size
 //! there, 4 GB at first: a test reads the whole file); right-click → Test archive tests one by
 //! hand, whatever its size. One archive at a time, on a thread of its own (mdm-extract's `check`
-//! does the work, through the 7-Zip MDM extracts with, a ZIP in process without it); the row says
+//! does the work, through the 7-Zip Narcic DM extracts with, a ZIP in process without it); the row says
 //! "Checking 45%" meanwhile, its queue takes it as still running, and its Download complete, its
 //! sound and its extraction wait for the outcome.
 //!
 //! A damaged archive says so in its row ("Damaged") and its log, and a small window offers to
-//! download it again (Redownload). A ZIP in one file whose damaged entries MDM's reader places
+//! download it again (Redownload). A ZIP in one file whose damaged entries Narcic DM's reader places
 //! (`check::Damage::ranges`) has those bytes downloaded again instead, from the resume state its
 //! download just kept (`mdm_engine::repair`: the same validators, so never another version of
 //! the file), and is tested once more; still damaged then, it is offered for Redownload. 7z and
@@ -63,7 +63,7 @@ pub fn testable(item: &Item) -> bool {
 #[derive(Clone)]
 struct Job {
     /// The download whose completion waits for the test (none: tested by hand, or again at start
-    /// after MDM closed during its test).
+    /// after Narcic DM closed during its test).
     held: Option<u64>,
     /// The row that says "Checking..." meanwhile.
     shown: u64,
@@ -201,7 +201,7 @@ impl Tests {
         if self.waiting(&archive) {
             return false;
         }
-        // Every volume's, the ones not downloaded by MDM too (the list's size when a file
+        // Every volume's, the ones not downloaded by Narcic DM too (the list's size when a file
         // doesn't say).
         let size: u64 = files
             .iter()
@@ -297,7 +297,7 @@ impl Tests {
         self.push(job, items);
     }
 
-    /// At start: the downloads whose test MDM's closing stopped are tested again (their rows
+    /// At start: the downloads whose test Narcic DM's closing stopped are tested again (their rows
     /// say "Checking..." until then). Options turned off since: they stay as they are.
     pub fn resume(&mut self, items: &mut [Item], settings: &Settings) {
         let ids: Vec<u64> = items.iter().filter(|i| i.testing).map(|i| i.id).collect();
@@ -525,7 +525,7 @@ impl Tests {
                 return release(items);
             }
             Ok(Verdict::Damaged(d)) => d,
-            // Deleted, or MDM is closing: nothing to say (at the next start it is tested again).
+            // Deleted, or Narcic DM is closing: nothing to say (at the next start it is tested again).
             Err(Error::Cancelled) => return Vec::new(),
             // A split archive a volume of which is still to come (7-Zip found its end missing):
             // not complete yet, never damage.
@@ -627,7 +627,7 @@ enum Why {
     Hold,
     /// Right-click → Test archive ([`Tests::by_hand`]).
     ByHand,
-    /// Its test stopped when MDM closed ([`Tests::resume`]).
+    /// Its test stopped when Narcic DM closed ([`Tests::resume`]).
     Resume,
 }
 

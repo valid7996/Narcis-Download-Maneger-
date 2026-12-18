@@ -1,4 +1,4 @@
-//! The system's bin, for every file MDM sends there: a deleted download's finished file (#2661 in
+//! The system's bin, for every file Narcic DM sends there: a deleted download's finished file (#2661 in
 //! #2739, [`crate::deleter`]) and an archive with its volumes after extracting (#37,
 //! `crate::extractq`). The Recycle Bin on Windows, the Trash on macOS and Linux, where the file
 //! can be had back. A file is only ever sent there: one the bin can't take stays where it is,

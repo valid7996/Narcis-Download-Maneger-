@@ -1,4 +1,4 @@
-﻿; Mister Download Manager's installer in Basque: tools/installer/languages.py
+﻿; Narcic DM's installer in Basque: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -303,13 +303,13 @@ AutoStartProgramGroupDescription=Abioa:
 AutoStartProgram=Abiarazi %1 automatikoki
 AddonHostProgramNotFound=Ezin izan da %1 aurkitu hautatutako karpetan.%n%nJarraitu nahi duzu hala ere?
 TaskBrowser=Arakatzailearen integrazioa konfiguratu (&B) (Chrome, Edge, Brave, Firefox)
-TaskTorrents=Ireki .&torrent fitxategiak eta magnet estekak Mister Download Manager aplikazioarekin
-TaskStartup=Abiarazi Mister Download Manager &Windows abiaraztean
+TaskTorrents=Ireki .&torrent fitxategiak eta magnet estekak Narcic DM aplikazioarekin
+TaskStartup=Abiarazi Narcic DM &Windows abiaraztean
 TaskGroupOther=Bestelakoak:
-Launch=Abiarazi Mister Download Manager
+Launch=Abiarazi Narcic DM
 KeepData=Zure deskarga-zerrenda eta ezarpenak ere ezabatu?%n%nDeskargatutako fitxategiak ez dira ukitzen, edonola ere.
 NeedRuntimeTitle=Microsoft-en osagai bat falta da
-NeedRuntime=Mister Download Manager aplikazioak Microsoft-en Visual C++ Redistributable behar du; Windows-en doako osagai bat da, eta ordenagailu honek ez du, edo hondatuta dago.%n%nInstalazio-programak Microsoft-etik deskargatu eta orain instala dezake. Windows-ek baimena eskatuko dizu lehenik.
+NeedRuntime=Narcic DM aplikazioak Microsoft-en Visual C++ Redistributable behar du; Windows-en doako osagai bat da, eta ordenagailu honek ez du, edo hondatuta dago.%n%nInstalazio-programak Microsoft-etik deskargatu eta orain instala dezake. Windows-ek baimena eskatuko dizu lehenik.
 NeedStillMissing=Falta da oraindik.
 NeedDownload=&Deskargatu eta instalatu
 NeedContinue=&Jarraitu hala ere
@@ -319,5 +319,5 @@ NeedDownloadFailed=Deskargak huts egin du:%n%n%1
 NeedNotFromMicrosoft=Instalazio-programak ezin izan du ziurtatu deskargatutako fitxategia Microsoft-ena denik; beraz, ez du exekutatu.
 NeedInstallFailed=Microsoft-en osagaiaren instalatzailea ez da amaitu (%1 kodea).
 NeedRendererTitle=Baliteke bideo-txartelaren kontrolatzailea falta izatea edo zaharregia izatea
-NeedRenderer=Mister Download Manager aplikazioak ezin izan du leihoak Direct3D 12 bidez bistaratzeko modurik aurkitu ordenagailu honetan. Abiatzean OpenGL probatuko du, baina baliteke leihoa ez irekitzea.%n%nEguneratu bideo-txartelaren kontrolatzailea Windows Update bidez edo ordenagailuaren zein bideo-txartelaren fabrikatzailearen webgunetik (Intel, AMD edo NVIDIA). Ez dago Mister Download Manager aplikaziorako berariazko ezer deskargatu beharrik.
+NeedRenderer=Narcic DM aplikazioak ezin izan du leihoak Direct3D 12 bidez bistaratzeko modurik aurkitu ordenagailu honetan. Abiatzean OpenGL probatuko du, baina baliteke leihoa ez irekitzea.%n%nEguneratu bideo-txartelaren kontrolatzailea Windows Update bidez edo ordenagailuaren zein bideo-txartelaren fabrikatzailearen webgunetik (Intel, AMD edo NVIDIA). Ez dago Narcic DM aplikaziorako berariazko ezer deskargatu beharrik.
 NeedHelp=Ireki &laguntza

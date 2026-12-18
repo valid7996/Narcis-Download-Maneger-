@@ -23,7 +23,7 @@ const BASE_H: f32 = 176.0;
 pub enum Source {
     Browser(Box<mdm_ipc::Command>),
     Clipboard,
-    /// Found by MDM itself on the page the download came from ([`RefreshDialog::look_on_page`]).
+    /// Found by Narcic DM itself on the page the download came from ([`RefreshDialog::look_on_page`]).
     Page,
 }
 
@@ -231,14 +231,14 @@ impl RefreshDialog {
                 },
                 Ok(_) => CheckOutcome::Rejected(
                     crate::i18n::t(
-                        // i18n: in the Refresh download address window, after MDM looked on the video's page for its new address by itself and found none
+                        // i18n: in the Refresh download address window, after Narcic DM looked on the video's page for its new address by itself and found none
                         "Its page has no new link for it. Open the page and pick it again, or copy the new link.",
                     )
                     .to_owned(),
                 ),
                 Err(mdm_engine::Error::Cancelled) => return,
                 Err(e) => CheckOutcome::Rejected(crate::i18n::fmt(
-                    // i18n: in the Refresh download address window, when MDM couldn't read the video's page to look for its new address; {error} = the reason
+                    // i18n: in the Refresh download address window, when Narcic DM couldn't read the video's page to look for its new address; {error} = the reason
                     crate::i18n::t("Could not read its page: {error}"),
                     &[("error", &crate::errors::describe(&e))],
                 )),

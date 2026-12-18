@@ -249,7 +249,7 @@ fn a_name_with_a_folder_in_it_is_refused() {
     }
 }
 
-/// Only web and FTP addresses, as Add URL takes them for MDM's engine: a `file:` address (or
+/// Only web and FTP addresses, as Add URL takes them for Narcic DM's engine: a `file:` address (or
 /// any other) in either of its addresses is refused.
 #[test]
 fn an_address_that_isnt_the_webs_is_refused() {
@@ -341,7 +341,7 @@ fn data_that_isnt_stored_is_refused() {
     ));
 }
 
-/// A newer MDM's package says so, with its version.
+/// A newer Narcic DM's package says so, with its version.
 #[test]
 fn a_newer_package_says_which_version_made_it() {
     let got = read_edited(|m, _| {

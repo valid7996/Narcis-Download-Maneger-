@@ -22,7 +22,7 @@ use sha2::{Digest, Sha256};
 pub const NO_ROOTS: &str = "this system has no trusted certificates to check the server with \
                             (install the ca-certificates package)";
 
-/// The crypto provider MDM's own TLS configurations use (the one reqwest uses too).
+/// The crypto provider Narcic DM's own TLS configurations use (the one reqwest uses too).
 pub(crate) fn provider() -> Arc<CryptoProvider> {
     Arc::new(rustls::crypto::aws_lc_rs::default_provider())
 }
@@ -30,7 +30,7 @@ pub(crate) fn provider() -> Arc<CryptoProvider> {
 /// Whether the system has certificates to check servers with. Windows and macOS always do
 /// (their verifiers ask the system at each connection); Linux reads its CA bundle, which can be
 /// missing: kept once read ([`system_roots`]), and looked for again a few seconds later while
-/// it isn't there, so installing the certificates while MDM runs is seen by a later download.
+/// it isn't there, so installing the certificates while Narcic DM runs is seen by a later download.
 pub fn system_has_roots() -> bool {
     #[cfg(all(unix, not(target_os = "android"), not(target_vendor = "apple")))]
     {
@@ -64,7 +64,7 @@ const NO_ROOTS_RECHECK: std::time::Duration = std::time::Duration::from_secs(5);
 /// The root certificates of the system's CA bundle (Linux and the BSDs, where
 /// rustls-native-certs finds it: `/etc/ssl/certs`, `SSL_CERT_FILE`...), read once and kept
 /// (#2640). rustls-platform-verifier reads the whole bundle again for every verifier it makes,
-/// so every client MDM built read it from the disk, and a slow disk held whatever thread built
+/// so every client Narcic DM built read it from the disk, and a slow disk held whatever thread built
 /// one (the window's, for 8 s). Read again every [`ROOTS_FRESH`] in the background; while there
 /// is none, looked for again after [`NO_ROOTS_RECHECK`]. The first read waits for the disk, once
 /// for every thread that asks meanwhile. Empty: the system has none.
@@ -169,7 +169,7 @@ pub(crate) fn system_verifier(
 }
 
 /// Mozilla's trusted root certificates (CCADB's list for websites, as Firefox carries it:
-/// webpki-root-certs), which MDM's verifier trusts besides the system's (#1546). A Windows that
+/// webpki-root-certs), which Narcic DM's verifier trusts besides the system's (#1546). A Windows that
 /// hasn't fetched a root yet (Windows downloads the roots it trusts from Windows Update the first
 /// time a site needs one, and behind a proxy that often fails: Let's Encrypt's ISRG Root X1 and
 /// X2 on an old Windows 10) refused such sites with "unknown issuer" while Firefox opened them.
@@ -203,12 +203,12 @@ fn name_constrained(cert: &[u8]) -> bool {
     })
 }
 
-/// `builder` with the TLS it can have here: MDM's own configuration (the system's verifier, with
+/// `builder` with the TLS it can have here: Narcic DM's own configuration (the system's verifier, with
 /// [`mozilla_roots`] besides: `ftp::client_config`, as downloads, FTPS and DNS over TLS have it)
 /// when the system has certificates, else one whose every secure connection fails with
 /// [`NO_ROOTS`] (reqwest's would refuse to build the client at all, plain HTTP included). Not
 /// reqwest's own: it made the system's verifier again for every client, which on Linux reads
-/// the whole CA bundle from the disk (#2640). MDM's own clients get it through
+/// the whole CA bundle from the disk (#2640). Narcic DM's own clients get it through
 /// `net::bind_client`; the torrent session's (trackers, UPnP) through librqbit's
 /// `SessionOptions::configure_http_client` (mdm-torrent).
 pub fn configure(builder: reqwest::ClientBuilder) -> reqwest::ClientBuilder {
@@ -389,7 +389,7 @@ pub fn is_no_roots(e: &(dyn std::error::Error + 'static)) -> bool {
 }
 
 /// Why a server's certificate was refused (`Error::Certificate`): what a browser warns about
-/// too. MDM has no way around it: the user is told what is wrong with it.
+/// too. Narcic DM has no way around it: the user is told what is wrong with it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum CertProblem {
@@ -444,7 +444,7 @@ impl std::fmt::Display for CertProblem {
 
 /// A certificate the user chose to trust for one site (`host` and `port`, pinned to its
 /// SHA-256 fingerprint and the accepted `problem`, #1964). If the server later presents another
-/// certificate or fails for a different reason, MDM asks again.
+/// certificate or fails for a different reason, Narcic DM asks again.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct AllowedCert {
     pub host: String,
@@ -1097,7 +1097,7 @@ mod tests {
         assert_eq!(e.to_string(), NO_ROOTS);
     }
 
-    /// A client of this system (its verifier, as MDM's downloads have it), trusting the lab's
+    /// A client of this system (its verifier, as Narcic DM's downloads have it), trusting the lab's
     /// test CA besides.
     fn trusting(ca: Vec<u8>) -> reqwest::Client {
         let config = crate::ftp::client_config(&[ca]).unwrap();
@@ -1437,7 +1437,7 @@ mod tests {
         configure(reqwest::Client::builder())
             .build()
             .expect("the system's verifier takes Mozilla's roots");
-        crate::ftp::client_config(&[]).expect("so does MDM's own TLS configuration");
+        crate::ftp::client_config(&[]).expect("so does Narcic DM's own TLS configuration");
     }
 
     /// #2640: the system's CA bundle is read once, not for every client: clients made one

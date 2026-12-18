@@ -1,10 +1,10 @@
 # What the macOS runner's scripts share (sourced by showcase.sh, verify.sh, dmg-check.sh): an
-# MDM of its own (its own data folder, MDM_DATA_DIR, and download folder), the lab server, the
-# windows of MDM's process found by id (mactool), screenshots by window (screencapture -l), and
-# quitting MDM as a person does (/exit), timed. macOS's bash is 3.2 and has no `timeout`: perl's
+# Narcic DM of its own (its own data folder, MDM_DATA_DIR, and download folder), the lab server, the
+# windows of Narcic DM's process found by id (mactool), screenshots by window (screencapture -l), and
+# quitting Narcic DM as a person does (/exit), timed. macOS's bash is 3.2 and has no `timeout`: perl's
 # alarm stands in.
 #
-# The caller sets MDM_EXE (the program inside the app: <app>/Contents/MacOS/misterdownloadmanager)
+# The caller sets MDM_EXE (the program inside the app: <app>/Contents/MacOS/narcicdm)
 # and WORK (an empty folder of its own); OUT is where pictures and logs go.
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -49,7 +49,7 @@ lab_stop() {
   LAB_ROOT=""
 }
 
-# ---- MDM's own list and settings: the language chosen, light or dark (`follow`: as the system
+# ---- Narcic DM's own list and settings: the language chosen, light or dark (`follow`: as the system
 # says), every category's folder under the run's own, nothing reaching out (no update check; the
 # torrent engine neither listens nor uses the DHT, UPnP or local discovery), no first-start offers.
 # [list] is more of the list's file, JSON members beside "settings" ("columns": the list's columns).
@@ -73,7 +73,7 @@ json.dump(d, open(f"{data}/downloads.json", "w"))
 PY
 }
 
-# ---- MDM itself. mdm_start sets PID and MAIN (the main window's id); the command line
+# ---- Narcic DM itself. mdm_start sets PID and MAIN (the main window's id); the command line
 # (`mdm /show options`) goes to the running copy through its data folder's channel.
 mdm() { MDM_DATA_DIR="$DATA" to 30 "$MDM_EXE" "$@" >/dev/null 2>&1; }
 mine() { mt windows "$PID" | awk -F'\t' '$3 == 0 && $7 > 60 {print $1}'; }
@@ -84,13 +84,13 @@ mdm_start() { # [log file]
   MAIN=""
   local i
   for i in $(seq 90); do
-    kill -0 "$PID" 2>/dev/null || { log "MDM ended at start ($(tail -3 "$logf"))"; return 1; }
+    kill -0 "$PID" 2>/dev/null || { log "Narcic DM ended at start ($(tail -3 "$logf"))"; return 1; }
     MAIN=$(mine | head -1)
     [ -n "$MAIN" ] && break
     sleep 0.5
   done
   [ -n "$MAIN" ] || { log "no main window in 45 s"; return 1; }
-  log "MDM $PID, main window $MAIN after $((i / 2)) s"
+  log "Narcic DM $PID, main window $MAIN after $((i / 2)) s"
   sleep 2
 }
 # The window that appears after <command...> (a dialog), by id; up to 15 s.
@@ -107,7 +107,7 @@ opened() {
 }
 # A window's bounds "x y w h" (points).
 bounds() { mt windows "$PID" | awk -F'\t' -v id="$1" '$1 == id {print $4, $5, $6, $7}'; }
-# The windows of ours that are menus (MDM's own, drawn above the others): their union "x y w h".
+# The windows of ours that are menus (Narcic DM's own, drawn above the others): their union "x y w h".
 menus_union() { # <x y w h of the window they belong to>
   mt windows "$PID" | awk -F'\t' -v x0="$1" -v y0="$2" -v w0="$3" -v h0="$4" '
     BEGIN {l = x0; t = y0; r = x0 + w0; b = y0 + h0}
@@ -137,7 +137,7 @@ screen() {
   echo "  $(basename "$1") $(sips -g pixelWidth -g pixelHeight "$1" | awk '/pixel/ {printf "%s ", $2}')"
 }
 park() { mt move "${PARK_X:-1000}" "${PARK_Y:-500}" 2>/dev/null; }
-# Our dialog in front closed as Escape closes it (MDM in front first).
+# Our dialog in front closed as Escape closes it (Narcic DM in front first).
 escape() { mt activate "$PID" >/dev/null; sleep 0.3; mt key 53; sleep 0.8; }
 
 # ---- Quitting as a person does (/exit, Tasks → Exit: a signal reads as a crash to its monitor),
@@ -149,7 +149,7 @@ mdm_exit() {
   for i in $(seq 300); do kill -0 "$PID" 2>/dev/null || break; sleep 0.1; done
   EXIT_SECONDS=$(perl -MTime::HiRes=time -e "printf '%.1f', (time*1000 - $t0)/1000")
   if kill -0 "$PID" 2>/dev/null; then
-    log "MDM didn't quit 30 s after /exit (#1651): stopped"
+    log "Narcic DM didn't quit 30 s after /exit (#1651): stopped"
     EXIT_SECONDS="no ($EXIT_SECONDS s)"
     kill "$PID" 2>/dev/null; sleep 2; kill -9 "$PID" 2>/dev/null
     return 1
@@ -157,7 +157,7 @@ mdm_exit() {
   code=0; wait "$PID" 2>/dev/null || code=$?
   # 127: not this shell's child (started through `open`), its code unknown.
   [ "$code" = 127 ] && code="unknown"
-  log "MDM quit $EXIT_SECONDS s after /exit, exit code $code"
+  log "Narcic DM quit $EXIT_SECONDS s after /exit, exit code $code"
   return 0
 }
 
@@ -225,9 +225,9 @@ wallpaper() {
   sleep 2
 }
 
-# ---- The menu bar item (the status item: MDM's icon where Windows has its notification area):
+# ---- The menu bar item (the status item: Narcic DM's icon where Windows has its notification area):
 # its bounds "x y w h", from System Events (accessibility), else from the window list (its window,
-# MDM's, in the status items' layer; macOS 26 keeps it out of the app's own list).
+# Narcic DM's, in the status items' layer; macOS 26 keeps it out of the app's own list).
 menu_item_bounds() {
   local b
   b=$(osascript -e "tell application \"System Events\" to tell (first process whose unix id is $PID) to get {position, size} of menu bar item 1 of menu bar 2" 2>/dev/null \

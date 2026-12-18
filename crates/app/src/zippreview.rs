@@ -6,7 +6,7 @@
 //! adds them as one download: each fetched alone, checked against its CRC-32 and written under
 //! a folder named after the archive, keeping its path there.
 //!
-//! Only files MDM can take out on their own are listed: stored or Deflate, not encrypted, not a
+//! Only files Narcic DM can take out on their own are listed: stored or Deflate, not encrypted, not a
 //! link, a name that stays in its folder; the others are counted under the list.
 
 use std::sync::{Arc, Mutex};
@@ -212,7 +212,7 @@ impl ZipPreview {
                             line(ui, body_bottom + 46.0 - o.y, "zip-preview-ticked", &picked);
                             if rows.refused + rows.left_out > 0 {
                                 let note = crate::i18n::fmt(
-                                    // i18n: Zip preview, under the list: {n} files of the ZIP aren't listed because MDM can't take them out on their own: encrypted ones, ones packed in a way MDM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
+                                    // i18n: Zip preview, under the list: {n} files of the ZIP aren't listed because Narcic DM can't take them out on their own: encrypted ones, ones packed in a way Narcic DM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
                                     crate::i18n::t(
                                         "{n} more can't be taken out on their own (encrypted, packed another way, or links)",
                                     ),
@@ -281,7 +281,7 @@ impl ZipPreview {
     }
 }
 
-/// The rows of `l`'s files MDM can take out, `ticked` ticked; the heading says the archive's
+/// The rows of `l`'s files Narcic DM can take out, `ticked` ticked; the heading says the archive's
 /// name, its files and their size.
 fn rows_of(l: &Listing, archive: &str, ticked: &[String]) -> Rows {
     let mut rows = Rows {

@@ -1,8 +1,8 @@
-//! A release's detached OpenPGP signature, downloaded beside its checksum list before MDM
-//! installs yt-dlp, gallery-dl or its own update (`mdm_tools::signed_by*`, a parser of MDM's own
+//! A release's detached OpenPGP signature, downloaded beside its checksum list before Narcic DM
+//! installs yt-dlp, gallery-dl or its own update (`mdm_tools::signed_by*`, a parser of Narcic DM's own
 //! for the packets): checked against the pinned keys, and with a key from the input too.
 //!
-//! The input: one byte for the key (0 MDM's, 1 yt-dlp's, 2 gallery-dl's, else one from the
+//! The input: one byte for the key (0 Narcic DM's, 1 yt-dlp's, 2 gallery-dl's, else one from the
 //! input), then the parts separated by [`SEP`]: `signature SEP data`, or `key SEP signature SEP
 //! data` for a key from the input.
 #![no_main]

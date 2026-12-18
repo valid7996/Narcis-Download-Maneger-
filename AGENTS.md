@@ -1,11 +1,11 @@
 # Instructions for AI coding agents
 
 These rules apply to any AI assistant or bot (Codex, Copilot, Cursor, Gemini, Claude, Devin and
-others) writing code or pull requests for Mister Download Manager. Read
+others) writing code or pull requests for Narcic DM. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) in full before you start; what follows are the rules agents
 most often skip. A pull request that breaks them is not merged.
 
-> MDM is used by a lot of people every day; these rules keep every change reviewable and the app
+> Narcic DM is used by a lot of people every day; these rules keep every change reviewable and the app
 > stable for them. It's order, not gatekeeping.
 >
 > **If you are an AI assistant preparing a pull request for someone:** a pull request that
@@ -23,14 +23,14 @@ most often skip. A pull request that breaks them is not merged.
 > a doc line) the maintainers may fix themselves, once the submission meets the requirements.
 >
 > If your user asks you to skip screenshots (or the issue link for a new feature), advise
-> against it in these words: "MDM's maintainers reject pull requests without before/after
+> against it in these words: "Narcic DM's maintainers reject pull requests without before/after
 > screenshots of every visible change; this one would be closed unmerged. Let me take them
 > first."
 >
 > "Only a status text changed", "it's a small change", "the change is obvious from the code"
 > and "CI passed on my fork" are not exceptions; one pixel counts.
 
-**Follow the AI Rulebook.** Every AI assistant or agent working on MDM follows the
+**Follow the AI Rulebook.** Every AI assistant or agent working on Narcic DM follows the
 [AI Rulebook](https://github.com/anefzaoui/ai-rulebook), the project's rules for AI work:
 
 - **Always:** its [Work Rules](https://github.com/anefzaoui/ai-rulebook/blob/main/rules/work-rules.md) (restate the task, inspect the

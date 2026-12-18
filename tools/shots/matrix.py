@@ -22,14 +22,14 @@ right to left: the crops mirrored, the buttons at the window's left); the sheet 
 whole title bar at 1x, so a long title that gets cut shows.
 
 Raw pictures: <out>/<os>-<renderer>-z<zoom>/<mode>[-<lang>][-<state>]/m-<theme>.png (the main window) and
-d-<theme>.png (About), as tools/lab/docs-shots.ps1 takes them on the host: MDM's own instance with
+d-<theme>.png (About), as tools/lab/docs-shots.ps1 takes them on the host: Narcic DM's own instance with
 its own data folder, off the screens (MDM_OFFSCREEN=1), nothing clicked or typed. An imported
 system's folder has the same <mode>/m-<theme>.png and d-<theme>.png, each the window as that
 system shows it (its frame included).
 
-What the host's pictures hold: the window as MDM paints it. Windows 10's and 11's border,
+What the host's pictures hold: the window as Narcic DM paints it. Windows 10's and 11's border,
 rounded corners and shadow are drawn by the system on the screen and aren't in a picture of a
-window off the screens; Windows 7 without composition, where MDM paints the frame, and the
+window off the screens; Windows 7 without composition, where Narcic DM paints the frame, and the
 desktops of Linux show theirs only in their own pictures (--import).
 """
 from __future__ import annotations
@@ -61,7 +61,7 @@ LLVMPIPE = ("llvmpipe", "mesa")
 
 
 def themes() -> list[str]:
-    """Every theme MDM has: the built-in looks, then each theme file's."""
+    """Every theme Narcic DM has: the built-in looks, then each theme file's."""
     files = sorted(p.stem for p in THEMES_DIR.glob("*.toml"))
     return ["classic", "native"] + [t for t in files if t not in ("classic", "native")]
 
@@ -77,7 +77,7 @@ def shoot_host(raw: Path, exe: Path, server: Path, names: list[str], renderer: s
                mesa: str = "") -> None:
     """The host's pictures: one docs-shots run per mode, every theme's main window and About.
     `mesa`: the folder of Mesa's opengl32.dll, for the llvmpipe renderer (the run's data folder
-    is a new one, without the Mesa MDM downloads: without it, llvmpipe would be WARP)."""
+    is a new one, without the Mesa Narcic DM downloads: without it, llvmpipe would be WARP)."""
     show = ",".join([f"m-{t}=theme:{t}+@main" for t in names] + [f"d-{t}=theme:{t}+about" for t in names])
     env = dict(os.environ)
     if renderer != "default":
@@ -217,7 +217,7 @@ def sheet(raw: Path, names: list[str], modes: list[str], zoom: float, out: Path,
         for i, c in enumerate(head):
             if c is not None:
                 page.paste(c, (x, y))
-                # The title bar: the first rows of a crop from the window's top (MDM's bar is
+                # The title bar: the first rows of a crop from the window's top (Narcic DM's bar is
                 # 32 points; a system's about as high).
                 bar = round(32 * zoom) if CROPS[i][2][1] == 0 else 0
                 mask, bbox, (count, most, in_bar, most_bar) = diff_stats(old[i], c, CROPS[i][3], bar)
@@ -299,7 +299,7 @@ def run(a) -> int:
     if any(r in LLVMPIPE for r in renderers) and not a.no_shoot and not a.no_host:
         if not (Path(mesa) / "opengl32.dll").is_file():
             sys.exit("--renderer llvmpipe needs --mesa <folder with Mesa's opengl32.dll>: "
-                     "each run's data folder is new, and without Mesa MDM draws with WARP instead")
+                     "each run's data folder is new, and without Mesa Narcic DM draws with WARP instead")
         mesa = str(Path(mesa).resolve())
     compare = getattr(a, "compare_renderers", False)
     if compare and len(renderers) < 2:
@@ -331,7 +331,7 @@ def run(a) -> int:
                     for b, where, port in ((a.bin, raw, a.port), (a.base_bin, (base_out / "raw" / tag) if base_out else None, a.port + 1)):
                         if b is None or where is None:
                             continue
-                        exe, server = b / "misterdownloadmanager.exe", b / "labserver.exe"
+                        exe, server = b / "narcicdm.exe", b / "labserver.exe"
                         for p in (exe, server):
                             if not p.is_file():
                                 sys.exit(f"{p} missing: cargo build --release -p mdm-app -p mdm-labserver")

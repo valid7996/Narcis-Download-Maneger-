@@ -94,7 +94,7 @@ fn refreshed_choice_index(old: &Choice, choices: &[Choice]) -> Option<usize> {
 enum Tool {
     YtDlp,
     Ffmpeg,
-    /// The JavaScript runtime YouTube needs (#1448, #1470): MDM's own Node.js (#1570).
+    /// The JavaScript runtime YouTube needs (#1448, #1470): Narcic DM's own Node.js (#1570).
     JsRuntime,
     /// Windows 7: Microsoft's update the yt-dlp built for Windows 7 needs (winupdate.rs), not a
     /// helper: its button asks, then installs it with Windows' own installer.
@@ -117,7 +117,7 @@ pub struct VideoDialog {
     /// Send to (#2141): the paired MDMs' names (the app sets them each frame). A video goes as
     /// its file: downloaded here, then handed over.
     pub peers: Vec<String>,
-    /// The MDM picked in Send to, by its place in `peers`.
+    /// The Narcic DM picked in Send to, by its place in `peers`.
     pub send_to: Option<usize>,
     page: String,
     /// The browser's request context for `page` as it came (VideoAdd::context).
@@ -125,7 +125,7 @@ pub struct VideoDialog {
     from_browser: String,
     /// Save to.
     folder: String,
-    /// The Video and Music categories' folders MDM puts in Save to (#611): Music's while a
+    /// The Video and Music categories' folders Narcic DM puts in Save to (#611): Music's while a
     /// sound-only choice is chosen, as long as Save to holds one of them (a folder typed or
     /// picked stays). No Music folder: the Music category was deleted, all goes as video.
     video_dir: String,
@@ -177,8 +177,8 @@ pub struct VideoDialog {
     /// (#3108, `mdm_tools::proc::runtime_missing_failure`): the runtime is offered with it.
     runtime_failed: bool,
     /// The error is yt-dlp's look-up failing with words that usually mean yt-dlp is out of date
-    /// (#2973, #2731, `mdm_tools::autoupdate::outdated`): when MDM ran the system's copy (which
-    /// MDM never updates automatically), MDM's own copy is offered with it.
+    /// (#2973, #2731, `mdm_tools::autoupdate::outdated`): when Narcic DM ran the system's copy (which
+    /// Narcic DM never updates automatically), Narcic DM's own copy is offered with it.
     outdated_failed: bool,
     focused: bool,
     /// Download Now (true) or Later, once chosen.
@@ -227,7 +227,7 @@ pub struct VideoDialog {
     /// From the browser's quality menu: Part ticked, From where the player was (seconds), for
     /// the video looked up.
     part_at: Option<u32>,
-    /// The file name MDM last gave (the choice's, with the part's words): File name follows the
+    /// The file name Narcic DM last gave (the choice's, with the part's words): File name follows the
     /// choice and the part while it still holds it.
     auto_name: String,
     /// Drawn in a phone's layout (set each frame): the qualities are a sheet over the page.
@@ -339,7 +339,7 @@ const SOUND_ROW: f32 = 31.0;
 /// rows under it go that much lower, and the window grows by it.
 const PREVIEW_ROW: f32 = 20.0;
 
-/// What is installed in the tools folder: (folder, yt-dlp, ffmpeg, MDM's own Node.js).
+/// What is installed in the tools folder: (folder, yt-dlp, ffmpeg, Narcic DM's own Node.js).
 type Tools = (
     Option<PathBuf>,
     Option<mdm_tools::Installed>,
@@ -1142,7 +1142,7 @@ impl VideoDialog {
                     ));
                 }
                 // With a JavaScript runtime YouTube lists its qualities: the page is looked up
-                // again (#1448). The same when yt-dlp is installed or switched to MDM's own copy
+                // again (#1448). The same when yt-dlp is installed or switched to Narcic DM's own copy
                 // after an outdated system copy failed (#2973) for a page already typed.
                 Ok(_) if tool == Tool::JsRuntime => self.auto_look = true,
                 Ok(_) if tool == Tool::YtDlp => {
@@ -1199,7 +1199,7 @@ impl VideoDialog {
         };
         // A playlist's quality chosen, a list or a video looked up: Save to follows (#611).
         self.follow_sound();
-        // Helpers... open: on Close, the helpers are read again (another program, or MDM's own).
+        // Helpers... open: on Close, the helpers are read again (another program, or Narcic DM's own).
         if let Some(h) = &mut self.helpers
             && !matches!(h.show(ctx, rt), Outcome::Open)
         {
@@ -1346,7 +1346,7 @@ impl VideoDialog {
     }
 
     /// Save to goes to the Music category's folder when the choice turns sound-only, back to
-    /// Video's when it turns video again, but only while it holds the folder MDM put there: a
+    /// Video's when it turns video again, but only while it holds the folder Narcic DM put there: a
     /// folder the user typed or picked is theirs (#611).
     fn follow_sound(&mut self) {
         let Some(sound) = self.sound_only() else {
@@ -1382,7 +1382,7 @@ impl VideoDialog {
             return None;
         }
         let name = mdm_engine::naming::sanitize(self.name.trim());
-        // The name MDM gave (the page's title) is shortened to fit when it is added; a typed
+        // The name Narcic DM gave (the page's title) is shortened to fit when it is added; a typed
         // one is kept as typed, so it is the one checked.
         if let Some((v, choices)) = &self.video
             && let Some(c) = choices.get(self.chosen)
@@ -1438,7 +1438,7 @@ impl VideoDialog {
         self.follow_sound();
     }
 
-    /// File name says the part (`Talk (1m30s-4m10s).mp4`, #1662) while it holds the name MDM
+    /// File name says the part (`Talk (1m30s-4m10s).mp4`, #1662) while it holds the name Narcic DM
     /// gave (a name typed stays as typed): its words follow the times, and go with Part.
     fn name_for_part(&mut self) {
         if !self.auto_name.is_empty() && self.name != self.auto_name {
@@ -1562,7 +1562,7 @@ impl VideoDialog {
     fn start_lookup(&mut self, ctx: &egui::Context, rt: &tokio::runtime::Handle, exe: PathBuf) {
         {
             self.page = mdm_tools::pages::video_address(self.page.trim());
-            // A phone: a site signed in to in MDM's browser lends its cookies (signin.rs).
+            // A phone: a site signed in to in Narcic DM's browser lends its cookies (signin.rs).
             #[cfg(target_os = "android")]
             self.use_sign_in();
             let slot: Slot<(Looked, Option<Declared>)> = Arc::new(Mutex::new(None));
@@ -1645,7 +1645,7 @@ impl VideoDialog {
             let msg = match t {
                 Tool::YtDlp => crate::i18n::t("Downloading and verifying yt-dlp..."),
                 Tool::Ffmpeg => crate::i18n::t("Downloading and verifying ffmpeg (about 7 MB)..."),
-                // i18n: in Download video: MDM downloads Node.js (a program's name) and checks it against its signed checksums
+                // i18n: in Download video: Narcic DM downloads Node.js (a program's name) and checks it against its signed checksums
                 Tool::JsRuntime => {
                     crate::i18n::t("Downloading and verifying Node.js (40 to 60 MB)...")
                 }
@@ -1691,7 +1691,7 @@ impl VideoDialog {
                 outdated_system_ytdlp_note(),
                 winui::ERROR(),
                 o.x + status_right,
-                // i18n: link after the note that a failed video look-up used the system's yt-dlp: opens the help page that explains how MDM updates its own helpers
+                // i18n: link after the note that a failed video look-up used the system's yt-dlp: opens the help page that explains how Narcic DM updates its own helpers
                 "How to fix it",
                 "video-outdated",
             ) {
@@ -1728,7 +1728,7 @@ impl VideoDialog {
                 &p,
                 o.x + 11.0,
                 line_y,
-                // i18n: Download video: MDM is still looking for its helper programs (yt-dlp, ffmpeg) on this computer; shown for a moment where a missing helper would be offered
+                // i18n: Download video: Narcic DM is still looking for its helper programs (yt-dlp, ffmpeg) on this computer; shown for a moment where a missing helper would be offered
                 crate::i18n::t("Checking helpers..."),
                 winui::MUTED(),
                 o.x + status_right,
@@ -2129,7 +2129,7 @@ impl VideoDialog {
                 r(o, helpers_at.0, buttons_y, helpers_at.1, 21.0),
             ]
         };
-        // A phone: the phone's buttons, Download Now in MDM's green (its go action).
+        // A phone: the phone's buttons, Download Now in Narcic DM's green (its go action).
         let phone = crate::app::phone::active(ui.ctx());
         let button = |ui: &mut Ui, at: egui::Rect, label: &str, k: ButtonKind, go: bool| {
             if phone {
@@ -2150,11 +2150,11 @@ impl VideoDialog {
                 winui::button(ui, at, label, k, false, None)
             }
         };
-        // Where yt-dlp and ffmpeg come from: MDM's own copies or the person's (#51).
+        // Where yt-dlp and ffmpeg come from: Narcic DM's own copies or the person's (#51).
         if button(
             ui,
             helpers_r,
-            // i18n: button in Download video: where MDM takes yt-dlp and ffmpeg from
+            // i18n: button in Download video: where Narcic DM takes yt-dlp and ffmpeg from
             "Helpers...",
             ButtonKind::Normal,
             false,
@@ -2390,7 +2390,7 @@ fn decode_thumbnail(bytes: &[u8]) -> Result<egui::ColorImage, String> {
 impl VideoDialog {
     /// The looked-up video's thumbnail, on a phone (its quality sheet's card): fetched once per
     /// look-up from the pictures yt-dlp's answer names (as a sound's cover is, #1962), through
-    /// MDM's own network settings; none until it comes, and none if it doesn't (a plain tile).
+    /// Narcic DM's own network settings; none until it comes, and none if it doesn't (a plain tile).
     fn follow_thumbnail(&mut self, ctx: &egui::Context, rt: &tokio::runtime::Handle) {
         let done = self
             .thumb_slot
@@ -2511,7 +2511,7 @@ impl VideoDialog {
         // Still looking for the helpers: none is said to be missing.
         self.tools.as_ref()?;
         let runtime_note = self.runtime_note();
-        // Windows 7 without the update its yt-dlp needs: that first, while MDM's own yt-dlp (or
+        // Windows 7 without the update its yt-dlp needs: that first, while Narcic DM's own yt-dlp (or
         // none yet) is the one to run.
         if crate::winupdate::needed()
             && ytdlp
@@ -2539,17 +2539,17 @@ impl VideoDialog {
                 },
             )),
             // #2973, #2731: the look-up failed with words meaning yt-dlp is out of date while
-            // MDM ran the system's copy (which MDM never updates automatically); offer MDM's own
-            // copy, which MDM keeps up to date, and look the page up again once it is in.
+            // Narcic DM ran the system's copy (which Narcic DM never updates automatically); offer Narcic DM's own
+            // copy, which Narcic DM keeps up to date, and look the page up again once it is in.
             (Some(_), _) if self.outdated_note(ytdlp) && mdm_tools::ytdlp_asset().is_some() => {
                 Some((
                     Tool::YtDlp,
-                    // i18n: button in Download video: install MDM's own yt-dlp instead of the system's copy
-                    crate::i18n::mark("Use MDM's own copy"),
+                    // i18n: button in Download video: install Narcic DM's own yt-dlp instead of the system's copy
+                    crate::i18n::mark("Use Narcic DM's own copy"),
                     outdated_system_ytdlp_note(),
                 ))
             }
-            // #1448, #1470, #1570: YouTube said yt-dlp had no JavaScript runtime, and MDM has a
+            // #1448, #1470, #1570: YouTube said yt-dlp had no JavaScript runtime, and Narcic DM has a
             // Node.js of its own to offer for this system (looked up again once it is installed).
             // Before ffmpeg: the line says what's missing is the runtime, and without one YouTube
             // may list nothing ffmpeg could join.
@@ -2565,8 +2565,8 @@ impl VideoDialog {
                     js_runtime_note(),
                 ))
             }
-            // MDM installs its own ffmpeg (#2316: x64, ARM64 and 32-bit Windows; Linux and macOS
-            // on x64 and ARM64, #2737). The second note is for a Windows processor MDM has no
+            // Narcic DM installs its own ffmpeg (#2316: x64, ARM64 and 32-bit Windows; Linux and macOS
+            // on x64 and ARM64, #2737). The second note is for a Windows processor Narcic DM has no
             // build for, the third for a Flatpak (its runtime's ffmpeg) or another system, where
             // the system's package manager has it.
             (Some(_), None) if mdm_tools::ffmpeg::available() => Some((
@@ -2578,9 +2578,9 @@ impl VideoDialog {
             (Some(_), None) if cfg!(windows) => Some((
                 Tool::Ffmpeg,
                 "",
-                // i18n: in Download video, on 32-bit Windows (no button: no ffmpeg build MDM can check exists for it); Helpers... is the button below
+                // i18n: in Download video, on 32-bit Windows (no button: no ffmpeg build Narcic DM can check exists for it); Helpers... is the button below
                 crate::i18n::t(
-                    "The best qualities, MP3, Opus and FLAC need ffmpeg, which MDM has no copy of for 32-bit Windows: choose your own with Helpers...",
+                    "The best qualities, MP3, Opus and FLAC need ffmpeg, which Narcic DM has no copy of for 32-bit Windows: choose your own with Helpers...",
                 ),
             )),
             (Some(_), None) => Some((
@@ -2604,8 +2604,8 @@ impl VideoDialog {
         }
     }
 
-    /// #2973, #2731: a look-up that failed with words meaning yt-dlp is out of date while MDM
-    /// ran the system's copy (which MDM never updates automatically).
+    /// #2973, #2731: a look-up that failed with words meaning yt-dlp is out of date while Narcic DM
+    /// ran the system's copy (which Narcic DM never updates automatically).
     fn outdated_note(&self, ytdlp: &Option<mdm_tools::Installed>) -> bool {
         self.error.is_some()
             && self.outdated_failed
@@ -2614,7 +2614,7 @@ impl VideoDialog {
     }
 
     /// The Look up failed with yt-dlp's message `e`: said in plain words, and the JavaScript
-    /// runtime (#3108) or MDM's own yt-dlp (#2973) offered when it is what was missing or stale.
+    /// runtime (#3108) or Narcic DM's own yt-dlp (#2973) offered when it is what was missing or stale.
     fn look_up_failed(&mut self, e: &str) {
         let browser = self
             .looking
@@ -3011,7 +3011,7 @@ impl VideoDialog {
         let resp = winui::why_disabled(
             resp,
             ffmpeg && converts,
-            // i18n: why "Embed chapters" is greyed in Download video: the choice is a sound converted to MP3, Opus or FLAC, which MDM saves without chapters
+            // i18n: why "Embed chapters" is greyed in Download video: the choice is a sound converted to MP3, Opus or FLAC, which Narcic DM saves without chapters
             "MP3, Opus and FLAC files are saved without chapters",
         );
         winui::why_disabled(
@@ -3258,7 +3258,7 @@ impl VideoDialog {
         if active && let Some(i) = winui::radio_keys(ui, &[quick, exact]) {
             self.part_exact = i == 1;
         }
-        // File name says the part while it holds the name MDM gave.
+        // File name says the part while it holds the name Narcic DM gave.
         self.name_for_part();
         can
     }
@@ -3545,7 +3545,7 @@ fn all_offered(subs: &[SubChoice]) -> bool {
     subs.iter().filter(|s| !s.automatic).count() >= 2
 }
 
-/// The Subtitles list (English where it is MDM's words; combo_light shows them translated):
+/// The Subtitles list (English where it is Narcic DM's words; combo_light shows them translated):
 /// None, All the uploader's, then each language, the automatic ones marked.
 fn sub_items(subs: &[SubChoice], looked_up: bool, all: bool) -> Vec<String> {
     let mut out = vec![if looked_up && subs.is_empty() {
@@ -3659,7 +3659,7 @@ pub(crate) fn default_subs(v: &Video, c: &Choice, pref: &Subs) -> Subs {
 /// #852: the help page's section on installing a JavaScript runtime for yt-dlp.
 pub(crate) const JS_RUNTIME_HELP: &str = "video.md#javascript-runtime";
 
-/// #2973: the help page's section on how MDM updates its own copies of helpers.
+/// #2973: the help page's section on how Narcic DM updates its own copies of helpers.
 pub(crate) const HELPER_UPDATES_HELP: &str = "video.md#helper-updates";
 
 /// #852: what a YouTube look-up yt-dlp made without a JavaScript runtime says: in the Download
@@ -3671,12 +3671,12 @@ pub(crate) fn js_runtime_note() -> &'static str {
     )
 }
 
-/// #2973, #2731: what a failed look-up says when MDM ran the system's yt-dlp (which MDM never
+/// #2973, #2731: what a failed look-up says when Narcic DM ran the system's yt-dlp (which Narcic DM never
 /// updates automatically) and the failure looks like an outdated yt-dlp: in the Download video
 /// window, and in the browser's quality menu.
 pub(crate) fn outdated_system_ytdlp_note() -> &'static str {
-    // i18n: in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
-    crate::i18n::t("Your system's yt-dlp may be out of date; MDM updates its own copy.")
+    // i18n: in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and Narcic DM ran the computer's own copy (not Narcic DM's auto-updated copy); yt-dlp is a program name
+    crate::i18n::t("Your system's yt-dlp may be out of date; Narcic DM updates its own copy.")
 }
 
 /// The title of the page the browser played video `v` on (`mdm_ipc::Command::video_title`,
@@ -3772,7 +3772,7 @@ pub(crate) fn container_for(c: &Choice, chosen: Container, ffmpeg: bool) -> Cont
 
 /// The Download video window's look-up of `page` with the browser's context: yt-dlp's, or, when
 /// yt-dlp read the page generically, the video the page declares its own (#1076,
-/// `mdm_tools::declared`, the page read as Options says MDM's own requests go), which the
+/// `mdm_tools::declared`, the page read as Options says Narcic DM's own requests go), which the
 /// download then keeps as its address. A plain file's size is asked of its server, as yt-dlp
 /// doesn't say it (#320).
 /// yt-dlp's answer kept in `info` for the download chosen from it (#2201) when it
@@ -3896,7 +3896,7 @@ pub(crate) fn private_auth_error(e: &str) -> Option<String> {
     .any(|s| lower.contains(s))
     .then(|| {
         let hint = crate::i18n::t(
-            // i18n: a private-window video's authentication failure: only cookies supplied by that private window may be used, even after restarting MDM
+            // i18n: a private-window video's authentication failure: only cookies supplied by that private window may be used, even after restarting Narcic DM
             "Private-window downloads do not use Cookies for video sites from Options. Open the page in a private window, sign in there, and use its Download video button again.",
         );
         format!("{e}\n\n{hint}")
@@ -4092,12 +4092,12 @@ pub(crate) fn lookup_error(
         "This video is protected (DRM): no tool can save it."
     } else if lower.contains("unsupported url")
         // A phone: the page sent yt-dlp to the site's sign-in page (its address says so), which
-        // has no video: it is the sign-in that is missing (MDM's browser signs in, videophone.rs).
+        // has no video: it is the sign-in that is missing (Narcic DM's browser signs in, videophone.rs).
         && !(cfg!(target_os = "android") && asks_sign_in(&lower))
     {
         if cfg!(target_os = "android") {
-            // i18n: the phone's Download video page: yt-dlp found no video on the page; "Video found" is the name of the button MDM's browser shows over a page that plays a video
-            "No video found on this page. Open it in MDM's browser, play the video, then tap Video found."
+            // i18n: the phone's Download video page: yt-dlp found no video on the page; "Video found" is the name of the button Narcic DM's browser shows over a page that plays a video
+            "No video found on this page. Open it in Narcic DM's browser, play the video, then tap Video found."
         } else {
             // i18n: the Download video window: yt-dlp found no video on the page
             "No video found on this page. Play the video, then use the Download video button over it."
@@ -4133,7 +4133,7 @@ pub(crate) fn lookup_error(
     } else if cfg!(target_os = "android") && lower.contains("rate-limit reached or login required")
     {
         // i18n: the phone's Download video page: Instagram gave nothing, which it does both when it wants the viewer signed in and when it limits requests for a while
-        "Instagram didn't give this video: it may want you signed in, or it is limiting requests for a while. Sign in with MDM's browser, or look it up again later."
+        "Instagram didn't give this video: it may want you signed in, or it is limiting requests for a while. Sign in with Narcic DM's browser, or look it up again later."
     } else if asks_sign_in(&lower) {
         if store.is_some() {
             // i18n: the Download video window: the site asked for a sign-in although yt-dlp had the cookies of the browser chosen in Options; {browser} = its name
@@ -4148,8 +4148,8 @@ pub(crate) fn lookup_error(
             // i18n: the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
             "The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again."
         } else if cfg!(target_os = "android") {
-            // i18n: the Download video window on a phone: the site lets only signed-in viewers have this video; the button under it opens the site in MDM's browser to sign in
-            "This site lets only signed-in viewers have this video. Sign in to it with MDM's browser, then try again."
+            // i18n: the Download video window on a phone: the site lets only signed-in viewers have this video; the button under it opens the site in Narcic DM's browser to sign in
+            "This site lets only signed-in viewers have this video. Sign in to it with Narcic DM's browser, then try again."
         } else {
             // i18n: the Download video window: the video needs the user to be signed in
             "This video needs you to be signed in. Use the Download video button over it in your browser, which passes your sign-in on, or choose your browser in Options → Sites Logins → Cookies for video sites."
@@ -4219,7 +4219,7 @@ pub(crate) fn choice_size(c: &Choice) -> (String, String) {
 
 /// A sound language's name (#1961): in its own words, then in English when they differ and the
 /// interface isn't in that language ("Deutsch · German", "हिन्दी · Hindi", "English"); the
-/// original marked, and an audio description said. A code MDM's table of languages doesn't know
+/// original marked, and an audio description said. A code Narcic DM's table of languages doesn't know
 /// is shown as it is.
 pub(crate) fn sound_language_name(code: &str, original: bool) -> String {
     let lower = code.trim().to_ascii_lowercase();
@@ -4505,7 +4505,7 @@ mod tests {
         assert_eq!(lookup_error(expired, false, None), expired);
     }
 
-    /// #229: yt-dlp's refusals and its trouble with a browser's cookies, in MDM's words, saying
+    /// #229: yt-dlp's refusals and its trouble with a browser's cookies, in Narcic DM's words, saying
     /// which cookies it had.
     #[test]
     fn cookie_and_sign_in_errors_in_plain_words() {
@@ -5069,8 +5069,8 @@ mod tests {
         assert!(!d.runtime_note());
     }
 
-    /// #2973, #2731: a look-up that fails with words meaning yt-dlp is out of date while MDM ran
-    /// the system's copy says so and offers MDM's own copy; MDM's own copy, a missing runtime, or
+    /// #2973, #2731: a look-up that fails with words meaning yt-dlp is out of date while Narcic DM ran
+    /// the system's copy says so and offers Narcic DM's own copy; Narcic DM's own copy, a missing runtime, or
     /// a refusal a newer version can't help (private video) doesn't.
     #[test]
     fn a_look_up_failed_on_an_outdated_system_ytdlp_offers_mdms_own_copy() {
@@ -5106,11 +5106,11 @@ mod tests {
         if mdm_tools::ytdlp_asset().is_some() {
             assert_eq!(
                 offered.map(|(tool, label, _)| (tool, label)),
-                Some((Tool::YtDlp, "Use MDM's own copy")),
-                "Use MDM's own copy is offered for an outdated system yt-dlp"
+                Some((Tool::YtDlp, "Use Narcic DM's own copy")),
+                "Use Narcic DM's own copy is offered for an outdated system yt-dlp"
             );
         }
-        // MDM's own copy (kept up to date by MDM): never shows the system-copy note.
+        // Narcic DM's own copy (kept up to date by Narcic DM): never shows the system-copy note.
         assert!(!d.outdated_note(&own));
         assert!(d.offer(&dir, &own, &None).map(|(tool, ..)| tool) != Some(Tool::YtDlp));
         // A missing JavaScript runtime takes precedence over the system-copy note.
@@ -5658,7 +5658,7 @@ mod tests {
     }
 
     /// #1662: Part ticked, its times typed: the download is that part (its share of the size,
-    /// no subtitles), File name says it and follows the times while it is MDM's, and goes back
+    /// no subtitles), File name says it and follows the times while it is Narcic DM's, and goes back
     /// with Part; a name typed stays. Times that can't be hold Download Now.
     #[test]
     fn a_part_is_added_with_its_name_and_size() {
@@ -5681,7 +5681,7 @@ mod tests {
             })
         );
         assert_eq!(add.size, Some(3050), "half of 6100");
-        assert!(!add.named, "MDM's name, with the part's words");
+        assert!(!add.named, "Narcic DM's name, with the part's words");
         assert!(add.subs.langs.is_empty());
         assert!(add.dest.ends_with("A talk (15s-45s).mp4"));
         // The times change: the name follows.
@@ -6026,7 +6026,7 @@ mod tests {
             add.dest.file_name().unwrap().to_string_lossy(),
             format!("{title}.mkv")
         );
-        assert!(!add.named, "the name MDM gave");
+        assert!(!add.named, "the name Narcic DM gave");
         assert!(add.subs.embed, "an MKV holds them");
         // A sound alone: its own file, the choice kept for the next video.
         d.pick("audio only original m4a");

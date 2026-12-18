@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The Linux test machine: a desktop (Ubuntu 24.04 with GNOME on Xorg is the reference; Fedora and
-# Arch work too) that builds and runs MDM, with the browsers for the extension and AT-SPI
+# Arch work too) that builds and runs Narcic DM, with the browsers for the extension and AT-SPI
 # automation for the windows. Run it inside the machine as its desktop user (it asks sudo for the
 # system parts); running it again only adds what's missing and updates the checkout.
 #
@@ -31,7 +31,7 @@ done
 
 # A guestcontrol session's PATH may lack /usr/local/bin (yt-dlp, gallery-dl, npm's globals).
 case ":$PATH:" in *:/usr/local/bin:*) ;; *) PATH=/usr/local/bin:$PATH ;; esac
-repo_url=https://github.com/anefzaoui/misterdownloadmanager.git
+repo_url=https://github.com/anefzaoui/narcicdm.git
 checkout="$HOME/mdm"
 # sudo_ takes the password from MDM_SUDO_PASSWORD when set (through stdin, so never pipe into it).
 sudo_() { if [ -n "${MDM_SUDO_PASSWORD:-}" ]; then echo "$MDM_SUDO_PASSWORD" | sudo -S -p '' "$@"; else sudo "$@"; fi; }
@@ -122,7 +122,7 @@ fi
 # A login keyring with an empty password (auto-login unlocks nothing): gnome-keyring keeps it
 # unencrypted and unlocked, so a browser asking the Secret Service (Chrome's "Safe Storage")
 # never stops a test with "Choose a password for your new keyring". Test browsers also run with
-# --password-store=basic. MDM itself doesn't use the Secret Service.
+# --password-store=basic. Narcic DM itself doesn't use the Secret Service.
 keyrings="$HOME/.local/share/keyrings"
 mkdir -p "$keyrings" && chmod 700 "$keyrings"
 if [ ! -f "$keyrings/login.keyring" ]; then
@@ -133,11 +133,11 @@ if [ ! -f "$keyrings/login.keyring" ]; then
 fi
 
 # --- Packages: the build's libraries (the same as ci.yml and release.yml), the packaging tools,
-# the helpers MDM drives (ffmpeg, 7-Zip, gallery-dl), the AppImage runtime (FUSE 2), and the
+# the helpers Narcic DM drives (ffmpeg, 7-Zip, gallery-dl), the AppImage runtime (FUSE 2), and the
 # automation and screen-reader tools.
 # The same roles under each distribution's names (checked on the lab machines; see the PR that
 # added them for the table). Fedora has no gallery-dl package and only ffmpeg-free (no RPM
-# Fusion): the helper is MDM's to find and the free build does what the tests need.
+# Fusion): the helper is Narcic DM's to find and the free build does what the tests need.
 pkg_refresh
 case $family in
   apt)

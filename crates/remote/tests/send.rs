@@ -1,4 +1,4 @@
-//! Send to device (#2141) end to end on this computer (127.0.0.1 only): one MDM pairs with
+//! Send to device (#2141) end to end on this computer (127.0.0.1 only): one Narcic DM pairs with
 //! another's remote control, sends it an address with its cookies, hands it a file, is refused
 //! by a Play edition's YouTube rule, sees a changed certificate refused, and unpairs.
 
@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 use mdm_remote::client::{self, Error, Send};
 use mdm_remote::{Config, Edition, Remote, Status, What};
 
-/// The test's "network": the announcements of every MDM in this test process.
+/// The test's "network": the announcements of every Narcic DM in this test process.
 fn network() -> mdm_remote::discovery::Memory {
     static NET: std::sync::OnceLock<mdm_remote::discovery::Memory> = std::sync::OnceLock::new();
     NET.get_or_init(Default::default).clone()
@@ -25,7 +25,7 @@ struct Mdm {
     dir: tempfile::TempDir,
 }
 
-/// An MDM on 127.0.0.1, any port, named `name`, whose stand-in app puts handed-over files in
+/// An Narcic DM on 127.0.0.1, any port, named `name`, whose stand-in app puts handed-over files in
 /// `<dir>/Downloads` and records every command.
 fn mdm(rt: &tokio::runtime::Runtime, name: &str, edition: Edition) -> Mdm {
     let dir = tempfile::tempdir().unwrap();
@@ -122,7 +122,7 @@ fn pair_then_send_an_address_with_its_cookies() {
     assert_eq!(
         laptop.remote.devices()[0].name,
         "Desk",
-        "paired under this MDM's name"
+        "paired under this Narcic DM's name"
     );
     // A wrong code is refused with the tries left.
     let code = laptop.remote.start_pairing();
@@ -283,7 +283,7 @@ fn another_certificate_is_refused_and_unpairing_works_both_ways() {
     let laptop = mdm(&rt, "Laptop", Edition::Full);
     let other = mdm(&rt, "Other", Edition::Full);
     let peer = pair(&desk, &laptop);
-    // Another MDM at its address: its certificate isn't the one pinned.
+    // Another Narcic DM at its address: its certificate isn't the one pinned.
     let mut moved = peer.clone();
     moved.url = other.base.clone();
     assert_eq!(rt.block_on(client::about(&moved)), Err(Error::CertChanged));
@@ -384,7 +384,7 @@ fn a_test_listening_on_the_network_fails() {
 }
 
 /// An HTTPS client for the tests that speak the API themselves: it trusts `to`'s certificate
-/// only (pinned, as a paired MDM's connections are), never any certificate.
+/// only (pinned, as a paired Narcic DM's connections are), never any certificate.
 fn raw(to: &Mdm) -> reqwest::Client {
     client::pinned_client(&to.remote.fingerprint().unwrap()).unwrap()
 }
@@ -432,7 +432,7 @@ fn hex_to(s: &str) -> Vec<u8> {
         .collect()
 }
 
-/// A peer MDM's token, paired by hand.
+/// A peer Narcic DM's token, paired by hand.
 async fn peer_token(c: &reqwest::Client, to: &Mdm) -> String {
     let code = to.remote.start_pairing();
     let (session, key, own) = spake_by_hand(c, to, &code).await;
@@ -537,7 +537,7 @@ fn tokens_keep_to_their_kind() {
                 .json(&body)
                 .send()
         };
-        // Another MDM: about, add, file, forget; not the browser's routes.
+        // Another Narcic DM: about, add, file, forget; not the browser's routes.
         assert_eq!(get("api/about", &peer).await.unwrap().status(), 200);
         assert_eq!(get("api/list", &peer).await.unwrap().status(), 403);
         let act = serde_json::json!({ "action": "pause", "ids": [1] });
@@ -606,7 +606,7 @@ fn tokens_keep_to_their_kind() {
                 "a browser adds an address alone"
             );
         }
-        // Another MDM's add keeps them.
+        // Another Narcic DM's add keeps them.
         let add2 = serde_json::json!({ "url": "https://files.example/c.zip", "cookies": "sid=y" });
         assert_eq!(post("api/add", &peer, add2).await.unwrap().status(), 200);
         let seen = mdm1.seen.lock().unwrap();

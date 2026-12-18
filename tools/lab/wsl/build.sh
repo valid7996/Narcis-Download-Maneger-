@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a branch, PR or commit of MDM in mdm-lab and copy its programs to ~/lab/bin/<label>/.
+# Build a branch, PR or commit of Narcic DM in mdm-lab and copy its programs to ~/lab/bin/<label>/.
 #
 #   build.sh [--release] [<branch, pr/<number> or commit>] [<label>]    e.g. build.sh main
 #                                                                         build.sh pr/167 pr-167
@@ -44,7 +44,7 @@ status=${PIPESTATUS[0]}
 if [ "$status" = 0 ]; then
   out=target/$profile; [ "$profile" = dev ] && out=target/debug
   mkdir -p "$HOME/lab/bin/$label"
-  cp "$out"/misterdownloadmanager{,-nmhost,-cli} "$out"/labserver "$HOME/lab/bin/$label/"
+  cp "$out"/narcicdm{,-nmhost,-cli} "$out"/labserver "$HOME/lab/bin/$label/"
   git log --oneline -1 > "$HOME/lab/bin/$label/COMMIT"
 fi
 echo "== exit $status after $(( $(cut -d. -f1 /proc/uptime) - start )) s" | tee -a "$log"

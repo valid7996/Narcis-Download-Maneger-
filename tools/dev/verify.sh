@@ -5,7 +5,7 @@
 #   tools/dev/verify.sh [--base origin/main] [--fast] [--only STEP]
 #
 # STEP: changes fmt clippy test rules catalog addon website smoke. Stops at the first failure.
-# Everything listens on 127.0.0.1 only, MDM runs with its own MDM_DATA_DIR, the lab server and the
+# Everything listens on 127.0.0.1 only, Narcic DM runs with its own MDM_DATA_DIR, the lab server and the
 # temporary folder are removed on exit (also on Ctrl+C). CARGO_BUILD_JOBS defaults to 2 and cargo
 # runs at the lowest priority (nice 19). No build-slot locks here: those are one computer's habit.
 set -u
@@ -161,7 +161,7 @@ step_smoke() {
   grep -q FILES "$run/root.html" || { echo "GET / of the lab server does not list its faults"; return 1; }
   url="http://127.0.0.1:$port/gen/$size/verify-smoke.bin?seed=7"
   mkdir -p "$run/data" "$run/download"
-  MDM_DATA_DIR="$run/data" MDM_OFFSCREEN=1 timeout 180 "$debug/misterdownloadmanager" --cli get "$url" -o "$run/download" >>"$run/smoke.log" 2>&1 \
+  MDM_DATA_DIR="$run/data" MDM_OFFSCREEN=1 timeout 180 "$debug/narcicdm" --cli get "$url" -o "$run/download" >>"$run/smoke.log" 2>&1 \
     || { echo "mdm-app --cli get failed"; return 1; }
   got=$(find "$run/download" -type f ! -name '*.part' | head -n 1)
   [ -n "$got" ] || { echo "no file arrived"; return 1; }

@@ -1,23 +1,23 @@
-//! yt-dlp for Windows 7's build of MDM (docs/windows-7.md), with QuickJS for YouTube. yt-dlp's
+//! yt-dlp for Windows 7's build of Narcic DM (docs/windows-7.md), with QuickJS for YouTube. yt-dlp's
 //! own Windows builds no longer start on Windows 7 (since 2024.11.04: Python 3.8, the last Python
-//! for Windows 7, was dropped), so MDM's maintainer builds it for Windows 7 from yt-dlp's source
+//! for Windows 7, was dropped), so Narcic DM's maintainer builds it for Windows 7 from yt-dlp's source
 //! (anefzaoui/mdm-win7-helpers: PyInstaller on a Python patched for Windows 7, and QuickJS-NG, a
 //! JavaScript runtime that still runs there, for YouTube's challenges). Those builds aren't signed
-//! by yt-dlp's key, so MDM can't check them the way it checks yt-dlp's own releases.
+//! by yt-dlp's key, so Narcic DM can't check them the way it checks yt-dlp's own releases.
 //!
-//! MDM takes them only as its own signed list names them, the way it takes ffmpeg and Mesa
+//! Narcic DM takes them only as its own signed list names them, the way it takes ffmpeg and Mesa
 //! ([`crate::ffmpeg`]): the list's `helper` lines (`tools/release/ffmpeg_list.py ytdlp-win7`), one
-//! per file, each with its SHA-256 and size. The list must carry MDM's release key's signature
+//! per file, each with its SHA-256 and size. The list must carry Narcic DM's release key's signature
 //! ([`crate::signed_by_mdm`]) and be no older than the newest one seen here (kept in
 //! `tools/yt-dlp/builds-list.json`); each file is installed only when its SHA-256 is the list's.
 //! The files of one build go side by side into a folder of their own under `tools/yt-dlp/`
 //! (`yt-dlp.exe`, `qjs.exe`, and whatever else the build needs), which then becomes current as any
-//! yt-dlp of MDM's does ([`crate::autoupdate::settle`]). Nothing about the build is in MDM itself:
+//! yt-dlp of Narcic DM's does ([`crate::autoupdate::settle`]). Nothing about the build is in Narcic DM itself:
 //! a new list is a new yt-dlp, found by the same automatic checks as yt-dlp's elsewhere
 //! ([`crate::autoupdate`]).
 //!
 //! yt-dlp is then told of the QuickJS beside it (`--js-runtimes quickjs:<path>`,
-//! [`crate::jsruntime::own`]): Node.js, MDM's runtime elsewhere, stopped running on Windows 7.
+//! [`crate::jsruntime::own`]): Node.js, Narcic DM's runtime elsewhere, stopped running on Windows 7.
 
 use std::path::{Path, PathBuf};
 
@@ -25,7 +25,7 @@ use crate::autoupdate::Got;
 use crate::ffmpeg::{ListError, Source};
 use crate::{Error, Installed, newer};
 
-/// The helper the list names for MDM's Windows 7 build: yt-dlp, its folder in the tools folder.
+/// The helper the list names for Narcic DM's Windows 7 build: yt-dlp, its folder in the tools folder.
 pub(crate) const TOOL: &str = "yt-dlp";
 /// The program run as yt-dlp: every build the list names has one.
 pub const YTDLP: &str = "yt-dlp.exe";
@@ -35,7 +35,7 @@ pub const QUICKJS: &str = "qjs.exe";
 /// One file of a helper the list names (a `helper` line).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct File {
-    /// The helper it belongs to (`yt-dlp`), the system and the processor it is for, as MDM names
+    /// The helper it belongs to (`yt-dlp`), the system and the processor it is for, as Narcic DM names
     /// them (`windows7`, [`crate::OS`]; `x86_64`, `x86`), and its build's version (`2026.12.06`).
     pub(crate) tool: String,
     pub(crate) os: String,
@@ -203,14 +203,14 @@ fn folder_of(root: &Path, i: &Installed) -> Option<String> {
         .map(|c| c.as_os_str().to_string_lossy().into_owned())
 }
 
-/// The QuickJS that came with MDM's own yt-dlp in the tools folder `dir` (the one in use, whether
+/// The QuickJS that came with Narcic DM's own yt-dlp in the tools folder `dir` (the one in use, whether
 /// or not the person chose a yt-dlp of their own: theirs needs a runtime as much), if it is there.
 pub fn quickjs(dir: &Path) -> Option<PathBuf> {
     let current = crate::autoupdate::current_in(&dir.join(TOOL))?;
     Some(current.exe.with_file_name(QUICKJS)).filter(|q| q.is_file())
 }
 
-/// [`crate::install_with`] in Windows 7's build: the build MDM's signed list names for this
+/// [`crate::install_with`] in Windows 7's build: the build Narcic DM's signed list names for this
 /// processor, installed when it isn't the one in use already, is no older than it, and is newer
 /// than `floor` (a version the person went back from).
 #[cfg_attr(not(target_vendor = "win7"), allow(dead_code))]
@@ -229,7 +229,7 @@ pub(crate) async fn install_with(
     install_from(dir, net, progress, floor, &source, system).await
 }
 
-/// [`install_with`] from the list at `source`, for `system` (as MDM names it, and its processor).
+/// [`install_with`] from the list at `source`, for `system` (as Narcic DM names it, and its processor).
 async fn install_from(
     dir: &Path,
     net: &mdm_engine::Options,
@@ -325,7 +325,7 @@ async fn install_from(
     forget(&fetched);
     let exe = placed?;
     tracing::info!(
-        "yt-dlp {version} for Windows 7 verified against MDM's signed list and installed"
+        "yt-dlp {version} for Windows 7 verified against Narcic DM's signed list and installed"
     );
     let settled = Some(crate::autoupdate::settle(
         &root,
@@ -418,7 +418,7 @@ mod tests {
         assert!(plain_name("com10.exe"));
     }
 
-    /// The list's `helper` lines: an MDM that reads only ffmpeg's lines passes over them (they are
+    /// The list's `helper` lines: an Narcic DM that reads only ffmpeg's lines passes over them (they are
     /// a kind of line it doesn't know); two versions or two files of one name for a system make
     /// the list unreadable; a build without its program is refused.
     #[test]
@@ -492,7 +492,7 @@ mod tests {
         <sha2::Sha256 as sha2::Digest>::digest(data).into()
     }
 
-    /// End to end against a lab server: a list signed by a key made here (as MDM's release key
+    /// End to end against a lab server: a list signed by a key made here (as Narcic DM's release key
     /// signs the real one) installs yt-dlp and QuickJS side by side, QuickJS then found beside it;
     /// the same list again installs nothing; a newer list (the same version built again) installs
     /// that build and keeps the one before; a file that isn't the one the list names, another

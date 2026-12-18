@@ -1,14 +1,14 @@
-# The ffmpeg builds Mister Download Manager installs: its own (`own` lines, built by
+# The ffmpeg builds Narcic DM installs: its own (`own` lines, built by
 # github.com/anefzaoui/mdm-ffmpeg), else BtbN's LGPL shared builds (`build` lines, what
-# MDMs from before their own take), each hashed by tools/release/ffmpeg_list.py. MDM installs one
-# only when this list carries MDM's release key's signature (ffmpeg-builds.txt.sig) and
+# MDMs from before their own take), each hashed by tools/release/ffmpeg_list.py. Narcic DM installs one
+# only when this list carries Narcic DM's release key's signature (ffmpeg-builds.txt.sig) and
 # the zip's SHA-256 is the one below, and never takes a list older than one it has seen.
-# The `mesa` lines: Mesa's software renderer (llvmpipe), which MDM offers where no graphics
+# The `mesa` lines: Mesa's software renderer (llvmpipe), which Narcic DM offers where no graphics
 # card draws, checked the same way, archive and files (ffmpeg_list.py mesa).
-# The `helper` lines: the yt-dlp (and QuickJS) MDM's Windows 7 build installs, one line per
+# The `helper` lines: the yt-dlp (and QuickJS) Narcic DM's Windows 7 build installs, one line per
 # file, each file's SHA-256 and size (ffmpeg_list.py ytdlp-win7).
 # From BtbN/FFmpeg-Builds, release autobuild-2026-10-31-12-59.
-# MDM's own from anefzaoui/mdm-ffmpeg, release 9.1-20261207.
+# Narcic DM's own from anefzaoui/mdm-ffmpeg, release 9.1-20261207.
 # Mesa from anefzaoui/mesa-dist-win, release mdm-26.3.1-1.
 # Windows 7's yt-dlp from anefzaoui/mdm-win7-helpers, release yt-dlp-2026.12.06.
 mdm-ffmpeg-builds 1

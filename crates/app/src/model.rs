@@ -897,13 +897,13 @@ pub struct Item {
     /// is removed at the next start; nothing else is ever removed for Preview.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub preview_made: Vec<PathBuf>,
-    /// True when a folder download's destination already held files before MDM added it, so
+    /// True when a folder download's destination already held files before Narcic DM added it, so
     /// folder-level deferred rename refuses to sweep untracked files along.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub preexisting_folder: bool,
-    /// Its file was dragged out of Download complete and moved to a place MDM couldn't learn
+    /// Its file was dragged out of Download complete and moved to a place Narcic DM couldn't learn
     /// (#869): Open and Open folder say so while it isn't at `dest`. Cleared when it is placed
-    /// again (a move MDM follows, Move/Rename) or downloaded again.
+    /// again (a move Narcic DM follows, Move/Rename) or downloaded again.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub moved_away: bool,
     /// The page it was found on, as the browser sent it (its Referer): kept with the list, so
@@ -944,7 +944,7 @@ pub struct Item {
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub private_window: bool,
     /// A video's (its `url` is the page): the address its file came from, the first stream of
-    /// its last run as yt-dlp gave it to MDM's engine (#795). The windows' "Address".
+    /// its last run as yt-dlp gave it to Narcic DM's engine (#795). The windows' "Address".
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub file_url: Option<Url>,
     /// Its own request settings, from its Properties → Connection... while it was stopped
@@ -953,7 +953,7 @@ pub struct Item {
     #[serde(default, skip_serializing_if = "OwnRequest::is_empty")]
     pub own: OwnRequest,
     /// Added by a program that speaks aria2's RPC (#2171, aria2.rs), or shown to one: the GID
-    /// it was given, and whether its result was cleared from aria2's view (MDM's list keeps it).
+    /// it was given, and whether its result was cleared from aria2's view (Narcic DM's list keeps it).
     /// Saved with the list, so a program asks for the same GID after a restart.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub aria2: Option<Aria2Tag>,
@@ -1010,7 +1010,7 @@ pub struct Item {
     pub(crate) live_copy: bool,
     /// Its archive is being tested before the download counts as done (#1661, archtest.rs):
     /// queued or running; the row says "Checking..." and its queue takes it as running. Saved:
-    /// a test MDM's closing stopped runs again at the next start.
+    /// a test Narcic DM's closing stopped runs again at the next start.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub testing: bool,
     /// While its test runs: how far it is, in thousandths (its thread counts). Memory only.
@@ -1032,7 +1032,7 @@ pub struct Item {
     pub(crate) refetched: bool,
     /// Its part file and resume state are being moved from this place to `dest` (#1739): set,
     /// and the list saved with it, before a file moves; cleared once the move is done or undone.
-    /// Found at start (MDM ended during a move), the files tell where it is
+    /// Found at start (Narcic DM ended during a move), the files tell where it is
     /// (`relocate::settle`). Meanwhile it doesn't start, and the row says "Moving...".
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub move_from: Option<PathBuf>,
@@ -1208,7 +1208,7 @@ fn without_queries(text: &str) -> String {
 
 /// A helper's progress (yt-dlp's, gallery-dl's) as the engine's view: one segment when its size
 /// is known, one connection (theirs: neither opens more), its notes as events. A video whose
-/// streams MDM's engine downloads (#769) shows the engine's own: the streams' segments one after
+/// streams Narcic DM's engine downloads (#769) shows the engine's own: the streams' segments one after
 /// another, the connections of the one under way, its server.
 fn tool_snapshot(p: mdm_tools::video::Progress, url: &Url) -> mdm_engine::Snapshot {
     use mdm_engine::download::{ConnStatus, ConnView};
@@ -1325,7 +1325,7 @@ impl Stage {
     /// figures say it).
     pub fn label(self) -> Option<&'static str> {
         match self {
-            // i18n: status while MDM downloads and checks the video tool (yt-dlp), once, on its first use
+            // i18n: status while Narcic DM downloads and checks the video tool (yt-dlp), once, on its first use
             Stage::InstallingTool => Some(crate::i18n::t("Installing the video tool…")),
             // i18n: a video download's status while the video tool reads its page, before any byte comes
             Stage::GettingVideo => Some(crate::i18n::t("Getting the video…")),
@@ -1410,7 +1410,7 @@ impl Job {
 
     /// A helper program downloads it, and takes a speed limit only as it starts, so a new limit
     /// starts it again (#708, `App::reapply_helper_limits`): gallery-dl, and yt-dlp for a video
-    /// MDM's engine doesn't download (#769: a live stream, RTMP…).
+    /// Narcic DM's engine doesn't download (#769: a live stream, RTMP…).
     pub fn is_helper(&self) -> bool {
         match self {
             Job::Video { job, .. } => job.helper().is_some(),
@@ -1521,7 +1521,7 @@ pub struct VideoSpec {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub parts: Vec<PathBuf>,
     /// The user typed its file name (#1102): kept as typed, never shortened to fit the path
-    /// limits; one too long for its folder says so when it starts. A name MDM gave (the page's
+    /// limits; one too long for its folder says so when it starts. A name Narcic DM gave (the page's
     /// title) is shortened instead.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub named: bool,
@@ -1857,9 +1857,9 @@ fn size_after(
 /// A private (incognito) window's download in the list (#1581, [`Item::private_mark`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PrivateMark {
-    /// Saved in the list: still there after MDM restarts.
+    /// Saved in the list: still there after Narcic DM restarts.
     Kept,
-    /// In memory only: gone when MDM closes.
+    /// In memory only: gone when Narcic DM closes.
     MemoryOnly,
 }
 
@@ -1867,11 +1867,11 @@ impl PrivateMark {
     /// What the mark's tip says (and a screen reader, of the row).
     pub fn tip(self) -> &'static str {
         match self {
-            // i18n: tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and MDM's list keeps it after a restart (Options → General → Keep private-window downloads in the list)
+            // i18n: tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and Narcic DM's list keeps it after a restart (Options → General → Keep private-window downloads in the list)
             PrivateMark::Kept => crate::i18n::t("From a private window: kept in the list"),
-            // i18n: tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when MDM closes
+            // i18n: tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when Narcic DM closes
             PrivateMark::MemoryOnly => crate::i18n::t(
-                "From a private window: in memory only, gone from the list when MDM closes",
+                "From a private window: in memory only, gone from the list when Narcic DM closes",
             ),
         }
     }
@@ -2061,7 +2061,7 @@ impl Item {
         self.http_unauthorized && self.status == Status::Error && self.live.is_none()
     }
 
-    /// A download of MDM's own engine (not a video, a gallery or a torrent, whose helper or
+    /// A download of Narcic DM's own engine (not a video, a gallery or a torrent, whose helper or
     /// session keeps its unfinished files): its part file and resume state are all it has on
     /// the disk before it is finished.
     pub fn engine_file(&self) -> bool {
@@ -2074,7 +2074,7 @@ impl Item {
 
     /// Why Move/Rename (and File Properties → Move) can't take this download now, as a text
     /// marked for translation; None when it can (#1739): a finished download, one not started,
-    /// or one of MDM's own engine stopped part-way (its part file and resume state go along, and
+    /// or one of Narcic DM's own engine stopped part-way (its part file and resume state go along, and
     /// it resumes from where it was). The same answer greys the commands and says why.
     pub fn move_refused(&self) -> Option<&'static str> {
         if self.live.is_some() {
@@ -2479,7 +2479,7 @@ impl Item {
         self.context.referer = referer;
     }
 
-    /// Why yt-dlp downloads this running video itself (#769), once it has found out: MDM's engine
+    /// Why yt-dlp downloads this running video itself (#769), once it has found out: Narcic DM's engine
     /// downloads every other one.
     pub fn video_helper(&self) -> Option<mdm_tools::streams::Helper> {
         match self.live.as_ref().map(|l| &*l.dl) {
@@ -2591,7 +2591,7 @@ impl Item {
         };
         let service = service.as_str();
         Some(crate::i18n::fmt(
-            // i18n: a torrent's status while the user's debrid service downloads it, before MDM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
+            // i18n: a torrent's status while the user's debrid service downloads it, before Narcic DM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
             crate::i18n::t("{percent} at {service}"),
             &[
                 ("service", service),
@@ -3093,7 +3093,7 @@ pub fn size3(b: u64) -> String {
     }
 }
 
-/// Options → Regional → "Show download speeds in bits per second" (#2674): every speed MDM
+/// Options → Regional → "Show download speeds in bits per second" (#2674): every speed Narcic DM
 /// shows (the list, the progress window, the status bar and tray tip, the phone, the remote
 /// page, the import review) in Kbit/s, Mbit/s or Gbit/s instead of bytes. Sizes stay in bytes,
 /// and so do speed limits, shown and typed (the Speed Limiter's boxes take KBytes/sec whatever
@@ -3649,7 +3649,7 @@ mod tests {
     use super::*;
 
     /// #1088: a download replaces the file chosen in the Save dialog only while its place is that
-    /// file; the choice is kept with the list (a download queued with Later, MDM restarted).
+    /// file; the choice is kept with the list (a download queued with Later, Narcic DM restarted).
     #[test]
     fn a_download_replaces_only_the_file_chosen_while_it_is_its_place() {
         let url = Url::parse("http://127.0.0.1:9/a.7z").unwrap();
@@ -4073,8 +4073,8 @@ mod stamp_tests {
 
 /// An address as typed: `www.example.com/a.zip` (no scheme, as browsers take it) is read as
 /// https; a `thunder://`, `flashget://` or `qqdl://` link as the address wrapped in it (#1782);
-/// anything else as written. A wrapped link without an address MDM downloads inside stays as
-/// written, with its own scheme, so every caller refuses it as it does any other address MDM
+/// anything else as written. A wrapped link without an address Narcic DM downloads inside stays as
+/// written, with its own scheme, so every caller refuses it as it does any other address Narcic DM
 /// doesn't download.
 pub fn parse_address(typed: &str) -> Result<url::Url, url::ParseError> {
     let typed = typed.trim();
@@ -4110,8 +4110,8 @@ mod address_tests {
         assert!(super::parse_address("not an address").is_err());
     }
 
-    /// #1782: a wrapped link typed in Add URL is the address inside it; one with nothing MDM
-    /// downloads inside stays an address MDM doesn't download, which the windows refuse.
+    /// #1782: a wrapped link typed in Add URL is the address inside it; one with nothing Narcic DM
+    /// downloads inside stays an address Narcic DM doesn't download, which the windows refuse.
     #[test]
     fn a_wrapped_link_is_the_address_inside_it() {
         use base64::Engine as _;
@@ -4313,7 +4313,7 @@ mod helper_connection_tests {
     }
 
     /// #793: a video yt-dlp downloads itself shows its one connection, not an empty list; one
-    /// MDM's engine downloads shows the engine's connections, every one of them.
+    /// Narcic DM's engine downloads shows the engine's connections, every one of them.
     #[test]
     fn the_connections_list_is_never_empty_while_a_video_downloads() {
         let page: Url = "https://www.example.com/watch?v=abc".parse().unwrap();
@@ -4651,7 +4651,7 @@ mod limit_tests {
         assert_eq!(phone_speed_in(999_400.0 / 8.0, true), "999 Kbit/s");
     }
 
-    /// #2674's guard: every speed MDM shows goes through the formatters above (`rate`,
+    /// #2674's guard: every speed Narcic DM shows goes through the formatters above (`rate`,
     /// `phone_speed`), which follow the bits option. A speed unit written anywhere else in the
     /// app's code would show bytes with the option on. Speed limits are the exception, by the
     /// owner's choice: they stay in KBytes/sec, shown (`limit_rate`) and typed (the Speed
@@ -4928,7 +4928,7 @@ mod duration_tests {
         assert_eq!(total, Some(9_000));
     }
 
-    /// Pause, resume and a restart of MDM in between (#2433): the time adds up over the runs,
+    /// Pause, resume and a restart of Narcic DM in between (#2433): the time adds up over the runs,
     /// and the average speed is everything over all of it.
     #[test]
     fn time_adds_up_over_pauses_and_restarts() {
@@ -4937,7 +4937,7 @@ mod duration_tests {
         let mut cursor = Some(0u64);
         account(&mut cursor, &mut item.active_ms, 4_000_000, 0, false);
         item.downloaded = 4 * 1024 * 1024;
-        // Saved and loaded again (MDM restarted), then resumed for 4 s more.
+        // Saved and loaded again (Narcic DM restarted), then resumed for 4 s more.
         let json = serde_json::to_string(&item).unwrap();
         let mut item: Item = serde_json::from_str(&json).unwrap();
         assert_eq!(item.active_ms(), Some(4_000));

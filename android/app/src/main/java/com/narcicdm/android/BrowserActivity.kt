@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import android.annotation.SuppressLint
 import android.app.Dialog
@@ -51,15 +51,15 @@ import org.json.JSONObject
 import java.net.URLEncoder
 
 /**
- * MDM's web browser: Android's WebView in an activity of its own over the app's (the app's
+ * Narcic DM's web browser: Android's WebView in an activity of its own over the app's (the app's
  * screen is egui's, in a GameActivity whose surface can't hold Android's views well), with its
- * chrome in Android's own views in MDM's colours: the address bar (its security sign, the
+ * chrome in Android's own views in Narcic DM's colours: the address bar (its security sign, the
  * loading bar, the shield and its count), Back, Forward, Reload or Stop, the tabs and the menu
  * at the bottom where a thumb reaches them, the tab switcher (a grid or a list, private tabs
  * apart), the menu's sheet, find in page, the history and the browser's settings.
  *
- * Downloads a page starts are MDM's (its engine, with the page's cookies, user agent and
- * address), and a page's video opens MDM's Download video window; the Google Play edition
+ * Downloads a page starts are Narcic DM's (its engine, with the page's cookies, user agent and
+ * address), and a page's video opens Narcic DM's Download video window; the Google Play edition
  * offers neither on YouTube (edition.rs, asked through [BrowserNative.nativeRefused]).
  */
 class BrowserActivity : AppCompatActivity(), TabScreen {
@@ -87,7 +87,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
     private lateinit var tabsButton: TextView
     private lateinit var privateBadge: View
 
-    /** The browser's own bar and MDM's bottom bar under it: hidden while the page scrolls down. */
+    /** The browser's own bar and Narcic DM's bottom bar under it: hidden while the page scrolls down. */
     private lateinit var bars: LinearLayout
     private lateinit var nav: LinearLayout
     private var barsHidden = false
@@ -114,7 +114,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
     private fun tr(s: String, vararg a: Pair<String, Any>) = Browser.tr(s, *a)
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // MDM's Look (light, dark or as the phone is) for the browser's bars too (#2478): set
+        // Narcic DM's Look (light, dark or as the phone is) for the browser's bars too (#2478): set
         // before the screen is made, so that it is made once, in its colours.
         if (Platform.ready()) {
             Browser.loadTexts()
@@ -136,7 +136,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
         Browser.Lists.start()
         k = Tokens(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        // The bars transparent over the browser's own colours (MDM's bottom bar reaches under the
+        // The bars transparent over the browser's own colours (Narcic DM's bottom bar reaches under the
         // gesture area, as the app's does).
         @Suppress("DEPRECATION")
         window.statusBarColor = android.graphics.Color.TRANSPARENT
@@ -215,7 +215,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
 
     override fun onResume() {
         super.onResume()
-        // Back from MDM, whose Look may have changed meanwhile: the bars drawn again in it
+        // Back from Narcic DM, whose Look may have changed meanwhile: the bars drawn again in it
         // (Android hands the change to onConfigurationChanged).
         Browser.loadTexts()
         if (delegate.localNightMode != Browser.nightMode) delegate.localNightMode = Browser.nightMode
@@ -235,7 +235,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
     override fun onDestroy() {
         if (::root.isInitialized) {
             // Only what is still this screen's: a link handed to the browser while it showed a
-            // page (shared to MDM, opened from another app) brings MDM's screen to the front,
+            // page (shared to Narcic DM, opened from another app) brings Narcic DM's screen to the front,
             // which ends this one, and the new browser screen has already shown the link's tab
             // by the time this one is destroyed. Taking every tab's page away from it here left
             // the new tab blank (#2613).
@@ -484,8 +484,8 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
         })
         cell(backButton); cell(forwardButton); cell(reloadButton); cell(tabsCell)
         cell(k.iconButton(Glyph.Kind.MENU, tr("Menu")) { menuSheet() })
-        // MDM's own bottom bar under the browser's, as the app has it, Browser chosen: the other
-        // pages bring MDM's screen to the front there, the tabs kept as they are.
+        // Narcic DM's own bottom bar under the browser's, as the app has it, Browser chosen: the other
+        // pages bring Narcic DM's screen to the front there, the tabs kept as they are.
         bars = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(k.surface) }
         bars.addView(bottom, k.matchWrap())
         nav = navBar()
@@ -496,7 +496,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
             if (fullView == null) {
-                // MDM's bar reaches under the gesture area, as the app's does; the keyboard
+                // Narcic DM's bar reaches under the gesture area, as the app's does; the keyboard
                 // covers it (it goes while one is up).
                 val typing = ime.bottom > bars.bottom
                 v.setPadding(bars.left, bars.top, bars.right, if (typing) ime.bottom else 0)
@@ -510,7 +510,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
         setContentView(root)
     }
 
-    /** MDM's bottom bar (phone.rs's nav_bar, its look): Downloads, Browser (chosen), Queues, Settings. */
+    /** Narcic DM's bottom bar (phone.rs's nav_bar, its look): Downloads, Browser (chosen), Queues, Settings. */
     private fun navBar(): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         setBackgroundColor(k.sheet)
@@ -554,7 +554,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
     }
 
     /**
-     * MDM's page `tab` in front (its screen comes to the front there); the tabs stay as they
+     * Narcic DM's page `tab` in front (its screen comes to the front there); the tabs stay as they
      * are. Another of the app's sections: no push.
      */
     private fun toApp(tab: String) {
@@ -824,7 +824,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
         chip.visibility = if (found && offered(tab.url) && tab.media.all { offered(it) }) View.VISIBLE else View.GONE
     }
 
-    /** Whether this edition offers MDM's downloads for `url` (the Play edition: not YouTube). */
+    /** Whether this edition offers Narcic DM's downloads for `url` (the Play edition: not YouTube). */
     private fun offered(url: String): Boolean = url.isEmpty() || BrowserNative.nativeRefused(url) == null
 
     private fun refresh() {
@@ -1194,14 +1194,14 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
                 sheetRow(s, Glyph.Kind.DESKTOP, tr("Desktop site"), sw) { t?.let { it.useDesktop(!it.desktop) } }
                 sheetRow(s, Glyph.Kind.EXTERNAL, tr("Open in another app")) { openElsewhere(url) }
                 sheetRow(s, Glyph.Kind.COPY, tr("Copy address")) { copy(url) }
-                // MDM's Add link for the page's address, never where this edition doesn't download.
-                if (offered(url)) sheetRow(s, Glyph.Kind.MDM, tr("Add to MDM")) {
+                // Narcic DM's Add link for the page's address, never where this edition doesn't download.
+                if (offered(url)) sheetRow(s, Glyph.Kind.MDM, tr("Add to Narcic DM")) {
                     BrowserNative.nativeAddLink(url)
                     toMdm()
                 }
             }
             sheetRow(s, Glyph.Kind.HISTORY, tr("History")) { historyPage(push = true) }
-            // MDM's Downloads: its bottom bar's first page (no second way in the menu, N10).
+            // Narcic DM's Downloads: its bottom bar's first page (no second way in the menu, N10).
             sheetRow(s, Glyph.Kind.SETTINGS, tr("Settings")) { settingsPage(push = true) }
         }
     }
@@ -1400,9 +1400,9 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
     }
 
     /**
-     * A download the page started (or a link or an image chosen): to MDM's own Add a link
+     * A download the page started (or a link or an image chosen): to Narcic DM's own Add a link
      * sheet (its name, size in the app's units, Save to, Start download / Download later), as
-     * a link added in the app is, with the page's cookies and agent; MDM comes to the front.
+     * a link added in the app is, with the page's cookies and agent; Narcic DM comes to the front.
      */
     override fun download(tab: BrowserTab, url: String, userAgent: String?, disposition: String?, mime: String?, length: Long) {
         val why = BrowserNative.nativeRefused(url) ?: BrowserNative.nativeRefused(tab.url)
@@ -1427,7 +1427,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
 
     /**
      * Video found: a page that plays a video file itself (an mp4, a webm... its address seen
-     * as the page loaded it) offers that file first, downloaded by MDM's engine at once (no
+     * as the page loaded it) offers that file first, downloaded by Narcic DM's engine at once (no
      * helper to install); then, or alone on a site's page, Download video's qualities and
      * formats (yt-dlp): of the stream the page plays (HLS, DASH) when it played one, as a
      * stream's address typed in Add a link is (#2479), else of the page.
@@ -1455,14 +1455,14 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
         }
     }
 
-    /** A video file's own address (not a stream's playlist: HLS, DASH), which MDM's engine downloads. */
+    /** A video file's own address (not a stream's playlist: HLS, DASH), which Narcic DM's engine downloads. */
     private fun directFile(url: String): Boolean {
         if (!url.startsWith("http://") && !url.startsWith("https://")) return false
         val path = Uri.parse(url).path?.lowercase() ?: return false
         return listOf(".mp4", ".webm", ".mov", ".m4v", ".mkv").any { path.endsWith(it) }
     }
 
-    /** `url` handed to MDM's engine at once (the page's cookies and agent with it), then a snackbar. */
+    /** `url` handed to Narcic DM's engine at once (the page's cookies and agent with it), then a snackbar. */
     private fun downloadNow(tab: BrowserTab, url: String, name: String) {
         val json = JSONObject()
             .put("url", url)
@@ -1478,7 +1478,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
     }
 
     /**
-     * The page's video to MDM's Download video window (its qualities), MDM in front: the first
+     * The page's video to Narcic DM's Download video window (its qualities), Narcic DM in front: the first
      * stream the page asked for (a player asks for the master playlist first), else the page.
      */
     private fun videoPage(t: BrowserTab) {
@@ -1495,20 +1495,20 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
     }
 
     /**
-     * MDM's own screen in front (its downloads, or the window just opened for the browser:
+     * Narcic DM's own screen in front (its downloads, or the window just opened for the browser:
      * Download video, Add link), coming in as `motion` says: forward (a push) unless it is
      * another of the app's sections.
      */
     private fun toMdm(motion: Motion = Motion.PUSH) {
         saveTabs()
         if (isTaskRoot) {
-            // Nothing under the browser (it came first in its task): MDM's screen starts.
+            // Nothing under the browser (it came first in its task): Narcic DM's screen starts.
             startActivity(
                 Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
                 motion.options(this, Browser.rtl),
             )
         } else {
-            // MDM's screen is under the browser: the browser goes, and it shows as `motion` says.
+            // Narcic DM's screen is under the browser: the browser goes, and it shows as `motion` says.
             motion.reveal(this, Browser.rtl)
         }
     }
@@ -1567,7 +1567,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
         if (android.os.Build.VERSION.SDK_INT < 33) snackbar(tr("Copied"), null, null)
     }
 
-    /** The page in another app (another browser), MDM left out of the choice. */
+    /** The page in another app (another browser), Narcic DM left out of the choice. */
     private fun openElsewhere(url: String) {
         val view = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE)
         val chooser = Intent.createChooser(view, null)
@@ -1580,7 +1580,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
     }
 
     /**
-     * A page's link to another app (intent:, mailto:, tel:, market:…), never into MDM itself;
+     * A page's link to another app (intent:, mailto:, tel:, market:…), never into Narcic DM itself;
      * false when no app took it (the tab then goes to an intent: link's web fallback).
      */
     override fun openOutside(url: String): Boolean {

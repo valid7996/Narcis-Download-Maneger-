@@ -225,7 +225,7 @@ pub(crate) fn unnamed_tracks(codes: impl IntoIterator<Item = String>) -> Vec<Tra
 
 /// The size of `duration` seconds at `tbr` kbit/s (kbit/s × 125 = bytes/s), as yt-dlp's
 /// `filesize_from_tbr` reckons it: the same operations in the same order, so a stream's variants
-/// come out the same whether yt-dlp listed them or MDM read the stream itself
+/// come out the same whether yt-dlp listed them or Narcic DM read the stream itself
 /// (`crate::manifest`).
 pub(crate) fn estimate(duration: f64, tbr: f64) -> u64 {
     (duration * tbr * 125.0) as u64
@@ -292,7 +292,7 @@ pub fn named_after_address(title: &str, page: &str) -> bool {
 /// yt-dlp's `-J` answer with the real type of a file a server's program sends (#695): yt-dlp
 /// takes a plain file's extension from its address (`stream.php?file=x.mp4` → `php`), lists it
 /// so ("PHP") and then refuses to save it ("The extracted extension (php) is unusual and will
-/// be skipped for safety reasons"). Such a format's extension is the one MDM names the file with
+/// be skipped for safety reasons"). Such a format's extension is the one Narcic DM names the file with
 /// (`mdm_engine::naming`): its address's `file=` value's, else the server's type, which yt-dlp
 /// gives a plain file as its format id (`video/mp4` → `mp4`). The answer is given as it came
 /// when nothing in it is such a format, or it isn't JSON.
@@ -940,7 +940,7 @@ pub const MP3: &str = "mp3:";
 pub const MP3_RATES: [u32; 4] = [320, 256, 192, 128];
 
 /// yt-dlp's `--audio-quality` for an MP3 choice's `<kbps>` (`MP3`): `0` (the best variable
-/// bitrate) or a bitrate MDM offers, written exactly (`192`, not `+192` or `0192`); none for
+/// bitrate) or a bitrate Narcic DM offers, written exactly (`192`, not `+192` or `0192`); none for
 /// anything else.
 pub fn mp3_quality(selector: &str) -> Option<String> {
     let kbps = selector.strip_prefix(MP3)?;
@@ -1220,7 +1220,7 @@ struct Line<'a> {
 /// A video line's words (#755, #1465): its height and the file it makes, then the picture's
 /// codec, the frame rate and the range: `2160p MP4 · VP9 · 60 fps · HDR`. The file type alone
 /// doesn't say the codec (every merged video is an MP4, whatever its picture), so both are said;
-/// the codec only when yt-dlp names one MDM knows ([`codec_name`]).
+/// the codec only when yt-dlp names one Narcic DM knows ([`codec_name`]).
 fn video_label(
     height: u32,
     ext: &str,
@@ -2459,7 +2459,7 @@ mod tests {
         assert!(matches!(looked, Looked::Video(_)), "a list, not the video");
         assert_eq!(asked.len(), 2, "the refused one, then the list's first");
         assert_eq!(learned, crate::agents::Learned::Remember(list[0].clone()));
-        // Each format's headers, which MDM's engine sends for the stream (`streams`).
+        // Each format's headers, which Narcic DM's engine sends for the stream (`streams`).
         let answer: serde_json::Value = serde_json::from_slice(&out.json).unwrap();
         let sent: Vec<String> = answer["formats"]
             .as_array()
@@ -2476,7 +2476,7 @@ mod tests {
 
     /// Live (#2557): `MDM_LIVE_YTDLP=<yt-dlp> MDM_LIVE_PAGE=<TikTok video page> cargo test -p
     /// mdm-tools live_look_up_from_a_phones_browser -- --ignored --nocapture`. The Download
-    /// video window's look-up for a page open in MDM's phone browser, with the context it hands
+    /// video window's look-up for a page open in Narcic DM's phone browser, with the context it hands
     /// over: the page as the Referer and Android's WebView's User-Agent. TikTok answered yt-dlp
     /// asking as the phone with "Video not available, status code 0".
     #[test]

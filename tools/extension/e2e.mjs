@@ -2,7 +2,7 @@
 // headless with its own new profile and loads the extension (target/extension, from pack.ps1);
 // the native messaging host (target/release) hands what it sends to a separate Mister Download
 // Manager instance (its own data folder, MDM_DATA_DIR; off the screens, MDM_OFFSCREEN). Each case
-// checks what MDM received (the lab server's request log, the files in MDM's folders, its list
+// checks what Narcic DM received (the lab server's request log, the files in Narcic DM's folders, its list
 // through the automation API, its Download video window through UI Automation) and that the
 // browser kept nothing.
 //
@@ -20,17 +20,17 @@
 // (Waterfox's default), not only in the ask case.
 //
 // The cases (per browser): folders (another extension's download in a folder of its own keeps
-// it, #578), othernames (another extension's download MDM takes keeps the name that extension
+// it, #578), othernames (another extension's download Narcic DM takes keeps the name that extension
 // gave it, #2896), link (a .zip link, throttled and not), ask (Firefox set to ask what to
 // do with each new type, as Waterfox is: caught before its dialog, #208), cookie (cookies and referrer
 // forwarded), chaincookie (a link that redirects to another host: the browser's cookie for that
-// host goes to MDM, which sends each host its own cookies only, #1540), startedfrom (the page a download was started from goes whole, where its Referer is
+// host goes to Narcic DM, which sends each host its own cookies only, #1540), startedfrom (the page a download was started from goes whole, where its Referer is
 // the site's address only; kept with the download for Refresh download address, #607), names
 // (Content-Disposition), torrents (a tracker's .torrent stays with the browser
 // while Torrent settings leave torrents alone, #1058), magnet (magnet:? links clicked in a page
 // follow Torrent settings, and right-click always sends them, #2025), redirect, redirectNames (a link that only redirects to its file, named by
 // the file's own answer: filename*, a percent-encoded filename, relative and two redirects, #1427), onetime (a one-time
-// link the browser's own request spent, answering 517 after: MDM goes on where the browser's download ended, #2358), leadon (a page going to the file by script, #374), form (POST, 303), alt (Alt+click leaves it
+// link the browser's own request spent, answering 517 after: Narcic DM goes on where the browser's download ended, #2358), leadon (a page going to the file by script, #374), form (POST, 303), alt (Alt+click leaves it
 // to the browser: a link, a redirect, a page's script, a bot check's page that runs its script first,
 // #1494; Firefox's own default too, #332), sites (a listed
 // site's page linking to a file on another host leaves it to the browser, #1049), manylinks
@@ -64,11 +64,11 @@
 // the button, the Download video window; #695, #800), guarded (a stream another site's server
 // serves to its page's player only: looked up and downloaded with the Origin and Referer the
 // browser sent, #900), played (a feed whose page names no video: the file and the stream the tab
-// played for each video, found by its length, downloaded by MDM; never the next video, #1092),
+// played for each video, found by its length, downloaded by Narcic DM; never the next video, #1092),
 // beforeplay (a video that hasn't played: the stream address its page wrote for the player looked
 // up, only what the page names asked for, "Download best" downloading it, #1826),
-// qualities (the button's menu: a stream's qualities looked up by MDM, with their sizes; the one
-// picked downloads with its progress window only, MDM's main window hidden), qualitiesDialog
+// qualities (the button's menu: a stream's qualities looked up by Narcic DM, with their sizes; the one
+// picked downloads with its progress window only, Narcic DM's main window hidden), qualitiesDialog
 // (the stream's 360p row opens Download video with it selected; Cancel adds nothing, Download Now
 // adds it; #1114), page (the menu on a real video page, E2E_VIDEO_PAGE, and the line E2E_VIDEO_PICK
 // downloaded: off by default), video (shown,
@@ -79,19 +79,19 @@
 // button over a video in full screen, the page's or the player's, and after the extension was
 // updated while it showed, #336), panels (the button over a player in a modal dialog, in a
 // popover, a closed shadow root, an about:srcdoc or about:blank frame, under a pre-roll ad, painted
-// on a canvas over a transparent video (TikTok's), on a page that keeps the pointer's moves: shown, uncovered, its click handing MDM the file), reels (a
+// on a canvas over a transparent video (TikTok's), on a page that keeps the pointer's moves: shown, uncovered, its click handing Narcic DM the file), reels (a
 // reel on Instagram's own page for it, muted, looping, without controls, under the site's layer:
 // the button, muted and unmuted; a shop's decorative muted loop: none), survey (E2E_SURVEY: the button over
 // real sites' players, tools/extension/panel-survey.json; off by default), reconnect (a tab opened while
-// the host couldn't start gets the button once it can, no reload; then MDM started by a click, and
-// reached after it quits and starts again, #474), start (MDM not running: the host starts it),
+// the host couldn't start gets the button once it can, no reload; then Narcic DM started by a click, and
+// reached after it quits and starts again, #474), start (Narcic DM not running: the host starts it),
 // exclude (the toolbar button's "Never take downloads from <site>" says it worked, and is switched
 // off again, #404), sitepause (the popup's "Pause on this site": II on the site's tab, a link
-// clicked there the browser's without a reload, MDM's again once switched off, #2741), recent (the popup's Downloads tab: MDM's downloads with their icons, states and
+// clicked there the browser's without a reload, Narcic DM's again once switched off, #2741), recent (the popup's Downloads tab: Narcic DM's downloads with their icons, states and
 // actions, the toolbar button's count, #1496),
-// remote (Send downloads to → Another MDM, #157: paired from the popup, a link downloaded by a
-// headless MDM; E2E_REMOTE_URL for one running elsewhere, such as the Docker image: remoteServer),
-// remotelinks (Download all links and Download selected links to that other MDM: the types MDM
+// remote (Send downloads to → Another Narcic DM, #157: paired from the popup, a link downloaded by a
+// headless Narcic DM; E2E_REMOTE_URL for one running elsewhere, such as the Docker image: remoteServer),
+// remotelinks (Download all links and Download selected links to that other Narcic DM: the types Narcic DM
 // takes, 100 at most, the toolbar button's tip, a server stopped ending the batch, #1596),
 // byhand (the copy loaded here by hand says so in its popup, with its browser's store, #1613),
 // access (no access to web sites yet, Firefox before 127: the popup says so and its button asks),
@@ -121,7 +121,7 @@
 // language, so the extension shows its _locales text of it; with E2E_SHOTS=<folder> the `qualities`
 // case saves <lang>-looking.png, <lang>-video-tab.png and <lang>-audio-tab.png there (the player and
 // the menu), before the pick, and the `scripted` case <lang>-media-list.png (the popup's list) and
-// <lang>-video-window.png. Neither changes anything when unset. E2E_APP_LANG sets MDM's own language
+// <lang>-video-window.png. Neither changes anything when unset. E2E_APP_LANG sets Narcic DM's own language
 // (the words it sends the menu). E2E_COLOR_SCHEME=light|dark shows the pages (the video button with
 // them) and the popup in those colours.
 //
@@ -137,10 +137,10 @@
 // put back byte for byte at the end (E2E_REPLACE_HOST=1 lets it replace a copy already
 // registered there); the cases that read the app's windows (UI Automation) are skipped.
 //
-// Ports: each server this run starts (the lab server, the proxy, the remote case's headless MDM,
+// Ports: each server this run starts (the lab server, the proxy, the remote case's headless Narcic DM,
 // Firefox's remote protocol) listens on a free port the system picks, so two runs side by side
 // never meet. E2E_PORT=<n> fixes them from one base instead: the lab server on n, the proxy on
-// n+1, the headless MDM on n+2, Firefox's protocol on n+3. Two runs side by side also need their
+// n+1, the headless Narcic DM on n+2, Firefox's protocol on n+3. Two runs side by side also need their
 // own E2E_WORK, E2E_HOST_NAME and programs (CARGO_TARGET_DIR: each run stops its own app's copies).
 //
 // Deadlines: a browser that doesn't answer a command within E2E_COMMAND_TIMEOUT seconds (30;
@@ -166,7 +166,7 @@ export const exe = (name) => path.join(release, process.platform === "win32" ? `
 const rawWorkEnv = process.env.E2E_WORK;
 const work = rawWorkEnv ? path.resolve(rawWorkEnv) : path.join(root, "target", "e2e");
 export const WORK_MARKER = ".mdm-e2e-work";
-const WORK_MARKER_TEXT = "misterdownloadmanager extension e2e work folder\n";
+const WORK_MARKER_TEXT = "narcicdm extension e2e work folder\n";
 const USER_FOLDER_NAMES = new Set(["desktop", "documents", "downloads", "music", "pictures", "videos", "favorites", "links", "onedrive"]);
 
 const samePath = (a, b) => (process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b);
@@ -326,7 +326,7 @@ const proxyLog = [];
 const pac = () => `function FindProxyForURL(url, host) { return host === "${PROXY_HOST}" ? "PROXY 127.0.0.1:${PROXY_PORT}" : "DIRECT"; }`;
 // The extension's own address in Firefox (moz-extension://UUID/), fixed in the test profile so
 // its pages (the popup) can be opened in a tab.
-const FIREFOX_ID = "integration@misterdownloadmanager.com";
+const FIREFOX_ID = "integration@narcicdm.com";
 // The extensions the browsers load: pack.ps1's, or their copies for E2E_HOST_NAME (testHost).
 let chromiumExtension = path.join(root, "target", "extension", "chromium");
 let firefoxExtension = { type: "archivePath", path: path.join(root, "target", "extension", "mdm-firefox.xpi") };
@@ -770,7 +770,7 @@ async function chromium(bin, profile, dl, page, ready, name = "Chromium") {
     const inShadow = async (fn) => {
       const { root: doc } = await cdp.send("DOM.getDocument", { depth: -1, pierce: true }, sessionId);
       const find = (n) => {
-        if (n.nodeName === "MDM-VIDEO-BUTTON") return n;
+        if (n.nodeName === "Narcic DM-VIDEO-BUTTON") return n;
         for (const c of [...(n.children || []), ...(n.shadowRoots || []), ...(n.contentDocument ? [n.contentDocument] : [])]) {
           const f = find(c);
           if (f) return f;
@@ -953,7 +953,7 @@ async function firefox(bin, profile, dl, page, ready, name = "Firefox") {
       // An extension's host permissions are granted without asking (MV3 asks the user).
       pref("extensions.originControls.grantByDefault", true),
       // Alt+click saves the link, as in Chromium (Firefox's default ignores an Alt+click on a
-      // link: then nothing is downloaded at all, by the browser or MDM).
+      // link: then nothing is downloaded at all, by the browser or Narcic DM).
       pref("browser.altClickSave", true),
       // The extension's address, known in advance (its popup opened in a tab).
       pref("extensions.webextensions.uuids", JSON.stringify({ [FIREFOX_ID]: FIREFOX_UUID })),
@@ -1266,7 +1266,7 @@ async function firefox(bin, profile, dl, page, ready, name = "Firefox") {
   }
 }
 
-// ---- the test instance of Mister Download Manager ----------------------------------------------
+// ---- the test instance of Narcic DM ----------------------------------------------
 
 let data = "";
 let downloads = "";
@@ -1274,7 +1274,7 @@ let downloads = "";
 let ytdlp = "";
 // The ffmpeg the qualities case needs (E2E_FFMPEG, else one on PATH).
 let ffmpeg = "";
-const appExe = exe("misterdownloadmanager");
+const appExe = exe("narcicdm");
 
 // One command to the instance over its channel (ipc.json), its one-line answer.
 function ipc(cmd, dir = data) {
@@ -1324,7 +1324,7 @@ function appProcesses() {
     [
       "-NoProfile",
       "-Command",
-      `Get-CimInstance Win32_Process -Filter "Name='misterdownloadmanager.exe'" | Where-Object { $_.ExecutablePath -eq '${p}' -and $_.CommandLine -notlike '*--headless*' } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine -like '*--crash-monitor*')" }`,
+      `Get-CimInstance Win32_Process -Filter "Name='narcicdm.exe'" | Where-Object { $_.ExecutablePath -eq '${p}' -and $_.CommandLine -notlike '*--headless*' } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine -like '*--crash-monitor*')" }`,
     ],
     { encoding: "utf8" },
   ).stdout;
@@ -1359,25 +1359,25 @@ async function stopApp() {
   }
 }
 
-// The download named `file` in MDM's `sub` folder (under the test's Downloads), complete in its
+// The download named `file` in Narcic DM's `sub` folder (under the test's Downloads), complete in its
 // list and on disk with `size` bytes; its list entry.
 async function arrived(file, size, sub = "Compressed", ms = 45000) {
   const want = path.join(downloads, sub, file);
   let last = null;
   try {
-    return await until(`${file} in Mister Download Manager`, ms, async () => {
+    return await until(`${file} in Narcic DM`, ms, async () => {
       const item = (await mdmList().catch(() => [])).find((d) => d.file === file);
       last = item || last;
-      if (item && item.status === "Error") throw new Error(`${file}: MDM's download failed: ${item.error}`);
+      if (item && item.status === "Error") throw new Error(`${file}: Narcic DM's download failed: ${item.error}`);
       if (!item || item.status !== "Complete") return null;
       if (path.resolve(item.path) !== path.resolve(want)) throw new Error(`${file} saved as ${item.path}, not ${want}`);
       return fs.existsSync(want) && fs.statSync(want).size === size && item;
     });
   } catch (e) {
-    if (last && !/MDM's|saved as/.test(e.message)) e.message += ` (MDM: ${last.status} ${last.downloaded}/${last.size} ${last.path})`;
+    if (last && !/Narcic DM's|saved as/.test(e.message)) e.message += ` (Narcic DM: ${last.status} ${last.downloaded}/${last.size} ${last.path})`;
     if (!last) {
       const list = await mdmList().catch(() => []);
-      e.message += ` (MDM's latest: ${list.slice(-2).map((d) => `${d.file} ${d.status} ${d.path}`).join("; ") || "none"})`;
+      e.message += ` (Narcic DM's latest: ${list.slice(-2).map((d) => `${d.file} ${d.status} ${d.path}`).join("; ") || "none"})`;
     }
     throw e;
   }
@@ -1395,11 +1395,11 @@ const clearLog = () =>
   });
 const brief = (e) => `${e.method} ${e.status} ${e.outcome} ${e.range || "-"}`;
 
-// ---- another Mister Download Manager (the remote case, #157) -------------------------------------
+// ---- another Narcic DM (the remote case, #157) -------------------------------------
 
 // The server the remote case sends downloads to: E2E_REMOTE_URL names one already running (the
 // Docker image: E2E_REMOTE_PAIR is a command printing a pairing code, `docker exec mdm
-// misterdownloadmanager-cli pair`, and E2E_REMOTE_DOWNLOADS the folder its downloads land in, as
+// narcicdm-cli pair`, and E2E_REMOTE_DOWNLOADS the folder its downloads land in, as
 // seen from here); else target/release's app runs headless here, on 127.0.0.1, with its own data
 // and download folders under target/e2e, on E2E_PORT's +2 or a free port (freePort).
 let remote = null;
@@ -1431,15 +1431,15 @@ async function remoteServer() {
     return a.code;
   };
   remote = { url: `https://127.0.0.1:${port}/`, downloads, code, proc, data: rdata };
-  await until("the headless MDM", 20000, () => code().then(() => true, () => false));
+  await until("the headless Narcic DM", 20000, () => code().then(() => true, () => false));
   return remote;
 }
-// The popup `popup` (its Settings tab) paired with the other MDM `r` as a user pairs: Another MDM
+// The popup `popup` (its Settings tab) paired with the other Narcic DM `r` as a user pairs: Another Narcic DM
 // chosen, its address and code typed, Pair. What the status says then (it names the server).
 async function pairRemote(popup, r) {
   await until("the popup", 10000, () => popup.evaluate(`document.readyState === "complete" && Boolean(document.getElementById("to-remote"))`).catch(() => false));
   await sleep(300);
-  // Another MDM chosen: its address and code boxes show (the popup's script may still be
+  // Another Narcic DM chosen: its address and code boxes show (the popup's script may still be
   // starting: chosen again until they do).
   await until("the address and code boxes", 10000, () =>
     popup.evaluate(`(document.getElementById("remote-form").hidden && document.getElementById("to-remote").click(), !document.getElementById("remote-form").hidden)`),
@@ -1482,7 +1482,7 @@ async function linksMenu(t, page, selected = false) {
   }
   if (selected) throw new Skip("Download selected links: Chromium only here");
   const at = await t.session.evaluate(`(() => { const b = document.getElementById("blank").getBoundingClientRect(); return [b.left + 4, b.top + b.height / 2]; })()`);
-  const clicked = await t.session.menu(at[0], at[1], "Download all links with Mister Download Manager");
+  const clicked = await t.session.menu(at[0], at[1], "Download all links with Narcic DM");
   if (!String(clicked).startsWith("chosen")) throw new Error(`the menu: ${clicked}`);
   return clicked;
 }
@@ -1490,7 +1490,7 @@ async function linksMenu(t, page, selected = false) {
 async function stopRemote() {
   if (!remote || !remote.proc) return;
   await ipc({ exit: true }, remote.data).catch(() => {});
-  await until("the headless MDM to quit", 15000, () => remote.proc.exitCode !== null).catch(() => killTree(remote.proc));
+  await until("the headless Narcic DM to quit", 15000, () => remote.proc.exitCode !== null).catch(() => killTree(remote.proc));
 }
 // The file `name` of `size` bytes somewhere in `dir` (a category's folder): its path.
 function findFile(dir, name, size) {
@@ -1945,16 +1945,16 @@ async function videoButton(session, never) {
   if (!b) throw new Error("no button over the video");
   outsideEnd(b, v, false, "its own place");
   // #703: a click on its main part downloads the video's own plain file at once (no look-up, no
-  // window), then says so in green, with "Show" (MDM's window, the download selected). An earlier
+  // window), then says so in green, with "Show" (Narcic DM's window, the download selected). An earlier
   // browser's download of it off the list first: a duplicate would be asked about.
   const earlier = (await mdmList()).filter((d) => d.url === `${LAB}/gen/1M/clip.mp4`).map((d) => d.id);
   if (earlier.length) await ipc({ action: "delete", ids: earlier });
   const before = new Set((await mdmList()).map((d) => d.id));
   await session.mouse(await mainPart(session, b), (b.t + b.b) / 2, "click");
-  const added = await until("the video's file in MDM's list", 15000, async () => (await mdmList()).find((d) => !before.has(d.id))).catch(async (e) => {
+  const added = await until("the video's file in Narcic DM's list", 15000, async () => (await mdmList()).find((d) => !before.has(d.id))).catch(async (e) => {
     throw new Error(`${e.message} (the button: ${JSON.stringify(await session.pill(PILL_STATE))})`);
   });
-  if (added.url !== `${LAB}/gen/1M/clip.mp4`) throw new Error(`MDM downloads ${added.url}`);
+  if (added.url !== `${LAB}/gen/1M/clip.mp4`) throw new Error(`Narcic DM downloads ${added.url}`);
   const sent = await until("the button's green state", 5000, async () => {
     const p = await session.pill(PILL_STATE);
     return p && p.state === "sent" ? p : null;
@@ -1963,7 +1963,7 @@ async function videoButton(session, never) {
   if (!show) throw new Error(`no "Show" on the button: ${JSON.stringify(sent)}`);
   if (appWindows(appPid()).includes(VIDEO_WINDOW)) throw new Error("the click opened the Download video window");
   await session.mouse(show.x, show.y, "click");
-  await until("MDM's main window, shown", 10000, () => appWindows(appPid()).some((x) => /^Mister Download Manager/.test(x)));
+  await until("Narcic DM's main window, shown", 10000, () => appWindows(appPid()).some((x) => /^Narcic DM/.test(x)));
   await session.mouse(5, 5);
   await sleep(300);
   b = await hover(session, v);
@@ -2954,7 +2954,7 @@ async function videoButtonFollowsOptions(session) {
 class Skip extends Error {}
 
 // A port free now: bound as port 0 on 127.0.0.1, read back and let go, for a program that can't
-// say which one it got (the headless MDM's --port takes no 0). Another program could take it in
+// say which one it got (the headless Narcic DM's --port takes no 0). Another program could take it in
 // between, unlike the ports the servers below bind themselves; a run then fails, never another's.
 function freePort() {
   return new Promise((resolve, reject) => {
@@ -3052,7 +3052,7 @@ async function clickLink(t, link) {
   await t.session.evaluate("document.getElementById('link').click()");
 }
 
-// The requests MDM made for `p`: all but the browser's own first one.
+// The requests Narcic DM made for `p`: all but the browser's own first one.
 async function mdmRequests(p) {
   const all = await requests(p);
   if (all.length < 2) throw new Error(`${p}: only the browser's request reached the server (${all.map(brief).join("; ")})`);
@@ -3060,7 +3060,7 @@ async function mdmRequests(p) {
 }
 
 // One file through the lab's host (lab.mdm.test, known to the test proxy only): how many of its
-// requests went through the proxy (the browser's own first; MDM's when it got the proxy).
+// requests went through the proxy (the browser's own first; Narcic DM's when it got the proxy).
 async function throughProxy(t, label, wantMdm) {
   proxyLog.length = 0;
   const file = `e2e-proxy-${t.name}-${label}.xz`;
@@ -3072,7 +3072,7 @@ async function throughProxy(t, label, wantMdm) {
 }
 
 // With the switch on and a proxy set: an ordinary .zip link on the lab's own address (127.0.0.1,
-// which the browser itself never sends to a proxy) still reaches MDM. How many of its requests
+// which the browser itself never sends to a proxy) still reaches Narcic DM. How many of its requests
 // went through the proxy.
 async function plainWhileProxied(t) {
   proxyLog.length = 0;
@@ -3090,7 +3090,7 @@ function vpnExtension() {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(
     path.join(dir, "manifest.json"),
-    JSON.stringify({ manifest_version: 3, name: "MDM e2e stand-in VPN", version: "1.0", permissions: ["proxy"] }),
+    JSON.stringify({ manifest_version: 3, name: "Narcic DM e2e stand-in VPN", version: "1.0", permissions: ["proxy"] }),
   );
   // Its page, driven over DevTools by e2e.mjs.
   fs.writeFileSync(path.join(dir, "page.html"), "<!doctype html><title>stand-in VPN</title>");
@@ -3104,7 +3104,7 @@ function folderExtension() {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(
     path.join(dir, "manifest.json"),
-    JSON.stringify({ manifest_version: 3, name: "MDM e2e stand-in Save In", version: "1.0", permissions: ["downloads"], host_permissions: ["<all_urls>"] }),
+    JSON.stringify({ manifest_version: 3, name: "Narcic DM e2e stand-in Save In", version: "1.0", permissions: ["downloads"], host_permissions: ["<all_urls>"] }),
   );
   fs.writeFileSync(path.join(dir, "page.html"), "<!doctype html><title>stand-in Save In</title>");
   return dir;
@@ -3119,11 +3119,11 @@ function firefoxNamingExtension(files) {
     path.join(dir, "manifest.json"),
     JSON.stringify({
       manifest_version: 2,
-      name: "MDM e2e stand-in slide saver",
+      name: "Narcic DM e2e stand-in slide saver",
       version: "1.0",
       permissions: ["downloads", "<all_urls>"],
       background: { scripts: ["background.js"] },
-      browser_specific_settings: { gecko: { id: "naming-e2e@misterdownloadmanager.com" } },
+      browser_specific_settings: { gecko: { id: "naming-e2e@narcicdm.com" } },
     }),
   );
   fs.writeFileSync(
@@ -3142,11 +3142,11 @@ function firefoxVpnExtension() {
     path.join(dir, "manifest.json"),
     JSON.stringify({
       manifest_version: 2,
-      name: "MDM e2e stand-in VPN",
+      name: "Narcic DM e2e stand-in VPN",
       version: "1.0",
       permissions: ["proxy", "<all_urls>"],
       background: { scripts: ["background.js"] },
-      browser_specific_settings: { gecko: { id: "vpn-e2e@misterdownloadmanager.com" } },
+      browser_specific_settings: { gecko: { id: "vpn-e2e@narcicdm.com" } },
     }),
   );
   fs.writeFileSync(
@@ -3159,8 +3159,8 @@ function firefoxVpnExtension() {
 // #42 in Chrome and the other Chromium browsers: "proxy" is required there (Chrome can't make it
 // optional), and the popup's switch is the extension's own setting, off as installed. A stand-in
 // VPN extension sets the browser's proxy: a fixed server, then a PAC script (inline, then by its
-// address). Off, MDM gets nothing of it (only the browser's request goes through the proxy); on,
-// MDM downloads through the same proxy. Also: what Chrome warns about on install and update is
+// address). Off, Narcic DM gets nothing of it (only the browser's request goes through the proxy); on,
+// Narcic DM downloads through the same proxy. Also: what Chrome warns about on install and update is
 // the same with and without "proxy" (Chrome counts it as access to every site, which the
 // extension already has), so the update doesn't switch the extension off to ask.
 async function proxyInChromium(t) {
@@ -3170,7 +3170,7 @@ async function proxyInChromium(t) {
     await s.inExtension(`(async () => {
       const m = chrome.runtime.getManifest();
       // As a manifest on its own: its name in plain text, no locale folder to read.
-      const plain = (perms, hosts = m.host_permissions) => JSON.stringify({ manifest_version: 3, name: "MDM", version: m.version, permissions: perms, host_permissions: hosts });
+      const plain = (perms, hosts = m.host_permissions) => JSON.stringify({ manifest_version: 3, name: "Narcic DM", version: m.version, permissions: perms, host_permissions: hosts });
       const warn = (...a) => new Promise((r) => chrome.management.getPermissionWarningsByManifest(plain(...a), r));
       const without = m.permissions.filter((p) => p !== "proxy");
       return JSON.stringify({ api: typeof chrome.proxy, perms: m.permissions, optional: m.optional_permissions || [], with: await warn(m.permissions), without: await warn(without), alone: await warn(["proxy"], []) });
@@ -3213,7 +3213,7 @@ async function proxyInChromium(t) {
     await until("the switch on", 5000, async () => (await popup.evaluate("chrome.storage.local.get('proxyOn').then((v) => v.proxyOn === true)")));
     const on = await throughProxy(t, "on", true);
     if (on < 2) throw new Error(`on: only ${on} request(s) through the proxy`);
-    done.push(`on, a fixed server: ${on} requests through it (the browser's, then MDM's)`);
+    done.push(`on, a fixed server: ${on} requests through it (the browser's, then Narcic DM's)`);
     const local = await plainWhileProxied(t);
     if (local) throw new Error(`on: ${local} request(s) for 127.0.0.1 through the proxy (Chromium sends none there)`);
     done.push("on: an ordinary link on 127.0.0.1 taken, straight (the proxy bypassed, as the browser does)");
@@ -3262,12 +3262,12 @@ const GALLERY_SHOWN = `(() => {
 // #1781: the gallery's CSS background pictures, never sent: not pictures located on the page.
 const GALLERY_BACKGROUNDS = ["/gen/192K/bg1.jpg", "/gen/16K/bg2.png", "/gen/64K/bg2@2x.png", "/gen/64K/bg6.webp"];
 
-// #1781: MDM's look-ups in Link grabber of the gallery's run `seed` (its requests, not the
+// #1781: Narcic DM's look-ups in Link grabber of the gallery's run `seed` (its requests, not the
 // browser's own for the pictures it showed: those say Sec-Fetch-Mode no-cors): each of `sent`,
 // and none of `left`. On Windows, Link grabber's window is seen and closed: its windows.
 async function galleryLookups(seed, sent, left) {
   const mdmFor = async (p) => (await requests(p)).filter((e) => e.sec_fetch_mode !== "no-cors" && new URLSearchParams(e.query || "").get("seed") === String(seed));
-  await until(`MDM's look-ups of the ${sent.length} in Link grabber`, 60000, async () => {
+  await until(`Narcic DM's look-ups of the ${sent.length} in Link grabber`, 60000, async () => {
     for (const p of sent) if (!(await mdmFor(p)).length) return false;
     return true;
   }).catch(async (e) => {
@@ -3280,7 +3280,7 @@ async function galleryLookups(seed, sent, left) {
   await sleep(3000);
   for (const p of left) {
     const asked = await mdmFor(p);
-    if (asked.length) throw new Error(`MDM asked for ${p}, left out: ${asked.map(brief).join("; ")}`);
+    if (asked.length) throw new Error(`Narcic DM asked for ${p}, left out: ${asked.map(brief).join("; ")}`);
   }
   if (!WIN) return "";
   const pid = ourApps()[0];
@@ -3352,7 +3352,7 @@ async function surveyFrames(s) {
     const { root: doc } = await s.cdp("DOM.getDocument", { depth: -1, pierce: true });
     const frames = [];
     const walk = async (n, f) => {
-      if (n.nodeName === "MDM-VIDEO-BUTTON") f.buttons.push(n);
+      if (n.nodeName === "Narcic DM-VIDEO-BUTTON") f.buttons.push(n);
       for (const c of [...(n.children || []), ...(n.shadowRoots || [])]) await walk(c, f);
       if (n.contentDocument) {
         const model = await s.cdp("DOM.getBoxModel", { nodeId: n.nodeId }).then((r) => r.model, () => null);
@@ -3640,8 +3640,8 @@ const CASES = {
     }
   },
 
-  // #578: a download another extension starts in a folder of its own, of a type MDM doesn't
-  // take, lands in that folder. Chromium only (Firefox has no onDeterminingFilename): MDM's
+  // #578: a download another extension starts in a folder of its own, of a type Narcic DM doesn't
+  // take, lands in that folder. Chromium only (Firefox has no onDeterminingFilename): Narcic DM's
   // listener answers for every download, and an answer that names nothing must not empty the
   // other extension's name.
   async folders(t) {
@@ -3664,16 +3664,16 @@ const CASES = {
         throw new Error(`the browser saved it as ${JSON.stringify(where())} (want ${path.join(sub, file)})`);
       }
       const mdm = (await mdmList().catch(() => [])).filter((d) => d.file === file);
-      if (mdm.length) throw new Error(`MDM took it too: ${JSON.stringify(mdm)}`);
+      if (mdm.length) throw new Error(`Narcic DM took it too: ${JSON.stringify(mdm)}`);
       const got = (await requests(`/gen/64K/${file}`)).map(brief);
       for (const f of fs.readdirSync(t.dl)) fs.rmSync(path.join(t.dl, f), { force: true, recursive: true });
-      return `download ${id} saved in ${path.join(sub, file)}, MDM left it (the lab's log: ${got.join("; ")})`;
+      return `download ${id} saved in ${path.join(sub, file)}, Narcic DM left it (the lab's log: ${got.join("; ")})`;
     } finally {
       await page.close();
     }
   },
   // #2896: a download another extension starts with a name of its own (`downloads.download` with
-  // a `filename`, as SlideGrabber names its slides), of a type MDM takes, goes to MDM under that
+  // a `filename`, as SlideGrabber names its slides), of a type Narcic DM takes, goes to Narcic DM under that
   // name, not its address's (`export-…`): one plain, one in a folder of the extension's (only its
   // file name goes, as for any name). The browser keeps nothing. Chromium: the name is the
   // browser's only after onDeterminingFilename (the add-on waits for it); Firefox names the
@@ -3700,7 +3700,7 @@ const CASES = {
           await arrived(want, 1 << 20);
         } catch (e) {
           const wrong = (await mdmList().catch(() => [])).filter((d) => d.file.startsWith(`export-${t.name}`)).map((d) => d.file);
-          if (wrong.length) e.message += ` (MDM has it as ${wrong.join(", ")})`;
+          if (wrong.length) e.message += ` (Narcic DM has it as ${wrong.join(", ")})`;
           const kept = [];
           const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((f) => (f.isDirectory() ? walk(path.join(d, f.name)) : kept.push(path.relative(t.dl, path.join(d, f.name)))));
           walk(t.dl);
@@ -3714,7 +3714,7 @@ const CASES = {
       let kept = [];
       let folders = [];
       const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((f) => (f.isDirectory() ? (folders.push(path.relative(t.dl, path.join(d, f.name))), walk(path.join(d, f.name))) : kept.push(path.relative(t.dl, path.join(d, f.name)))));
-      // The browser done with them first: the add-on's drop() erases each download MDM took, as
+      // The browser done with them first: the add-on's drop() erases each download Narcic DM took, as
       // its last step, so none of the case's addresses is left in Chromium's list. Then the
       // folder, until a cancelled download's file is gone too (the verdict is below).
       if (page) {
@@ -3735,13 +3735,13 @@ const CASES = {
         throw new Error(`the browser kept: ${kept.join(", ")}${said ? ` (its downloads: ${said})` : ""}`);
       }
       for (const f of fs.readdirSync(t.dl)) fs.rmSync(path.join(t.dl, f), { force: true, recursive: true });
-      return `MDM saved ${got.map((f) => JSON.stringify(f)).join(" and ")}; the browser kept no file${folders.length ? ` (an empty folder it made: ${folders.join(", ")})` : ""}`;
+      return `Narcic DM saved ${got.map((f) => JSON.stringify(f)).join(" and ")}; the browser kept no file${folders.length ? ` (an empty folder it made: ${folders.join(", ")})` : ""}`;
     } finally {
       await undo();
     }
   },
   // #42: the browser behind a proxy (a VPN or proxy extension's). The file's host (lab.mdm.test) is
-  // known to that proxy only, so MDM can download it only through the same proxy, which the
+  // known to that proxy only, so Narcic DM can download it only through the same proxy, which the
   // extension hands over with the download, once the user switched that on: the popup's switch
   // asks for the optional "proxy" permission (Firefox). Chrome can't make it optional, so its
   // extension has it from the install and the switch is its own setting (proxyInChromium).
@@ -3758,7 +3758,7 @@ const CASES = {
     const popupUrl = `${s.base}popup.html?tab=settings`;
     const granted = async (popup) => popup.evaluate("browser.permissions.contains({ permissions: ['proxy'] })");
     // One file through the lab's host: how many of its requests went through the proxy (the
-    // browser's own first; MDM's when it got the proxy) after `wait` ms.
+    // browser's own first; Narcic DM's when it got the proxy) after `wait` ms.
     const fetchFile = async (label, wantMdm) => {
       proxyLog.length = 0;
       const file = `e2e-proxy-${t.name}-${label}.xz`;
@@ -3803,21 +3803,21 @@ const CASES = {
         if (no !== 1) throw new Error(`refused: ${no} requests through the proxy`);
         done.push(`refused at the prompt (${ids.join(", ")}): off, the browser's request only`);
 
-        // Granted: the switch on, MDM downloads through the same proxy.
+        // Granted: the switch on, Narcic DM downloads through the same proxy.
         await pref("extensions.webextOptionalPermissionPrompts", false);
         await popup.click("#proxy");
         await until("the permission granted", 10000, () => granted(popup));
         await until("the switch on", 5000, () => popup.evaluate("document.getElementById('proxy').checked"));
         const on = await fetchFile("on", true);
         if (on < 2) throw new Error(`granted: only ${on} request(s) through the proxy`);
-        done.push(`granted: ${on} requests through the browser's proxy (the browser's, then MDM's)`);
-        // An ordinary link on 127.0.0.1 is still taken (Firefox itself never proxies it; MDM
+        done.push(`granted: ${on} requests through the browser's proxy (the browser's, then Narcic DM's)`);
+        // An ordinary link on 127.0.0.1 is still taken (Firefox itself never proxies it; Narcic DM
         // may, the test proxy passes it on: said, not failed).
         const local = await plainWhileProxied(t);
         done.push(`granted: an ordinary link on 127.0.0.1 taken (${local} of its requests through the proxy)`);
 
         // Granted, the proxy set per request by a VPN extension (proxy.onRequest, as Firefox's
-        // proxy and VPN add-ons do) rather than in the browser's settings: MDM gets that one too.
+        // proxy and VPN add-ons do) rather than in the browser's settings: Narcic DM gets that one too.
         await pref("network.proxy.type", 0);
         // A failure here is said at the end, after the other steps.
         const vpn = await s.install(firefoxVpnExtension());
@@ -3857,7 +3857,7 @@ const CASES = {
     }
   },
 
-  // A .zip link, throttled (the browser's download is held while MDM is asked: Firefox pauses it)
+  // A .zip link, throttled (the browser's download is held while Narcic DM is asked: Firefox pauses it)
   // and at full speed.
   async link(t) {
     const done = [];
@@ -3896,7 +3896,7 @@ const CASES = {
       // The browser's own request (the first) was stopped before it had the file.
       const [own] = (await requests(`/gen/2M/${file}`)).filter((e) => e.method === "GET");
       if (!own || own.bytes_sent >= size) throw new Error(`the browser downloaded the file itself: ${own ? brief(own) : "no request"}`);
-      return `no dialog, MDM has it, the browser's request stopped after ${own.bytes_sent} bytes`;
+      return `no dialog, Narcic DM has it, the browser's request stopped after ${own.bytes_sent} bytes`;
     } finally {
       await s.inBrowser(`(Services.prefs.setBoolPref(${always}, ${was === true}), "set")`).catch(() => {});
     }
@@ -3912,17 +3912,17 @@ const CASES = {
     await arrived(file, 1 << 20);
     const mdm = await mdmRequests(`/gen/1M/${file}`);
     for (const e of mdm) {
-      if (!/(^|;\s*)sid=1(;|$)/.test(e.cookie || "")) throw new Error(`MDM's request without the cookie: ${brief(e)} cookie=${e.cookie}`);
-      if (!(e.referer || "").startsWith(prefix)) throw new Error(`MDM's request without the referrer: ${brief(e)} referer=${e.referer}`);
-      if (e.user_agent !== t.ua) throw new Error(`MDM's User-Agent ${e.user_agent} is not the browser's ${t.ua}`);
-      if (e.status >= 400) throw new Error(`MDM's request refused: ${brief(e)}`);
+      if (!/(^|;\s*)sid=1(;|$)/.test(e.cookie || "")) throw new Error(`Narcic DM's request without the cookie: ${brief(e)} cookie=${e.cookie}`);
+      if (!(e.referer || "").startsWith(prefix)) throw new Error(`Narcic DM's request without the referrer: ${brief(e)} referer=${e.referer}`);
+      if (e.user_agent !== t.ua) throw new Error(`Narcic DM's User-Agent ${e.user_agent} is not the browser's ${t.ua}`);
+      if (e.status >= 400) throw new Error(`Narcic DM's request refused: ${brief(e)}`);
     }
     await keptNothing(t.dl);
     return `${mdm.length} request(s) with sid=1, the page as referrer, the browser's User-Agent`;
   },
 
   // #1540: a link whose redirect leads to another host (a file host's CDN) that wants its own
-  // cookie: the browser's cookie for that host goes to MDM with the download, and MDM sends each
+  // cookie: the browser's cookie for that host goes to Narcic DM with the download, and Narcic DM sends each
   // host its own only (the link's cookie to the link's host, the CDN's to the CDN). Before #1540
   // the CDN was asked without any cookie and refused. The link is on `localhost` and the file on
   // 127.0.0.1: IDM, when it runs, leaves 127.0.0.1 alone but would take a file from localhost.
@@ -3941,14 +3941,14 @@ const CASES = {
     // What a request carried, by the cookies' names only (never their values).
     const names = (e) => `${brief(e)} ${e.path}, cookies: ${(e.cookie || "").split(/;\s*/).map((p) => p.split("=")[0]).filter(Boolean).join(", ") || "none"}`;
     for (const e of mdm) {
-      if (!has(e, "tok")) throw new Error(`MDM asked the CDN without its cookie: ${names(e)}`);
+      if (!has(e, "tok")) throw new Error(`Narcic DM asked the CDN without its cookie: ${names(e)}`);
       if (has(e, "lnk")) throw new Error(`the link's cookie reached the CDN: ${names(e)}`);
-      if (e.status >= 400) throw new Error(`MDM's request refused: ${names(e)}`);
+      if (e.status >= 400) throw new Error(`Narcic DM's request refused: ${names(e)}`);
     }
-    // The link's own host: its cookie, never the CDN's (the browser's first ask, then MDM's).
+    // The link's own host: its cookie, never the CDN's (the browser's first ask, then Narcic DM's).
     const log = await (await fetch(`${LAB}/_log`)).json();
     const jumps = log.filter((e) => e.path === "/jump" && (e.query || "").includes(encodeURIComponent(file)));
-    if (jumps.length < 2) throw new Error(`the link's host asked ${jumps.length} time(s), not by the browser and MDM`);
+    if (jumps.length < 2) throw new Error(`the link's host asked ${jumps.length} time(s), not by the browser and Narcic DM`);
     for (const e of jumps) {
       if (has(e, "tok")) throw new Error(`the CDN's cookie reached the link's host: ${names(e)}`);
       if (!has(e, "lnk")) throw new Error(`the link's host asked without its own cookie: ${names(e)}`);
@@ -3959,7 +3959,7 @@ const CASES = {
 
   // #607: a page whose referrer policy is `origin` (as a link to another site's file gets by
   // default; the lab stays on 127.0.0.1, which IDM may be told to leave alone): the browser sends
-  // only the page's site as the Referer, the extension the page itself, which MDM keeps with the
+  // only the page's site as the Referer, the extension the page itself, which Narcic DM keeps with the
   // download (its list on disk): Refresh download address opens it.
   async startedfrom(t) {
     const file = `e2e-from-${t.name}.zip`;
@@ -4003,8 +4003,8 @@ const CASES = {
 
   // #1058: a .torrent from a tracker's download.php (named by Content-Disposition, sent as
   // application/x-bittorrent) stays with the browser while Torrent settings' "Open magnet links
-  // and .torrent files with Mister Download Manager" is off, as by default, though TORRENT is in
-  // File types (it is in this run's list); with it on, MDM takes it (its Add torrent fetches it)
+  // and .torrent files with Narcic DM" is off, as by default, though TORRENT is in
+  // File types (it is in this run's list); with it on, Narcic DM takes it (its Add torrent fetches it)
   // and the browser keeps nothing.
   async torrents(t) {
     const p = `/gen/16K/tracker-${t.name}/download.php`;
@@ -4021,16 +4021,16 @@ const CASES = {
     await sleep(2000);
     const asked = await requests(p);
     if (asked.length !== 1) throw new Error(`off: ${asked.length} requests (only the browser's expected): ${asked.map(brief).join("; ")}`);
-    if ((await mdmList()).some((d) => d.file === off)) throw new Error("off: MDM took it too");
+    if ((await mdmList()).some((d) => d.file === off)) throw new Error("off: Narcic DM took it too");
     if (WIN && appWindows(appPid()).includes("Add torrent")) throw new Error("off: Add torrent opened");
-    // MDM's log says why (the host's line, or the extension's notice it wrote down).
+    // Narcic DM's log says why (the host's line, or the extension's notice it wrote down).
     const logged = () => {
       const file = path.join(data, "logs", "mdm.log");
       const log = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
       return log.split(/\r?\n/).find((l) => l.includes(off) && l.includes("Torrent settings"));
     };
-    const why = await until("MDM's log line for it", 10000, logged).catch(() => {
-      throw new Error("off: MDM's log doesn't say why it stayed with the browser");
+    const why = await until("Narcic DM's log line for it", 10000, logged).catch(() => {
+      throw new Error("off: Narcic DM's log doesn't say why it stayed with the browser");
     });
     fs.rmSync(at);
     // E2E_SHOTS (Chromium): <lang>-<scheme>-torrent-left.png, the popup saying why.
@@ -4066,10 +4066,10 @@ const CASES = {
       await clearLog();
       const on = `e2e-show-on-${t.name}.torrent`;
       await clickLink(t, link(on));
-      // Add torrent fetches it with the browser's request (MDM's own request after the browser's).
+      // Add torrent fetches it with the browser's request (Narcic DM's own request after the browser's).
       // The app started again with the setting (panelSettings): its process now.
       const pid = WIN ? appPid() : 0;
-      await until("MDM's request for it", 20000, async () => (await requests(p)).length >= 2);
+      await until("Narcic DM's request for it", 20000, async () => (await requests(p)).length >= 2);
       if (WIN) {
         await until("Add torrent", 15000, () => appWindows(pid).includes("Add torrent")).catch((e) => {
           e.message += ` (its windows: ${JSON.stringify(appWindows(pid))})`;
@@ -4089,12 +4089,12 @@ const CASES = {
     } finally {
       await panelSettings({ torrent_handler: false });
     }
-    return `off: the browser kept ${off}, MDM's log says why (${why.split(": ").slice(-1)[0].slice(0, 60)}...); on: Add torrent fetched it, the browser kept nothing`;
+    return `off: the browser kept ${off}, Narcic DM's log says why (${why.split(": ").slice(-1)[0].slice(0, 60)}...); on: Add torrent fetched it, the browser kept nothing`;
   },
 
   // #2025: a magnet:? link clicked in a page stays with the browser while Torrent settings leave
-  // torrents alone (right-click Download with MDM still sends it); with it on, a plain click
-  // reaches MDM's Add torrent without Windows' protocol association.
+  // torrents alone (right-click Download with Narcic DM still sends it); with it on, a plain click
+  // reaches Narcic DM's Add torrent without Windows' protocol association.
   async magnet(t) {
     const MAGNET = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=e2e-magnet";
     const pageOf = (tag) => `${LAB}/page?title=${tag}&link=${encodeURIComponent(MAGNET)}`;
@@ -4181,19 +4181,19 @@ const CASES = {
     return "off: plain click ignored, right-click opened Add torrent; on: plain click opened Add torrent; magnets left to another program: plain click ignored";
   },
 
-  // A redirect: MDM keeps the address clicked (it asks it again to renew the link).
+  // A redirect: Narcic DM keeps the address clicked (it asks it again to renew the link).
   async redirect(t) {
     const file = `e2e-r-${t.name}.zip`;
     const link = `/redirect?to=${encodeURIComponent(`/gen/2M/${file}`)}`;
     await clickLink(t, link);
     const item = await arrived(file, 2 << 20);
-    if (item.url !== LAB + link) throw new Error(`MDM's address is ${item.url}, not the one clicked (${LAB + link})`);
+    if (item.url !== LAB + link) throw new Error(`Narcic DM's address is ${item.url}, not the one clicked (${LAB + link})`);
     await mdmRequests(`/gen/2M/${file}`);
     await keptNothing(t.dl);
     return "the address clicked kept, the file from its target";
   },
 
-  // #1427: a link that only redirects (302) to its file, whose own answer alone names it: MDM
+  // #1427: a link that only redirects (302) to its file, whose own answer alone names it: Narcic DM
   // saves it under the name the browser gives it (filename* or a percent-encoded filename),
   // through a relative Location and two redirects too, never the first address's name.
   async redirectNames(t) {
@@ -4237,9 +4237,9 @@ const CASES = {
 
   // #2358: a one-time link that only redirects to its file (an ebook site's /dl/): the browser's own
   // request spends it before any extension knows it is a download, and asked again it answers
-  // its site's own status (517) and a page. MDM goes on where the browser's download ended: a
+  // its site's own status (517) and a page. Narcic DM goes on where the browser's download ended: a
   // .zip (named by the browser), and a PDF and an MP3 sent inline under their own names, which the
-  // browser names after the address ("redirection.pdf", #948's rule) and MDM by the file's own answer.
+  // browser names after the address ("redirection.pdf", #948's rule) and Narcic DM by the file's own answer.
   async onetime(t) {
     const enc = encodeURIComponent;
     const cases = [
@@ -4277,20 +4277,20 @@ const CASES = {
     return `from where the browser's download ended: ${done.join(", ")}`;
   },
 
-  // A page that goes to the file by script (#374): MDM gets the file's address, not the page's.
+  // A page that goes to the file by script (#374): Narcic DM gets the file's address, not the page's.
   async leadon(t) {
     const file = `e2e-leadon-${t.name}.zip`;
     const page = `/leadon?to=${encodeURIComponent(`/gen/2M/${file}`)}`;
     await t.session.navigate(`${LAB}${page}`);
     const item = await arrived(file, 2 << 20);
-    if (item.url !== `${LAB}/gen/2M/${file}`) throw new Error(`MDM's address is ${item.url}, not the file's`);
+    if (item.url !== `${LAB}/gen/2M/${file}`) throw new Error(`Narcic DM's address is ${item.url}, not the file's`);
     const asked = await requests(page.split("?")[0]);
     if (asked.length !== 1) throw new Error(`the page was asked ${asked.length} times (only the browser's expected)`);
     await keptNothing(t.dl);
     return "the file's address, the page asked by the browser only";
   },
 
-  // A form's download: MDM posts it again with the form's body; one answered 303 too.
+  // A form's download: Narcic DM posts it again with the form's body; one answered 303 too.
   async form(t) {
     const name = `e2e-form-${t.name}.zip`;
     await t.session.navigate(`${LAB}/formpage?size=1M&name=${encodeURIComponent(name)}`);
@@ -4298,9 +4298,9 @@ const CASES = {
     await arrived(name, 1 << 20);
     const posts = await mdmRequests(`/form/1M/${name}`);
     for (const e of posts) {
-      if (e.method !== "POST") throw new Error(`MDM didn't post the form again: ${brief(e)}`);
-      if (!/(^|&)token=abc(&|$)/.test(e.req_body_head || "")) throw new Error(`MDM's post without token=abc: ${e.req_body_head}`);
-      if (e.status >= 400) throw new Error(`MDM's post refused: ${brief(e)}`);
+      if (e.method !== "POST") throw new Error(`Narcic DM didn't post the form again: ${brief(e)}`);
+      if (!/(^|&)token=abc(&|$)/.test(e.req_body_head || "")) throw new Error(`Narcic DM's post without token=abc: ${e.req_body_head}`);
+      if (e.status >= 400) throw new Error(`Narcic DM's post refused: ${brief(e)}`);
     }
     await keptNothing(t.dl);
     // Posted, answered "303 See Other" with the file's address.
@@ -4313,7 +4313,7 @@ const CASES = {
     return `posted again with token=abc (${posts.length} request(s)); 303: ${seen.map((e) => `${e.method} ${e.path.split("/")[1]} ${e.status}`).join(", ")}`;
   },
 
-  // Alt+click (Option+click on a Mac, #332): the browser keeps the download, MDM gets nothing. The
+  // Alt+click (Option+click on a Mac, #332): the browser keeps the download, Narcic DM gets nothing. The
   // extension stops the browser's own Alt+click (Chromium's save of the link without opening it)
   // and follows the link as a plain click, so its page opens in the tab (#1494). A link to the
   // file; one that redirects to it; one to a page whose script goes to the file; one to a page
@@ -4337,12 +4337,12 @@ const CASES = {
       } catch (e) {
         const item = (await mdmList()).find((d) => d.file === file);
         const tab = await t.session.evaluate("location.href").catch((x) => x.message);
-        e.message += ` (${label}; MDM: ${item ? `${item.status} ${item.path}` : "nothing"}; the tab: ${tab}; requests: ${(await requests(p)).map(brief).join("; ") || "none"}; the browser's folder: ${fs.readdirSync(t.dl).join(", ") || "empty"})`;
+        e.message += ` (${label}; Narcic DM: ${item ? `${item.status} ${item.path}` : "nothing"}; the tab: ${tab}; requests: ${(await requests(p)).map(brief).join("; ") || "none"}; the browser's folder: ${fs.readdirSync(t.dl).join(", ") || "empty"})`;
         throw e;
       }
       await sleep(1500);
       const item = (await mdmList()).find((d) => d.file === file);
-      if (item) throw new Error(`${label}: MDM got it too: ${item.status} ${item.path}`);
+      if (item) throw new Error(`${label}: Narcic DM got it too: ${item.status} ${item.path}`);
       const all = await requests(p);
       // The check's page first (the browser's page load, refused), then the file, once.
       const served = all.filter((e) => e.status === 200);
@@ -4369,7 +4369,7 @@ const CASES = {
         await t.session.inBrowser(`(Services.prefs.setBoolPref(${pref}, true), "set")`).catch(() => {});
       }
     }
-    return `the browser's own download, MDM untouched: ${done.join(", ")}`;
+    return `the browser's own download, Narcic DM untouched: ${done.join(", ")}`;
   },
 
   // #1049: a site in Options' excluded sites keeps the files its pages link to on another host
@@ -4392,24 +4392,24 @@ const CASES = {
         });
       } catch (e) {
         const item = (await mdmList()).find((d) => d.file === file);
-        e.message += ` (MDM: ${item ? `${item.status} ${item.path}` : "nothing"}; requests: ${(await requests(p)).map(brief).join("; ") || "none"})`;
+        e.message += ` (Narcic DM: ${item ? `${item.status} ${item.path}` : "nothing"}; requests: ${(await requests(p)).map(brief).join("; ") || "none"})`;
         throw e;
       }
       await sleep(1500);
       const item = (await mdmList()).find((d) => d.file === file);
-      if (item) throw new Error(`MDM got it too: ${item.status} ${item.path}`);
+      if (item) throw new Error(`Narcic DM got it too: ${item.status} ${item.path}`);
       const all = await requests(p);
       if (all.length !== 1) throw new Error(`${all.length} requests for it (only the browser's expected): ${all.map(brief).join("; ")}`);
       fs.rmSync(at);
     } finally {
       await panelSettings({ excluded_sites: was });
     }
-    return "a file on 127.0.0.1 linked from a listed site's page (localhost): the browser's, MDM untouched";
+    return "a file on 127.0.0.1 linked from a listed site's page (localhost): the browser's, Narcic DM untouched";
   },
 
   // #2741: the popup's "Pause on this site" switch, in a real popup beside the site's tab: on, the
   // tab's toolbar button says II and a link clicked there (no reload) is the browser's download,
-  // MDM untouched; off again, the next one is MDM's. All on 127.0.0.1 (IDM, when it runs, leaves
+  // Narcic DM untouched; off again, the next one is Narcic DM's. All on 127.0.0.1 (IDM, when it runs, leaves
   // that address alone). E2E_SHOTS: <lang>-<scheme>-site-pause-off.png, -site-pause-on.png.
   // E2E_SITEPAUSE_BEFORE=1: only <lang>-<scheme>-site-pause-before.png, the popup as it opens on
   // that page, for an older popup put in the packed extension.
@@ -4450,12 +4450,12 @@ const CASES = {
       await t.session.evaluate("document.getElementById('link').click()");
       const at = path.join(t.dl, paused);
       await until(`${paused} in the browser's folder`, 20000, () => fs.existsSync(at) && fs.statSync(at).size === 1 << 20);
-      await sleep(1500); // sleep-ok: the point of the test, MDM doesn't get the file in that time
-      if ((await mdmList()).some((d) => d.file === paused)) throw new Error("MDM got the paused site's download too");
+      await sleep(1500); // sleep-ok: the point of the test, Narcic DM doesn't get the file in that time
+      if ((await mdmList()).some((d) => d.file === paused)) throw new Error("Narcic DM got the paused site's download too");
       const own = await requests(`/gen/1M/${paused}`);
       if (own.length !== 1) throw new Error(`${own.length} requests for it (only the browser's expected): ${own.map(brief).join("; ")}`);
       fs.rmSync(at);
-      // Off again: MDM's at once.
+      // Off again: Narcic DM's at once.
       await popup.evaluate(`document.getElementById("site-pause").click(), true`);
       await until("the switch off", 5000, async () => !(await state()).on);
       const after = await until("the tab's button without II", 5000, async () => {
@@ -4465,7 +4465,7 @@ const CASES = {
       await clickLink(t, `/gen/1M/${taken}`);
       await arrived(taken, 1 << 20);
       await keptNothing(t.dl);
-      return `paused: button "${ii}", the link's file the browser's (1 request, MDM untouched); resumed: button "${after.b}", the next link MDM's`;
+      return `paused: button "${ii}", the link's file the browser's (1 request, Narcic DM untouched); resumed: button "${after.b}", the next link Narcic DM's`;
     } finally {
       // Never left paused for the next case.
       await popup.evaluate(`${api}.runtime.sendMessage({ type: "pause-site", host: "127.0.0.1", paused: false }).then(() => true)`).catch(() => {});
@@ -4484,8 +4484,8 @@ const CASES = {
     await t.session.navigate(page);
     const log = path.join(data, "logs", "mdm.log");
     const from = fs.existsSync(log) ? fs.statSync(log).size : 0;
-    const label = "Download all links with Mister Download Manager";
-    const help = "https://misterdownloadmanager.com/help/browser-help.html";
+    const label = "Download all links with Narcic DM";
+    const help = "https://narcicdm.com/help/browser-help.html";
     // The tabs open now (the help page's, when the extension explains a failure).
     const tabs = () =>
       t.kind === "chromium"
@@ -4524,7 +4524,7 @@ const CASES = {
     const whole = new RegExp(`a page's (\\d+) links came in (\\d+) parts`);
     let got = null;
     try {
-      got = await until("the page's links in MDM", 90000, async () => whole.exec(said()) || ((await tabs()).some((u) => u.startsWith(help)) && "help"));
+      got = await until("the page's links in Narcic DM", 90000, async () => whole.exec(said()) || ((await tabs()).some((u) => u.startsWith(help)) && "help"));
     } catch (e) {
       e.message += ` (${clicked}; tabs: ${(await tabs()).join(", ")})`;
       throw e;
@@ -4532,7 +4532,7 @@ const CASES = {
     const open = await tabs();
     if (got === "help") throw new Error(`the help page opened instead: ${open.filter((u) => u.startsWith(help)).join(", ")} (${clicked})`);
     const [, links, parts] = got.map(Number);
-    if (links !== n) throw new Error(`${links} links reached MDM, not ${n} (${parts} parts)`);
+    if (links !== n) throw new Error(`${links} links reached Narcic DM, not ${n} (${parts} parts)`);
     if (parts < 2) throw new Error(`in ${parts} part: the test's list should need more`);
     const ms = Date.now() - started;
     let windows = "";
@@ -4572,7 +4572,7 @@ const CASES = {
     return "Drive's print URL matches the exception; the ordinary file URL does not";
   },
 
-  // Files the browser would show or play, made downloads, MDM's (Chromium 128+, Firefox): typed
+  // Files the browser would show or play, made downloads, Narcic DM's (Chromium 128+, Firefox): typed
   // into the address bar, the tab stays on its page. A PDF sent with "Content-Disposition:
   // inline; filename=..." (as many servers do), one sent without it, an MP3 sent inline.
   async opened(t) {
@@ -4615,7 +4615,7 @@ const CASES = {
   // made every page a download of itself, "download.htm"). A site's front page at its root, as
   // the report's (the lab's is its help, as text); a page under a /download path; a page at a
   // file's address (a host's waiting page); a page with a query. Each shows in the tab, the
-  // browser downloads nothing, MDM gets nothing.
+  // browser downloads nothing, Narcic DM gets nothing.
   async pages(t) {
     const shapes = [
       ["root", "/", "text/plain"],
@@ -4640,7 +4640,7 @@ const CASES = {
       }
     }
     const now = await mdmList();
-    if (now.length !== listed) failed.push(`MDM got ${now.slice(listed).map((d) => `${d.file} (${d.url})`).join(", ")}`);
+    if (now.length !== listed) failed.push(`Narcic DM got ${now.slice(listed).map((d) => `${d.file} (${d.url})`).join(", ")}`);
     if (failed.length) throw new Error(failed.join(" | "));
     const rule = t.kind === "chromium" ? (t.session.major >= 128 ? "with the opened-types rule" : "no opened-types rule before 128") : "Firefox";
     return `pages stayed pages (${rule}): ${stayed.join(", ")}`;
@@ -4648,7 +4648,7 @@ const CASES = {
 
   // #1087: a PDF a page shows, as course sites deliver theirs from a CDN: a signed address (a
   // query string), sent as S3's binary/octet-stream, behind a redirect to another host, in a
-  // frame (of the page's host and of another), an <embed> and an <object>: MDM's, the page
+  // frame (of the page's host and of another), an <embed> and an <object>: Narcic DM's, the page
   // stays. A PDF the page's script fetches and shows itself (its own viewer) stays the page's:
   // taken, the page would get nothing. A listed site's frame stays the browser's (#1049).
   async pdfs(t) {
@@ -4706,7 +4706,7 @@ const CASES = {
         if (got !== 256 << 10) throw new Error(`the page read ${got} bytes`);
         await sleep(3000);
         const item = (await mdmList()).find((d) => d.file === file);
-        if (item) throw new Error(`MDM took it: ${item.status} ${item.path}`);
+        if (item) throw new Error(`Narcic DM took it: ${item.status} ${item.path}`);
         const all = await requests(`/gen/256K/${file}`);
         if (all.length !== 1) throw new Error(`${all.length} requests (only the page's expected): ${all.map(brief).join("; ")}`);
         await keptNothing(t.dl);
@@ -4716,7 +4716,7 @@ const CASES = {
         clean();
       }
     }
-    // A listed site's frame (#1049): the browser shows it, MDM untouched.
+    // A listed site's frame (#1049): the browser shows it, Narcic DM untouched.
     {
       const file = `e2e-listed-${t.name}.pdf`;
       const saved = JSON.parse(fs.readFileSync(path.join(data, "downloads.json"), "utf8").replace(/^﻿/, ""));
@@ -4728,7 +4728,7 @@ const CASES = {
         await t.session.evaluate(`(document.body.insertAdjacentHTML("beforeend", ${JSON.stringify(`<iframe src="${pdf(file)}" width=600 height=400></iframe>`)}), 1)`);
         await sleep(4000);
         const item = (await mdmList()).find((d) => d.file === file);
-        if (item) throw new Error(`MDM took it: ${item.status} ${item.path}`);
+        if (item) throw new Error(`Narcic DM took it: ${item.status} ${item.path}`);
         await keptNothing(t.dl);
         left.push("a listed site's frame: shown by the browser");
       } catch (e) {
@@ -4745,7 +4745,7 @@ const CASES = {
 
   // #948: such a file under the server's own name, not its address's (`main.mp4`, `main.mkv`): one
   // played inline with "inline; filename=...", which the extension's rule makes a download (the
-  // name goes with the header: MDM reads it from its own answer), and one sent as an attachment
+  // name goes with the header: Narcic DM reads it from its own answer), and one sent as an attachment
   // (the rule leaves it, and its name, as they are).
   async openedNames(t) {
     if (t.kind === "chromium" && t.session.major < 128) throw new Skip(`${t.name} ${t.session.major}: needs 128 (header conditions)`);
@@ -4988,7 +4988,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   // frame. Pages answered here, the room at room.example.test and the player at www.youtube.com
   // (nothing from YouTube). Over the layer, the room's copy of the add-on shows the button above
   // the player, uncovered; its click names the embedded video, with the room as referrer and no
-  // stream of the room's. What the click asks MDM is caught in the extension and not sent (Chromium:
+  // stream of the room's. What the click asks Narcic DM is caught in the extension and not sent (Chromium:
   // its service worker), so no look-up reaches YouTube. A player the pointer reaches (no layer)
   // stays its frame's: the room shows no button of its own over it. Firefox: the same, but no
   // click (nothing there to catch its message in).
@@ -5006,7 +5006,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       if (u.hostname === "www.youtube.com") return u.pathname === `/embed/${ID}` ? { status: 200, type: "text/html", body: embed } : { status: 404, type: "text/plain", body: "" };
       return { status: 200, type: "text/html", body: room(u.pathname === "/live") };
     });
-    // What the button asks MDM (its look-up, the Download video window), kept and answered
+    // What the button asks Narcic DM (its look-up, the Download video window), kept and answered
     // "not sent" here.
     if (click) await s.inExtension(`(() => { globalThis.e2eNative = globalThis.e2eNative || native; globalThis.e2eAsked = []; native = (m, ms) => (m && (m.videoLookup || m.video) ? (e2eAsked.push(m), Promise.resolve({ ok: false })) : e2eNative(m, ms)); return true; })()`);
     try {
@@ -5028,7 +5028,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       let named = "not clicked";
       if (click) {
         await s.mouse(await mainPart(s, b), (b.t + b.b) / 2, "click");
-        const asked = await until("what the click asks MDM", 15000, () => s.inExtension("JSON.stringify(e2eAsked)").then((a) => JSON.parse(a).at(-1)));
+        const asked = await until("what the click asks Narcic DM", 15000, () => s.inExtension("JSON.stringify(e2eAsked)").then((a) => JSON.parse(a).at(-1)));
         const sent = asked.videoLookup || { page: asked.url, src: asked.src, referrer: asked.referrer };
         if (sent.page !== watch) throw new Error(`the click named ${sent.page}, not ${watch}`);
         if (sent.referrer !== "http://room.example.test/live") throw new Error(`its referrer: ${sent.referrer}`);
@@ -5268,7 +5268,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     return `sent ${address.replace(LAB, "")}`;
   },
 
-  // #155: an HLS or DASH player (playing from a blob:) handed to MDM, by the button over it, the
+  // #155: an HLS or DASH player (playing from a blob:) handed to Narcic DM, by the button over it, the
   // right-click menu and the toolbar button's media list: yt-dlp gets the stream's manifest, with
   // the cookie and the page as referrer, and reads it. Needs a yt-dlp (E2E_YTDLP, else one on
   // PATH): the test instance uses it as the person's own copy (Helpers).
@@ -5309,7 +5309,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       // The right-click menu on the player (Firefox: its menu can be driven headless).
       if (t.session.menu) {
         done.push(await named(`${kind} menu`, () => streamLookedUp(async () => {
-          const r = await t.session.menu((v.l + v.r) / 2, (v.t + v.b) / 2, "Download with Mister Download Manager");
+          const r = await t.session.menu((v.l + v.r) / 2, (v.t + v.b) / 2, "Download with Narcic DM");
           if (!String(r).startsWith("chosen")) throw new Error(`the right-click menu: ${r}`);
           if (process.env.E2E_DEBUG) console.error("menu:", r);
         }, manifest, page, cookie)));
@@ -5392,7 +5392,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   // #38: the toolbar button's list of what the tab loaded. A page plays a video file (behind a
   // cookie and hotlink protection), a sound, an HLS stream, a DASH stream and a DRM-protected
   // one; the popup (its page, in a tab of its own) lists the five, each stream once with its
-  // qualities, the protected one without a Download button. The file downloads in MDM with the
+  // qualities, the protected one without a Download button. The file downloads in Narcic DM with the
   // page's cookies and referrer; each stream opens the Download video window for its manifest.
   async media(t) {
     await t.session.navigate(`${LAB}/cookie?set=msid=7`);
@@ -5434,7 +5434,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       const click = (name) =>
         popup.evaluate(`(() => { const li = [...document.querySelectorAll("#media-list li")].find((x) => x.querySelector(".name").textContent === ${JSON.stringify(name)});
           li.querySelector("button").click(); return true; })()`);
-      // The file: MDM downloads it with the page's cookie and referrer and the browser's UA.
+      // The file: Narcic DM downloads it with the page's cookie and referrer and the browser's UA.
       await click(file);
       await arrived(file, 1 << 20, "Video");
       const mdm = (await requests(`/gen/1M/${file}`)).filter((e) => e.user_agent === t.ua && e.status < 400);
@@ -5442,7 +5442,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       if (theirs.length) throw new Error(`refused: ${theirs.map(brief).join("; ")}`);
       if (!mdm.length) throw new Error("no request for the file");
       const said = await until("the popup's word", 5000, () => popup.evaluate(`document.getElementById("media-said").textContent`));
-      if (!/Sent to Mister Download Manager/.test(said)) throw new Error(`the popup said "${said}"`);
+      if (!/Sent to Narcic DM/.test(said)) throw new Error(`the popup said "${said}"`);
       // Each stream: the Download video window, for its manifest.
       const pid = appPid();
       const opened = [];
@@ -5465,7 +5465,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   },
 
   // #404: the toolbar button's "Never take downloads from localhost" says it worked, with Undo,
-  // in a real popup: MDM lists the site (its saved Options), the popup opened again says the same,
+  // in a real popup: Narcic DM lists the site (its saved Options), the popup opened again says the same,
   // and Undo takes it off. E2E_SHOTS: <lang>-exclude-offer.png, <lang>-exclude-done.png
   // (E2E_COLOR_SCHEME: light or dark). E2E_EXCLUDE_BEFORE=1: only the pictures, for an older
   // popup put in the packed extension (nothing it doesn't have is asked of it).
@@ -5504,7 +5504,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       await sleep(300);
       await snap(popup, "exclude-offer");
       await popup.evaluate(`document.getElementById("exclude").click(), true`);
-      await until(`${site} in MDM's excluded sites`, 10000, listed);
+      await until(`${site} in Narcic DM's excluded sites`, 10000, listed);
       await sleep(500);
       await snap(popup, "exclude-done");
       if (before) return "pictures only (E2E_EXCLUDE_BEFORE)";
@@ -5520,7 +5520,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       });
       if (again.offer || !again.undo) throw new Error(`opened again: ${JSON.stringify(again)}`);
       await popup.evaluate(`(document.getElementById("undo") || document.getElementById("exclude")).click(), true`);
-      await until(`${site} off MDM's excluded sites`, 10000, () => !listed());
+      await until(`${site} off Narcic DM's excluded sites`, 10000, () => !listed());
       const undone = await until("the offer back", 5000, async () => {
         const s = await seen(popup);
         return s.offer && !s.done && s;
@@ -5631,7 +5631,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     }
   },
 
-  // #1496: the popup's Downloads tab on this computer's MDM: a finished file, one deleted from
+  // #1496: the popup's Downloads tab on this computer's Narcic DM: a finished file, one deleted from
   // the disk since, a running one, a failed one, each with the system's icon for its type, its
   // state and its buttons; the toolbar button's count; search and filters; every action the app
   // does (off the screens: open, show in folder, copy the file and share are logged by the test
@@ -5688,7 +5688,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       }
     };
     sweep(downloads);
-    // Through the browser (its hand-off starts the toolbar button's count), and through MDM's own
+    // Through the browser (its hand-off starts the toolbar button's count), and through Narcic DM's own
     // channel (as from its window).
     await clickLink(t, `/gen/2M/${files.done}`);
     await arrived(files.done, 2 << 20, "Documents");
@@ -5779,10 +5779,10 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         if (act === "share" && !(WIN || process.platform === "darwin")) continue;
         await menuOf(files.done);
         await choose(act);
-        await until(`${act} done by MDM`, 10000, () => logged(line).length > 0);
+        await until(`${act} done by Narcic DM`, 10000, () => logged(line).length > 0);
       }
       const copiedSaid = await until("Copy file's word", 5000, said).catch(() => "");
-      steps.push(`copy file, share, open, show in folder: done by MDM (logged); said "${copiedSaid}"`);
+      steps.push(`copy file, share, open, show in folder: done by Narcic DM (logged); said "${copiedSaid}"`);
       // Copy link: to a stand-in clipboard.
       await p.evaluate(`(navigator.clipboard.writeText = async (text) => { window.__copied = text; }, true)`);
       await menuOf(files.done);
@@ -5808,11 +5808,11 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         const b = [...li.querySelectorAll(".dl-quick button")].find((x) => !x.hidden && x.title === ${JSON.stringify(title)}); b.click(); return true; })()`);
       const titles = JSON.parse(await p.evaluate(`JSON.stringify([document.querySelector('#dl-list li.dl [data-label="popup_act_pause"]').title, document.querySelector('#dl-list li.dl [data-label="popup_act_resume"]').title])`));
       await quick(files.running, titles[0]);
-      await until("paused in MDM", 10000, async () => ((await now(files.running)) || {}).status === "Stopped");
+      await until("paused in Narcic DM", 10000, async () => ((await now(files.running)) || {}).status === "Stopped");
       await until("paused in the popup", 5000, async () => (await row(files.running)).state === "paused");
       await snap(p, "dl-paused");
       await quick(files.running, titles[1]);
-      await until("resumed in MDM", 10000, async () => ((await now(files.running)) || {}).status === "Downloading");
+      await until("resumed in Narcic DM", 10000, async () => ((await now(files.running)) || {}).status === "Downloading");
       steps.push("paused and resumed");
       // The arrow keys move between the rows.
       const keys = await p.evaluate(`(() => {
@@ -5831,13 +5831,13 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       await until("complete again", 30000, async () => ((await now(files.done)) || {}).status === "Complete");
       await menuOf(files.gone);
       await choose("remove");
-      await until("removed from MDM's list", 10000, async () => !(await now(files.gone)));
+      await until("removed from Narcic DM's list", 10000, async () => !(await now(files.gone)));
       await menuOf(files.failed);
       await choose("del");
       const asked = await until("Delete's question", 5000, () => p.evaluate(`document.getElementById("ask").open && document.getElementById("ask-text").textContent`));
       await snap(p, "dl-delete-ask");
       await p.evaluate(`(document.getElementById("ask-ok").click(), true)`);
-      await until("deleted from MDM's list", 10000, async () => !(await now(files.failed)));
+      await until("deleted from Narcic DM's list", 10000, async () => !(await now(files.failed)));
       steps.push(`download again, remove, delete (asked: "${asked}")`);
       // Clear finished: asked, then the finished ones go, their files stay.
       const again = (await now(files.done)).path;
@@ -5846,14 +5846,14 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       await p.evaluate(`(document.getElementById("ask-ok").click(), true)`);
       await until("the finished ones cleared", 10000, async () => !(await now(files.done)));
       if (!fs.existsSync(again)) throw new Error("Clear finished deleted a file");
-      // The running one stopped and removed; then the empty list, and MDM not running.
+      // The running one stopped and removed; then the empty list, and Narcic DM not running.
       await quick(files.running, titles[0]);
       await until("stopped", 10000, async () => ((await now(files.running)) || {}).status === "Stopped");
       await ipc({ action: "remove", ids: [ids[files.running].id] });
       await until("the empty list", 10000, () => p.evaluate(`!document.getElementById("dl-empty").hidden && document.getElementById("dl-empty-title").textContent`));
       await snap(p, "dl-empty");
       await stopApp();
-      const off = await until("MDM not running, said", 15000, () => p.evaluate(`!document.getElementById("dl-empty-act").hidden && document.getElementById("dl-empty-title").textContent`));
+      const off = await until("Narcic DM not running, said", 15000, () => p.evaluate(`!document.getElementById("dl-empty-act").hidden && document.getElementById("dl-empty-title").textContent`));
       await snap(p, "dl-off");
       steps.push(`cleared (files kept); empty; "${off}"`);
       // The other tabs, pictured.
@@ -5885,7 +5885,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   // picture at the largest size the page lists (a srcset's 1600w, a <picture>'s WebP 1200w, a 2x),
   // a lazy loader's data-src, a link to a full size; each address once (the large photo is also
   // shown and linked), no data: picture, no PDF, no CSS background. At least 300 x 300 with GIF
-  // off keeps four, and those four only reach Link grabber: MDM looks each up there and nothing
+  // off keeps four, and those four only reach Link grabber: Narcic DM looks each up there and nothing
   // else. E2E_SHOTS: <lang>-<scheme>-images-page.png (the tab as it opens), -images-found.png (the
   // filters set) and -images-sent.png.
   async images(t) {
@@ -5955,18 +5955,18 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     } finally {
       await popup.close();
     }
-    // MDM's look-ups in Link grabber (its requests, not the browser's own for the pictures it
+    // Narcic DM's look-ups in Link grabber (its requests, not the browser's own for the pictures it
     // showed: those say Sec-Fetch-Mode no-cors).
     const sent = ["/gen/256K/photo1.jpg", "/gen/128K/photo2.webp", "/gen/512K/photo3.png", "/gen/64K/photo5.avif"];
     const left = ["/gen/1K/icon.png", "/gen/8K/photo3-thumb.png", "/gen/32K/photo4@2x.gif", "/gen/8K/photo4.gif", "/gen/16K/photo1-small.jpg", "/gen/32K/photo2-600.webp", "/gen/32K/photo2.jpg", "/gen/1K/notes.pdf", ...GALLERY_BACKGROUNDS];
     const windows = await galleryLookups(seed, sent, left);
-    return `${shown}; found ${found.chips.map(([type, n]) => `${type} ${n}`).join(", ")}; 300 x 300 without GIF: ${kept.count}; MDM looked up ${sent.map((p) => p.split("/").pop()).join(", ")} only${windows}`;
+    return `${shown}; found ${found.chips.map(([type, n]) => `${type} ${n}`).join(", ")}; 300 x 300 without GIF: ${kept.count}; Narcic DM looked up ${sent.map((p) => p.split("/").pop()).join(", ")} only${windows}`;
   },
 
   // #1781: the right-click menu's "Download all links" on the lab's gallery: its links (the large
   // photo, photo3.png, the PDF) and, after them, its <img> pictures, found as Find images finds
   // them (none left out by size or type; never a CSS background), marked as located on the page:
-  // MDM's log says how many of the page's links are such pictures (Link grabber hides those while
+  // Narcic DM's log says how many of the page's links are such pictures (Link grabber hides those while
   // "Hide images located on this web page" is ticked), and it looks every one up, and nothing
   // else (the smaller sizes, the 1x of a 2x, the backgrounds). The large photo, shown and linked,
   // is a link, not marked. Then "Download selected links" on a selection of the gallery's first
@@ -5998,24 +5998,24 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         })()`);
       } else {
         const at = await t.session.evaluate(`(() => { const b = document.getElementById("blank").getBoundingClientRect(); return [b.left + 4, b.top + b.height / 2]; })()`);
-        clicked = await t.session.menu(at[0], at[1], selected ? "Download selected links with Mister Download Manager" : "Download all links with Mister Download Manager");
+        clicked = await t.session.menu(at[0], at[1], selected ? "Download selected links with Narcic DM" : "Download all links with Narcic DM");
         if (!String(clicked).startsWith("chosen")) throw new Error(`the menu: ${clicked}`);
       }
       const links = selected ? ["/gen/256K/photo1.jpg"] : ["/gen/256K/photo1.jpg", "/gen/512K/photo3.png", "/gen/1K/notes.pdf"];
       const pictures = selected ? ["/gen/1K/icon.png", "/gen/128K/photo2.webp"] : ["/gen/1K/icon.png", "/gen/128K/photo2.webp", "/gen/8K/photo3-thumb.png", "/gen/32K/photo4@2x.gif", "/gen/64K/photo5.avif"];
       const said = () => (fs.existsSync(log) ? fs.readFileSync(log, "utf8").slice(from) : "");
-      const marked = await until("MDM's line on the page's pictures", 30000, () => /a page's (\d+) links, (\d+) of them pictures located on it/.exec(said())).catch((e) => {
+      const marked = await until("Narcic DM's line on the page's pictures", 30000, () => /a page's (\d+) links, (\d+) of them pictures located on it/.exec(said())).catch((e) => {
         e.message += ` (${clicked})`;
         throw e;
       });
-      if (`${marked[1]} ${marked[2]}` !== `${links.length + pictures.length} ${pictures.length}`) throw new Error(`MDM: ${marked[0]}, not ${links.length + pictures.length} links, ${pictures.length} pictures`);
+      if (`${marked[1]} ${marked[2]}` !== `${links.length + pictures.length} ${pictures.length}`) throw new Error(`Narcic DM: ${marked[0]}, not ${links.length + pictures.length} links, ${pictures.length} pictures`);
       // The look-ups, by the round's seed: the PDF's address has none (one address in every
-      // round), so it is counted in MDM's line above but not looked for here.
+      // round), so it is counted in Narcic DM's line above but not looked for here.
       const seeded = (list) => list.filter((x) => !x.endsWith(".pdf"));
       const others = ["/gen/1K/icon.png", "/gen/128K/photo2.webp", "/gen/8K/photo3-thumb.png", "/gen/32K/photo4@2x.gif", "/gen/64K/photo5.avif", "/gen/512K/photo3.png"].filter((x) => !pictures.includes(x) && !links.includes(x));
       const left = ["/gen/8K/photo4.gif", "/gen/16K/photo1-small.jpg", "/gen/32K/photo2-600.webp", "/gen/32K/photo2.jpg", ...GALLERY_BACKGROUNDS, ...others];
       const windows = await galleryLookups(seed, seeded([...links, ...pictures]), left);
-      return `${selected ? "selected" : "all"}: ${String(clicked).split(" {")[0]}; MDM: ${marked[0]}; looked up ${links.length} links and ${pictures.length} pictures, none of the ${left.length} others${windows} (${shown})`;
+      return `${selected ? "selected" : "all"}: ${String(clicked).split(" {")[0]}; Narcic DM: ${marked[0]}; looked up ${links.length} links and ${pictures.length} pictures, none of the ${left.length} others${windows} (${shown})`;
     };
     return `${await round(false)}; ${await round(true)}`;
   },
@@ -6023,7 +6023,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   // #695, #800: a video a server's program sends (/remote_control.php, /stream.php as video/mp4,
   // no Content-Disposition), on a page titled "Lab lecture: week N". The toolbar button's list
   // names it after the page with its type ("Lab lecture week 1.mp4 · MP4", never
-  // "remote_control.php · PHP"), and MDM saves it so from there; the button over its player (a
+  // "remote_control.php · PHP"), and Narcic DM saves it so from there; the button over its player (a
   // plain file) saves "Lab lecture week 2.mp4"; with yt-dlp, the Download video window lists a
   // `stream.php?file=` video as MP4 and saves an .mp4 (yt-dlp refused a .php). E2E_SHOTS:
   // <lang>-media-list.png (the popup's list) and <lang>-video-window.png (that window, Windows).
@@ -6109,9 +6109,9 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     return `sent ${address.replace(LAB, "")}`;
   },
 
-  // The button's qualities' menu on a stream's player: the click has MDM look the stream up
+  // The button's qualities' menu on a stream's player: the click has Narcic DM look the stream up
   // (yt-dlp), the menu lists its qualities with their sizes (estimated from the variants' bitrate
-  // and the stream's length), and the one picked downloads with only its progress window: MDM,
+  // and the stream's length), and the one picked downloads with only its progress window: Narcic DM,
   // started in the notification area (as with the session), keeps its main window hidden, and no
   // Download video window opens. Needs a yt-dlp, as streams does, and an ffmpeg: the lab's stream
   // has its sound apart (EXT-X-MEDIA), and without ffmpeg to put them together only the sound is
@@ -6126,7 +6126,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     try {
       await until("the test instance, in the notification area", 20000, () => mdmList().then(() => true, () => false));
       const pid = appPid();
-      const main = (titles) => titles.filter((x) => /^Mister Download Manager \d/.test(x));
+      const main = (titles) => titles.filter((x) => /^Narcic DM \d/.test(x));
       const progress = (titles) => titles.find((x) => /^\d+% /.test(x));
       const at = appWindows(pid);
       if (main(at).length) throw new Error(`started in the notification area, its main window shows (${at.join(", ")})`);
@@ -6175,7 +6175,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         return t.session.shot(path.join(shots, `${lang}-${name}.png`), box);
       };
       let shotLooking = false;
-      // The menu, looking, then the qualities MDM found.
+      // The menu, looking, then the qualities Narcic DM found.
       let looked = false;
       const m = await until("the qualities in the menu", 60000, async () => {
         if (appWindows(pid).includes(VIDEO_WINDOW)) throw new Error("the arrow opened the Download video window, not the menu");
@@ -6248,9 +6248,9 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       if (!row) throw new Error(`no 360p in the Video tab: ${JSON.stringify(pictures.rows.map((r) => r.name))}`);
       const picked = Date.now();
       await t.session.mouse(row.x, row.y, "click");
-      // MDM downloads the stream's manifest, with only the download's progress window.
-      const item = await until("the quality picked, in MDM's list", 15000, async () => (await mdmList()).find((d) => !before.has(d.id)));
-      if (item.url !== `${LAB}/hls/master.m3u8`) throw new Error(`MDM downloads ${item.url}, not the stream's manifest`);
+      // Narcic DM downloads the stream's manifest, with only the download's progress window.
+      const item = await until("the quality picked, in Narcic DM's list", 15000, async () => (await mdmList()).find((d) => !before.has(d.id)));
+      if (item.url !== `${LAB}/hls/master.m3u8`) throw new Error(`Narcic DM downloads ${item.url}, not the stream's manifest`);
       const opened = await until("the download's progress window", 15000, () => progress(appWindows(pid)));
       const startMs = Date.now() - picked;
       if (await t.session.picks()) throw new Error("the menu stayed open after the pick");
@@ -6265,7 +6265,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       if (!b2) throw new Error("no button for the second click");
       const beforeBest = new Set((await mdmList()).map((d) => d.id));
       await t.session.mouse(await mainPart(t.session, b2), (b2.t + b2.b) / 2, "click");
-      const best = await until("the best quality, in MDM's list", 60000, async () => (await mdmList()).find((d) => !beforeBest.has(d.id)));
+      const best = await until("the best quality, in Narcic DM's list", 60000, async () => (await mdmList()).find((d) => !beforeBest.has(d.id)));
       const green = await until("the button's green state", 10000, async () => {
         const p = await t.session.pill(PILL_STATE);
         return p && p.state === "sent" ? p : null;
@@ -6275,7 +6275,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       const list = (rs) => rs.map((r) => `${r.name}${r.size ? ` ${r.size}` : ""}`).join(", ");
       return `chip "${chipped.chip}"; ${filtered}; the click: ${best.file} (${green.text} · Show); ${looked ? "looking, then " : ""}VIDEO ${pictures.rows.length} (${list(pictures.rows)}), AUDIO ${sounds.rows.length} (${list(sounds.rows)}); "${row.name}" picked: ${item.file} (${item.status}) with its progress window "${opened}" only, the main window hidden; click to rows ${rowsMs} ms, pick to first progress ${startMs} ms; a pass over the button asked nothing, resting on it asked ${restMs} ms later, once`;
     } finally {
-      // The next case starts MDM as usual.
+      // The next case starts Narcic DM as usual.
       await stopApp();
     }
   },
@@ -6376,9 +6376,9 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   },
 
   // #1735, #1747: the toolbar popup lists the tab's video's qualities as the button's menu does:
-  // the same lines (by their places in MDM's list) under the same captions, the same filters'
+  // the same lines (by their places in Narcic DM's list) under the same captions, the same filters'
   // chips; a chip chosen in the popup is the menu's filter on the site too. "Video only, no sound"
-  // lists the stream's pictures alone; one picked in the popup is downloaded by MDM (its engine,
+  // lists the stream's pictures alone; one picked in the popup is downloaded by Narcic DM (its engine,
   // the lab's HLS stream) into a file with a picture and no sound (ffprobe).
   async popupvideo(t) {
     if (!ytdlp) throw new Skip("no yt-dlp (E2E_YTDLP or PATH)");
@@ -6501,11 +6501,11 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         return r && r.rows.some((x) => x.kind === "silent" && x.choice === row.choice);
       });
       await popup.evaluate(`(() => { document.querySelector('#vq-list .vq-line button[data-choice="${row.choice}"]').click(); return true; })()`);
-      const item = await until("the picture alone, in MDM's list", 20000, async () => (await mdmList()).find((d) => !before.has(d.id)));
+      const item = await until("the picture alone, in Narcic DM's list", 20000, async () => (await mdmList()).find((d) => !before.has(d.id)));
       const said = await until("the popup's word on it", 10000, async () => ((await listed().catch(() => null)) || {}).said || null);
       const done = await until("the picture alone downloaded", 90000, async () => {
         const d = (await mdmList()).find((x) => x.id === item.id);
-        if (d && d.status === "Error") throw new Error(`MDM's download failed: ${d.error}`);
+        if (d && d.status === "Error") throw new Error(`Narcic DM's download failed: ${d.error}`);
         return d && d.status === "Complete" ? d : null;
       });
       const probe = spawnSync(ffprobe, ["-v", "error", "-show_entries", "stream=codec_type,codec_name,height", "-of", "json", done.path], { encoding: "utf8" });
@@ -6634,8 +6634,8 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       const before = logged().length;
       await t.session.mouse(m.part.x, m.part.y, "click");
       await until("the Download video window", 15000, () => appWindows(pid).includes(VIDEO_WINDOW));
-      const line = await until("the part's start in MDM's log", 10000, () => logged().slice(before)[0]);
-      if (!line.endsWith(`a part from ${second} s`)) throw new Error(`MDM got ${line}, not the player's ${second} s`);
+      const line = await until("the part's start in Narcic DM's log", 10000, () => logged().slice(before)[0]);
+      if (!line.endsWith(`a part from ${second} s`)) throw new Error(`Narcic DM got ${line}, not the player's ${second} s`);
       return `"${m.part.text}" under "${m.open.text}": the Download video window, its part from ${second} s (the player's)`;
     } finally {
       await stopApp();
@@ -6645,8 +6645,8 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   // #1092: a feed whose page names no video (/feed: yt-dlp finds none in it nor in its post's
   // page), its players fed by the page (blob:): the button over each offers what the tab played
   // for that video, found by its length. The first post's file, fetched in ranges: "Download best"
-  // its MP4, downloaded by MDM's engine with the feed as Referer; the second's HLS stream: its
-  // qualities, looked up by MDM, one picked and downloaded; the third, the next video, only begun:
+  // its MP4, downloaded by Narcic DM's engine with the feed as Referer; the second's HLS stream: its
+  // qualities, looked up by Narcic DM, one picked and downloaded; the third, the next video, only begun:
   // its own file, never the first's. E2E_SHOTS: <lang>-played-file.png and
   // <lang>-played-stream.png (the player and its menu); with E2E_PLAYED_BEFORE=1 (an older
   // extension, for a pull request's "before") <lang>-played-file-before.png and
@@ -6669,7 +6669,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       if (state !== "done") throw new Error(`the feed's players: ${state} ${await s.evaluate("document.body.dataset.feedError || ''")}`);
       const shots = process.env.E2E_SHOTS && s.shot ? path.resolve(process.env.E2E_SHOTS) : "";
       const lang = process.env.E2E_LANG || "en";
-      // The button over `v`, the pointer brought onto it again a few times (MDM may be slow to say
+      // The button over `v`, the pointer brought onto it again a few times (Narcic DM may be slow to say
       // the button may show while it looks a video up). Over `v` itself (buttonOver): the last
       // video's button stays a moment, faint, after the pointer left it (#1735), and its arrow,
       // scrolled out of the window with its video, is no button for this one.
@@ -6750,10 +6750,10 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       await clearLog();
       const before = new Set((await mdmList()).map((d) => d.id));
       await s.mouse(top.x, top.y, "click");
-      const item = await until("#feed1's file, in MDM's list", 15000, async () => (await mdmList().catch(() => [])).find((d) => !before.has(d.id))).catch(async (e) => {
+      const item = await until("#feed1's file, in Narcic DM's list", 15000, async () => (await mdmList().catch(() => [])).find((d) => !before.has(d.id))).catch(async (e) => {
         throw new Error(`${e.message} (the button: ${JSON.stringify(await s.pill(PILL_STATE))}, the menu: ${JSON.stringify(await s.picks())})`);
       });
-      if (!item.url.startsWith(`${LAB}${FILE_A}?`)) throw new Error(`MDM downloads ${item.url}, not #feed1's file`);
+      if (!item.url.startsWith(`${LAB}${FILE_A}?`)) throw new Error(`Narcic DM downloads ${item.url}, not #feed1's file`);
       const green = await until("the button's green state", 10000, async () => {
         const q = await s.pill(PILL_STATE);
         return q && q.state === "sent" ? q : null;
@@ -6764,17 +6764,17 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         return d && d.status === "Complete" ? d : null;
       });
       if (fs.statSync(done.path).size !== 2 << 20) throw new Error(`${done.path}: ${fs.statSync(done.path).size} bytes`);
-      // Every request of MDM's for it: the feed as its Referer.
+      // Every request of Narcic DM's for it: the feed as its Referer.
       const got = await requests(FILE_A);
-      if (!got.length || got.some((e) => e.referer !== `${LAB}/feed`)) throw new Error(`MDM's requests for #feed1's file: ${JSON.stringify(got.map((e) => [brief(e), e.referer]))}`);
-      // The second: the stream's qualities (MDM's look-up of its manifest); 360p picked.
+      if (!got.length || got.some((e) => e.referer !== `${LAB}/feed`)) throw new Error(`Narcic DM's requests for #feed1's file: ${JSON.stringify(got.map((e) => [brief(e), e.referer]))}`);
+      // The second: the stream's qualities (Narcic DM's look-up of its manifest); 360p picked.
       const two = await menuOver("#feed2", "720p", "played-stream");
       const q360 = two.m.rows.find((r) => r.kind === "video" && /\b360p\b/.test(r.name));
       if (!q360 || !two.m.rows.some((r) => /\b720p\b/.test(r.name))) throw new Error(`#feed2's menu: ${rows(two.m)}`);
       const before2 = new Set((await mdmList()).map((d) => d.id));
       await s.mouse(q360.x, q360.y, "click");
-      const stream = await until("#feed2's 360p, in MDM's list", 15000, async () => (await mdmList().catch(() => [])).find((d) => !before2.has(d.id)));
-      if (stream.url !== `${LAB}/hls/master.m3u8`) throw new Error(`MDM downloads ${stream.url}, not #feed2's stream`);
+      const stream = await until("#feed2's 360p, in Narcic DM's list", 15000, async () => (await mdmList().catch(() => [])).find((d) => !before2.has(d.id)));
+      if (stream.url !== `${LAB}/hls/master.m3u8`) throw new Error(`Narcic DM downloads ${stream.url}, not #feed2's stream`);
       const streamed = await until(`${stream.file}, complete`, 90000, async () => {
         const d = (await mdmList().catch(() => [])).find((x) => x.id === stream.id);
         if (d && d.status === "Error") throw new Error(`${stream.file}: ${d.error}`);
@@ -6866,8 +6866,8 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       if (!one.asked.length || strange.length) throw new Error(`/one.html: the lab was asked for ${one.asked.join(", ") || "nothing"}`);
       const before = new Set((await mdmList()).map((d) => d.id));
       await s.mouse(one.m.rows[0].x, one.m.rows[0].y, "click");
-      const item = await until("/one.html's best quality, in MDM's list", 15000, async () => (await mdmList().catch(() => [])).find((d) => !before.has(d.id)));
-      if (item.url !== `${LAB}/hls/master.m3u8`) throw new Error(`MDM downloads ${item.url}, not the stream the page named`);
+      const item = await until("/one.html's best quality, in Narcic DM's list", 15000, async () => (await mdmList().catch(() => [])).find((d) => !before.has(d.id)));
+      if (item.url !== `${LAB}/hls/master.m3u8`) throw new Error(`Narcic DM downloads ${item.url}, not the stream the page named`);
       const done = await until(`${item.file}, complete`, 90000, async () => {
         const d = (await mdmList().catch(() => [])).find((x) => x.id === item.id);
         if (d && d.status === "Error") throw new Error(`${item.file}: ${d.error}`);
@@ -6892,7 +6892,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   // request, its playlists' and each segment's, must carry that page's Origin and a Referer on it
   // (the lab's /hlsg/, as a site's video server checks; 403 otherwise). The page is the lab's on
   // localhost, the stream on 127.0.0.1. The button's look-up finds its qualities, and one picked
-  // in its menu downloads through MDM's engine to its end, every request of MDM's with what the
+  // in its menu downloads through Narcic DM's engine to its end, every request of Narcic DM's with what the
   // browser sent (E2E_GUARDED_SHOT: a screenshot of the button's menu then, for a PR's body).
   async guarded(t) {
     if (!ytdlp) throw new Skip("no yt-dlp (E2E_YTDLP or PATH)");
@@ -6926,7 +6926,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     }).catch(async () => {
       throw new Error(`no quality found (the button: ${last && last.state} "${last && last.text}"); the stream's server refused: ${(await refused()).join(", ") || "nothing"}`);
     });
-    // Its menu: the sound's "original" line, one stream, downloaded by MDM's engine to its end
+    // Its menu: the sound's "original" line, one stream, downloaded by Narcic DM's engine to its end
     // (no merge: the lab's tracks carry sound only, which yt-dlp's merge with some ffmpeg
     // builds refuses, whatever the request).
     await clickArrow(t.session);
@@ -6941,13 +6941,13 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     const row = m.rows.find((r) => r.kind === "audio" && /original/i.test(r.name));
     if (!row) throw new Error(`no original sound in the menu: ${JSON.stringify(m.rows.map((r) => r.name))}`);
     await t.session.mouse(row.x, row.y, "click");
-    const item = await until("the stream, in MDM's list", 60000, async () => (await mdmList()).find((d) => !before.has(d.id)));
+    const item = await until("the stream, in Narcic DM's list", 60000, async () => (await mdmList()).find((d) => !before.has(d.id)));
     const done = await until("the download's end", 120000, async () => {
       const d = (await mdmList()).find((x) => x.id === item.id);
       if (d && d.status === "Error") throw new Error(`the download failed: ${d.error}; refused: ${(await refused()).join(", ")}`);
       return d && d.status === "Complete" ? d : null;
     });
-    // Every request of MDM's (yt-dlp's look-up and the engine's playlists and segments): 200,
+    // Every request of Narcic DM's (yt-dlp's look-up and the engine's playlists and segments): 200,
     // with the page's Origin and Referer.
     const asked = await mdm();
     const segments = asked.filter((x) => x.path.endsWith(".ts"));
@@ -6957,7 +6957,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     if (lacking.length) throw new Error(`without the page's Origin and Referer: ${lacking.map((x) => `${x.path} (${x.origin}, ${x.referer})`).join(", ")}`);
     if (segments.length < 3) throw new Error(`only ${segments.length} segments asked for: ${asked.map((x) => x.path).join(", ")}`);
     await t.session.mouse(5, 5);
-    return `chip "${pill.chip}"; "${row.name}" picked: ${done.file} (${fs.statSync(done.path).size} bytes); MDM's ${asked.length} requests (${asked.length - segments.length} playlists, ${segments.length} segments) all 200 with Origin ${page} and its Referer`;
+    return `chip "${pill.chip}"; "${row.name}" picked: ${done.file} (${fs.statSync(done.path).size} bytes); Narcic DM's ${asked.length} requests (${asked.length - segments.length} playlists, ${segments.length} segments) all 200 with Origin ${page} and its Referer`;
   },
 
   // E2E_VIDEO_PAGE=<a video's page>: the button's qualities' menu on a real site (a pull
@@ -7038,7 +7038,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       if (shots) await snap("page-pick", now);
       const before = new Set((await mdmList()).map((d) => d.id));
       await t.session.mouse(seen.x, seen.y, "click");
-      const item = await until("the line picked, in MDM's list", 30000, async () => (await mdmList()).find((d) => !before.has(d.id)));
+      const item = await until("the line picked, in Narcic DM's list", 30000, async () => (await mdmList()).find((d) => !before.has(d.id)));
       const done = await until("the download's end", 20 * 60000, async () => {
         const d = (await mdmList()).find((x) => x.id === item.id);
         if (d && d.status === "Error") throw new Error(`the download failed: ${d.error}`);
@@ -7090,7 +7090,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   // page's top layer, drawn over any z-index; a player that closed its shadow root; a player
   // written into a frame of the page's own (about:srcdoc, and about:blank by document.write); a
   // pre-roll ad laid over the player; a page whose script keeps the pointer's moves to itself.
-  // Each time the button shows over the video, nothing covers it, and its click hands MDM the
+  // Each time the button shows over the video, nothing covers it, and its click hands Narcic DM the
   // video's file.
   async panels(t) {
     const s = t.session;
@@ -7113,7 +7113,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       ["an about:srcdoc frame", `(() => { const v = document.querySelector("#video"); const f = document.createElement("iframe"); f.width = 680; f.height = 400; f.srcdoc = '<video src="' + ${src} + '" controls width=640 height=360></video>'; v.replaceWith(f); return new Promise((r) => f.addEventListener("load", () => r(true))); })()`],
       ["an about:blank frame written by script", `(() => { const v = document.querySelector("#video"); const f = document.createElement("iframe"); f.width = 680; f.height = 400; v.replaceWith(f); const d = f.contentDocument; d.open(); d.write('<video src="' + ${src} + '" controls width=640 height=360></video>'); d.close(); return true; })()`],
       // A pre-roll ad laid over the player, from Google's ad server (answered here, never the
-      // network's): the button is the page's video's, and hands MDM its file, not the ad.
+      // network's): the button is the page's video's, and hands Narcic DM its file, not the ad.
       ["a pre-roll ad over the player", `(() => { const v = document.querySelector("#video"); const w = document.createElement("div"); w.style.cssText = "position:relative;width:640px;height:360px"; v.before(w); w.append(v); const ad = document.createElement("video"); ad.preload = "none"; ad.muted = true; ad.src = "https://redirector.gvt1.com/videoplayback/id/lab/itag/22/source/dclk_video_ads/ad.mp4"; ad.style.cssText = "position:absolute;left:1px;top:1px;width:638px;height:358px;z-index:2"; w.append(ad); return /gvt1/.test(ad.currentSrc || ad.src); })()`],
       // A player that paints its video on a canvas over it, the <video> kept transparent
       // (TikTok's in Chromium: its frames drawn on a canvas in a sibling element).
@@ -7207,17 +7207,17 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
           done.push(`${what}: ${where}${keys ? " (by the keyboard, not clicked)" : ""}`);
           continue;
         }
-        // Its click: the video's file, to MDM (the button reachable: not inert, not under the layer).
+        // Its click: the video's file, to Narcic DM (the button reachable: not inert, not under the layer).
         const earlier = (await mdmList()).filter((d) => d.url === clip).map((d) => d.id);
         if (earlier.length) await ipc({ action: "delete", ids: earlier });
         const before = new Set((await mdmList()).map((d) => d.id));
         const go = await shown.f.pill(GO_AT).catch(() => null);
         const x = go && go.w ? go.x + shown.f.at.x : shown.b.l + 14;
         await s.mouse(x, (shown.b.t + shown.b.b) / 2, "click");
-        const added = await until(`${what}: the video's file in MDM's list`, 15000, async () => (await mdmList()).find((d) => !before.has(d.id))).catch(async (e) => {
+        const added = await until(`${what}: the video's file in Narcic DM's list`, 15000, async () => (await mdmList()).find((d) => !before.has(d.id))).catch(async (e) => {
           throw new Error(`${e.message} (the button: ${JSON.stringify(await shown.f.pill(PILL_STATE).catch(() => null))})`);
         });
-        if (added.url !== clip) throw new Error(`${what}: MDM downloads ${added.url}`);
+        if (added.url !== clip) throw new Error(`${what}: Narcic DM downloads ${added.url}`);
         await ipc({ action: "delete", ids: [added.id] });
         if (await s.evaluate("Boolean(document.fullscreenElement)")) await s.evaluate("document.exitFullscreen().then(() => true)");
         done.push(`${what}: ${where}${shown.b.parent !== "html" ? ` in <${shown.b.parent}>` : ""}`);
@@ -7477,14 +7477,14 @@ body{margin:0;font:16px system-ui}
     return outsideButton(t);
   },
 
-  // #474: a tab opened while the browser can't reach MDM's host (MDM being installed or updated,
+  // #474: a tab opened while the browser can't reach Narcic DM's host (Narcic DM being installed or updated,
   // the host failing to start) gets the video button within seconds once the host is back, with
-  // no reload; its click then starts MDM, and after MDM quits and starts again under the open
+  // no reload; its click then starts Narcic DM, and after Narcic DM quits and starts again under the open
   // tab a click still reaches it. The host's program is moved away while the page loads (the
   // browser can't start it), then put back.
   async reconnect(t) {
     const s = t.session;
-    const nmhost = exe("misterdownloadmanager-nmhost");
+    const nmhost = exe("narcicdm-nmhost");
     const away = `${nmhost}.e2e-away`;
     const page = `${LAB}/page?video=${encodeURIComponent("/gen/1M/clip.mp4")}`;
     const clip = `${LAB}/gen/1M/clip.mp4`;
@@ -7522,34 +7522,34 @@ body{margin:0;font:16px system-ui}
       await sleep(PANEL_KEPT_MS);
       if (!(await hover(s, v))) throw new Error("the host back: no button in the open tab without a reload");
       done.push("host back: the button in the open tab, no reload");
-      // MDM isn't running: the click starts it, which takes the video. (Its earlier copy of the
+      // Narcic DM isn't running: the click starts it, which takes the video. (Its earlier copy of the
       // file first off its list: a duplicate would be asked about.)
       await startApp();
       const earlier = (await mdmList()).filter((d) => d.url === clip).map((d) => d.id);
       if (earlier.length) await ipc({ action: "delete", ids: earlier });
       await stopApp();
-      await click(v, "MDM not running");
-      const first = await until("the video's file in MDM's list (MDM started by the host)", 45000, async () =>
+      await click(v, "Narcic DM not running");
+      const first = await until("the video's file in Narcic DM's list (Narcic DM started by the host)", 45000, async () =>
         (await mdmList().catch(() => [])).find((d) => d.url === clip),
       );
       if (ourApps().length !== 1) throw new Error(`${ourApps().length} instances run after the click`);
       const said = await status();
-      if (said && said !== "update-app") throw new Error(`MDM reached, the toolbar button still says ${said}`);
-      done.push(`click: MDM started, ${first.file} in its list, the toolbar button connected`);
-      // MDM quits and starts again under the open tab: the next click reaches the new one.
+      if (said && said !== "update-app") throw new Error(`Narcic DM reached, the toolbar button still says ${said}`);
+      done.push(`click: Narcic DM started, ${first.file} in its list, the toolbar button connected`);
+      // Narcic DM quits and starts again under the open tab: the next click reaches the new one.
       await ipc({ action: "delete", ids: [first.id] });
       await stopApp();
       await startApp();
       const before = new Set((await mdmList()).map((d) => d.id));
-      // The first click's green "Added to MDM" over (6 s): a click on it isn't a new one.
+      // The first click's green "Added to Narcic DM" over (6 s): a click on it isn't a new one.
       await s.mouse(5, 5);
       await until("the first click's state over", 10000, async () => (await s.pill(PILL_STATE).catch(() => null))?.state !== "sent");
-      await click(v, "MDM started again");
-      const again = await until("the video's file in the restarted MDM's list", 15000, async () => (await mdmList()).find((d) => !before.has(d.id))).catch(async (e) => {
+      await click(v, "Narcic DM started again");
+      const again = await until("the video's file in the restarted Narcic DM's list", 15000, async () => (await mdmList()).find((d) => !before.has(d.id))).catch(async (e) => {
         throw new Error(`${e.message} (the button: ${JSON.stringify(await s.pill(PILL_STATE))})`);
       });
-      if (again.url !== clip) throw new Error(`MDM downloads ${again.url}`);
-      done.push(`MDM quit and started again: the next click reached it (${again.file})`);
+      if (again.url !== clip) throw new Error(`Narcic DM downloads ${again.url}`);
+      done.push(`Narcic DM quit and started again: the next click reached it (${again.file})`);
     } finally {
       if (fs.existsSync(away)) fs.renameSync(away, nmhost);
       await s.mouse(5, 5);
@@ -7557,7 +7557,7 @@ body{margin:0;font:16px system-ui}
     return done.join("; ");
   },
 
-  // MDM not running: the host starts it (off the screens, with the test's data folder: both
+  // Narcic DM not running: the host starts it (off the screens, with the test's data folder: both
   // reach it through the browser's environment) and hands the download over.
   async start(t) {
     await stopApp();
@@ -7574,9 +7574,9 @@ body{margin:0;font:16px system-ui}
     return `started by the host (pid ${pids[0]})${WIN ? ", off the screens" : ""}, stopped`;
   },
 
-  // #157: Send downloads to → Another Mister Download Manager. The popup pairs with a server (its
+  // #157: Send downloads to → Another Narcic DM. The popup pairs with a server (its
   // address and a code); a link clicked then downloads there, into the server's folders, the
-  // browser's cookies not sent: neither the browser nor this computer's MDM keeps it. The popup
+  // browser's cookies not sent: neither the browser nor this computer's Narcic DM keeps it. The popup
   // goes back to This computer at the end.
   async remote(t) {
     const r = await remoteServer();
@@ -7593,7 +7593,7 @@ body{margin:0;font:16px system-ui}
       const theirs = (await requests(`/gen/1M/${file}`)).filter((e) => e.user_agent !== t.ua);
       if (!theirs.length) throw new Error("no request from the server");
       if (theirs.some((e) => (e.cookie || "").length)) throw new Error(`a cookie went to the server's download: ${theirs.map((e) => e.cookie).join("; ")}`);
-      if ((await mdmList().catch(() => [])).some((d) => d.file === file)) throw new Error("this computer's MDM got it too");
+      if ((await mdmList().catch(() => [])).some((d) => d.file === file)) throw new Error("this computer's Narcic DM got it too");
       await keptNothing(t.dl);
       // The popup's Downloads tab (#1496): the server's downloads, with a word saying so, and
       // none of the buttons that need the file on this computer.
@@ -7623,10 +7623,10 @@ body{margin:0;font:16px system-ui}
     }
   },
 
-  // #1596: with another MDM chosen, Download all links and Download selected links send the
-  // page's links there, never to this computer's: those of the file types MDM takes, 100 at most,
+  // #1596: with another Narcic DM chosen, Download all links and Download selected links send the
+  // page's links there, never to this computer's: those of the file types Narcic DM takes, 100 at most,
   // each started there at once. The toolbar button's tip says how many went and how many were
-  // left out; with the other MDM stopped, the batch ends at its first link with the red "!" and
+  // left out; with the other Narcic DM stopped, the batch ends at its first link with the red "!" and
   // "Server not reached", gone once this computer is chosen again. The selection's links in
   // Chromium only (Firefox's menu is the real one: right-clicked on a link, it is that link's).
   async remotelinks(t) {
@@ -7634,7 +7634,7 @@ body{margin:0;font:16px system-ui}
     const s = t.session;
     const popup = await s.tab(`${s.base}popup.html?tab=settings&keep=1`);
     if (popup.viewport) await popup.viewport(400, 548);
-    // The toolbar button's badge and tip, and the other MDM's own state in the add-on's status.
+    // The toolbar button's badge and tip, and the other Narcic DM's own state in the add-on's status.
     const button = async () =>
       JSON.parse(
         await popup.evaluate(`(async () => {
@@ -7644,14 +7644,14 @@ body{margin:0;font:16px system-ui}
           return JSON.stringify({ badge: await act.getBadgeText({}), title: await act.getTitle({}), remoteWhy: (status && status.remoteWhy) || null });
         })()`),
       );
-    // The lab's 1 KB files the other MDM asked for (not the browser: its user agent), by path.
+    // The lab's 1 KB files the other Narcic DM asked for (not the browser: its user agent), by path.
     const served = async () =>
       [...new Set((await (await fetch(`${LAB}/_log`)).json()).filter((e) => e.path.startsWith("/gen/1K/") && e.user_agent !== t.ua).map((e) => e.path))].sort();
     // The page's links to its files (`#files`), and every link it has.
     const linksOf = async () =>
       JSON.parse(await s.evaluate(`JSON.stringify({ files: [...document.querySelectorAll("#files a")].map((a) => new URL(a.href).pathname), all: new Set([...document.querySelectorAll("a[href]")].map((a) => a.href)).size })`));
     const here = async () => (await mdmList().catch(() => [])).filter((d) => d.url.includes("/gen/1K/")).length;
-    // A batch from `page` (`selected`: its first two lines selected first): the other MDM asked
+    // A batch from `page` (`selected`: its first two lines selected first): the other Narcic DM asked
     // for exactly `want` of its files, the tip said `tip`, nothing came to this computer.
     const batch = async (page, want, tip, selected = false) => {
       await clearLog();
@@ -7664,7 +7664,7 @@ body{margin:0;font:16px system-ui}
       const tips = new Set();
       await linksMenu(t, page, selected);
       const expected = want(links);
-      const got = await until(`${page}: ${expected.length} files on the other MDM`, 60000, async () => {
+      const got = await until(`${page}: ${expected.length} files on the other Narcic DM`, 60000, async () => {
         tips.add((await button()).title);
         const g = await served();
         return g.length >= expected.length ? g : null;
@@ -7673,7 +7673,7 @@ body{margin:0;font:16px system-ui}
       });
       await sleep(3000);
       const all = await served();
-      if (JSON.stringify(all) !== JSON.stringify([...expected].sort())) throw new Error(`${page}: the other MDM asked for ${all.length} files, not the ${expected.length} expected: ${all.slice(0, 5).join(", ")}…`);
+      if (JSON.stringify(all) !== JSON.stringify([...expected].sort())) throw new Error(`${page}: the other Narcic DM asked for ${all.length} files, not the ${expected.length} expected: ${all.slice(0, 5).join(", ")}…`);
       const said = await until(`${page}: the tip`, 5000, async () => {
         const b = await button();
         tips.add(b.title);
@@ -7683,14 +7683,14 @@ body{margin:0;font:16px system-ui}
       });
       const b = await button();
       if (b.badge === "!") throw new Error(`${page}: the badge is "!" after a batch that went`);
-      if ((await here()) !== mine) throw new Error(`${page}: this computer's MDM got some too`);
+      if ((await here()) !== mine) throw new Error(`${page}: this computer's Narcic DM got some too`);
       await keptNothing(t.dl);
       return `${all.length} asked, "${said}"`;
     };
     try {
       const paired = await pairRemote(popup, r);
       const done = [];
-      // Seven files and a page, which isn't a type MDM takes.
+      // Seven files and a page, which isn't a type Narcic DM takes.
       const a = `${LAB}/page?files=7&link=${encodeURIComponent("/gen/1K/notes.html")}&title=links-a`;
       done.push(`7 files and a page: ${await batch(a, (l) => l.files, (l) => `Links sent: 7, ${l.all - 7} left out`)}`);
       // Past the cap: the first 100 of 105.
@@ -7702,7 +7702,7 @@ body{margin:0;font:16px system-ui}
         const c = `${LAB}/page?files=6&pathlen=56&title=links-c`;
         done.push(`2 of 6 selected: ${await batch(c, (l) => l.files.slice(0, 2), () => "Links sent: 2", true)}`);
       }
-      // The other MDM stopped: the batch ends at its first link, said in red, until this
+      // The other Narcic DM stopped: the batch ends at its first link, said in red, until this
       // computer is chosen again.
       if (remote && remote.proc) {
         await stopRemote();
@@ -7726,7 +7726,7 @@ body{margin:0;font:16px system-ui}
         }).catch(async (e) => {
           throw new Error(`${e.message} (the button: ${JSON.stringify(await button())})`);
         });
-        done.push(`the other MDM stopped: "${down.title}", badge "!" in ${ms} ms; this computer chosen again: "${back.title}", badge "${back.badge}"`);
+        done.push(`the other Narcic DM stopped: "${down.title}", badge "!" in ${ms} ms; this computer chosen again: "${back.title}", badge "${back.badge}"`);
       }
       return `paired (${paired}); ${done.join("; ")}`;
     } finally {
@@ -7749,7 +7749,7 @@ const KNOWN_BUGS = {};
 // Also this account's .torrent and magnet associations (TORRENT_KEYS), which Torrent settings'
 // switch writes (win32.rs set_torrent_handlers): no test instance may touch them (#1058); one
 // changed fails the run, after being put back.
-const HOST = "com.misterdownloadmanager.host";
+const HOST = "com.narcicdm.host";
 const REG_KEYS = ["HKCU", "HKLM"].flatMap((root) => [
   ...[
     "Software\\Google\\Chrome\\NativeMessagingHosts",
@@ -7759,7 +7759,7 @@ const REG_KEYS = ["HKCU", "HKLM"].flatMap((root) => [
     "Software\\Mozilla\\NativeMessagingHosts",
   ].map((k) => [`${root}\\${k}\\${HOST}`, false]),
   [`${root}\\Software\\Google\\Chrome\\Extensions`, true],
-]).concat([".torrent", "magnet", "MisterDownloadManager.Torrent"].map((k) => [`HKCU\\Software\\Classes\\${k}`, false]));
+]).concat([".torrent", "magnet", "NarcicDM.Torrent"].map((k) => [`HKCU\\Software\\Classes\\${k}`, false]));
 const TORRENT_KEYS = new Set(REG_KEYS.filter(([k]) => k.includes("\\Classes\\")).map(([k]) => k));
 
 // Linux and macOS: the host's manifests (`<HOST>.json`) in the home folder's browser folders,
@@ -7876,7 +7876,7 @@ function testHost(name, browsers, nmhost) {
   const write = (kind, more) => {
     const file = path.join(work, "host", `${name}.${kind}.json`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify({ name, description: "Mister Download Manager (test)", path: nmhost, type: "stdio", ...more }, null, 2));
+    fs.writeFileSync(file, JSON.stringify({ name, description: "Narcic DM (test)", path: nmhost, type: "stdio", ...more }, null, 2));
     manifests[kind] = file;
   };
   if (kinds.has("chromium")) {
@@ -7951,7 +7951,7 @@ async function run() {
     idmRunning = /IDMan\.exe/i.test(idm) || /STATE\s*:\s*4\s+RUNNING/i.test(driver);
     if (idmRunning && process.env.E2E_IDM_OK !== "1") throw new Error("Internet Download Manager (its program or its network driver) is running: quit it first (it takes the browsers' downloads), or set E2E_IDM_OK=1 if it leaves 127.0.0.1 alone");
   }
-  for (const p of [appExe, exe("misterdownloadmanager-nmhost"), exe("labserver")]) {
+  for (const p of [appExe, exe("narcicdm-nmhost"), exe("labserver")]) {
     if (!fs.existsSync(p)) throw new Error(`build it first: ${p}`);
   }
   const t0 = Date.now();
@@ -7972,7 +7972,7 @@ async function run() {
       items: [],
       version: 2,
       settings: {
-        // E2E_APP_LANG: MDM's own language for a pull request's pictures (what the app sends
+        // E2E_APP_LANG: Narcic DM's own language for a pull request's pictures (what the app sends
         // the menu, #852, is in it), English otherwise.
         language: process.env.E2E_APP_LANG || "en",
         language_asked: true,
@@ -8016,7 +8016,7 @@ async function run() {
   process.env.MDM_OFFSCREEN = "1";
 
   before = new Set(appProcesses().map(([pid]) => pid));
-  const nmhost = exe("misterdownloadmanager-nmhost");
+  const nmhost = exe("narcicdm-nmhost");
   const results = [];
   let regBefore = null;
   let regCheck = null;
@@ -8072,14 +8072,14 @@ async function run() {
     await proxy.started;
     console.error(`  lab server on ${PORT}, proxy on ${PROXY_PORT}`);
     await until("the lab server", 10000, () => fetch(`${LAB}/`).then((r) => r.ok, () => false));
-    // An installed Mister Download Manager's registration is never replaced or removed.
+    // An installed Narcic DM's registration is never replaced or removed.
     // Linux and macOS: its manifests (files) are put back byte for byte at the end, so a lab
     // machine's (E2E_REPLACE_HOST=1) may be replaced while the run lasts. E2E_HOST_NAME never
     // touches the real name (testHost), so it runs beside an installed copy.
-    const key = "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.misterdownloadmanager.host";
+    const key = "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.narcicdm.host";
     const installed = WIN ? spawnSync("reg", ["query", key], { stdio: "ignore" }).status === 0 : regSnapshot().some((m) => m.bytes) && process.env.E2E_REPLACE_HOST !== "1";
     if (installed && !process.env.E2E_HOST_NAME) {
-      throw new Error("Mister Download Manager's host is already registered (an installed copy): not touching it (E2E_HOST_NAME runs beside it)");
+      throw new Error("Narcic DM's host is already registered (an installed copy): not touching it (E2E_HOST_NAME runs beside it)");
     }
     regBefore = regSnapshot(path.join(work, "registry", "before"));
     if (process.env.E2E_HOST_NAME) {
@@ -8096,7 +8096,7 @@ async function run() {
       const bin = candidates.find((p) => fs.existsSync(p));
       // A Snap (Ubuntu's Firefox) reads its profile only from its own folder, and starts the host
       // through the desktop portal, without the browser's environment (MDM_DATA_DIR): the host
-      // would reach this computer's own MDM, not the test instance, so only the remote case runs.
+      // would reach this computer's own Narcic DM, not the test instance, so only the remote case runs.
       const snap = Boolean(bin) && bin.startsWith("/snap/");
       const profile = snap ? path.join(process.env.HOME, "snap", name, "common", "mdm-e2e-profile") : path.join(work, `profile-${name}`);
       const dl = path.join(work, `browser-${name}`);
@@ -8141,7 +8141,7 @@ async function run() {
         const asks = session.inBrowser
           ? `, asks for new types: ${await session.inBrowser(`Services.prefs.getBoolPref("browser.download.always_ask_before_handling_new_types", false)`)}`
           : "";
-        results.push([name, "browser", "ok", `${kind} ${session.major} (to MDM: ${seenAs}), extension ${session.extension}${asks}`, Date.now() - started]);
+        results.push([name, "browser", "ok", `${kind} ${session.major} (to Narcic DM: ${seenAs}), extension ${session.extension}${asks}`, Date.now() - started]);
         for (const [label, fn] of Object.entries(CASES)) {
           if (only.length && !only.includes(label)) continue;
           const at = Date.now();

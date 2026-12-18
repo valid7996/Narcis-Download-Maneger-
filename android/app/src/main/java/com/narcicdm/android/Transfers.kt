@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -136,7 +136,7 @@ object Transfers {
         if (jobs.getPendingJob(JOB_ID) != null) return
         val job = JobInfo.Builder(JOB_ID, ComponentName(context, TransferJob::class.java))
             .setUserInitiated(true)
-            // A transfer job must say what network it needs: any; MDM's downloads wait for one
+            // A transfer job must say what network it needs: any; Narcic DM's downloads wait for one
             // themselves.
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
             .build()
@@ -196,11 +196,11 @@ class TransferJob : JobService() {
 /**
  * The foreground service, of the data sync type, that keeps the app running while its downloads
  * go on ([Transfers]): on Android 13 and older for every download (Android 14 and later run
- * [TransferJob] instead), and on every version for a queue the Scheduler's alarm starts with MDM
+ * [TransferJob] instead), and on every version for a queue the Scheduler's alarm starts with Narcic DM
  * closed or in the background ([Alarms], #2515): Android lets an app that may set exact alarms
  * start one from its alarm, and no transfer job. It then waits for the start, the queue's
  * downloads go on in it, and it ends with them. Android 15 and later give a data sync service 6
- * hours a day: past them it ends ([onTimeout]), and the downloads go on when MDM is opened.
+ * hours a day: past them it ends ([onTimeout]), and the downloads go on when Narcic DM is opened.
  */
 class TransferService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
@@ -275,10 +275,10 @@ class StopReceiver : BroadcastReceiver() {
     private external fun nativeCancel(id: Long)
 
     companion object {
-        private const val ACTION_STOP_ALL = "com.misterdownloadmanager.android.STOP_ALL"
-        private const val ACTION_STOP = "com.misterdownloadmanager.android.STOP"
-        private const val ACTION_RESUME = "com.misterdownloadmanager.android.RESUME"
-        private const val ACTION_CANCEL = "com.misterdownloadmanager.android.CANCEL"
+        private const val ACTION_STOP_ALL = "com.narcicdm.android.STOP_ALL"
+        private const val ACTION_STOP = "com.narcicdm.android.STOP"
+        private const val ACTION_RESUME = "com.narcicdm.android.RESUME"
+        private const val ACTION_CANCEL = "com.narcicdm.android.CANCEL"
         private const val EXTRA_ID = "id"
 
         fun stopAll(context: Context): PendingIntent = PendingIntent.getBroadcast(
@@ -333,14 +333,14 @@ object Notices {
 
     private fun endId(download: Long) = END_BASE + (download % 1_000_000).toInt()
 
-    const val GROUP = "com.misterdownloadmanager.android.DOWNLOADS"
+    const val GROUP = "com.narcicdm.android.DOWNLOADS"
 
     /**
      * Several downloads completed at once (a batch, a queue): their notifications are a group
      * under one that names how many, and only that one is heard (#2481). Android mutes an app
      * that sounds several times in a row, so they used to come silent.
      */
-    private const val GROUP_DONE = "com.misterdownloadmanager.android.DONE"
+    private const val GROUP_DONE = "com.narcicdm.android.DONE"
     private const val DONE_SUMMARY_ID = END_BASE - 1
 
     /** The running downloads shown now, to take away those that stop. */

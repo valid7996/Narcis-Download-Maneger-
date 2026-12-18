@@ -1,4 +1,4 @@
-//! #202: a freeze while MDM handles a command must still be reported. Since #176 the incoming
+//! #202: a freeze while Narcic DM handles a command must still be reported. Since #176 the incoming
 //! commands and the clock run in the app's `logic`, which egui calls every frame (and alone while
 //! the main window is minimized); the freeze watchdog timed only `ui`, so a command that hung
 //! never opened the crash report window nor wrote a freeze report. The real app, off the screens
@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_narcicdm");
 
 /// The app's and its monitor's logs so far (every file of `logs/`).
 fn log(data: &Path) -> String {
@@ -226,7 +226,7 @@ fn a_stall_as_the_computer_goes_to_sleep_is_not_reported() {
         }
         #[cfg(windows)]
         assert!(
-            text.contains("the system tells MDM when the computer sleeps and wakes"),
+            text.contains("the system tells Narcic DM when the computer sleeps and wakes"),
             "Windows' power notifications weren't asked for:
 {text}"
         );
@@ -307,7 +307,7 @@ fn out_of_sight_stall(test: &str, ask: Option<Duration>) -> (Option<Duration>, O
         let began = Instant::now();
         if let Some(ask) = ask {
             std::thread::sleep(ask);
-            // A second launch asks for the window (as a click on MDM's shortcut does).
+            // A second launch asks for the window (as a click on Narcic DM's shortcut does).
             second_launch(data, &["/show", "about"]);
         }
         wait_until(
@@ -366,7 +366,7 @@ fn a_hidden_window_kept_waiting_is_logged_not_reported() {
     assert!(report.is_none());
 }
 
-/// The same window busy for 12 s (an endless loop of MDM's own) is a freeze, hidden or not.
+/// The same window busy for 12 s (an endless loop of Narcic DM's own) is a freeze, hidden or not.
 #[test]
 #[ignore = "opens the app's windows (off-screen): needs OpenGL or Direct3D; run with --ignored"]
 fn a_hidden_window_busy_is_reported() {
@@ -391,7 +391,7 @@ fn a_hidden_stall_is_reported_once_a_window_is_asked_for() {
 }
 
 /// #1481, #1309: minimized to the taskbar (not the notification area), the window thread waits
-/// 12 s running nothing: nothing of MDM's is on screen, so it is the computer's as when hidden:
+/// 12 s running nothing: nothing of Narcic DM's is on screen, so it is the computer's as when hidden:
 /// logged, not reported, and it answers again.
 #[test]
 #[ignore = "opens the app's windows (off-screen): needs OpenGL or Direct3D; run with --ignored"]

@@ -14,9 +14,9 @@
 //! Reading is never applying: [`read`] takes the text apart, [`review`] works out what would
 //! change (each setting, its value now and the new one), off the window's thread because it
 //! looks at the disk (a folder on a network drive that is gone can take seconds), and the
-//! person applies the list or not. Settings from a newer MDM are read as far as this one
+//! person applies the list or not. Settings from a newer Narcic DM are read as far as this one
 //! understands them; keys it doesn't know are kept in the settings (`Settings::extra`), so they
-//! are there once MDM is updated, and a value it can't read is left as it is.
+//! are there once Narcic DM is updated, and a value it can't read is left as it is.
 
 use std::path::Path;
 
@@ -27,7 +27,7 @@ use crate::settings::Settings;
 /// The format written now: `"mdm_settings": 1`. A text with a higher number is read as far as
 /// it goes.
 pub const FORMAT: u64 = 1;
-/// The key that says a text is MDM's settings, its format's number.
+/// The key that says a text is Narcic DM's settings, its format's number.
 const TAG: &str = "mdm_settings";
 /// The settings file's name when it is saved (Export).
 pub const FILE_NAME: &str = "mdm-settings.json";
@@ -73,7 +73,7 @@ pub const LEFT_OUT: &[(&str, Left)] = &[
     ("file_info_width", Left::Machine),
     ("file_info_sizes", Left::Machine),
     ("video_size", Left::Machine),
-    // How this computer draws MDM (its graphics, its desktop session).
+    // How this computer draws Narcic DM (its graphics, its desktop session).
     ("renderer", Left::Machine),
     ("window_system", Left::Machine),
     // What this copy asked once, its snooze and its last update check.
@@ -92,7 +92,7 @@ pub const LEFT_OUT: &[(&str, Left)] = &[
     ("torrent_handler", Left::Machine),
     ("torrent_associations", Left::Machine),
     // Whether this copy asked "Keep sharing?" (#2577): its person answered here; another
-    // computer's MDM asks its own person once. An import that changes Keep sharing counts as
+    // computer's Narcic DM asks its own person once. An import that changes Keep sharing counts as
     // the answer (`App::follow_running`).
     ("torrent_share_asked", Left::Machine),
     // Whether this copy asked about Windows Firewall (#1663): the rule is this computer's.
@@ -156,7 +156,7 @@ fn left_out(key: &str) -> bool {
 }
 
 /// A key that goes into a text and comes out of one: none left out, and an unknown key (a newer
-/// MDM's) only when its name doesn't look like a secret's.
+/// Narcic DM's) only when its name doesn't look like a secret's.
 fn carried(key: &str, known: bool) -> bool {
     !left_out(key) && (known || !secret_like(key) || NOT_SECRET.iter().any(|(k, _)| *k == key))
 }
@@ -354,19 +354,19 @@ pub fn export(s: &Settings) -> String {
     text
 }
 
-/// A text that was read as MDM's settings ([`read`]).
+/// A text that was read as Narcic DM's settings ([`read`]).
 #[derive(Clone, Debug, PartialEq)]
 pub struct Incoming {
     /// Its format's number.
     pub format: u64,
-    /// The MDM that wrote it, as it says.
+    /// The Narcic DM that wrote it, as it says.
     pub version: Option<String>,
     /// Its settings, by key (those left out already gone).
     pub values: Map<String, Value>,
 }
 
 impl Incoming {
-    /// Whether a newer MDM wrote it: a newer format, or a newer version.
+    /// Whether a newer Narcic DM wrote it: a newer format, or a newer version.
     pub fn newer(&self) -> bool {
         self.format > FORMAT
             || self
@@ -396,7 +396,7 @@ pub(crate) fn newer_version(a: &str, b: &str) -> bool {
 pub enum Refused {
     /// Nothing in it.
     Empty,
-    /// Something else than MDM's settings.
+    /// Something else than Narcic DM's settings.
     NotSettings,
     /// More than a settings file could be ([`MAX_BYTES`]).
     TooLarge,
@@ -408,19 +408,17 @@ impl Refused {
         match self {
             // i18n: Options → Export / Import settings: Paste text or Import from a file found nothing to read
             Refused::Empty => crate::i18n::t("There is nothing to import: the text is empty."),
-            // i18n: Options → Export / Import settings: what was pasted or picked is something else than settings copied or exported from Mister Download Manager
+            // i18n: Options → Export / Import settings: what was pasted or picked is something else than settings copied or exported from Narcic DM
             Refused::NotSettings => crate::i18n::t(
-                "This isn't Mister Download Manager settings. Copy them with Copy as text, or save them with Export to a file, in the other MDM.",
+                "This isn't Narcic DM settings. Copy them with Copy as text, or save them with Export to a file, in the other Narcic DM.",
             ),
             // i18n: Options → Export / Import settings: the file picked or the text pasted is far larger than settings are (over 1 MB)
-            Refused::TooLarge => {
-                crate::i18n::t("This is too large to be Mister Download Manager settings.")
-            }
+            Refused::TooLarge => crate::i18n::t("This is too large to be Narcic DM settings."),
         }
     }
 }
 
-/// `text` read as MDM's settings: the whole text, or the one object in it (pasted from a chat or
+/// `text` read as Narcic DM's settings: the whole text, or the one object in it (pasted from a chat or
 /// a mail with words around it, or in a code block).
 pub fn read(text: &str) -> Result<Incoming, Refused> {
     if text.len() as u64 > MAX_BYTES {
@@ -471,7 +469,7 @@ pub enum Note {
         missing: Vec<String>,
         network: Vec<String>,
     },
-    /// A key this version doesn't know (a newer MDM's): kept for when MDM is updated.
+    /// A key this version doesn't know (a newer Narcic DM's): kept for when Narcic DM is updated.
     Kept,
     /// A value this version can't read: left as it is, not applied.
     NotRead,
@@ -763,15 +761,15 @@ pub enum Risk {
     Runs,
     /// Where downloads are saved.
     Folders,
-    /// Where MDM's connections go: a proxy, a DNS server, a site's rule, a list fetched.
+    /// Where Narcic DM's connections go: a proxy, a DNS server, a site's rule, a list fetched.
     Connections,
     /// Which browser's cookies yt-dlp signs in with.
     Cookies,
-    /// Other programs or devices that may reach MDM.
+    /// Other programs or devices that may reach Narcic DM.
     Listens,
-    /// Sites that may send links to MDM.
+    /// Sites that may send links to Narcic DM.
     Sites,
-    /// Whether MDM asks before a download starts.
+    /// Whether Narcic DM asks before a download starts.
     Asks,
 }
 
@@ -784,20 +782,20 @@ impl Risk {
             // i18n: Import settings: what a changed setting does (the categories' folders)
             Risk::Folders => crate::i18n::t("Where downloads are saved"),
             // i18n: Import settings: what a changed setting does (the proxy, DNS, site rules)
-            Risk::Connections => crate::i18n::t("Where MDM's connections go"),
+            Risk::Connections => crate::i18n::t("Where Narcic DM's connections go"),
             // i18n: Import settings: what a changed setting does (the browser whose cookies yt-dlp reads)
             Risk::Cookies => crate::i18n::t("Which browser's sign-ins yt-dlp uses"),
             // i18n: Import settings: what a changed setting does (remote control, aria2 RPC, incoming torrent connections)
-            Risk::Listens => crate::i18n::t("Lets other programs or devices reach MDM"),
+            Risk::Listens => crate::i18n::t("Lets other programs or devices reach Narcic DM"),
             // i18n: Import settings: what a changed setting does (Click'n'Load and the sites allowed to use it)
-            Risk::Sites => crate::i18n::t("Which sites may send links to MDM"),
+            Risk::Sites => crate::i18n::t("Which sites may send links to Narcic DM"),
             // i18n: Import settings: what a changed setting does (the start download dialog)
-            Risk::Asks => crate::i18n::t("Whether MDM asks before a download starts"),
+            Risk::Asks => crate::i18n::t("Whether Narcic DM asks before a download starts"),
         }
     }
 }
 
-/// The settings that decide what runs, where files go and whom MDM connects to or trusts, in
+/// The settings that decide what runs, where files go and whom Narcic DM connects to or trusts, in
 /// the order the review shows them (their names: settingsnames.rs).
 const RISKY: &[(&str, Risk)] = &[
     ("seven_zip_path", Risk::Runs),
@@ -849,7 +847,7 @@ fn risk(key: &str) -> Option<Risk> {
 }
 
 impl Change {
-    /// Its name in the review: Options' own, or a plain one (settingsnames.rs); a newer MDM's
+    /// Its name in the review: Options' own, or a plain one (settingsnames.rs); a newer Narcic DM's
     /// setting by its key.
     pub fn label(&self) -> String {
         crate::settingsnames::name(&self.key).unwrap_or_else(|| crate::i18n::ltr(&self.key))
@@ -911,7 +909,7 @@ impl Change {
             now: shown(key, now),
             new: shown(key, new),
             // A setting that runs a program comes in only when its person ticks it: a file
-            // from someone else shouldn't point MDM at a program unseen.
+            // from someone else shouldn't point Narcic DM at a program unseen.
             on: note != Note::NotRead && risk != Some(Risk::Runs),
             note,
             items: Vec::new(),
@@ -924,7 +922,7 @@ impl Change {
 #[derive(Clone, Debug)]
 pub struct Review {
     pub changes: Vec<Change>,
-    /// Written by a newer MDM.
+    /// Written by a newer Narcic DM.
     pub newer: bool,
     /// The settings with every change applied (the changes that couldn't be read left out).
     pub settings: Settings,
@@ -1105,7 +1103,7 @@ fn missing(key: &str, v: &Value, here: &Here) -> (Vec<String>, Vec<String>) {
 }
 
 /// What importing `incoming` into `current` would change, and the settings it would make.
-/// Keys `incoming` doesn't have stay as they are (an older MDM's text has fewer).
+/// Keys `incoming` doesn't have stay as they are (an older Narcic DM's text has fewer).
 pub fn review(current: &Settings, incoming: &Incoming, here: &Here) -> Review {
     let known = known_keys();
     // In memory only, with the secrets as they are (prepared: neither sealed nor looked up),
@@ -1134,7 +1132,7 @@ pub fn review(current: &Settings, incoming: &Incoming, here: &Here) -> Review {
                 ));
                 continue;
             }
-            // One key at a time: a value of the wrong kind (a newer MDM changed what it holds)
+            // One key at a time: a value of the wrong kind (a newer Narcic DM changed what it holds)
             // is left out alone, not the whole import.
             let mut trial = made.clone();
             trial.insert(key.clone(), new.clone());
@@ -1186,7 +1184,7 @@ pub fn review(current: &Settings, incoming: &Incoming, here: &Here) -> Review {
                 }
             }
         }
-        // What decides what runs, where files go and whom MDM trusts first, in RISKY's order;
+        // What decides what runs, where files go and whom Narcic DM trusts first, in RISKY's order;
         // the rest as the file has them.
         changes.sort_by_key(|c| {
             RISKY
@@ -1298,7 +1296,7 @@ pub fn note_text(note: &Note) -> String {
             }
             parts.join(" · ")
         }
-        // i18n: Import settings: a setting from a newer version of MDM that this version doesn't know; it is kept, and used once MDM is updated
+        // i18n: Import settings: a setting from a newer version of Narcic DM that this version doesn't know; it is kept, and used once Narcic DM is updated
         Note::Kept => crate::i18n::t("From a newer version: kept for later").to_owned(),
         // i18n: Import settings: a setting whose new value this version can't read; the setting stays as it is
         Note::NotRead => crate::i18n::t("Can't be read here: left as it is").to_owned(),
@@ -1420,7 +1418,7 @@ impl Transfer {
         crate::copy_text(ctx, export(s));
         // i18n: Options → Export / Import settings: Copy as text put them on the clipboard
         self.say(
-            crate::i18n::t("Copied. Paste them in the other MDM with Paste text."),
+            crate::i18n::t("Copied. Paste them in the other Narcic DM with Paste text."),
             false,
         );
     }
@@ -1546,7 +1544,9 @@ pub const PASTE_TEXT: &str = crate::i18n::mark("Paste text");
 // unticks its group's changes (#2600).
 pub const FIRST_GROUP: &str =
     // i18n: Import settings: heading over the changes listed first
-    crate::i18n::mark("Check these first: programs, folders, connections and access to MDM.");
+    crate::i18n::mark(
+        "Check these first: programs, folders, connections and access to Narcic DM.",
+    );
 // i18n: Import settings: heading over the rest of the changes
 pub const OTHER_GROUP: &str = crate::i18n::mark("Other settings");
 
@@ -1978,7 +1978,7 @@ mod tests {
         }
     }
 
-    /// A text from an older MDM has fewer settings: the others stay as they are (not reset to
+    /// A text from an older Narcic DM has fewer settings: the others stay as they are (not reset to
     /// defaults), and its old forms are read as the list file's are.
     #[test]
     fn an_older_versions_settings_change_only_what_they_have() {
@@ -2007,7 +2007,7 @@ mod tests {
         assert_eq!(keys, ["max_connections"]);
     }
 
-    /// A newer MDM's text: what this version knows is read, an unknown key is kept (in the
+    /// A newer Narcic DM's text: what this version knows is read, an unknown key is kept (in the
     /// settings, written again by the next export), and a value of a kind it can't read is left
     /// out alone.
     #[test]
@@ -2299,7 +2299,7 @@ mod tests {
         assert!(r.changes.iter().all(|c| c.key != "allowed_certs"));
     }
 
-    /// What decides what runs, where files go and whom MDM connects to comes first, under
+    /// What decides what runs, where files go and whom Narcic DM connects to comes first, under
     /// Options' names, each with what it does; the rest follow under their keys.
     #[test]
     fn deciding_changes_come_first() {

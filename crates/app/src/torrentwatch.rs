@@ -1,7 +1,7 @@
-//! Torrent settings → a watched folder for .torrent files (#2738): every few seconds MDM looks
+//! Torrent settings → a watched folder for .torrent files (#2738): every few seconds Narcic DM looks
 //! in it, and each .torrent new there (or changed since) is added, with Add torrent or straight
 //! away as chosen. The files are never moved, renamed or deleted: which ones were handled is
-//! kept in MDM's own torrent data (`watched.json`), so a file is offered once, and again only
+//! kept in Narcic DM's own torrent data (`watched.json`), so a file is offered once, and again only
 //! when it changes or comes back after it was gone.
 
 use std::collections::HashMap;
@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 /// How often the folder is looked at.
 pub const EVERY: Duration = Duration::from_secs(5);
 
-/// The file in MDM's torrent data where the files handled are kept.
+/// The file in Narcic DM's torrent data where the files handled are kept.
 const FILE: &str = "watched.json";
 
 /// A file as it was when it was handled: its size and when it last changed (seconds).
@@ -31,7 +31,7 @@ pub struct Watch {
 
 impl Watch {
     /// The .torrent files new in `dir` (or changed since they were handled), when it is time to
-    /// look (every [`EVERY`]): they count as handled from now on, kept in `state` (MDM's torrent
+    /// look (every [`EVERY`]): they count as handled from now on, kept in `state` (Narcic DM's torrent
     /// data) when given.
     pub fn due(&mut self, dir: &Path, state: Option<&Path>, now: Instant) -> Vec<PathBuf> {
         if self.last.is_some_and(|l| now.duration_since(l) < EVERY) {

@@ -1,5 +1,5 @@
-//! What MDM needs to run on this computer, and whether it is there (#2544): one table of checks
-//! ([`NEEDS`]), asked by `misterdownloadmanager --self-check` (Windows' setup runs it as its last
+//! What Narcic DM needs to run on this computer, and whether it is there (#2544): one table of checks
+//! ([`NEEDS`]), asked by `narcicdm --self-check` (Windows' setup runs it as its last
 //! step, tools/installer/mdm.iss) and, for its cheap rows ([`Need::at_start`]), by the app at
 //! every start, off the window's thread, whose window offers the fix (startcheck.rs).
 //!
@@ -16,9 +16,9 @@
 //!
 //! | Code | Meaning |
 //! |---|---|
-//! | 0 | everything MDM needs is there |
+//! | 0 | everything Narcic DM needs is there |
 //! | 10 | `runtime`: Microsoft's Visual C++ runtime (Windows) |
-//! | 11 | `libraries`: the system libraries MDM's window needs (Linux) |
+//! | 11 | `libraries`: the system libraries Narcic DM's window needs (Linux) |
 //! | 12 | `renderer`: no way to draw the windows (Windows: Direct3D 12, on a card or on WARP) |
 //! | 13 | `helpers`: the helpers' folder can't be used (only at the app's start: `--self-check` never opens the data folder) |
 //! | 20 | a check couldn't finish (it took too long, or failed): nothing is known missing |
@@ -29,7 +29,7 @@
 //!
 //! A program that can't start at all can't say why: Windows ends it with its loader's code
 //! (`0xC0000135`, a library not found; `0xC000007B`, the wrong library, #785), which setup reads
-//! as `runtime`. Since 0.6.0 MDM's programs carry the C runtime inside (.cargo/config.toml), so
+//! as `runtime`. Since 0.6.0 Narcic DM's programs carry the C runtime inside (.cargo/config.toml), so
 //! that is a safety net.
 //!
 //! Testing: `MDM_SELF_CHECK_TEST` (read only by `--self-check`) makes the checks it names report
@@ -68,7 +68,7 @@ const CANNOT_START: i32 = 0xC000_0135_u32 as i32;
 #[cfg(not(windows))]
 const CANNOT_START: i32 = 127;
 
-/// One thing MDM needs.
+/// One thing Narcic DM needs.
 pub struct Need {
     /// Its name in the line, in [`TEST_VAR`], in setup's table and in the settings' list of
     /// checks the user turned off (`start_checks_off`).
@@ -155,7 +155,7 @@ pub const NEEDS: &[Need] = &[
     Need {
         id: "libraries",
         code: 11,
-        what: "the system libraries MDM's window needs",
+        what: "the system libraries Narcic DM's window needs",
         // The app asks them itself before its window opens, and says what is missing (lib.rs).
         at_start: false,
         in_self_check: true,
@@ -164,7 +164,7 @@ pub const NEEDS: &[Need] = &[
     Need {
         id: "renderer",
         code: 12,
-        what: "a way to draw MDM's windows",
+        what: "a way to draw Narcic DM's windows",
         at_start: false,
         in_self_check: true,
         check: renderer,
@@ -337,7 +337,7 @@ pub fn line(results: &[(&Need, Found)], code: u8) -> String {
     s
 }
 
-/// Microsoft's Visual C++ runtime: inside MDM's programs since 0.6.0 (#785). A program built
+/// Microsoft's Visual C++ runtime: inside Narcic DM's programs since 0.6.0 (#785). A program built
 /// without it that got this far found it; one that can't find it doesn't start, and Windows'
 /// loader says so in its exit code (setup reads that). Linux and macOS: the C library is the
 /// system's own, part of every installation.
@@ -354,7 +354,7 @@ fn runtime() -> Found {
     Found::Skipped("the system's own C library")
 }
 
-/// Linux: the libraries the window system MDM would choose needs (#265), found as the app finds
+/// Linux: the libraries the window system Narcic DM would choose needs (#265), found as the app finds
 /// them (unix.rs `window_libraries_missing`, without the saved View → Window system choice: the
 /// settings aren't read). Windows and macOS: their own, part of every installation; a program
 /// whose library is missing doesn't start (setup reads Windows' loader's code).
@@ -372,7 +372,7 @@ fn libraries() -> Found {
 }
 
 /// Windows: Direct3D 12 on a graphics card or on Microsoft's software renderer (WARP), asked as a
-/// start asks it (renderer.rs `probe`). Without it MDM still tries OpenGL, which can't be asked
+/// start asks it (renderer.rs `probe`). Without it Narcic DM still tries OpenGL, which can't be asked
 /// without a window; Windows 10 and 11 have WARP, so none at all means Direct3D itself is broken
 /// or the graphics driver is. Linux and macOS draw with OpenGL by default, which needs the
 /// display's connection to ask: not checked here.
@@ -388,7 +388,7 @@ fn renderer() -> Found {
     Found::Skipped("OpenGL is asked when the window opens")
 }
 
-/// The helpers' folder (`tools` in the data folder): where MDM downloads and keeps yt-dlp, ffmpeg,
+/// The helpers' folder (`tools` in the data folder): where Narcic DM downloads and keeps yt-dlp, ffmpeg,
 /// Node.js and Mesa's llvmpipe, and runs them from. It must be there or makeable, take a file
 /// ([`helpers_in`]), and, on Linux and macOS, let programs run (a drive mounted `noexec` doesn't:
 /// unix.rs `mounted_noexec`). Windows can't tell whether a policy or an antivirus would stop a
@@ -398,7 +398,7 @@ fn helpers() -> Found {
     // (startcheck.rs, mdm_ipc::writable).
     match mdm_tools::own_tools_dir() {
         Some(dir) => helpers_in(&dir),
-        None => Lack::missing("no-data-folder", "MDM has no data folder"),
+        None => Lack::missing("no-data-folder", "Narcic DM has no data folder"),
     }
 }
 
@@ -417,7 +417,7 @@ pub fn helpers_in(dir: &std::path::Path) -> Found {
         return Lack::missing("not-writable", format!("{shown} can't be made: {e}"));
     }
     let probe = dir.join(format!(".mdm-write-check-{}", std::process::id()));
-    if let Err(e) = std::fs::write(&probe, b"MDM") {
+    if let Err(e) = std::fs::write(&probe, b"Narcic DM") {
         return Lack::missing("not-writable", format!("{shown} takes no file: {e}"));
     }
     let _ = std::fs::remove_file(&probe);

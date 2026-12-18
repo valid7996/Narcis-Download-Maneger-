@@ -1,7 +1,7 @@
 //! Windows 7's yt-dlp needs a Windows update (mdm_tools' `winupdate`): on a Windows 7 SP1 whose
 //! kernel32 lacks `AddDllDirectory` (win32.rs), the yt-dlp built for Windows 7 can't start. Where
-//! MDM offers or uses that yt-dlp (the first start's Video helpers, Helpers, Download video), it
-//! says so and offers "Install the Windows update": a confirmation first, then MDM downloads
+//! Narcic DM offers or uses that yt-dlp (the first start's Video helpers, Helpers, Download video), it
+//! says so and offers "Install the Windows update": a confirmation first, then Narcic DM downloads
 //! Microsoft's own package through its engine (its SHA-256 pinned), and runs Windows Update
 //! Standalone Installer (`wusa.exe`) on it with Windows' administrator prompt, its own windows
 //! shown: nothing silent, the prompt never bypassed. How it ended is said as it is (installed, a
@@ -43,7 +43,7 @@ pub enum Stage {
 static STAGE: Mutex<Stage> = Mutex::new(Stage::Idle);
 
 /// What `wusa.exe` (or the prompt before it) answered, as said to the person: `missing`, whether
-/// the functions yt-dlp needs are still missing in this run of MDM (they can't come until Windows
+/// the functions yt-dlp needs are still missing in this run of Narcic DM (they can't come until Windows
 /// restarts, since its kernel32 is loaded already).
 pub fn ended(answer: Result<u32, String>, missing: bool) -> Ended {
     /// Windows Update's "installed, restart to finish" (ERROR_SUCCESS_REBOOT_REQUIRED and
@@ -67,7 +67,7 @@ pub fn ended(answer: Result<u32, String>, missing: bool) -> Ended {
     }
 }
 
-/// Whether the yt-dlp of MDM's Windows 7 build can't start on this Windows until the update is in:
+/// Whether the yt-dlp of Narcic DM's Windows 7 build can't start on this Windows until the update is in:
 /// the Windows 7 build, `AddDllDirectory` missing, and no update installed in this run that
 /// brought it (one needing a restart still counts).
 pub fn needed() -> bool {
@@ -120,7 +120,7 @@ pub fn offerable() -> bool {
 
 /// The button that starts it, the same everywhere.
 pub fn button_label() -> &'static str {
-    // i18n: button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+    // i18n: button where Narcic DM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
     crate::i18n::mark("Install the Windows update")
 }
 
@@ -137,12 +137,12 @@ pub fn status() -> String {
             &[("kb", kb)],
         ),
         Stage::Downloading(Some(f)) => fmt(
-            // i18n: Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+            // i18n: Windows 7: Narcic DM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
             t("Downloading Microsoft's {kb}... {percent}%"),
             &[("kb", kb), ("percent", &format!("{:.0}", f * 100.0))],
         ),
         Stage::Downloading(None) => fmt(
-            // i18n: Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+            // i18n: Windows 7: Narcic DM is starting to download Microsoft's update; {kb} = its number
             t("Downloading Microsoft's {kb}..."),
             &[("kb", kb)],
         ),
@@ -200,7 +200,7 @@ pub fn failed() -> bool {
     )
 }
 
-/// Microsoft's package for this Windows (64-bit or 32-bit Windows, whatever MDM's build).
+/// Microsoft's package for this Windows (64-bit or 32-bit Windows, whatever Narcic DM's build).
 fn package() -> &'static mdm_tools::winupdate::Package {
     #[cfg(windows)]
     let os_64_bit = crate::win32::windows_is_64_bit();
@@ -210,7 +210,7 @@ fn package() -> &'static mdm_tools::winupdate::Package {
 }
 
 /// "Install the Windows update" pressed: asks first, then downloads, installs and says how it
-/// ended, then installs yt-dlp again (`after`, with MDM's tools folder). Does nothing while one is
+/// ended, then installs yt-dlp again (`after`, with Narcic DM's tools folder). Does nothing while one is
 /// under way.
 pub fn start(rt: &tokio::runtime::Handle, ctx: &egui::Context) {
     {
@@ -227,13 +227,13 @@ pub fn start(rt: &tokio::runtime::Handle, ctx: &egui::Context) {
     rt.spawn(async move {
         let package = package();
         let text = crate::i18n::fmt(
-            // i18n: the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+            // i18n: the confirmation before Narcic DM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
             crate::i18n::t(
-                "yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?",
+                "yt-dlp needs Microsoft's update {kb} for Windows 7. Narcic DM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?",
             ),
             &[("kb", package.kb)],
         );
-        // i18n: the title of the confirmation before MDM installs Microsoft's update on Windows 7
+        // i18n: the title of the confirmation before Narcic DM installs Microsoft's update on Windows 7
         let title = crate::i18n::mark("Install a Windows update");
         if !crate::dialogs::confirm(title, text).await {
             set(Stage::Idle, &ctx);
@@ -319,7 +319,7 @@ fn open_held(path: &std::path::Path) -> std::io::Result<std::fs::File> {
 
 /// Windows Update Standalone Installer on `msu`, with the administrator prompt, its windows shown:
 /// System32's, as Windows names its folder (win32.rs `system_folder`, mdm_tools' `wusa`, which
-/// says why not Sysnative's for a 32-bit MDM).
+/// says why not Sysnative's for a 32-bit Narcic DM).
 #[cfg(windows)]
 fn install(msu: &std::path::Path) -> Result<u32, String> {
     let system =

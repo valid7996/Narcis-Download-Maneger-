@@ -167,14 +167,14 @@ fn report(what: &str, path: &str) {
     }
 }
 
-/// A backtrace's lines that are MDM's own (its crates' frames and their places), at most 24: the
+/// A backtrace's lines that are Narcic DM's own (its crates' frames and their places), at most 24: the
 /// calls that led to a file call, without the system's and the watch's own.
 fn our_frames(trace: &str) -> String {
     let lines: Vec<&str> = trace.lines().collect();
     let mut out = Vec::new();
     for (n, line) in lines.iter().enumerate() {
         let t = line.trim_start();
-        let ours = ["misterdownloadmanager::", "mdm_"]
+        let ours = ["narcicdm::", "mdm_"]
             .iter()
             .any(|p| t.split_once(": ").is_some_and(|(_, f)| f.starts_with(p)));
         if !ours || t.contains("diskwatch::") || t.contains("win32::watch") {
@@ -191,7 +191,7 @@ fn our_frames(trace: &str) -> String {
         }
     }
     if out.is_empty() {
-        "  (no frames of MDM's: a debug build names them)".to_owned()
+        "  (no frames of Narcic DM's: a debug build names them)".to_owned()
     } else {
         out.iter()
             .map(|l| format!("  {l}"))
@@ -259,11 +259,11 @@ pub fn stretch(ms: u64) {
 mod tests {
     use super::*;
 
-    /// The calls that led to a file call are MDM's own frames, with their places, and not the
+    /// The calls that led to a file call are Narcic DM's own frames, with their places, and not the
     /// watch's or the system's.
     #[test]
     fn a_backtrace_keeps_mdms_own_frames() {
-        let trace = "   0: std::backtrace::Backtrace::force_capture\n             at /rustc/std/src/backtrace.rs:312\n   1: misterdownloadmanager::diskwatch::call\n             at .\\crates\\app\\src\\diskwatch.rs:120\n   2: misterdownloadmanager::win32::watch::create_file\n   3: std::sys::fs::windows::File::open_native\n   4: misterdownloadmanager::theme::read_font\n             at .\\crates\\app\\src\\theme.rs:724\n   5: mdm_engine::x\n   6: kernel32!BaseThreadInitThunk\n";
+        let trace = "   0: std::backtrace::Backtrace::force_capture\n             at /rustc/std/src/backtrace.rs:312\n   1: narcicdm::diskwatch::call\n             at .\\crates\\app\\src\\diskwatch.rs:120\n   2: narcicdm::win32::watch::create_file\n   3: std::sys::fs::windows::File::open_native\n   4: narcicdm::theme::read_font\n             at .\\crates\\app\\src\\theme.rs:724\n   5: mdm_engine::x\n   6: kernel32!BaseThreadInitThunk\n";
         let ours = our_frames(trace);
         assert!(ours.contains("theme::read_font"), "{ours}");
         assert!(ours.contains("theme.rs:724"), "{ours}");

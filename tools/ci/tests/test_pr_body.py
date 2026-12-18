@@ -97,7 +97,7 @@ class PrivatePath(unittest.TestCase):
                          {"pr-private-path": "warning", "pr-body": "notice"})
 
     def test_examples_pass(self):
-        body = GOOD + "Data in %APPDATA%\\misterdownloadmanager, e.g. C:\\Users\\you\\AppData.\n"
+        body = GOOD + "Data in %APPDATA%\\narcicdm, e.g. C:\\Users\\you\\AppData.\n"
         self.assertEqual(pr_body.check(event(body), []), [])
 
 
@@ -140,7 +140,7 @@ class Refs(unittest.TestCase):
         self.assertEqual(pr_body.check(event(f"{GOOD}\nFixes #12\n"), []), [])
 
 
-SHOT_MD = "![the dialog](https://raw.githubusercontent.com/anefzaoui/misterdownloadmanager/pr-shots/7/a.png)"
+SHOT_MD = "![the dialog](https://raw.githubusercontent.com/anefzaoui/narcicdm/pr-shots/7/a.png)"
 SHOT_IMG = '<img width="300" alt="x" src="https://github.com/user-attachments/assets/1234-abcd">'
 SHOW = ["crates/app/src/dialogs.rs"]
 
@@ -155,7 +155,7 @@ class Screenshots(unittest.TestCase):
                   "website/index.html", "website/styles.css", "website/vitrine/vitrine.css",
                   "android/app/src/main/res/layout/startup_failed.xml",
                   "android/app/src/main/res/values/strings.xml",
-                  "android/app/src/main/java/com/misterdownloadmanager/android/BrowserUi.kt"):
+                  "android/app/src/main/java/com/narcicdm/android/BrowserUi.kt"):
             with self.subTest(file=f):
                 self.assertEqual(pr_body.visible([f]), [f])
                 self.assertEqual(rules(pr_body.check(event(GOOD), [f, "ROADMAP.md", "changes/x.md"])),
@@ -169,7 +169,7 @@ class Screenshots(unittest.TestCase):
                   "extension/background.js", "extension/test.mjs", "tools/ci/pr_body.py",
                   ".github/workflows/ci.yml", "website/content/faq.md", "website/vendor/fonts/jp.css",
                   "website/build.py", "android/app/src/main/res/xml/file_paths.xml",
-                  "android/app/src/test/java/com/misterdownloadmanager/android/AlarmsTest.kt"):
+                  "android/app/src/test/java/com/narcicdm/android/AlarmsTest.kt"):
             with self.subTest(file=f):
                 self.assertEqual(pr_body.visible([f]), [])
 
@@ -180,7 +180,7 @@ class Screenshots(unittest.TestCase):
     def test_images_pass(self):
         for shot in (SHOT_MD, SHOT_IMG, "![](https://user-images.githubusercontent.com/1/2.png)",
                      "![x]( <https://github.com/user-attachments/assets/1-2>)",
-                     "<img src='https://raw.githubusercontent.com/anefzaoui/misterdownloadmanager/"
+                     "<img src='https://raw.githubusercontent.com/anefzaoui/narcicdm/"
                      "pr-shots/7/b.png' width=200>"):
             with self.subTest(shot=shot):
                 self.assertEqual(pr_body.check(event(f"{GOOD}\n{shot}\n"), SHOW + ["ROADMAP.md", "changes/x.md"]), [])
@@ -225,7 +225,7 @@ class Screenshots(unittest.TestCase):
 
 
 ADDED_ENTRY = "### Added\n\n- A new thing people can do.\n"
-LINKED_ENTRY = ADDED_ENTRY + "  ([#9](https://github.com/anefzaoui/misterdownloadmanager/issues/9))\n"
+LINKED_ENTRY = ADDED_ENTRY + "  ([#9](https://github.com/anefzaoui/narcicdm/issues/9))\n"
 FIXED_ENTRY = "### Fixed\n\n- A crash.\n"
 FRAG = ["changes/new-thing.md", "ROADMAP.md"]
 
@@ -248,7 +248,7 @@ class FeatureIssue(unittest.TestCase):
 
     def test_link_in_the_entry_or_the_description_passes(self):
         self.assertEqual(self.run_check(LINKED_ENTRY), [])
-        link = "https://github.com/anefzaoui/misterdownloadmanager/issues/9"
+        link = "https://github.com/anefzaoui/narcicdm/issues/9"
         self.assertEqual(self.run_check(ADDED_ENTRY, body=GOOD + f"Design agreed in {link}\n"), [])
 
     def test_short_reference_does_not_count(self):
@@ -356,7 +356,7 @@ class BodyFile(unittest.TestCase):
                             encoding="utf-8")
             args = ["--body-file", str(body), "--base", "main", "--root", str(repo)]
             self.assertEqual(pr_body.main(args), 1)  # pr-screenshots and pr-feature-issue
-            link = "https://github.com/anefzaoui/misterdownloadmanager/issues/9"
+            link = "https://github.com/anefzaoui/narcicdm/issues/9"
             body.write_text(f"{GOOD}\n{SHOT_MD}\nDesign agreed in {link}\n", encoding="utf-8")
             self.assertEqual(pr_body.main(args), 0)
 

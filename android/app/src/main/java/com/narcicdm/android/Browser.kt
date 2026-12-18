@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import android.content.Context
 import android.content.Intent
@@ -25,12 +25,12 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object Browser {
     const val TAG = "mdm-browser"
-    const val EXTRA_URL = "com.misterdownloadmanager.android.BROWSER_URL"
+    const val EXTRA_URL = "com.narcicdm.android.BROWSER_URL"
     /** MainActivity: open the browser once the app runs (the browser was started before it). */
-    const val EXTRA_OPEN = "com.misterdownloadmanager.android.OPEN_BROWSER"
+    const val EXTRA_OPEN = "com.narcicdm.android.OPEN_BROWSER"
     const val PRIVATE_PROFILE = "mdm-private"
     /** BrowserActivity: open its settings page (`settings`), or that and the clear-data question (`clear`). */
-    const val EXTRA_SHOW = "com.misterdownloadmanager.android.BROWSER_SHOW"
+    const val EXTRA_SHOW = "com.narcicdm.android.BROWSER_SHOW"
 
     private lateinit var app: Context
 
@@ -132,7 +132,7 @@ object Browser {
     // ---- the app's words ----
 
     /**
-     * MDM's Look (Settings → Look: light, dark or as the phone is), which the browser's bars
+     * Narcic DM's Look (Settings → Look: light, dark or as the phone is), which the browser's bars
      * follow (#2478): AppCompat's night mode for it.
      */
     @Volatile
@@ -335,7 +335,7 @@ object Browser {
 
     /**
      * EasyList and EasyPrivacy (easylist.to; GPL-3.0 or CC BY-SA 3.0, their own licences):
-     * downloaded by the app with MDM's own engine, never carried in the APK, and brought up to
+     * downloaded by the app with Narcic DM's own engine, never carried in the APK, and brought up to
      * date every four days in the background. The blocker (Rust, mdm_adblock) compiles them once
      * and keeps the result beside them, so a start loads it in milliseconds.
      *
@@ -443,7 +443,7 @@ object Browser {
         }
 
         /**
-         * `url` into `to` with MDM's own engine (its connections, its proxy), tried three times;
+         * `url` into `to` with Narcic DM's own engine (its connections, its proxy), tried three times;
          * false if it couldn't be. The list already there stays until a new one is complete.
          */
         private fun fetch(url: String, to: File): Boolean {

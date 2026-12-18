@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import android.Manifest
 import android.content.ActivityNotFoundException
@@ -33,7 +33,7 @@ import java.io.File
 
 /**
  * The app's one activity: GameActivity loads libmdm.so (the manifest's `android.app.lib_name`)
- * and runs its `android_main` on a thread of its own, where MDM's interface draws (crates/android).
+ * and runs its `android_main` on a thread of its own, where Narcic DM's interface draws (crates/android).
  */
 class MainActivity : GameActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -92,7 +92,7 @@ class MainActivity : GameActivity() {
         Notices.clearRunning(this)
         nativeHost(Platform)
         display()
-        // Started for a link (Share, or one opened with MDM): it goes to the app.
+        // Started for a link (Share, or one opened with Narcic DM): it goes to the app.
         links(intent)
         // Android 10 and older write to the Download folder only with storage's permission.
         // Notifications (Android 13 and later) are asked at the first download, where they mean
@@ -376,14 +376,14 @@ class MainActivity : GameActivity() {
     }
 
     /**
-     * The text of a Share, or the address of a link opened with MDM, to the app's Add URL; a
+     * The text of a Share, or the address of a link opened with Narcic DM, to the app's Add URL; a
      * `.torrent` file opened or shared (a content: address), copied into the cache, to its Add
      * torrent.
      */
     private fun links(intent: Intent?) {
-        // A queue's due notice tapped (Android didn't let MDM start it by itself, #2515): the
+        // A queue's due notice tapped (Android didn't let Narcic DM start it by itself, #2515): the
         // queue starts, once, as its own Start starts it. Any app may send this intent, so it
-        // counts only for the queue whose notice MDM posted, at its time (Alarms.dueQueue).
+        // counts only for the queue whose notice Narcic DM posted, at its time (Alarms.dueQueue).
         if (intent?.action == Alarms.ACTION_START_QUEUE) {
             val queue = intent.getStringExtra(Alarms.EXTRA_QUEUE)
             intent.action = Intent.ACTION_MAIN
@@ -426,8 +426,8 @@ class MainActivity : GameActivity() {
             Browser.open(this, intent.getStringExtra(Browser.EXTRA_URL), Motion.SECTION)
             return
         }
-        // A web page's link tapped in another app, with MDM as the browser (no type: a file's
-        // link handed over with its type goes to Add link, below): it opens in MDM's browser.
+        // A web page's link tapped in another app, with Narcic DM as the browser (no type: a file's
+        // link handed over with its type goes to Add link, below): it opens in Narcic DM's browser.
         if (intent?.action == Intent.ACTION_VIEW && intent.type == null &&
             (intent.data?.scheme == "http" || intent.data?.scheme == "https")
         ) {
@@ -696,12 +696,12 @@ class MainActivity : GameActivity() {
         const val PROCESS_TEXT = 7302
 
         /** A debug build's test extra: the activity relaunched as Android does ([recreate]). */
-        const val TEST_RELAUNCH = "com.misterdownloadmanager.android.TEST_RELAUNCH"
+        const val TEST_RELAUNCH = "com.narcicdm.android.TEST_RELAUNCH"
 
         /** A debug build's test extra: the address to download at once. */
-        const val TEST_DOWNLOAD = "com.misterdownloadmanager.android.TEST_DOWNLOAD"
+        const val TEST_DOWNLOAD = "com.narcicdm.android.TEST_DOWNLOAD"
 
         /** A debug build's test extra: addresses (separated by spaces) added to the main queue, which starts. */
-        const val TEST_QUEUE = "com.misterdownloadmanager.android.TEST_QUEUE"
+        const val TEST_QUEUE = "com.narcicdm.android.TEST_QUEUE"
     }
 }

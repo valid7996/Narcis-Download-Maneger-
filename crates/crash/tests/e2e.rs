@@ -176,7 +176,7 @@ fn a_panic_reports_its_message_and_function() {
 #[test]
 fn a_native_crash_reports_where_it_crashed() {
     let r = report("crash");
-    assert!(r.contains("Description: MDM crashed"), "{r}");
+    assert!(r.contains("Description: Narcic DM crashed"), "{r}");
     assert!(
         signed(&r, "Signature: crash in crashy::crashy_crashes_here"),
         "{r}"
@@ -188,7 +188,7 @@ fn a_native_crash_reports_where_it_crashed() {
 #[test]
 fn a_native_crash_on_a_thread_reports_where_it_crashed() {
     let r = report("thread-crash");
-    assert!(r.contains("Description: MDM crashed"), "{r}");
+    assert!(r.contains("Description: Narcic DM crashed"), "{r}");
     assert!(
         signed(&r, "Signature: crash in crashy::crashy_crashes_here"),
         "{r}"
@@ -219,7 +219,7 @@ const LOOPBACK: &[(&str, &str)] = &[("MDM_TEST_CRASH_LOOPBACK", "1")];
 #[test]
 fn a_native_crash_is_reported_over_loopback() {
     let r = report_env("crash", None, LOOPBACK);
-    assert!(r.contains("Description: MDM crashed"), "{r}");
+    assert!(r.contains("Description: Narcic DM crashed"), "{r}");
     assert!(
         signed(&r, "Signature: crash in crashy::crashy_crashes_here"),
         "{r}"

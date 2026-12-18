@@ -1,7 +1,7 @@
 //! Browsers' logos, before their names (the browser extension's window, the first start's setup,
 //! Options → General's browser list): each browser's own artwork, unchanged in shape and colour
 //! (assets/browsers/, its sources in SOURCES.txt; the logos are trademarks of their owners, shown
-//! only to name the browsers). A name MDM doesn't know, or a browser whose artwork MDM has no
+//! only to name the browsers). A name Narcic DM doesn't know, or a browser whose artwork Narcic DM has no
 //! source for, gets a neutral globe (Lucide's) in the text's colour: never another browser's logo.
 //!
 //! Drawn at the screen's pixel size on whole pixels (an SVG rasterized for that size; Yandex's
@@ -13,7 +13,7 @@ use std::path::Path;
 use egui::emath::GuiRounding as _;
 use egui::{Color32, ImageSource, Painter, Rect, Ui, pos2, vec2};
 
-/// A browser MDM can show a logo for, or [`Browser::Other`].
+/// A browser Narcic DM can show a logo for, or [`Browser::Other`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Browser {
     Chrome,
@@ -39,9 +39,9 @@ pub enum Browser {
     Other,
 }
 
-/// The names each browser goes by in MDM: mdm_ipc::browsers' table (the extension's window),
+/// The names each browser goes by in Narcic DM: mdm_ipc::browsers' table (the extension's window),
 /// Options' list (settings::BROWSERS, capture::browser_named), and what Windows' registry calls
-/// one MDM finds by its Start menu entry only ("Opera GX Stable", "Yandex"). Matched whole,
+/// one Narcic DM finds by its Start menu entry only ("Opera GX Stable", "Yandex"). Matched whole,
 /// ignoring case, or followed by " stable" or " browser" only: "Google Chrome Beta" is another
 /// logo, so it gets the globe rather than Chrome's.
 const NAMES: &[(&str, Browser)] = &[
@@ -70,7 +70,7 @@ const NAMES: &[(&str, Browser)] = &[
 ];
 
 impl Browser {
-    /// The browser named `name` (as MDM lists it), [`Browser::Other`] when it isn't one MDM
+    /// The browser named `name` (as Narcic DM lists it), [`Browser::Other`] when it isn't one Narcic DM
     /// has a logo for.
     pub fn named(name: &str) -> Browser {
         let n = name.trim().to_lowercase();
@@ -101,7 +101,7 @@ impl Browser {
     }
 
     /// The browser yt-dlp names `id` (`mdm_tools::proc::COOKIE_BROWSERS`: "edge", "chrome"...),
-    /// for Options → Sites Logins' "Cookies for video sites" (#2008). Whale, whose artwork MDM
+    /// for Options → Sites Logins' "Cookies for video sites" (#2008). Whale, whose artwork Narcic DM
     /// has no source for, gets the globe.
     pub fn of_cookie_id(id: &str) -> Browser {
         match id {

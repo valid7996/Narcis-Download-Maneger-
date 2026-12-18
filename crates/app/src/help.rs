@@ -12,15 +12,15 @@ use crate::dialogs::{Outcome, window};
 use crate::winui::{self, ButtonKind, r};
 
 /// The repository: problem reports, releases, source, licences.
-pub const REPO: &str = "https://github.com/anefzaoui/misterdownloadmanager";
-/// The creator's GitHub Sponsors page: Help → Support MDM, About's last line. The website, the
+pub const REPO: &str = "https://github.com/valid7996/Narcis-Download-Maneger-";
+/// The creator's GitHub Sponsors page: Help → Support Narcic DM, About's last line. The website, the
 /// extension's popup and the repository's Sponsor button (.github/FUNDING.yml) point there too.
 pub const SPONSORS: &str = "https://github.com/sponsors/anefzaoui";
 pub(crate) const LATEST: &str =
-    "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases/latest";
+    "https://api.github.com/repos/valid7996/Narcis-Download-Maneger-/releases/latest";
 /// The repository on GitHub (`owner/name`): its release pages when GitHub's API refuses for its
 /// rate limit (#1337).
-const REPO_PATH: &str = "anefzaoui/misterdownloadmanager";
+const REPO_PATH: &str = "valid7996/Narcis-Download-Maneger-";
 /// The running version (`0.6.0-pre.1` between releases, `0.6.0` for one): mdm-version, from
 /// Cargo.toml's one line.
 pub const VERSION: &str = mdm_version::VERSION;
@@ -38,14 +38,14 @@ pub fn shown_version() -> &'static str {
     VERSION
 }
 pub const COMMIT: &str = env!("MDM_COMMIT");
-/// While MDM runs, the automatic check comes again this often (it also checks at every start).
+/// While Narcic DM runs, the automatic check comes again this often (it also checks at every start).
 pub const CHECK_EVERY: i64 = 24 * 3600;
 /// The check at start waits this long (the window, the list and the downloads first).
 pub const CHECK_AFTER_START: std::time::Duration = std::time::Duration::from_secs(5);
 
 /// The official website: the home page and the user guide, docs/*.md made into pages by
 /// tools/website/build.py. GitHub (REPO) keeps what is GitHub's: issues, releases, the source.
-pub const SITE: &str = "https://misterdownloadmanager.com";
+pub const SITE: &str = "https://narcicdm.com";
 
 /// The website's languages besides English, its folders (`/de/help/`): tools/website/sitei18n.py's
 /// LANGS, which a test keeps this list equal to. English is at the root.
@@ -93,7 +93,7 @@ pub(crate) fn contributors_page(lang: &str) -> String {
     format!("{SITE}{folder}/contributors.html")
 }
 
-/// The website's privacy policy (what MDM sends and keeps), in the language `lang` when the site
+/// The website's privacy policy (what Narcic DM sends and keeps), in the language `lang` when the site
 /// has it: About's **Privacy policy** and the phone's Settings → Help. Google Play asks for it
 /// inside the app, not only on the store's listing.
 pub fn privacy_page(lang: &str) -> String {
@@ -119,7 +119,7 @@ pub fn open_page(doc: &str) {
     }
 }
 
-/// Help → Support MDM and About's link: the Sponsors page in the browser. Asked for only: MDM
+/// Help → Support Narcic DM and About's link: the Sponsors page in the browser. Asked for only: Narcic DM
 /// never brings it up by itself, and never in an off-screen test run (MDM_OFFSCREEN), whose
 /// clicks come from scripts, not from a person at the browser.
 pub fn support() {
@@ -129,7 +129,7 @@ pub fn support() {
 }
 
 /// A new GitHub issue on the Bug report form (.github/ISSUE_TEMPLATE/bug.yml), filled with
-/// what MDM knows: its version, the system and its version, how it was installed, the
+/// what Narcic DM knows: its version, the system and its version, how it was installed, the
 /// language. The parameters are the form's field ids (all text fields: GitHub's page drops a
 /// dropdown's value from the address).
 pub fn report_problem() {
@@ -148,7 +148,7 @@ pub fn report_problem() {
         });
 }
 
-/// The Bug report form's fields MDM fills in: (field id, value).
+/// The Bug report form's fields Narcic DM fills in: (field id, value).
 fn report_fields() -> Vec<(&'static str, String)> {
     #[cfg(windows)]
     let os_version = crate::win32::windows_version();
@@ -248,7 +248,7 @@ fn check_against(rt: &tokio::runtime::Handle, ctx: &egui::Context, current: &'st
 fn settled(joined: Result<Result<Found, String>, tokio::task::JoinError>) -> Result<Found, String> {
     joined.unwrap_or_else(|e| {
         tracing::warn!("the update check stopped: {e}");
-        Err(crate::i18n::t("Mister Download Manager hit an internal error").to_owned())
+        Err(crate::i18n::t("Narcic DM hit an internal error").to_owned())
     })
 }
 
@@ -272,7 +272,7 @@ async fn latest(current: &str) -> Result<Found, String> {
         web: var("MDM_UPDATE_WEB", mdm_tools::github::WEB),
         raw: var("MDM_UPDATE_RAW", mdm_tools::github::RAW),
     };
-    // Options' proxy, DNS and network adapter, as MDM's own downloads have them (#36, #35,
+    // Options' proxy, DNS and network adapter, as Narcic DM's own downloads have them (#36, #35,
     // #1558: a SOCKS proxy too), within 20 s a step.
     let net = mdm_engine::Options {
         connect_timeout: Duration::from_secs(20),
@@ -290,7 +290,7 @@ async fn latest(current: &str) -> Result<Found, String> {
     };
     let client = client_for(&sources.feed, true)?;
     // GitHub's pages are read without following their redirects: where `releases/latest` sends
-    // MDM is the answer (mdm_tools::github::latest_tag).
+    // Narcic DM is the answer (mdm_tools::github::latest_tag).
     let pages = |url: &str| client_for(url, false);
     let install = mdm_tools::update::Install::detect();
     fetch(&client, &pages, &sources, current, install).await
@@ -327,7 +327,7 @@ async fn fetch(
             return Ok(Found::Latest);
         }
         Err(mdm_tools::Error::Http(e)) => {
-            // A connection MDM makes anyway, to a server that is up: when it fails, the network
+            // A connection Narcic DM makes anyway, to a server that is up: when it fails, the network
             // check works out why (#2545).
             crate::netcheck::note(&sources.feed, &e);
             return Err(e.to_string());
@@ -421,7 +421,7 @@ fn changelog_section(text: &str, version: &str) -> Option<(String, String)> {
 
 /// The version a release's tag names (`v0.5.2` → `0.5.2`), or why there is none.
 fn version_of(tag: &str) -> Result<&str, String> {
-    // A number MDM can't read ("next", "1.x") would compare as 0 and pass for older: no answer
+    // A number Narcic DM can't read ("next", "1.x") would compare as 0 and pass for older: no answer
     // is better than a wrong one.
     mdm_version::tag_version(tag).ok_or_else(|| {
         // i18n: why updates could not be checked: the newest release on the site has no number
@@ -470,7 +470,7 @@ pub struct Updates {
     result: Option<Result<Found, String>>,
     /// Update now: the release file on its way (crate::update).
     job: Option<crate::update::Job>,
-    /// What Update now came to, when it didn't close MDM.
+    /// What Update now came to, when it didn't close Narcic DM.
     status: Option<UpdateStatus>,
     /// Update now pressed by a test (`/show update-now`, feature `test-update`).
     press: bool,
@@ -530,7 +530,7 @@ impl Updates {
     }
 
     /// `weekly`: the automatic check (its switch is here, under the answer). `Done(true)`:
-    /// the update is going in place, MDM closes for it (and starts again).
+    /// the update is going in place, Narcic DM closes for it (and starts again).
     pub fn show(
         &mut self,
         ctx: &egui::Context,
@@ -542,7 +542,7 @@ impl Updates {
             self.slot = None;
         }
         let install = mdm_tools::update::Install::detect();
-        // The release file arrived (checked) and is in place (on the job's thread): MDM closes
+        // The release file arrived (checked) and is in place (on the job's thread): Narcic DM closes
         // once the new copy (or the installer) has started.
         if let Some(res) = self.job.as_ref().and_then(crate::update::Job::result) {
             self.job = None;
@@ -591,9 +591,7 @@ impl Updates {
                     }
                     Some(Ok(Found::Latest)) => {
                         let line = crate::i18n::fmt(
-                            crate::i18n::t(
-                                "You have the latest version of Mister Download Manager ({version}).",
-                            ),
+                            crate::i18n::t("You have the latest version of Narcic DM ({version})."),
                             &[("version", VERSION)],
                         );
                         winui::paragraph(&p, o.x + 11.0, o.y + 24.0, &line, ink, right, 13.0);
@@ -614,14 +612,14 @@ impl Updates {
                     Some(Ok(Found::Newer(rel))) => {
                         let line = if self.switch {
                             crate::i18n::t(
-                                // i18n: Check for updates, offered once by the copy of MDM made for Windows 7 when it runs on Windows 10 or 11: what it is
-                                "This copy of Mister Download Manager is made for Windows 7, and this PC runs a newer Windows.",
+                                // i18n: Check for updates, offered once by the copy of Narcic DM made for Windows 7 when it runs on Windows 10 or 11: what it is
+                                "This copy of Narcic DM is made for Windows 7, and this PC runs a newer Windows.",
                             )
                             .to_owned()
                         } else {
                             crate::i18n::fmt(
                                 crate::i18n::t(
-                                    "Mister Download Manager {version} is available (released {date}).",
+                                    "Narcic DM {version} is available (released {date}).",
                                 ),
                                 &[("version", &rel.version), ("date", &rel.date)],
                             )
@@ -648,7 +646,7 @@ impl Updates {
                             )
                         } else if install == mdm_tools::update::Install::System {
                             crate::i18n::fmt(
-                                // i18n: Check for updates, under the new version's line, when MDM was installed by the Linux system's package manager (pacman, ...), which MDM can't update itself
+                                // i18n: Check for updates, under the new version's line, when Narcic DM was installed by the Linux system's package manager (pacman, ...), which Narcic DM can't update itself
                                 crate::i18n::t(
                                     "You have version {version}, from your system's package manager: update it there.",
                                 ),
@@ -724,7 +722,7 @@ impl Updates {
                 });
                 // The switch's button: what it does, instead of Update now.
                 let update_label = if self.switch {
-                    // i18n: button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+                    // i18n: button: replace Narcic DM's Windows 7 copy with the regular one (the list and settings stay), then restart
                     crate::i18n::mark("Switch now")
                 } else {
                     // i18n: button: download and install the new version, then restart
@@ -736,7 +734,7 @@ impl Updates {
                     // i18n: button: stop downloading the update
                     crate::i18n::mark("Cancel")
                 } else if download.is_some() && !managed && self.switch {
-                    // i18n: button: keep MDM's Windows 7 copy (the offer to switch isn't made again)
+                    // i18n: button: keep Narcic DM's Windows 7 copy (the offer to switch isn't made again)
                     crate::i18n::mark("Not now")
                 } else if download.is_some() && !managed {
                     // i18n: button: not now (download the update later)
@@ -832,7 +830,7 @@ impl Updates {
                         ui,
                         o + vec2(11.0, bottom + 4.0),
                         weekly,
-                        // i18n: check box in the update window: look for a new version every time MDM starts
+                        // i18n: check box in the update window: look for a new version every time Narcic DM starts
                         "Check for updates at every start",
                         true,
                         Some(o.x + status_right),
@@ -973,7 +971,7 @@ fn link_texts(line: &str) -> String {
 // ---------------------------------------------------------------------------------------------
 // About
 
-/// MDM's maintainer and his GitHub profile: About's credit line on Android. A name: never
+/// Narcic DM's maintainer and his GitHub profile: About's credit line on Android. A name: never
 /// translated.
 pub(crate) const AUTHOR: (&str, &str) = ("Ahmed Nefzaoui", "https://github.com/anefzaoui");
 
@@ -1016,7 +1014,7 @@ impl About {
         window(
             ctx,
             "about",
-            "About Mister Download Manager",
+            "About Narcic DM",
             [
                 420.0,
                 236.0 + extra + crate::app::phone::phone_buttons_extra(ctx, 1),
@@ -1031,18 +1029,12 @@ impl About {
                     include_bytes!("../assets/icons/app/mdm-48.png"),
                 )
                 .paint_at(ui, winui::r(o, 16.0, 16.0, 48.0, 48.0));
-                winui::text(
-                    &p,
-                    o.x + 80.0,
-                    o.y + 28.0,
-                    crate::i18n::t("Mister Download Manager"),
-                    ink,
-                );
+                winui::text(&p, o.x + 80.0, o.y + 28.0, crate::i18n::t("Narcic DM"), ink);
                 spoken_line(
                     ui,
                     r(o, 80.0, 14.0, 324.0, 18.0),
                     "about-name",
-                    crate::i18n::t("Mister Download Manager"),
+                    crate::i18n::t("Narcic DM"),
                 );
                 let version = crate::i18n::fmt(
                     crate::i18n::t("Version {version} ({commit})"),
@@ -1077,9 +1069,9 @@ impl About {
                 // profile; the website's contributors page in this language). On Android (and in
                 // the phone's preview on a desktop, MDM_PHONE).
                 if cfg!(target_os = "android") || crate::app::phone::active(ui.ctx()) {
-                    // i18n: About on Android: who makes MDM; {author} is the maintainer's name and {contributors} the word "contributors", both shown as links (keep both placeholders)
+                    // i18n: About on Android: who makes Narcic DM; {author} is the maintainer's name and {contributors} the word "contributors", both shown as links (keep both placeholders)
                     let template = crate::i18n::t("{author} and {contributors}");
-                    // i18n: About on Android: the link to the website's list of the people who contributed to MDM, in "{author} and {contributors}"
+                    // i18n: About on Android: the link to the website's list of the people who contributed to Narcic DM, in "{author} and {contributors}"
                     let contributors = crate::i18n::mark("contributors");
                     let base = below + 6.0;
                     let mut x = o.x + 80.0;
@@ -1124,7 +1116,7 @@ impl About {
                     place("Source code"),
                     place("Contributors"),
                     place("Licenses and credits"),
-                    // i18n: About's link: the website's privacy policy (what MDM sends and keeps)
+                    // i18n: About's link: the website's privacy policy (what Narcic DM sends and keeps)
                     place("Privacy policy"),
                 );
                 if winui::link(ui, &p, home.0, home.1, "Home page", "home") {
@@ -1153,14 +1145,14 @@ impl About {
                 if winui::link(ui, &p, privacy.0, privacy.1, "Privacy policy", "privacy") {
                     open_privacy();
                 }
-                // Its own row under them: the creator's Sponsors page (Help → Support MDM).
+                // Its own row under them: the creator's Sponsors page (Help → Support Narcic DM).
                 y += 22.0;
                 if winui::link(
                     ui,
                     &p,
                     o.x + 80.0,
                     y,
-                    "Support MDM on GitHub Sponsors",
+                    "Support Narcic DM on GitHub Sponsors",
                     "support",
                 ) {
                     support();
@@ -1381,7 +1373,7 @@ impl TellFriend {
     pub(crate) fn message() -> String {
         crate::i18n::fmt(
             crate::i18n::t(
-                "I download with Mister Download Manager: fast, free, and it looks like the download manager you already know. {link}",
+                "I download with Narcic DM: fast, free, and it looks like the download manager you already know. {link}",
             ),
             &[("link", SITE)],
         )
@@ -1507,7 +1499,7 @@ impl TellFriend {
                             .collect::<String>()
                             .replace('+', "%20")
                     };
-                    let subject = crate::i18n::t("Mister Download Manager");
+                    let subject = crate::i18n::t("Narcic DM");
                     let opened = open::that_detached(format!(
                         "mailto:?subject={}&body={}",
                         enc(subject),
@@ -1943,24 +1935,21 @@ mod tests {
     #[test]
     fn help_pages_are_the_websites_in_the_interface_language() {
         let at = |doc, lang| page_url(doc, lang);
-        assert_eq!(
-            at("README.md", "en"),
-            "https://misterdownloadmanager.com/help/"
-        );
+        assert_eq!(at("README.md", "en"), "https://narcicdm.com/help/");
         assert_eq!(
             at("README.md#tutorials", "en"),
-            "https://misterdownloadmanager.com/help/#tutorials"
+            "https://narcicdm.com/help/#tutorials"
         );
         assert_eq!(
             at("video.md", "de"),
-            "https://misterdownloadmanager.com/de/help/video.html"
+            "https://narcicdm.com/de/help/video.html"
         );
         assert_eq!(
             at("queues-and-scheduler.md#the-scheduler-window", "ar"),
-            "https://misterdownloadmanager.com/ar/help/queues-and-scheduler.html#the-scheduler-window"
+            "https://narcicdm.com/ar/help/queues-and-scheduler.html#the-scheduler-window"
         );
-        assert_eq!(at("", "fr"), "https://misterdownloadmanager.com/fr/");
-        assert_eq!(at("", "en"), "https://misterdownloadmanager.com/");
+        assert_eq!(at("", "fr"), "https://narcicdm.com/fr/");
+        assert_eq!(at("", "en"), "https://narcicdm.com/");
         // The site's folders: its own codes, a region read as its language, else English.
         for (lang, folder) in [
             ("pt-br", "/pt-br"),
@@ -1976,7 +1965,7 @@ mod tests {
         ] {
             assert_eq!(
                 at("options.md", lang),
-                format!("https://misterdownloadmanager.com{folder}/help/options.html"),
+                format!("https://narcicdm.com{folder}/help/options.html"),
                 "{lang}"
             );
         }
@@ -2027,21 +2016,21 @@ mod tests {
         // page_url's pages do.
         assert_eq!(
             contributors_page("en"),
-            "https://misterdownloadmanager.com/contributors.html"
+            "https://narcicdm.com/contributors.html"
         );
         assert_eq!(
             contributors_page("de"),
-            "https://misterdownloadmanager.com/de/contributors.html"
+            "https://narcicdm.com/de/contributors.html"
         );
         // A regional code reads its base language.
         assert_eq!(
             contributors_page("es-mx"),
-            "https://misterdownloadmanager.com/es/contributors.html"
+            "https://narcicdm.com/es/contributors.html"
         );
         // The site has Simplified Chinese only.
         assert_eq!(
             contributors_page("zh-hant"),
-            "https://misterdownloadmanager.com/contributors.html"
+            "https://narcicdm.com/contributors.html"
         );
     }
 
@@ -2056,9 +2045,7 @@ mod tests {
             docs.push(mdm_ipc::extension::help_doc(why));
         }
         let calls = regex::Regex::new(r#"(?:open_page|HelpPage)\(\s*"([^"]+)""#).unwrap();
-        let site =
-            regex::Regex::new(r"https://misterdownloadmanager\.com/help/([\w.-]*)(#[\w-]+)?")
-                .unwrap();
+        let site = regex::Regex::new(r"https://narcicdm\.com/help/([\w.-]*)(#[\w-]+)?").unwrap();
         let mut files = vec![];
         let mut dirs = vec![root().join("crates"), root().join("extension")];
         while let Some(dir) = dirs.pop() {

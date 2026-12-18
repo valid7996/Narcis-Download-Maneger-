@@ -22,7 +22,7 @@ the changelog shows it (a `- ` line; its wrapped lines and sub-items indented):
 
     ### Fixed
 
-    - **A short title** ([#123](https://github.com/anefzaoui/misterdownloadmanager/issues/123)):
+    - **A short title** ([#123](https://github.com/anefzaoui/narcicdm/issues/123)):
       what changed, for users.
 
 The sections, in this order: Added, Changed, Deprecated, Removed, Fixed, Security. Within a

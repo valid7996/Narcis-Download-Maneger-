@@ -1219,7 +1219,7 @@ async fn until(what: &str, mut done: impl FnMut() -> bool) {
 /// #2730 (the Android smoke test): four downloads from a server that allows four connections
 /// to each visitor (`max_conns=4`) hold every one of them, and a fifth download's first request
 /// is refused (503) for longer than its retries used to last. The connections the server is
-/// busy with are MDM's own: the fifth waits until one of them ends, then downloads, instead of
+/// busy with are Narcic DM's own: the fifth waits until one of them ends, then downloads, instead of
 /// failing "server busy" after a few tries (1, 2, 4, 8 s apart).
 #[tokio::test]
 async fn a_server_busy_with_our_own_downloads_is_waited_for() {
@@ -2132,7 +2132,7 @@ async fn resume_goes_on_across_copies_with_one_digest() {
     );
 }
 
-/// #1577: a download paused before MDM kept digests (or on a server that sent none) learns
+/// #1577: a download paused before Narcic DM kept digests (or on a server that sent none) learns
 /// its version's digest from a part the server validated with `If-Range`, keeps it in its
 /// state, and then goes on across copies.
 #[tokio::test]
@@ -3031,7 +3031,7 @@ async fn a_cookie_set_on_a_redirect_goes_back_to_its_host() {
     );
 }
 
-/// #1540, and MDM's rule since before it: nothing goes from https down to http. A link over HTTPS
+/// #1540, and Narcic DM's rule since before it: nothing goes from https down to http. A link over HTTPS
 /// that redirects to a plain-HTTP server: neither the link's cookie nor the browser's cookie for
 /// that server reaches it.
 #[tokio::test]
@@ -3949,7 +3949,7 @@ async fn a_resume_asks_for_its_first_part_at_once() {
 }
 
 /// #372: a server that refuses a browser's User-Agent with 403 (seen on a public
-/// PDF) is asked once more with MDM's own, and the download goes on.
+/// PDF) is asked once more with Narcic DM's own, and the download goes on.
 #[tokio::test]
 async fn a_refused_browser_agent_is_asked_again_as_mdm() {
     let s = server("rate=20M&refuse_agent=Chrome").await;
@@ -3974,7 +3974,7 @@ async fn a_refused_browser_agent_is_asked_again_as_mdm() {
         matches!(refused, Err(mdm_engine::Error::Status(s)) if s.as_u16() == 403),
         "{refused:?}"
     );
-    // With it, the same download succeeds under MDM's agent, every connection.
+    // With it, the same download succeeds under Narcic DM's agent, every connection.
     let out = Download::start(
         Request {
             url: s.url("/gen/2M/a.bin?seed=372").parse().unwrap(),
@@ -3984,7 +3984,7 @@ async fn a_refused_browser_agent_is_asked_again_as_mdm() {
         Options {
             user_agent: browser.to_owned(),
             automatic_agent: false,
-            agent_fallback: Some("MDM-test".to_owned()),
+            agent_fallback: Some("Narcic DM-test".to_owned()),
             ..fast_opts()
         },
     )
@@ -4003,7 +4003,7 @@ async fn a_refused_browser_agent_is_asked_again_as_mdm() {
     assert!(
         log.iter()
             .filter(|e| e.status == 200 || e.status == 206)
-            .all(|e| e.user_agent.as_deref() == Some("MDM-test")),
+            .all(|e| e.user_agent.as_deref() == Some("Narcic DM-test")),
         "{log:?}"
     );
 }
@@ -4036,7 +4036,7 @@ async fn handed_over(
     .await
 }
 
-/// #630: a site that refuses MDM the link (FileHippo's 412) while the browser's own download of
+/// #630: a site that refuses Narcic DM the link (FileHippo's 412) while the browser's own download of
 /// it ended on another host (its CDN): the download goes on from there, without the link's
 /// cookie (another host) but with the page as Referer.
 #[tokio::test]
@@ -4136,7 +4136,7 @@ async fn a_spent_link_goes_on_where_the_browser_download_ended() {
 /// browser's own download, answers a status of its own (517) and a page. The download goes on
 /// where the browser's ended; so does the file's information window's look, which names it by
 /// the file's own answer (not "redirection.pdf", the address's) and keeps that answer for the
-/// download: the link is never asked by the download, and the file once by MDM. Without the
+/// download: the link is never asked by the download, and the file once by Narcic DM. Without the
 /// browser's address, the 517 is the end of it (what 0.5.2 did).
 #[tokio::test]
 async fn a_spent_one_time_redirect_goes_on_where_the_browser_download_ended() {
@@ -4238,7 +4238,7 @@ async fn a_spent_one_time_redirect_goes_on_where_the_browser_download_ended() {
 }
 
 /// #2614 (Moddb): the link the browser handed over is a mirror address behind a bot check that
-/// no connection of MDM's passes (the lab's `js_challenge`, which wants its script run), while
+/// no connection of Narcic DM's passes (the lab's `js_challenge`, which wants its script run), while
 /// the browser's own download of it ended on the file's server (a CDN without the check). The
 /// download goes on there, and so does the look (Download File Info) — as it does for a link
 /// refused with a status (#630). Without the browser's address, the bot check is the end of it
@@ -4916,7 +4916,7 @@ async fn one_downloads_family_never_changes_another_download_of_the_host() {
 }
 
 /// #1660 with #372: a site that refuses the browser's User-Agent and one IP family at once is
-/// asked as MDM over the other family too, and downloads.
+/// asked as Narcic DM over the other family too, and downloads.
 #[tokio::test]
 async fn a_refused_agent_and_a_refused_family_are_both_got_past() {
     let s = on_both_families("rate=20M&refuse_agent=Chrome&refuse_family=6").await;
@@ -4931,7 +4931,7 @@ async fn a_refused_agent_and_a_refused_family_are_both_got_past() {
     let opts = Options {
         user_agent: "Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/156.0".to_owned(),
         automatic_agent: false,
-        agent_fallback: Some("MDM-test".to_owned()),
+        agent_fallback: Some("Narcic DM-test".to_owned()),
         ..opts
     };
     let (out, events, log) = ended(Download::start(req, opts), &s).await;
@@ -4985,7 +4985,7 @@ async fn the_look_at_a_link_asks_the_other_family_and_the_download_says_so() {
     assert!(events.contains(&said), "{events:?}");
 }
 
-/// #1660: the family is saved with the download. Stopped and resumed (after a restart of MDM
+/// #1660: the family is saved with the download. Stopped and resumed (after a restart of Narcic DM
 /// too), it goes on over the family that worked, where the other one would refuse it as an
 /// expired link.
 #[tokio::test]
@@ -5023,7 +5023,7 @@ async fn a_resume_goes_on_over_the_family_that_worked() {
     let saved = mdm_engine::state::ResumeState::load(&state).unwrap();
     assert_eq!(saved.ipv4, Some(true));
 
-    // Another run (MDM restarted, or not): it knows the family from the state alone.
+    // Another run (Narcic DM restarted, or not): it knows the family from the state alone.
     s.clear_log();
     let dl = Download::resume(state, Default::default(), opts).unwrap();
     let (out, events, log) = ended(dl, &s).await;

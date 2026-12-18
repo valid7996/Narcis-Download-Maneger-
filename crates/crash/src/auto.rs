@@ -1,10 +1,10 @@
 //! Automatic reports (#2707): for a user who agreed once, a crash, freeze or internal error is
-//! sent as a small structured report to MDM's crash relay (services/crash-relay), which files it
-//! on GitHub as a bot, one issue per signature. MDM holds no token or secret.
+//! sent as a small structured report to Narcic DM's crash relay (services/crash-relay), which files it
+//! on GitHub as a bot, one issue per signature. Narcic DM holds no token or secret.
 //!
 //! Only what is in [`Payload`] leaves the computer, and the report window's "See what's sent"
-//! shows it as sent ([`Payload::pretty`]): the signature, the kind, MDM's version and build, the
-//! system's name, version and processor, what draws, and the stack as modules, offsets and MDM's
+//! shows it as sent ([`Payload::pretty`]): the signature, the kind, Narcic DM's version and build, the
+//! system's name, version and processor, what draws, and the stack as modules, offsets and Narcic DM's
 //! own function names. Never the text report, the log, the dump, paths, addresses, file names,
 //! the computer's or the user's name. The user's optional note goes to the relay's private store,
 //! never to GitHub. The relay checks all of it again (validate.js), so the two must agree: a
@@ -21,7 +21,7 @@ use crate::protocol::Kind;
 use crate::report::{Made, trimmed_function};
 
 /// Where reports go. `MDM_CRASH_RELAY_URL` overrides it (tests: a relay on 127.0.0.1).
-pub const RELAY_URL: &str = "https://crash.misterdownloadmanager.com/v1/report";
+pub const RELAY_URL: &str = "https://crash.narcicdm.com/v1/report";
 
 pub fn relay_url() -> String {
     std::env::var("MDM_CRASH_RELAY_URL")
@@ -205,7 +205,7 @@ pub fn payload(made: &Made, id: &str, release: bool) -> Result<Payload, NotSent>
     Ok(p)
 }
 
-/// The stack as sent: module file names and offsets, and MDM's own functions' names. It stops
+/// The stack as sent: module file names and offsets, and Narcic DM's own functions' names. It stops
 /// at the first frame without a module or past 4 GB (an unwinder's guess), and at 48 frames.
 fn frames(stack: &[crate::analyze::Frame]) -> Vec<SentFrame> {
     let mut out = Vec::new();
@@ -216,16 +216,12 @@ fn frames(stack: &[crate::analyze::Frame]) -> Vec<SentFrame> {
         if !is_module(module) || f.offset > u64::from(u32::MAX) {
             break;
         }
-        // Only MDM's own programs' functions: the relay checks them against the release; the
+        // Only Narcic DM's own programs' functions: the relay checks them against the release; the
         // system's are left as module and offset.
         let function = f
             .function
             .as_deref()
-            .filter(|_| {
-                module
-                    .to_ascii_lowercase()
-                    .starts_with("misterdownloadmanager")
-            })
+            .filter(|_| module.to_ascii_lowercase().starts_with("narcicdm"))
             .map(trimmed_function)
             .filter(|n| is_function(n));
         out.push(SentFrame {

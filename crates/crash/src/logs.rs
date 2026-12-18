@@ -1,7 +1,7 @@
-//! The log MDM keeps in release builds too: `<data>/logs/mdm.log`, rolled over at a size into
+//! The log Narcic DM keeps in release builds too: `<data>/logs/mdm.log`, rolled over at a size into
 //! `mdm.1.log` … `mdm.3.log` (the crash monitor keeps `monitor.log` the same way). Each line is
 //! handed to the log's own thread, which writes it at once. A report takes the last lines of
-//! MDM's: [`flush`] first, so the file has them all, or, when the disk didn't let them through in
+//! Narcic DM's: [`flush`] first, so the file has them all, or, when the disk didn't let them through in
 //! time, the last lines the app kept in memory ([`recent`], sent with a panic or a freeze).
 //!
 //! The thread that logs never writes the file itself, nor waits for it (#513, #1354): while
@@ -322,7 +322,7 @@ impl Write for Rolling {
 static LOG: std::sync::OnceLock<Rolling> = std::sync::OnceLock::new();
 
 /// Wait, up to `within`, until every line logged so far is in the file: before a report reads
-/// the log's end, and as MDM ends (lines still on their way would be lost with the process).
+/// the log's end, and as Narcic DM ends (lines still on their way would be lost with the process).
 /// True when they are, or when there is no log.
 pub fn flush(within: Duration) -> bool {
     LOG.get().is_none_or(|log| log.flush_within(within))
@@ -341,9 +341,9 @@ impl<'a> tracing_subscriber::fmt::MakeWriter<'a> for Rolling {
     }
 }
 
-/// Start logging into `<data>/logs`: MDM's own crates at `info`, everything else (egui, winit,
+/// Start logging into `<data>/logs`: Narcic DM's own crates at `info`, everything else (egui, winit,
 /// the network stack) at `warn`; `MDM_LOG` overrides it with an `EnvFilter` (e.g.
-/// `MDM_LOG=debug`). Returns false when the folder can't be written (MDM runs on without a log).
+/// `MDM_LOG=debug`). Returns false when the folder can't be written (Narcic DM runs on without a log).
 pub fn init(data: &Path, name: &'static str) -> bool {
     use tracing_subscriber::EnvFilter;
     let Ok(writer) = Rolling::new(dir(data), name) else {
@@ -353,7 +353,7 @@ pub fn init(data: &Path, name: &'static str) -> bool {
     let filter = std::env::var("MDM_LOG")
         .ok()
         .and_then(|f| EnvFilter::try_new(f).ok())
-        .unwrap_or_else(|| EnvFilter::new("warn,minidump=error,minidump_processor=error,minidump_unwind=error,breakpad_symbols=error,mdm=info,mdm_app=info,misterdownloadmanager=info,mdm_engine=info,mdm_torrent=info,mdm_crash=info,mdm_tools=info,mdm_ipc=info"));
+        .unwrap_or_else(|| EnvFilter::new("warn,minidump=error,minidump_processor=error,minidump_unwind=error,breakpad_symbols=error,mdm=info,mdm_app=info,narcicdm=info,mdm_engine=info,mdm_torrent=info,mdm_crash=info,mdm_tools=info,mdm_ipc=info"));
     tracing_subscriber::fmt()
         .with_writer(writer)
         .with_ansi(false)
@@ -637,7 +637,7 @@ mod tests {
         assert_eq!(disk.text(), "in pieces\ntwo\r\nlines\n");
     }
 
-    /// A count with no line after it is written by a flush (MDM ending, a report).
+    /// A count with no line after it is written by a flush (Narcic DM ending, a report).
     #[test]
     fn a_flush_writes_the_count_too() {
         let disk = Held::new(false);

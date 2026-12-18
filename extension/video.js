@@ -1,4 +1,4 @@
-// Mister Download Manager's download button over videos (a content script, in every page and
+// Narcic DM's download button over videos (a content script, in every page and
 // frame). Our own design: a pill of dark frosted glass at the video's edge that appears while
 // the pointer moves over the video (or it has the keyboard's focus) and fades when the pointer
 // rests or leaves. As it appears the app looks the video up (an embedded player's own address,
@@ -51,7 +51,7 @@
     video_more: "More options",
     video_hide_here: "Hide on this video",
     video_settings: "Button settings...",
-    video_sent: "Sent to Mister Download Manager",
+    video_sent: "Sent to Narcic DM",
     video_off: "Off on this site",
     video_drm: "Protected video",
     video_cant_save: "can't be saved",
@@ -61,11 +61,11 @@
     video_drag_dots: "Drag the dots to move it to another corner, or outside the video",
     video_tip: "Download $1",
     video_tip_best: "Download the best quality",
-    video_sending: "Sending to MDM...",
-    video_added: "Added to MDM",
+    video_sending: "Sending to Narcic DM...",
+    video_added: "Added to Narcic DM",
     video_show: "Show",
-    video_no_answer: "MDM didn't answer",
-    video_get_mdm: "Get MDM",
+    video_no_answer: "Narcic DM didn't answer",
+    video_get_mdm: "Get Narcic DM",
     video_retry: "Retry",
     video_turn_on: "Turn on",
     video_best: "best",
@@ -76,10 +76,10 @@
     video_part: "Download a part from here...",
     video_looking: "Looking up the qualities…",
     video_no_choices: "No video to download here",
-    video_playlist: "A list of videos: choose them in Mister Download Manager",
-    video_no_ytdlp: "Mister Download Manager needs yt-dlp for this video",
+    video_playlist: "A list of videos: choose them in Narcic DM",
+    video_no_ytdlp: "Narcic DM needs yt-dlp for this video",
     video_too_long: "Looking up took too long",
-    video_busy: "Mister Download Manager is busy with other videos",
+    video_busy: "Narcic DM is busy with other videos",
     video_queued: "Added to the queue",
     video_failed_lookup: "Could not look it up",
     video_tab_video: "Video",
@@ -291,7 +291,7 @@
       took = now() - asked;
       if (!alive() || !r || r.gone) return null;
       if (r.late) return { state: "late" };
-      // Another MDM chosen meanwhile: the window, as for a click.
+      // Another Narcic DM chosen meanwhile: the window, as for a click.
       s = r.fallback ? { state: "use-window" } : r.lookup;
     }
   }
@@ -299,7 +299,7 @@
   // The background's answer to a lookup or to a choice, as a lookup's state: null when there is
   // nothing to show (the extension gone); "late" past the minute, "unnamed" for a video it can't
   // tell, "feed" for a video in a feed no post names (#689), and "use-window" for no lookups here
-  // (another MDM, an older one) or an answer that isn't one.
+  // (another Narcic DM, an older one) or an answer that isn't one.
   function replyState(r) {
     if (r && r.gone) return null;
     if (r && r.late) return { state: "late" };
@@ -310,7 +310,7 @@
 
   // Whether what the tab played is worth asking for (#1092), after a look-up's state `s`: the page
   // found nothing (a feed no post names, a failure, no qualities), not a list, nor a look-up that
-  // didn't happen (busy, off, too late, another MDM) or that YouTube's player answers for.
+  // didn't happen (busy, off, too late, another Narcic DM) or that YouTube's player answers for.
   function playedWanted(s) {
     const state = s && typeof s === "object" ? s.state : "";
     return state === "feed" || state === "failed" || (state === "ready" && !(Array.isArray(s.choices) && s.choices.length));
@@ -318,11 +318,11 @@
 
   // The app's word on what the look-up lacked, to show with its qualities (#852: YouTube without
   // a JavaScript runtime lists only some): its text, its link's words and the help page it
-  // opens, on MDM's own site only. Null when there is none (an app older than it) or it isn't one.
+  // opens, on Narcic DM's own site only. Null when there is none (an app older than it) or it isn't one.
   function noticeOf(s) {
     const n = s && typeof s === "object" ? s.notice : null;
     if (!n || typeof n !== "object" || typeof n.text !== "string" || !n.text.trim()) return null;
-    const ok = typeof n.url === "string" && /^https:\/\/misterdownloadmanager\.com\//.test(n.url);
+    const ok = typeof n.url === "string" && /^https:\/\/narcicdm\.com\//.test(n.url);
     const link = ok && typeof n.link === "string" && n.link.trim() ? n.link.slice(0, 100) : "";
     return { text: n.text.slice(0, 400), link, url: link ? n.url : "" };
   }
@@ -1363,8 +1363,8 @@
   })) root.style.setProperty(k, v, "important");
   const shadow = root.attachShadow({ mode: "closed" });
   // It sits on the video like the player's own controls: dark frosted glass that reads over any
-  // frame (bright ones too), MDM's one blue for the action, and its own colour for each thing that
-  // stops it (green done, amber the user's step, red MDM's problem, grey can't by design). Start
+  // frame (bright ones too), Narcic DM's one blue for the action, and its own colour for each thing that
+  // stops it (green done, amber the user's step, red Narcic DM's problem, grey can't by design). Start
   // and end, never left and right: a right-to-left language mirrors it whole.
   const CSS = `
 :host { all: initial; }
@@ -1381,7 +1381,7 @@
   --thumb-rest: rgba(95, 102, 118, .55); --thumb-hover: rgba(95, 102, 118, .85);
   --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
 }
-/* A dark page (or a dark system, when the page doesn't say: wearScheme): MDM's navy board; the
+/* A dark page (or a dark system, when the page doesn't say: wearScheme): Narcic DM's navy board; the
    green stays. Its edge 3:1 or more against a dark page (black 5.2, #2b2b2b 3.5). */
 .pill.dark, .menu.dark, .tip.dark {
   --accent: #7fe07f; --ok: #7fe07f; --warn: #ffd36b; --err: #ff99a4;
@@ -1498,7 +1498,7 @@ button:focus-visible { outline: none; }
 .line.v { width: 0; border-inline-start: 1.5px dashed rgba(255, 255, 255, .75); }
 .snap { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
   border: 2px solid #fff; background: var(--go); }
-/* The list: paper white (MDM's navy board on a dark page), one line per quality. */
+/* The list: paper white (Narcic DM's navy board on a dark page), one line per quality. */
 .menu {
   position: absolute; width: 318px; max-width: calc(100vw - 16px); padding: 4px; border-radius: 6px;
   background: var(--bg); color: var(--tx); border: 1px solid var(--edge); box-shadow: var(--sh);
@@ -1707,7 +1707,7 @@ button:focus-visible { outline: none; }
   // By what the button sends for it (its address and its own file): one look-up each, kept for
   // the page's life (the app keeps its own ten minutes, and shares one between two askings). A
   // video that plays a plain file needs none: the browser says its picture's size, and it goes
-  // to MDM as a file.
+  // to Narcic DM as a file.
   const looks = new Map();
   // Shown this long over the same video first: previews the pointer only crosses aren't looked up.
   const LOOK_DELAY_MS = 600;
@@ -1716,10 +1716,10 @@ button:focus-visible { outline: none; }
   // pass over the button doesn't count.
   const REST_MS = 200;
   // A private window's video is looked up only when the user asks: the click, or the menu's arrow
-  // (#1053). Neither the button showing nor the pointer resting on it sends its page to MDM.
+  // (#1053). Neither the button showing nor the pointer resting on it sends its page to Narcic DM.
   const PRIVATE = Boolean(ext.extension?.inIncognitoContext);
-  // An answer that isn't a look-up's (no MDM, an older one, too many at once) is asked again after
-  // this; meanwhile a click goes to MDM's window, as it did before.
+  // An answer that isn't a look-up's (no Narcic DM, an older one, too many at once) is asked again after
+  // this; meanwhile a click goes to Narcic DM's window, as it did before.
   const LOOK_RETRY_MS = 15000;
   let lookTimer = 0;
   // A stream's manifest the page plays as its file (Safari's way, Chrome's own HLS): looked up.
@@ -1917,7 +1917,7 @@ button:focus-visible { outline: none; }
     l.done = (async () => {
       // #2324: a page's own sound player playing a blob: (a sound its page fetched, or streams):
       // what the tab loaded for it first, then the page. Such a page is rarely one yt-dlp reads
-      // (a site's own player, often behind a sign-in), and this asks the app nothing: an MDM
+      // (a site's own player, often behind a sign-in), and this asks the app nothing: an Narcic DM
       // that can't look up opened its window with the page, which found no sound in it.
       const sound = c.d.blob && soundIn(c.v) ? await playedLook(c.v, lookUp, alive) : null;
       if (sound && sound.show) l.show = sound.show;
@@ -2055,7 +2055,7 @@ button:focus-visible { outline: none; }
   );
 
   // ---- what it shows ------------------------------------------------------------------------
-  // `status`: what happened after a click (sending, sent, the user's step, MDM's problem, off),
+  // `status`: what happened after a click (sending, sent, the user's step, Narcic DM's problem, off),
   // shown instead of the quality until it ends: {state, text, sub, acts: [[name, words]], …}.
   let status = null;
   let statusTimer = 0;
@@ -2184,7 +2184,7 @@ button:focus-visible { outline: none; }
 
   // ---- ads: from here to its end mark, run as is by tools/extension/test.mjs. A pre-roll ad's
   // player (Google's IMA ads, the ad servers' own files, an ad frame): not the video the page is
-  // about. Its button handed MDM the ad (a news site's video, while its ad played); the page's own
+  // about. Its button handed Narcic DM the ad (a news site's video, while its ad played); the page's own
   // video, under the ad or once it ended, gets the button instead. `page`: this frame's address.
   const AD_HOSTS = /(^|\.)(?:2mdn\.net|doubleclick\.net|googlesyndication\.com|imasdk\.googleapis\.com)$/i;
   function adVideo(v, page) {
@@ -3060,9 +3060,9 @@ button:focus-visible { outline: none; }
     return Promise.race([promise, late]).finally(() => clearTimeout(timer));
   };
 
-  // The click: the best quality its look-up found, started by MDM at once (while the look-up
+  // The click: the best quality its look-up found, started by Narcic DM at once (while the look-up
   // runs, as soon as it ends); the video's own plain file as a file. `row`: a quality of its menu
-  // instead. `toWindow`: "All qualities and subtitles…", MDM's Download video window, which is
+  // instead. `toWindow`: "All qualities and subtitles…", Narcic DM's Download video window, which is
   // also where a click goes when nothing was found (no look-ups here, yt-dlp missing, a list, an
   // error: the window says so and offers what to do).
   async function download(row, toWindow = false, part = null) {
@@ -3115,7 +3115,7 @@ button:focus-visible { outline: none; }
     return { ...j, asked: { ...j.asked, ...(l.file ? { src: l.played } : {}), played: l.played } };
   }
 
-  // A quality the look-up offered: MDM downloads it without opening the browser's window.
+  // A quality the look-up offered: Narcic DM downloads it without opening the browser's window.
   async function pick(j, l, i) {
     if (!l.token || l.picked || !(i >= 0 && i < Math.min(l.choices.length, 100))) return;
     l.picked = true;
@@ -3170,7 +3170,7 @@ button:focus-visible { outline: none; }
   }
 
   // The click as it always was: the app's Download video window for this video, once per click;
-  // or (`direct`) the video's own plain file, downloaded by MDM as a file at once.
+  // or (`direct`) the video's own plain file, downloaded by Narcic DM as a file at once.
   async function useWindow(j, { direct = false, words = "" } = {}) {
     if (!firstWindow(j)) return;
     // Where the video is now, for the background to ask the page's player there.
@@ -3184,11 +3184,11 @@ button:focus-visible { outline: none; }
     }
     if (r.why === "options") return offStatus();
     if (r.why === "unnamed" || r.why === "feed") return showFlash({ kind: "warn", text: t(r.why === "unnamed" ? "video_unnamed" : "video_open_post") }, null);
-    // MDM isn't there or didn't start: red, with the way to get it and another try.
+    // Narcic DM isn't there or didn't start: red, with the way to get it and another try.
     setStatus({ state: "err", text: t("video_no_answer"), acts: [["get", t("video_get_mdm")], ["retry", t("video_retry")]], again: { row: j.row, toWindow: j.toWindow } }, 9000);
   }
 
-  // A status's buttons: "Show", "Open post", "Get MDM", "Retry", "Turn on". Only the user's own.
+  // A status's buttons: "Show", "Open post", "Get Narcic DM", "Retry", "Turn on". Only the user's own.
   let lastShow = "";
   acts.addEventListener("click", async (e) => {
     if (!e.isTrusted) return;
@@ -3217,7 +3217,7 @@ button:focus-visible { outline: none; }
 
   // ---- the menu -------------------------------------------------------------------------------
   // The video's qualities as its look-up found them: "Download best" first, then one numbered
-  // line per quality (video, the picture alone, then sound); MDM's whole window; hiding and
+  // line per quality (video, the picture alone, then sound); Narcic DM's whole window; hiding and
   // settings. Filled as it opens and again when the look-up ends.
   function fillMenu() {
     const c = video ? describeNow(video) : null;

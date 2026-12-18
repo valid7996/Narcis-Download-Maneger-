@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Mister Download Manager
+Name=Narcic DM
 Comment=Download manager
-Exec=misterdownloadmanager %U
-Icon=io.github.anefzaoui.misterdownloadmanager
+Exec=narcicdm %U
+Icon=io.github.anefzaoui.narcicdm
 Terminal=false
 Categories=Network;FileTransfer;
-StartupWMClass=misterdownloadmanager
+StartupWMClass=narcicdm
 MimeType=x-scheme-handler/magnet;application/x-bittorrent;
 Keywords=mdm;download manager;downloader;torrent;

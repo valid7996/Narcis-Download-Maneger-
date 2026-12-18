@@ -13,8 +13,8 @@ use std::cell::{Cell, RefCell};
 use mdm_ipc::aria2::{Act, Add, Answer, Ask, Change, Row, Snapshot};
 use serde_json::{Map, Value, json};
 
-/// The aria2 version MDM answers as (its last release's): programs that check it find the
-/// methods they expect. `aria2.getVersion` names MDM too.
+/// The aria2 version Narcic DM answers as (its last release's): programs that check it find the
+/// methods they expect. `aria2.getVersion` names Narcic DM too.
 pub const ARIA2_VERSION: &str = "1.37.0";
 /// The most calls a batch or a `system.multicall` holds.
 pub const MAX_CALLS: usize = 256;
@@ -22,10 +22,10 @@ pub const MAX_CALLS: usize = 256;
 pub const MAX_TORRENT: usize = 10 << 20;
 /// The longest address taken.
 pub const MAX_URI: usize = 8192;
-/// The most addresses one `aria2.addUri` lists (MDM downloads from the first).
+/// The most addresses one `aria2.addUri` lists (Narcic DM downloads from the first).
 pub const MAX_URIS: usize = 64;
 
-/// The methods MDM answers.
+/// The methods Narcic DM answers.
 pub const METHODS: &[&str] = &[
     "aria2.addUri",
     "aria2.addTorrent",
@@ -206,7 +206,7 @@ pub struct Info {
     pub pages: bool,
     /// This run's id (`aria2.getSessionInfo`).
     pub session: String,
-    /// MDM's version.
+    /// Narcic DM's version.
     pub version: String,
 }
 
@@ -464,12 +464,12 @@ impl<'a> Calls<'a> {
                     "GZip",
                     "HTTPS",
                     "Message Digest",
-                    format!("Mister Download Manager {}", self.info.version),
+                    format!("Narcic DM {}", self.info.version),
                 ],
-                "server": format!("Mister Download Manager {}", self.info.version),
+                "server": format!("Narcic DM {}", self.info.version),
             })),
             "aria2.getSessionInfo" => Ok(json!({ "sessionId": self.info.session })),
-            // MDM saves its list by itself, at every change.
+            // Narcic DM saves its list by itself, at every change.
             "aria2.saveSession" => Ok(json!("OK")),
             _ => Err(fault(NO_METHOD, "Method not found")),
         }
@@ -512,7 +512,7 @@ impl<'a> Calls<'a> {
             match self.backend.ask(Ask::List) {
                 Some(Answer::Snapshot(s)) => *self.snap.borrow_mut() = Some(s),
                 Some(Answer::Error(e)) => return Err(Fault::aria2(e)),
-                _ => return Err(Fault::aria2("MDM didn't answer in time")),
+                _ => return Err(Fault::aria2("Narcic DM didn't answer in time")),
             }
         }
         Ok(std::cell::Ref::map(self.snap.borrow(), |s| {
@@ -585,7 +585,7 @@ impl<'a> Calls<'a> {
             }
             uris.push(u.to_owned());
         }
-        // MDM downloads from the first address; the others name the same file.
+        // Narcic DM downloads from the first address; the others name the same file.
         let uri = uris.swap_remove(0);
         // Bytes, not a str slice: byte 7 may fall inside a multi-byte character (the fuzzer's find).
         let magnet = uri
@@ -597,7 +597,7 @@ impl<'a> Calls<'a> {
                 Ok(u) if matches!(u.scheme(), "http" | "https" | "ftp" | "ftps") => {}
                 _ => {
                     return Err(Fault::aria2(
-                        "MDM downloads http, https, ftp and magnet addresses",
+                        "Narcic DM downloads http, https, ftp and magnet addresses",
                     ));
                 }
             }
@@ -625,7 +625,7 @@ impl<'a> Calls<'a> {
         if bytes.first() != Some(&b'd') {
             return Err(Fault::aria2("not a .torrent file"));
         }
-        // p[1] lists web seeds: MDM downloads a torrent from its peers.
+        // p[1] lists web seeds: Narcic DM downloads a torrent from its peers.
         let opts = crate::options::read_add(p.get(2)).map_err(Fault::aria2)?;
         self.add(None, Some(bytes), opts)
     }
@@ -676,7 +676,7 @@ impl<'a> Calls<'a> {
         match got {
             Some(Answer::Gid(g)) => Ok(Value::String(g)),
             Some(Answer::Error(e)) => Err(Fault::aria2(e)),
-            _ => Err(Fault::aria2("MDM didn't answer in time")),
+            _ => Err(Fault::aria2("Narcic DM didn't answer in time")),
         }
     }
 
@@ -687,7 +687,7 @@ impl<'a> Calls<'a> {
             Some(Answer::Acted(a)) => Ok(a),
             Some(Answer::Ok) => Ok(Default::default()),
             Some(Answer::Error(e)) => Err(Fault::aria2(e)),
-            _ => Err(Fault::aria2("MDM didn't answer in time")),
+            _ => Err(Fault::aria2("Narcic DM didn't answer in time")),
         }
     }
 
@@ -711,7 +711,7 @@ impl<'a> Calls<'a> {
         match got {
             Some(Answer::Ok) => Ok(json!("OK")),
             Some(Answer::Error(e)) => Err(Fault::aria2(e)),
-            _ => Err(Fault::aria2("MDM didn't answer in time")),
+            _ => Err(Fault::aria2("Narcic DM didn't answer in time")),
         }
     }
 }
@@ -819,7 +819,7 @@ pub fn page<T: Copy>(items: &[T], offset: i64, num: i64) -> Vec<T> {
     }
 }
 
-/// aria2's piece length for its `numPieces` (MDM has segments, not pieces).
+/// aria2's piece length for its `numPieces` (Narcic DM has segments, not pieces).
 const PIECE: u64 = 1 << 20;
 
 /// `aria2.getFiles`' list.
@@ -841,7 +841,7 @@ fn files(r: &Row) -> Value {
                     .iter()
                     .enumerate()
                     .map(|(i, (path, len, selected))| {
-                        // MDM counts a torrent's bytes, not each file's: each chosen file's
+                        // Narcic DM counts a torrent's bytes, not each file's: each chosen file's
                         // share of them.
                         let done = if !selected || chosen == 0 {
                             0
@@ -1289,11 +1289,7 @@ mod tests {
         assert!(o.get("header").is_none());
         let v = call(&app, "aria2.getVersion", json!([]))["result"].clone();
         assert_eq!(v["version"], ARIA2_VERSION);
-        assert!(
-            v["enabledFeatures"]
-                .to_string()
-                .contains("Mister Download Manager")
-        );
+        assert!(v["enabledFeatures"].to_string().contains("Narcic DM"));
     }
 
     #[test]

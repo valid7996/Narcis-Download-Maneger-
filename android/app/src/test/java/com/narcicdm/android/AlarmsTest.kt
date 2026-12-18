@@ -1,4 +1,4 @@
-package com.misterdownloadmanager.android
+package com.narcicdm.android
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

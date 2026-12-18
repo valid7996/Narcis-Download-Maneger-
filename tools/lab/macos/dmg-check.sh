@@ -1,10 +1,10 @@
 #!/bin/bash
-# A macOS .dmg of MDM checked as a person installs it, on GitHub's macOS runner
+# A macOS .dmg of Narcic DM checked as a person installs it, on GitHub's macOS runner
 # (.github/workflows/macos-showcase.yml, the dmg job): mounted, the app copied to /Applications,
 # its signature and Gatekeeper's verdict recorded, started through Launch Services (as a double
 # click does) with its own data folder, its window drawn (a picture), a download over 8
 # connections from a local server and one over HTTPS from GitHub, each checked by its SHA-256, the
-# Safari extension's registration, and MDM quit with /exit. The runner's quarantine flag is
+# Safari extension's registration, and Narcic DM quit with /exit. The runner's quarantine flag is
 # removed first (a browser's download would carry it; Gatekeeper's question is a person's).
 #
 #   dmg-check.sh <.dmg> <out folder> [<https address> <its expected SHA-256>]
@@ -32,19 +32,19 @@ if hdiutil attach -nobrowse -readonly -noautoopen -mountpoint "$mnt" "$DMG" >"$O
 else
   check FAIL "the .dmg mounts ($(tail -2 "$OUT/hdiutil.txt"))"; exit 1
 fi
-src="$mnt/Mister Download Manager.app"
+src="$mnt/Narcic DM.app"
 [ -L "$mnt/Applications" ] && note "beside the app: a link to $(readlink "$mnt/Applications")"
-app="/Applications/Mister Download Manager.app"
+app="/Applications/Narcic DM.app"
 sudo rm -rf "$app"
 if ditto "$src" "$app"; then check PASS "the app copies to /Applications"; else check FAIL "the app copies to /Applications"; exit 1; fi
 hdiutil detach "$mnt" -quiet || hdiutil detach "$mnt" -force -quiet
 note "quarantine on the copy before: $(xattr -p com.apple.quarantine "$app" 2>/dev/null || echo none)"
 xattr -dr com.apple.quarantine "$app" 2>/dev/null
 
-exe="$app/Contents/MacOS/misterdownloadmanager"
+exe="$app/Contents/MacOS/narcicdm"
 note "program: $(file -b "$exe" | head -1)"
 note "Info.plist: $(defaults read "$app/Contents/Info" CFBundleShortVersionString 2>/dev/null), minimum macOS $(defaults read "$app/Contents/Info" LSMinimumSystemVersion 2>/dev/null)"
-# The reason macOS shows when MDM first reaches the local network (#2735), and its Bonjour type.
+# The reason macOS shows when Narcic DM first reaches the local network (#2735), and its Bonjour type.
 # A note, not a check: releases before 0.6.0 have neither.
 lan_why=$(defaults read "$app/Contents/Info" NSLocalNetworkUsageDescription 2>/dev/null) || lan_why=none
 lan_bonjour=$(defaults read "$app/Contents/Info" NSBonjourServices 2>/dev/null | tr -d ' \n') || lan_bonjour=
@@ -58,7 +58,7 @@ codesign -dvvv "$app" >"$OUT/codesign-display.txt" 2>&1
 note "signature: $(grep -E '^(Signature|Authority|TeamIdentifier)' "$OUT/codesign-display.txt" | tr '\n' ' ')"
 spctl --assess --type execute -vv "$app" >"$OUT/spctl.txt" 2>&1
 note "Gatekeeper (spctl): $(tr '\n' ' ' <"$OUT/spctl.txt")"
-for p in misterdownloadmanager-cli misterdownloadmanager-nmhost misterdownloadmanager-mcp; do
+for p in narcicdm-cli narcicdm-nmhost narcicdm-mcp; do
   [ -x "$app/Contents/MacOS/$p" ] && note "$p: $(file -b "$app/Contents/MacOS/$p" | head -1)"
 done
 
@@ -120,7 +120,7 @@ if [ -n "$MAIN" ]; then
   fi
   sleep 2; park
   shoot "$MAIN" "$OUT/main-done.png"
-  if mdm_exit; then check PASS "/exit quit MDM in $EXIT_SECONDS s"; else check FAIL "/exit quit MDM: $EXIT_SECONDS"; fi
+  if mdm_exit; then check PASS "/exit quit Narcic DM in $EXIT_SECONDS s"; else check FAIL "/exit quit Narcic DM: $EXIT_SECONDS"; fi
 fi
 
 # ---- The Safari extension: registered with the system once the app is.
@@ -140,7 +140,7 @@ else
 fi
 
 # ---- What the system logged about it, and any crash report.
-/usr/bin/log show --last 10m --style compact --predicate 'process == "misterdownloadmanager" AND messageType >= 16' >"$OUT/system-log.txt" 2>&1
+/usr/bin/log show --last 10m --style compact --predicate 'process == "narcicdm" AND messageType >= 16' >"$OUT/system-log.txt" 2>&1
 ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i misterdownload >"$OUT/crash-reports.txt" && {
   note "crash reports: $(tr '\n' ' ' <"$OUT/crash-reports.txt")"
   cp ~/Library/Logs/DiagnosticReports/*misterdownload* "$OUT/" 2>/dev/null

@@ -1,11 +1,11 @@
-//! What yt-dlp's ffmpeg reads of a part (#1662), brought in over MDM's connections.
+//! What yt-dlp's ffmpeg reads of a part (#1662), brought in over Narcic DM's connections.
 //!
 //! A part is cut by ffmpeg as yt-dlp runs it (`--download-sections`): it seeks in each stream by
 //! the stream's own index and reads only what the part needs. Left to itself it reads a whole
 //! file's stream over one open-ended request, which YouTube slows to about the video's own pace
 //! (a 160 s part of a 720p video took 96 s). So each chosen format's address in the run's page is
 //! one of this server's, on 127.0.0.1: ffmpeg asks it as it would ask the site (a `Range` from
-//! where it seeks), and the server brings those bytes in as MDM's engine brings a file in: in
+//! where it seeks), and the server brings those bytes in as Narcic DM's engine brings a file in: in
 //! requests of a few MB at most, several at once ahead of ffmpeg, over the connections Options
 //! gives (proxy, network adapter, DNS), under the download's speed limit and the one for all
 //! downloads, a new limit taking effect at once. What came is the download's progress.

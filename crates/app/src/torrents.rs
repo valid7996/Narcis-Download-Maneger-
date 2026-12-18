@@ -124,7 +124,7 @@ pub enum ShareEnd {
     Stop,
     /// It goes from the list; its files stay.
     Remove,
-    /// It goes from the list with the files MDM made for it (asked once, when chosen).
+    /// It goes from the list with the files Narcic DM made for it (asked once, when chosen).
     RemoveWithFiles,
 }
 
@@ -234,7 +234,7 @@ pub fn sharing_row(
         ),
         // i18n: a torrent's sharing, when Torrent settings keep it on
         (true, _, None) => t("Goes on after the download finishes"),
-        // i18n: a torrent's sharing in its progress window, while it downloads: MDM asks whether to keep sharing once it finishes (asked once)
+        // i18n: a torrent's sharing in its progress window, while it downloads: Narcic DM asks whether to keep sharing once it finishes (asked once)
         (false, false, _) => t("You are asked when the download finishes"),
         (false, true, _) => t("Stops when the download finishes"),
     }
@@ -410,7 +410,7 @@ pub fn torrent_file_name(name: &str) -> String {
 /// A change of a torrent's kept files, beside the window.
 type Change = Box<dyn FnOnce() + Send>;
 
-/// MDM's own files for the torrents of the list, in its data folder: the .torrent kept for each
+/// Narcic DM's own files for the torrents of the list, in its data folder: the .torrent kept for each
 /// and the record of a single file's new name (#517). A torrent's Delete changes them beside the
 /// window, on a thread of their own, one change after the other (an antivirus or a busy disk
 /// could hold the window on them); a torrent added while changes are under way has its files
@@ -598,7 +598,7 @@ pub struct Remote {
     pub parts: crate::app::RequestParts,
 }
 
-/// Fetch a .torrent from the web with MDM's own downloader, as `remote` says; at most
+/// Fetch a .torrent from the web with Narcic DM's own downloader, as `remote` says; at most
 /// `mdm_torrent::MAX_TORRENT_FILE` (a bigger file isn't a torrent, and is stopped there).
 pub async fn fetch_torrent(remote: Remote) -> Result<Vec<u8>, String> {
     let not = || crate::errors::torrent(&mdm_torrent::TorrentError::NotATorrent);
@@ -607,7 +607,7 @@ pub async fn fetch_torrent(remote: Remote) -> Result<Vec<u8>, String> {
         .ok_or_else(not)
 }
 
-/// Fetch a small file from the web (a .torrent, an RSS feed) with MDM's own downloader, as
+/// Fetch a small file from the web (a .torrent, an RSS feed) with Narcic DM's own downloader, as
 /// `remote` says, into memory: None when it is bigger than `max` bytes (stopped there). Its
 /// temporary file, resume state and part file are removed.
 pub async fn fetch_small(remote: Remote, max: u64) -> Result<Option<Vec<u8>>, String> {
@@ -657,7 +657,7 @@ pub async fn fetch_small(remote: Remote, max: u64) -> Result<Option<Vec<u8>>, St
     bytes
 }
 
-/// The blocklist as MDM converted it (mdm_torrent::blocklist), in the torrent data folder.
+/// The blocklist as Narcic DM converted it (mdm_torrent::blocklist), in the torrent data folder.
 pub const BLOCKLIST_FILE: &str = "blocklist.p2p";
 /// The address it was fetched from (another address: fetched again).
 const BLOCKLIST_SOURCE: &str = "blocklist.source";
@@ -680,7 +680,7 @@ pub fn blocklist_updated(url: &str) -> Option<std::time::SystemTime> {
 
 /// Fetch and convert the blocklist at `url` (#40) when it was never converted, comes from
 /// another address now, or is older than `BLOCKLIST_DAYS`; in the background, one at a time
-/// (`busy`), with MDM's own downloader (Proxy / Socks applies). A list that isn't one keeps the
+/// (`busy`), with Narcic DM's own downloader (Proxy / Socks applies). A list that isn't one keeps the
 /// last good one. The torrent session reads it when it starts.
 pub fn refresh_blocklist(
     rt: &tokio::runtime::Handle,
@@ -724,7 +724,7 @@ pub fn refresh_blocklist(
                         );
                     }
                 }
-                None => tracing::warn!("blocklist: {url} is not a list MDM can read"),
+                None => tracing::warn!("blocklist: {url} is not a list Narcic DM can read"),
             },
             Err(e) => tracing::warn!("blocklist: {e}"),
         }
@@ -736,7 +736,7 @@ pub fn refresh_blocklist(
 
 /// The public tracker list (#1776): its last good copy, read from the torrent data folder on
 /// first use (`mdm_torrent::public_trackers::Cache`, the file the command line reads too), and
-/// fetched again with MDM's own downloader in the background: once a day, an hour after a fetch
+/// fetched again with Narcic DM's own downloader in the background: once a day, an hour after a fetch
 /// that failed. A torrent added meanwhile never waits for it: it takes the list as last fetched,
 /// or none yet, and gets the list once it comes (`App::public_list_to_torrents`).
 #[derive(Clone, Default)]
@@ -808,7 +808,7 @@ impl PublicTrackers {
     /// Fetch the list at `url` when it is due (`Cache::due`: a day after a good fetch, an hour
     /// after one that failed; another address at once), one fetch at a time, through Options →
     /// Proxy / Socks, Connection → DNS and the chosen network adapter (`settings::own_net`). The
-    /// try is recorded before it starts, so MDM closed or crashing during it still waits the
+    /// try is recorded before it starts, so Narcic DM closed or crashing during it still waits the
     /// hour, and the last good list stays. While the chosen adapter is disconnected (its kill
     /// switch), nothing is tried.
     pub fn refresh(&self, rt: &tokio::runtime::Handle, url: &str) {
@@ -853,7 +853,7 @@ impl PublicTrackers {
                             tracing::info!("public trackers: {n} from {url}");
                         }
                         None => tracing::warn!(
-                            "public trackers: {url} sent no tracker MDM may contact; the last \
+                            "public trackers: {url} sent no tracker Narcic DM may contact; the last \
                              list stays"
                         ),
                     });
@@ -982,7 +982,7 @@ pub enum Done {
 impl Host {
     /// A host whose first session takes `wanted`: Torrent settings as the list was read
     /// (`Settings::torrent_config`), never the engine's defaults. A magnet link Windows starts
-    /// MDM for is handled at the first frame, before the clock's first `set_config`: a session
+    /// Narcic DM for is handled at the first frame, before the clock's first `set_config`: a session
     /// started then took the defaults, the DHT, local discovery, UPnP and incoming connections
     /// on whatever Torrent settings said, and kept them while it ran.
     pub fn new(wanted: Option<Config>) -> Self {
@@ -1370,7 +1370,7 @@ impl Host {
                         .map_err(|e| e.to_string())
                 });
             tx.send_replace(Some(result));
-            // Whoever waits has the answer; a failure doesn't stay until MDM is restarted.
+            // Whoever waits has the answer; a failure doesn't stay until Narcic DM is restarted.
             initializing.lock().unwrap().remove(&token);
         });
     }
@@ -1476,7 +1476,7 @@ impl Host {
                 match read_kept(&spec.hash).await {
                     Ok(bytes) => {
                         // The engine opens the files again: at the new folder it may only
-                        // open what MDM checks there first (the old grant is for the old one).
+                        // open what Narcic DM checks there first (the old grant is for the old one).
                         let mut at = spec.clone();
                         at.folder = folder.to_owned();
                         let single_at = match &final_res {
@@ -1662,7 +1662,7 @@ impl Host {
 
     /// Keep sharing (true) or stop sharing (false) finished torrents: `jobs` are the list's
     /// complete ones. Sharing starts the session if needed. A torrent the session did not
-    /// restore (the engine restores only what MDM has checked, so none at start) is checked and
+    /// restore (the engine restores only what Narcic DM has checked, so none at start) is checked and
     /// added as at Start, asking nobody: one that needs a question is left for the person.
     pub fn set_sharing(
         &self,
@@ -1811,7 +1811,7 @@ impl Host {
                             crate::i18n::mark("Delete"),
                             crate::i18n::fmt(
                                 // i18n: said after Delete with files when some files stayed on the disk; {file} is the download's name; the files' paths follow it
-                                crate::i18n::t("{file}: these files stayed on the disk, because MDM didn't create them or another download uses them:"),
+                                crate::i18n::t("{file}: these files stayed on the disk, because Narcic DM didn't create them or another download uses them:"),
                                 &[("file", &crate::i18n::isolate(&name))],
                             ) + "\n\n"
                                 + &file_list(kept.iter().map(|p| p.as_path())),
@@ -1867,7 +1867,7 @@ async fn forget_torrent(
                 mdm_torrent::librqbit::torrent_from_bytes(&bytes).map_err(|e| e.to_string())?;
             if !meta.info_hash.as_string().eq_ignore_ascii_case(&spec.hash) {
                 return Err(
-                    // i18n: error when deleting a torrent: the .torrent file MDM kept is another torrent's
+                    // i18n: error when deleting a torrent: the .torrent file Narcic DM kept is another torrent's
                     crate::i18n::t("The saved .torrent file does not match this download")
                         .to_owned(),
                 );
@@ -1896,7 +1896,7 @@ async fn forget_torrent(
                     crate::torrent_ownership::delete_single_file(&spec.folder, &dest, &protected)
                         .map_err(|e| e.to_string())?;
                 }
-                // Added before ownership records, with the outer folder MDM made for it: its
+                // Added before ownership records, with the outer folder Narcic DM made for it: its
                 // files go as they always did, except what another download claims.
                 None if spec.create_subfolder && spec.folder == dest => {
                     crate::torrent_ownership::delete_outer_folder(&bytes, &spec.folder, &protected)
@@ -1904,14 +1904,14 @@ async fn forget_torrent(
                 }
                 None => {
                     return Err(crate::i18n::t(
-                        // i18n: error when deleting a torrent added by an older MDM that saved no record of its files: they stay on the disk
+                        // i18n: error when deleting a torrent added by an older Narcic DM that saved no record of its files: they stay on the disk
                         "The files were kept because this older download has no ownership record",
                     )
                     .to_owned());
                 }
             }
         }
-        // The parts of the pieces its unticked files shared: MDM's own, gone with it.
+        // The parts of the pieces its unticked files shared: Narcic DM's own, gone with it.
         let session_dir = data.join("session");
         if let Err(e) = mdm_torrent::authorized_storage::remove_parts(&session_dir, &spec.hash) {
             tracing::warn!("torrent {}: its parts files stayed: {e}", spec.hash);
@@ -1938,8 +1938,8 @@ async fn forget_torrent(
     .map_err(|e| e.to_string())?
 }
 
-/// A torrent added before ownership records whose files MDM's own engine wrote: it has its
-/// outer folder (the one MDM made for it) or is one file. What is at its paths is taken as
+/// A torrent added before ownership records whose files Narcic DM's own engine wrote: it has its
+/// outer folder (the one Narcic DM made for it) or is one file. What is at its paths is taken as
 /// agreed to; a torrent saved straight in Save to (new in this version) never qualifies.
 fn owns_what_is_there(
     spec: &TorrentSpec,
@@ -2069,7 +2069,7 @@ pub fn plan_error(e: &mdm_torrent::rename_plugin::PlanError) -> String {
 }
 
 /// The engine may not open a torrent's files on the grant it was given for another folder or
-/// another time: used when MDM itself moves, renames or deletes them.
+/// another time: used when Narcic DM itself moves, renames or deletes them.
 pub fn revoke_grant(hash: &str) {
     held().lock().unwrap().remove(hash);
     if let Some(data) = state_dir() {
@@ -2147,8 +2147,8 @@ async fn prepare_storage_as(
         )
         .to_owned());
     }
-    // Added before ownership records, with the folder MDM made for it (or one file): what is
-    // there, MDM's own engine wrote, so resuming or sharing it after an update asks nothing.
+    // Added before ownership records, with the folder Narcic DM made for it (or one file): what is
+    // there, Narcic DM's own engine wrote, so resuming or sharing it after an update asks nothing.
     if owns_what_is_there(spec, &owner, dest) {
         let (owner3, data3, folder3, dest3) = (
             owner.clone(),
@@ -2244,8 +2244,8 @@ async fn prepare_storage_as(
                     ).to_owned());
                 }
                 let mut text = crate::i18n::t(
-                    // i18n: question before starting/resuming a torrent that would modify files MDM did not create; Yes authorizes writes, No leaves files unchanged
-                    "MDM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?",
+                    // i18n: question before starting/resuming a torrent that would modify files Narcic DM did not create; Yes authorizes writes, No leaves files unchanged
+                    "Narcic DM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?",
                 ).to_owned();
                 text.push_str("\n\n");
                 text.push_str(&file_list(files.iter().map(|f| f.path.as_path())));
@@ -2721,7 +2721,7 @@ pub fn encrypted_text(encrypted: bool) -> &'static str {
 /// kept failing).
 pub fn web_seed_text(w: &mdm_torrent::WebSeed) -> &'static str {
     if w.error.is_some() {
-        // i18n: a torrent's Peers tab: a web seed (a web server with the torrent's files) MDM stopped using: it sent bad data or kept failing
+        // i18n: a torrent's Peers tab: a web seed (a web server with the torrent's files) Narcic DM stopped using: it sent bad data or kept failing
         crate::i18n::t("Web seed, dropped")
     } else if w.busy {
         // i18n: a torrent's Peers tab: a web seed (a web server with the torrent's files) a piece is being downloaded from now
@@ -2874,7 +2874,7 @@ pub fn magnet_url(hash: &str, name: &str) -> url::Url {
     u
 }
 
-/// The query key that marks a row saved without an outer folder. An older MDM keeps a row's
+/// The query key that marks a row saved without an outer folder. An older Narcic DM keeps a row's
 /// address as it is but drops the fields it does not know (`create_subfolder`, `ownership`),
 /// so this is what lets this one see, when it reads the row back, that its folder is the
 /// shared Save to folder and not a folder of the torrent's own.
@@ -2985,7 +2985,7 @@ mod tests {
     use super::*;
 
     /// A session started before the clock's first `set_config` (a magnet link Windows started
-    /// MDM for, handled at the first frame) takes Torrent settings, not the engine's defaults:
+    /// Narcic DM for, handled at the first frame) takes Torrent settings, not the engine's defaults:
     /// the DHT switched off stays off, and so do local discovery, UPnP and incoming connections.
     #[test]
     fn the_first_session_takes_torrent_settings_not_the_engines_defaults() {
@@ -3303,13 +3303,13 @@ mod tests {
                 .collect(),
         };
         let dest = PathBuf::from("f");
-        // Added before records, with the outer folder MDM made: its own engine wrote the files.
+        // Added before records, with the outer folder Narcic DM made: its own engine wrote the files.
         assert!(owns_what_is_there(&a_spec(), &owner(3), &dest));
         // Added before records, one file.
         let mut other = a_spec();
         other.folder = "elsewhere".into();
         assert!(owns_what_is_there(&other, &owner(1), &dest));
-        // Saved straight in Save to: never a torrent of an older MDM.
+        // Saved straight in Save to: never a torrent of an older Narcic DM.
         let mut direct = a_spec();
         direct.create_subfolder = false;
         assert!(!owns_what_is_there(&direct, &owner(3), &dest));
@@ -3560,7 +3560,7 @@ mod tests {
     }
 
     /// A file ticked on a torrent out of the session (finished, its session stopped while
-    /// idle, or after MDM starts again) whose bytes are in a parts file needs the session: its
+    /// idle, or after Narcic DM starts again) whose bytes are in a parts file needs the session: its
     /// parts file on the disk says so.
     #[test]
     fn a_ticked_file_with_bytes_in_parts_needs_the_session() {

@@ -1,6 +1,6 @@
 //! HLS playlists from a server: a master playlist read for the browser's quality menu
 //! (`mdm_tools::manifest`), with the media playlist its first format names, and a media playlist
-//! whose pieces MDM's engine downloads (`mdm_tools::pieces::hls`).
+//! whose pieces Narcic DM's engine downloads (`mdm_tools::pieces::hls`).
 //!
 //! The input is the master playlist, a NUL byte, then the media playlist (without one, the same
 //! text is both).

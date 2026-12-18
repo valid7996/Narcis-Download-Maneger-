@@ -62,7 +62,7 @@ fn hosts_and_cookies(
         .collect()
 }
 
-/// A download as the app runs it: yt-dlp finds the clip, MDM's engine downloads it (#769) with
+/// A download as the app runs it: yt-dlp finds the clip, Narcic DM's engine downloads it (#769) with
 /// the cookies yt-dlp would send.
 fn download(exe: &std::path::Path, url: &str, browser: &FromBrowser) -> (State, Vec<String>) {
     let dir = tempfile::tempdir().unwrap();
@@ -265,7 +265,7 @@ fn whose_cookies_ytdlp_sends() {
 /// Options → Cookies for video sites → From a file (#2691): a clip the lab serves only with the
 /// cookie `sid` is refused without the file, and looked up and downloaded with it; only the
 /// cookies for 127.0.0.1 reach it, the person's file is never changed, and no copy is left in
-/// MDM's folder for them (`MDM_DATA_DIR/cookies` when it is set).
+/// Narcic DM's folder for them (`MDM_DATA_DIR/cookies` when it is set).
 ///
 ///   MDM_DATA_DIR=<an empty folder> MDM_TEST_YTDLP=…\yt-dlp.exe cargo test -p mdm-tools --test cookies cookie_file -- --ignored --nocapture
 #[test]

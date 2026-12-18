@@ -6,7 +6,7 @@ compatibility_date = "2026-11-01"
 workers_dev = false
 preview_urls = false
 # No route yet. Routed, it would be
-#   routes = [{ pattern = "misterdownloadmanager.com/*", zone_name = "misterdownloadmanager.com" }]
+#   routes = [{ pattern = "narcicdm.com/*", zone_name = "narcicdm.com" }]
 # with the route's failure mode set to fail open (the site's own answer when the Worker can't run).
 
 # No request logs on Cloudflare: they would hold visitors' addresses.

@@ -12,7 +12,7 @@ use libfuzzer_sys::fuzz_target;
 use mdm_engine::naming::{self, Answer};
 use url::Url;
 
-/// What every name MDM makes must be: one plain path component, valid on Windows (the strictest
+/// What every name Narcic DM makes must be: one plain path component, valid on Windows (the strictest
 /// system), so a server can't name a file outside the folder or a device.
 fn check_name(name: &str) {
     assert!(!name.is_empty());

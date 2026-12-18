@@ -110,11 +110,11 @@ val verifierVersion: String = repoRoot.resolve("Cargo.lock").readLines().let { l
 /**
  * The app's two editions, and the one place they differ here (the Rust side's is
  * crates/app/src/edition.rs):
- * - `full`, for GitHub and F-Droid: everything; MDM installs and updates yt-dlp itself;
+ * - `full`, for GitHub and F-Droid: everything; Narcic DM installs and updates yt-dlp itself;
  * - `play`, for Google Play: libmdm.so built with the `play` feature (no YouTube, no updating
  *   itself or its helpers from outside Play), with yt-dlp in the APK, frozen at the version
  *   pinned below (`bundleYtDlp`) and updated only with the app.
- * Both carry the helper programs (Python, QuickJS, MDM's own ffmpeg). Part 3's self-updater goes in
+ * Both carry the helper programs (Python, QuickJS, Narcic DM's own ffmpeg). Part 3's self-updater goes in
  * `full` only, as one more field here.
  */
 data class Edition(val cargoFeatures: List<String>, val bundledYtDlp: Boolean)
@@ -125,13 +125,13 @@ val editions = mapOf(
 )
 
 android {
-    namespace = "com.misterdownloadmanager.android"
+    namespace = "com.narcicdm.android"
     compileSdk = 36
     // The NDK cargo-ndk builds libmdm.so with; AGP strips the libraries with its tools.
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "com.misterdownloadmanager.android"
+        applicationId = "com.narcicdm.android"
         minSdk = 26
         targetSdk = 36
         versionCode = mdmVersionCode
@@ -206,7 +206,7 @@ android {
             jniLibs.srcDir(layout.buildDirectory.dir("generated/sevenZipJniLibs"))
             // yt-dlp's Python and QuickJS (unpackHelpers, below), in both editions.
             jniLibs.srcDir(layout.buildDirectory.dir("generated/helperJniLibs"))
-            // MDM's own ffmpeg (slimFfmpeg, below), in both editions.
+            // Narcic DM's own ffmpeg (slimFfmpeg, below), in both editions.
             jniLibs.srcDir(layout.buildDirectory.dir("generated/ffmpegJniLibs"))
             // The licences the app carries (noticeAssets, build7zip and slimFfmpeg, below).
             assets.srcDir(layout.buildDirectory.dir("generated/noticeAssets"))
@@ -312,7 +312,7 @@ editions.forEach { (name, edition) ->
 // The helper programs video downloads need, as youtubedl-android (GPL-3.0) builds them for
 // Android: Python 3.12 (libpython.so, its standard library in libpython.zip.so) and QuickJS
 // (libqjs.so). Only their native files are taken, not the library's Java code: the core runs them
-// itself (crates/tools/src/android.rs). In both editions. ffmpeg is MDM's own (slimFfmpeg, below).
+// itself (crates/tools/src/android.rs). In both editions. ffmpeg is Narcic DM's own (slimFfmpeg, below).
 val helpers: Configuration by configurations.creating { isTransitive = false }
 dependencies {
     helpers("io.github.junkfood02.youtubedl-android:library:0.18.1@aar")
@@ -328,7 +328,7 @@ val unpackHelpers by tasks.registering(Sync::class) {
     into(layout.buildDirectory.dir("generated/helperJniLibs"))
 }
 
-// MDM's own ffmpeg (#2349): ffmpeg built with only what MDM uses, from the same recipe as
+// Narcic DM's own ffmpeg (#2349): ffmpeg built with only what Narcic DM uses, from the same recipe as
 // Windows' (tools/ffmpeg/build.sh android-<abi>, tools/ffmpeg/components.txt). Each ABI's zip
 // holds lib/<abi>/: the programs as libffmpeg.so and libffprobe.so (Android installs them into
 // nativeLibraryDir, where it lets them run) and their libraries (libavcodec.so...), with no zip
@@ -347,7 +347,7 @@ val ffmpegRecipe: String = run {
 val ffmpegZips: File? = ((findProperty("mdm.ffmpeg") as String?)?.takeIf { it.isNotBlank() }
     ?: System.getenv("MDM_ANDROID_FFMPEG")?.takeIf { it.isNotBlank() })?.let(::File)
 val slimFfmpeg by tasks.registering {
-    description = "Puts MDM's own ffmpeg (tools/ffmpeg/build.sh) in each ABI's libraries"
+    description = "Puts Narcic DM's own ffmpeg (tools/ffmpeg/build.sh) in each ABI's libraries"
     val out = layout.buildDirectory.dir("generated/ffmpegJniLibs")
     val notices = layout.buildDirectory.dir("generated/ffmpegAssets/licenses/ffmpeg")
     val built = layout.buildDirectory.dir("ffmpeg")
@@ -384,7 +384,7 @@ val slimFfmpeg by tasks.registering {
                 zipsIn(cache, abi).firstOrNull { recipeOf(it) == ffmpegRecipe } ?: run {
                     if (os.startsWith("Windows")) {
                         throw GradleException(
-                            "MDM's ffmpeg for Android is built on Linux or macOS (tools/ffmpeg/build.sh " +
+                            "Narcic DM's ffmpeg for Android is built on Linux or macOS (tools/ffmpeg/build.sh " +
                                 "android-$abi): pass its zips' folder with -Pmdm.ffmpeg=<dir> (or " +
                                 "MDM_ANDROID_FFMPEG), e.g. CI's ffmpeg-android-$abi artifact of this commit " +
                                 "(android/README.md)",
@@ -430,7 +430,7 @@ val slimFfmpeg by tasks.registering {
 
 // The Google Play edition's yt-dlp: the release's zipapp (Python code, run by the bundled
 // Python), pinned by the SHA-256 its release's SHA2-256SUMS gives, carried as libytdlp.zip.so in
-// each ABI's libraries so that the system installs it read-only with them. MDM never updates it
+// each ABI's libraries so that the system installs it read-only with them. Narcic DM never updates it
 // (mdm_tools::freeze_helpers): a new version comes with an app update, by changing these two.
 val ytDlpVersion = "2026.11.23"
 val ytDlpSha256 = "e8665ed64d6b9172773e812f891fb707a0cb1ee8d9ef4fc1acb00cabee4c5256"
@@ -569,7 +569,7 @@ tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders"
     dependsOn(build7zip)
 }
 
-// The licences the APK carries: MDM's own; 7-Zip's comes from its source (build7zip), ffmpeg's
+// The licences the APK carries: Narcic DM's own; 7-Zip's comes from its source (build7zip), ffmpeg's
 // and its libraries' with its build (slimFfmpeg); the bundled programs' and libraries' texts are
 // kept in android/licenses, with a README saying which component each one covers.
 val noticeAssets by tasks.registering(Copy::class) {

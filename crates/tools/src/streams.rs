@@ -1,5 +1,5 @@
-//! A video's streams downloaded by MDM's engine (#769). yt-dlp looks the page up and chooses the
-//! formats (its `-f`); MDM's engine downloads each stream as it downloads any file, over the
+//! A video's streams downloaded by Narcic DM's engine (#769). yt-dlp looks the page up and chooses the
+//! formats (its `-f`); Narcic DM's engine downloads each stream as it downloads any file, over the
 //! connections Options → Connection gives, under the speed limits, with pause and resume and
 //! retries, into the very file yt-dlp would have written (`<stem>.f<id>.<ext>` for a stream it
 //! merges, `<stem>.<ext>` for a choice of one). yt-dlp then does what it does after its own
@@ -231,7 +231,7 @@ pub fn stream_path(output: &Path, merged: &str, id: &str, ext: &str) -> PathBuf 
 /// Secure`): the pairs, without their attributes, each value as the site set it. yt-dlp writes
 /// that string with Python's `http.cookies`, which puts a value with characters such as `/`,
 /// `+` or `=` in double quotes (and escapes some inside them); its own requests send the value
-/// itself, and so must MDM's: TikTok's video servers refuse `tt_chain_token="…"` with 403
+/// itself, and so must Narcic DM's: TikTok's video servers refuse `tt_chain_token="…"` with 403
 /// (#2204).
 pub fn cookie_header(cookies: &str) -> Option<String> {
     const ATTRIBUTES: [&str; 9] = [
@@ -547,7 +547,7 @@ impl Unlocker for StreamLink {
     }
 }
 
-/// MDM's engine for a video's streams: the app's runtime, and the options a file from the page
+/// Narcic DM's engine for a video's streams: the app's runtime, and the options a file from the page
 /// would get (connections, proxy, network adapter, DNS, the limit for all downloads, the hosts'
 /// learned limits, this download's own speed limit).
 #[derive(Clone)]
@@ -837,7 +837,7 @@ enum Unlisted {
 
 /// The pieces of stream `s` (an HLS playlist fetched and read, DASH's as yt-dlp listed them),
 /// and the browser-like connection when the playlist only came on it (#1289: its site's bot
-/// check refused MDM's own connection; its pieces then start on it).
+/// check refused Narcic DM's own connection; its pieces then start on it).
 async fn list_pieces(
     s: &Stream,
     opts: &mdm_engine::Options,

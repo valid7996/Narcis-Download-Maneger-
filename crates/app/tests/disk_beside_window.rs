@@ -2,7 +2,7 @@
 //! (Bitdefender) held a file open made on the window's thread for 8 s, and the window froze
 //! meanwhile. The real app, off the screens (MDM_OFFSCREEN), with a data folder and a download
 //! folder of its own and the lab server on 127.0.0.1: from its first frame on, every file call
-//! MDM makes waits [`SLOW_MS`] first, on whatever thread (MDM_TEST_SLOW_DISK, as such an
+//! Narcic DM makes waits [`SLOW_MS`] first, on whatever thread (MDM_TEST_SLOW_DISK, as such an
 //! antivirus makes it wait), the window thread's own calls are logged (MDM_DISK_WATCH) and its
 //! frames timed (MDM_TEST_FRAME_STATS). Downloads named in several scripts (their names need
 //! fonts the window doesn't have yet) come down and finish, internet shortcuts are dropped on the
@@ -23,7 +23,7 @@ use std::time::{Duration, Instant};
 
 use mdm_labserver::{Config, LabServer};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_narcicdm");
 
 /// How long each file call waits: past the slow frame the log names (500 ms), well short of a
 /// freeze (8 s), so a call on the window thread shows as a slow frame and the test ends in time.

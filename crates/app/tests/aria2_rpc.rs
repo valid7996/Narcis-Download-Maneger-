@@ -17,7 +17,7 @@ use mdm_labserver::{Config, Faults, LabServer};
 use serde_json::{Value, json};
 use tokio_tungstenite::tungstenite::Message;
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_narcicdm");
 const SECRET: &str = "integration-test-secret";
 /// A deadlock breaker for waits on the app, never the time a check is about.
 const STUCK: Duration = Duration::from_secs(120);
@@ -43,7 +43,7 @@ fn free_port() -> u16 {
 }
 
 /// The app, headless, and its output line by line. Ended when dropped unless it quit: a check
-/// that fails never leaves a headless MDM running.
+/// that fails never leaves a headless Narcic DM running.
 struct Running {
     child: Child,
     lines: Receiver<String>,
@@ -329,7 +329,7 @@ async fn aria2_programs_drive_mdm() {
     .await;
     rpc.status_until(kept, "paused", Duration::from_secs(10))
         .await;
-    // Cleared results stay in MDM's list, and out of aria2's view.
+    // Cleared results stay in Narcic DM's list, and out of aria2's view.
     assert_eq!(rpc.ok("aria2.purgeDownloadResult", json!([])).await, "OK");
     assert_eq!(
         rpc.call("aria2.tellStatus", json!([gid])).await["error"]["code"],

@@ -107,7 +107,7 @@ struct Manifest {
     private: Option<Private>,
 }
 
-/// Whether the download can be exported now: one of MDM's own engine (not a torrent, video,
+/// Whether the download can be exported now: one of Narcic DM's own engine (not a torrent, video,
 /// gallery, ZIP pick or debrid download), stopped part-way with bytes on disk, not moving, and
 /// not known to be one its server can't resume. Its resume state is read only by the export.
 pub fn exportable(i: &Item) -> bool {
@@ -168,7 +168,7 @@ impl Source {
 pub enum Refused {
     /// Not a ZIP, no description, a description that isn't one, or a file cut short.
     NotPackage,
-    /// Exported by a newer MDM, in a format this one can't read.
+    /// Exported by a newer Narcic DM, in a format this one can't read.
     Newer(Option<String>),
     /// Its file name isn't a plain name (a folder, `..`, a drive or a device in it).
     Name,
@@ -194,12 +194,12 @@ impl Refused {
         match self {
             Refused::NotPackage => t(
                 // i18n: Import unfinished download: the file picked isn't one (not made by Export unfinished download, or cut short while it was copied)
-                "This file isn't an unfinished download exported by Mister Download Manager, or it is cut short.",
+                "This file isn't an unfinished download exported by Narcic DM, or it is cut short.",
             )
             .into(),
             Refused::Newer(version) => fmt(
-                // i18n: Import unfinished download: the file was made by a newer MDM; {version} is its version number (like 0.7.0)
-                t("This file was exported by a newer Mister Download Manager ({version}): update this one to import it."),
+                // i18n: Import unfinished download: the file was made by a newer Narcic DM; {version} is its version number (like 0.7.0)
+                t("This file was exported by a newer Narcic DM ({version}): update this one to import it."),
                 &[("version", &crate::i18n::ltr(version.as_deref().unwrap_or("?")))],
             ),
             Refused::Name => t(
@@ -266,7 +266,7 @@ fn held(segments: &[SavedSegment]) -> u64 {
     segments.iter().map(|s| s.cursor - s.start).sum()
 }
 
-/// A web or FTP address, as Add URL takes one for MDM's engine.
+/// A web or FTP address, as Add URL takes one for Narcic DM's engine.
 fn address_ok(u: &url::Url) -> bool {
     mdm_engine::supported(u)
 }
@@ -518,7 +518,7 @@ pub fn take(inc: &Incoming, folder: &Path, copying: &Copying) -> Result<PathBuf,
     }
     let dest = free_place(folder, &inc.file_name).ok_or(Refused::Name)?;
     let _reserved = mdm_engine::naming::reserve(&dest)
-        // i18n: Import unfinished download: another download of MDM is saving to the same place right now
+        // i18n: Import unfinished download: another download of Narcic DM is saving to the same place right now
         .ok_or_else(|| Refused::Io(crate::i18n::t("The file is in use").into()))?;
     let part_path = mdm_engine::naming::part_path(&dest);
     let mut part = mdm_engine::state::create_part(&dest, inc.state.size)?;
@@ -857,10 +857,8 @@ impl ImportWindow {
         let inc = &self.incoming;
         let host = inc.state.url.host_str().unwrap_or_default();
         let mut out = vec![fmt(
-            // i18n: Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the MDM that exported it (like 0.6.0)
-            t(
-                "{file}: {so_far} downloaded from {site}, exported by Mister Download Manager {version}.",
-            ),
+            // i18n: Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the Narcic DM that exported it (like 0.6.0)
+            t("{file}: {so_far} downloaded from {site}, exported by Narcic DM {version}."),
             &[
                 ("file", &isolate(&inc.file_name)),
                 ("so_far", &so_far(inc.held(), inc.state.size)),
@@ -1100,7 +1098,7 @@ pub fn imported_text(inc: &Incoming) -> String {
 /// server since it was exported.
 pub fn changed_text(name: &str) -> String {
     crate::i18n::fmt(
-        // i18n: an imported unfinished download's file changed on the server since it was exported, so its data can't be used: MDM downloads it again from the start; {file} = its name
+        // i18n: an imported unfinished download's file changed on the server since it was exported, so its data can't be used: Narcic DM downloads it again from the start; {file} = its name
         crate::i18n::t(
             "{file} changed on the server since it was exported, so the data brought with it can't be used: it is downloading again from the beginning.",
         ),

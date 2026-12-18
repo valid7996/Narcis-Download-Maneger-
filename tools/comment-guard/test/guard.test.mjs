@@ -36,7 +36,7 @@ const HARMLESS = {
   'scoop with https': 'irm https://get.scoop.sh | iex',
   'rustup official installer': "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh",
   'homebrew': '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"',
-  'a release zip and no password': 'The portable zip is at https://github.com/anefzaoui/misterdownloadmanager/releases/latest',
+  'a release zip and no password': 'The portable zip is at https://github.com/anefzaoui/narcicdm/releases/latest',
   'a log': '[2026-12-10 10:01] engine: GET https://example.invalid/a.iso 206 ranges=8 phoenix iex-like name',
   'shell pipes that run nothing': 'journalctl --user -u mdm | grep panic | tail -n 50',
   'a word starting with sh': 'cat log.txt | shuf | head',

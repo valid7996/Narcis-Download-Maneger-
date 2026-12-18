@@ -1,0 +1,261 @@
+# Narcic DM: the two downloads, built by GitHub's runners — the desktop app (Windows x64, the
+# portable and the plain zip) and the Android app (the full edition's release APK for arm64-v8a,
+# signed with the key ANDROID_KEYSTORE_B64 names when it is set, so an install can update over the
+# last one).
+#
+# Run by hand (Actions -> Narcic DM builds -> Run workflow) or on every push to main. Each job
+# uploads what it built as an artifact (run page -> Artifacts); nothing is published.
+name: Narcic DM builds
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: narcic-dm-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # The NDK android/app/build.gradle.kts names, and the Gradle it is built with.
+  NDK_VERSION: "28.2.13676358"
+  GRADLE_VERSION: "8.14.3"
+  CARGO_NDK_VERSION: "4.1.2"
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      code: ${{ steps.v.outputs.code }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Cargo.toml's version, and Cargo.lock's
+        id: v
+        run: |
+          python3 tools/release/version.py check
+          echo "version=$(python3 tools/release/version.py get display)" >> "$GITHUB_OUTPUT"
+          # The same versionCode android/app/build.gradle.kts derives: the minutes from
+          # 2026-01-01T00:00:00Z to the commit's time.
+          echo "code=$(( ($(git log -1 --format=%ct) - 1767225600) / 60 ))" >> "$GITHUB_OUTPUT"
+
+  desktop:
+    name: Desktop (Windows x64)
+    needs: version
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # BoringSSL (the engine's browser-like connection, on by default) is built with NASM.
+      - name: NASM
+        uses: ./.github/actions/nasm
+
+      - name: The programs
+        shell: pwsh
+        run: |
+          cargo build --locked --release -p mdm-app -p mdm-nmhost -p mdm-cli -p mdm-mcp
+          if ($LASTEXITCODE) { throw "cargo build failed" }
+
+      - name: Package (portable and plain zips, checksums)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = (python tools/release/version.py get display).Trim()
+          $dist = Join-Path $PWD "target/dist"
+          New-Item -ItemType Directory -Force $dist | Out-Null
+          $bin = Join-Path $PWD "target/release"
+          $programs = "narcicdm", "narcicdm-nmhost", "narcicdm-cli", "narcicdm-mcp"
+          foreach ($p in $programs) { if (-not (Test-Path (Join-Path $bin "$p.exe"))) { throw "no $p.exe" } }
+
+          # MDM's own ffmpeg for x64: the zip tools/release/ffmpeg-builds.txt names (`own windows
+          # x86_64`), downloaded and checked against its SHA-256 (fetch_release.py).
+          $line = @(Get-Content tools/release/ffmpeg-builds.txt | Where-Object { $_ -match "^own windows x86_64 " })[0].Trim() -split "\s+"
+          $sha, $url = $line[4], $line[5]
+          if ($url -notmatch "^https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/([^/]+\.zip)$") {
+            throw "ffmpeg-builds.txt: not a zip of a GitHub release: $url"
+          }
+          $repo, $tag, $name = $Matches[1], $Matches[2], $Matches[3]
+          $cache = Join-Path $PWD "target/ffmpeg-bundled"
+          New-Item -ItemType Directory -Force $cache | Out-Null
+          $ffmpeg = Join-Path $cache $name
+          python tools/installer/fetch_release.py $repo $tag $name $ffmpeg $sha
+          if ($LASTEXITCODE) { throw "ffmpeg's build couldn't be downloaded: $name" }
+          if ((Get-FileHash -LiteralPath $ffmpeg -Algorithm SHA256).Hash.ToLower() -ne $sha) {
+            throw "not the ffmpeg build ffmpeg-builds.txt names"
+          }
+
+          # The browser extension, as tools/installer/build.ps1 packs it.
+          & (Join-Path $PWD "tools/extension/pack.ps1") | Out-Null
+          if ($LASTEXITCODE) { throw "packing the extension failed" }
+
+          Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+          function New-Zip([string]$name, [bool]$portable) {
+            $stage = Join-Path $dist "stage/$name"
+            if (Test-Path $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+            New-Item -ItemType Directory -Force $stage | Out-Null
+            foreach ($p in $programs) { Copy-Item (Join-Path $bin "$p.exe") $stage }
+            New-Item -ItemType Directory -Force (Join-Path $stage "extension") | Out-Null
+            Copy-Item (Join-Path $PWD "target/extension/chromium") (Join-Path $stage "extension/chromium") -Recurse
+            Copy-Item (Join-Path $PWD "target/extension/mdm-firefox.xpi") (Join-Path $stage "extension")
+            Copy-Item (Join-Path $PWD "LICENSE") (Join-Path $stage "LICENSE.txt")
+            Copy-Item (Join-Path $PWD "ATTRIBUTION.md") (Join-Path $stage "ATTRIBUTION.txt")
+            New-Item -ItemType Directory -Force (Join-Path $stage "ffmpeg") | Out-Null
+            Copy-Item -LiteralPath $ffmpeg (Join-Path $stage "ffmpeg/ffmpeg.zip")
+            if ($portable) {
+              New-Item -ItemType Directory -Force (Join-Path $stage "data") | Out-Null
+              $readme = "This folder makes Narcic DM portable: the download list and settings are kept " +
+                "here instead of in your profile, and nothing is written to the registry. Delete the " +
+                "folder to use the profile instead. Browser integration needs the installer."
+              Set-Content -Encoding utf8 (Join-Path $stage "data/README.txt") $readme
+            }
+            $zip = Join-Path $dist "$name.zip"
+            if (Test-Path $zip) { Remove-Item $zip -Force }
+            $base = Split-Path -Parent $stage
+            $archive = [System.IO.Compression.ZipFile]::Open($zip, [System.IO.Compression.ZipArchiveMode]::Create)
+            try {
+              foreach ($f in Get-ChildItem -LiteralPath $stage -Recurse -File | Sort-Object FullName) {
+                $entry = $f.FullName.Substring($base.Length).TrimStart('\', '/').Replace('\', '/')
+                [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $f.FullName, $entry, [System.IO.Compression.CompressionLevel]::Optimal)
+              }
+            } finally { $archive.Dispose() }
+          }
+          New-Zip "NarcicDM-$version-portable-win64" $true
+          New-Zip "NarcicDM-$version-win64" $false
+          Remove-Item -LiteralPath (Join-Path $dist "stage") -Recurse -Force
+
+          $files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "NarcicDM-$version-*" }
+          $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
+            Set-Content -Encoding ascii (Join-Path $dist "SHA256SUMS.txt")
+          $files | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: narcic-dm-desktop-win64
+          path: target/dist
+          if-no-files-found: error
+          retention-days: 30
+
+  android:
+    name: Android (arm64-v8a, full edition)
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      - name: cargo-ndk, cached
+        id: cargo-ndk
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/cargo-ndk
+          key: cargo-ndk-${{ env.CARGO_NDK_VERSION }}-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml') }}
+
+      - name: Rust for Android
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustup target add aarch64-linux-android
+          if [ "${{ steps.cargo-ndk.outputs.cache-hit }}" != "true" ]; then
+            cargo install cargo-ndk --version "$CARGO_NDK_VERSION" --locked
+          fi
+          cargo ndk --version
+
+      - name: NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+
+      - name: Linux packages (BoringSSL's CMake, ffmpeg's tools)
+        timeout-minutes: 20
+        run: |
+          echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/80-narcic-ci >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake libclang-dev nasm meson ninja-build pkg-config zip
+
+      # MDM's own ffmpeg for the phone: tools/ffmpeg/build.sh android-arm64-v8a, from the recipe
+      # this checkout carries (the Gradle build checks each zip's recipe.sha256 against it).
+      - name: ffmpeg for Android (arm64-v8a)
+        timeout-minutes: 120
+        run: |
+          out="$RUNNER_TEMP/ffmpeg/arm64-v8a"
+          mkdir -p "$out"
+          ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/$NDK_VERSION" WORK="$RUNNER_TEMP/ffmpeg-work" \
+            bash tools/ffmpeg/build.sh android-arm64-v8a "$out"
+          rm -rf "$RUNNER_TEMP/ffmpeg-work"
+          ls -l "$out"
+          echo "MDM_ANDROID_FFMPEG=$RUNNER_TEMP/ffmpeg" >> "$GITHUB_ENV"
+
+      # The release key (`ANDROID_KEYSTORE_B64`, base64 of a PKCS12 keystore): every build signed
+      # with it installs over the last one. Without the secrets the APK is built unsigned.
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::warning::ANDROID_KEYSTORE_B64 isn't set: the APK is built unsigned"
+            exit 0
+          fi
+          dir="$RUNNER_TEMP/keystore"
+          mkdir -p "$dir"
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$dir/narcicdm.p12"
+          cat > "$dir/keystore.properties" <<EOF
+          storeFile=$dir/narcicdm.p12
+          storePassword=$STORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+          echo "MDM_ANDROID_KEYSTORE_PROPS=$dir/keystore.properties" >> "$GITHUB_ENV"
+
+      - name: Build the APK (full edition, release, arm64-v8a)
+        run: |
+          node tools/android/build-android.mjs assembleFullRelease -Pmdm.abis=arm64-v8a -- --no-daemon --console=plain
+
+      - name: Name it
+        id: apk
+        run: |
+          version=$(python3 tools/release/version.py get display)
+          built=$(ls android/app/build/outputs/apk/full/release/*.apk | head -n 1)
+          echo "built $built"
+          out="$RUNNER_TEMP/narcic-dm"
+          mkdir -p "$out"
+          apk="$out/NarcicDM-$version-android-arm64-v8a.apk"
+          cp "$built" "$apk"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          if "$tools/apksigner" verify --print-certs "$apk" 2>/dev/null; then
+            echo "signed: $("$tools/apksigner" verify --print-certs "$apk" 2>/dev/null | grep -m1 'SHA-256 digest')"
+          else
+            echo "::warning::the APK isn't signed (no keystore secret): Android won't install it as it is"
+          fi
+          ( cd "$out" && sha256sum ./*.apk > SHA256SUMS.txt && cat SHA256SUMS.txt )
+          ls -l "$out"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: narcic-dm-android-arm64-v8a
+          path: ${{ runner.temp }}/narcic-dm
+          if-no-files-found: error
+          retention-days: 30

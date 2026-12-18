@@ -1,6 +1,6 @@
 //! The crash monitor's process (`--crash-monitor`, started by crash.rs) and its report window.
 //!
-//! The monitor waits without a window. When MDM crashes, panics or freezes, mdm-crash writes the
+//! The monitor waits without a window. When Narcic DM crashes, panics or freezes, mdm-crash writes the
 //! dump and this window opens: what happened, a box for what the user was doing, the whole report
 //! to read, and Send on GitHub (the browser opens the Crash report form filled in; nothing is sent
 //! by itself). Behind it, the report is made readable: the release's symbols are fetched when the
@@ -83,7 +83,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
                 if !clean && notes.session.is_some() {
                     // Kept for a later look, without a window (a shutdown can look the same).
                     let made = report::make(None, Kind::Exit, notes, &m.data, &[]);
-                    tracing::warn!("MDM ended unexpectedly: {}", made.path.display());
+                    tracing::warn!("Narcic DM ended unexpectedly: {}", made.path.display());
                 }
                 return Ok(());
             }
@@ -97,12 +97,12 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
     };
     tracing::warn!("crash monitor: {} report", kind.word());
 
-    // The window speaks MDM's language and follows its theme. The language first: the title
+    // The window speaks Narcic DM's language and follows its theme. The language first: the title
     // below is translated before the window exists, and Windows' caption is found by it
     // (`win32::caption_dark` in `update`).
     let settings = crate::store::load().settings;
     // The window waits while a full-screen app, a presentation or the locked screen is on, as
-    // MDM's other windows that come up by themselves do (#1773); the dump is written already.
+    // Narcic DM's other windows that come up by themselves do (#1773); the dump is written already.
     if settings.hold_popups {
         let mut told = false;
         while let Some(why) = crate::hold::system() {
@@ -124,7 +124,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
     let builder = crate::quiet(
         crate::window_builder()
             .with_title(crate::i18n::os_text(crate::i18n::t(
-                "Mister Download Manager crash report",
+                "Narcic DM crash report",
             )))
             .with_inner_size([CLIENT[0] * zoom, CLIENT[1] * zoom])
             .with_resizable(false)
@@ -162,7 +162,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
     // What goes once the window is gone (an automatic report with its note), set by the window.
     let after_close: Arc<Mutex<Option<Payload>>> = Arc::default();
     let to_send = after_close.clone();
-    let shown = crate::renderer::run("misterdownloadmanager-crash", &plan, options, move |cc| {
+    let shown = crate::renderer::run("narcicdm-crash", &plan, options, move |cc| {
         crate::scale::start(&cc.egui_ctx, zoom);
         crate::theme::select(&crate::theme::startup_id(&settings.theme), &cc.egui_ctx);
         crate::theme::apply(&cc.egui_ctx);
@@ -353,12 +353,12 @@ fn prepare(job: &Job, shared: Arc<Mutex<Shared>>, ctx: egui::Context) {
         else {
             return;
         };
-        // The certificates MDM's own connections trust (the system's, Mozilla's where it lacks a
+        // The certificates Narcic DM's own connections trust (the system's, Mozilla's where it lacks a
         // root: mdm_engine::tls, #1546).
         let Ok(http) = mdm_engine::tls::configure(mdm_engine::net::with_system_proxy(
             reqwest::Client::builder(),
         ))
-        .user_agent(concat!("MisterDownloadManager/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("NarcicDM/", env!("CARGO_PKG_VERSION")))
         .timeout(Duration::from_secs(120))
         .build() else {
             return;
@@ -472,13 +472,13 @@ fn d3d_froze(made: &Made) -> Option<(String, u64)> {
 enum GlFailure {
     /// The window froze inside this module, for this many seconds.
     Froze(String, u64),
-    /// MDM crashed inside this module.
+    /// Narcic DM crashed inside this module.
     Crashed(String),
 }
 
 /// A freeze or a crash inside OpenGL's driver, in a session that drew with OpenGL (a session
 /// drawn with Direct3D 12, Vulkan or Metal, on a card or on a software renderer, never: its
-/// `d3d11.dll` or `opengl32.dll` isn't OpenGL's driver drawing MDM). `stall`, `crash`: the test
+/// `d3d11.dll` or `opengl32.dll` isn't OpenGL's driver drawing Narcic DM). `stall`, `crash`: the test
 /// copies' own stall or crash counts (renderer.rs `gl_driver_frame`).
 fn gl_failure(made: &Made, stall: bool, crash: bool) -> Option<GlFailure> {
     let drew_gl = made
@@ -520,7 +520,7 @@ impl eframe::App for ReportWindow {
         ) {
             crate::theme::reload_fonts(ui.ctx());
         }
-        // The caption in the window's light or dark, as every MDM window's (Windows would draw
+        // The caption in the window's light or dark, as every Narcic DM window's (Windows would draw
         // it in its own app mode).
         if !self.caption_set {
             // As the app logs its windows (crash.rs), for the log and the tests.
@@ -540,7 +540,7 @@ impl eframe::App for ReportWindow {
         #[cfg(windows)]
         if !self.caption_dwm {
             self.caption_dwm = crate::win32::caption_dark(
-                crate::i18n::t("Mister Download Manager crash report"),
+                crate::i18n::t("Narcic DM crash report"),
                 crate::theme::dark_surface(),
             );
         }
@@ -549,9 +549,9 @@ impl eframe::App for ReportWindow {
                 self.recovered = true;
             }
         }
-        // MDM's state is checked now and then (a frozen one may recover or be ended).
+        // Narcic DM's state is checked now and then (a frozen one may recover or be ended).
         ui.ctx().request_repaint_after(Duration::from_secs(1));
-        winui::name_window(ui, crate::i18n::t("Mister Download Manager crash report"));
+        winui::name_window(ui, crate::i18n::t("Narcic DM crash report"));
         egui::CentralPanel::no_frame()
             .frame(egui::Frame::new().fill(winui::BG()))
             .show(ui, |ui| {
@@ -567,16 +567,16 @@ impl eframe::App for ReportWindow {
 impl ReportWindow {
     fn heading(&self, alive: bool) -> &'static str {
         match self.job.kind {
-            // i18n: crash report window heading: the window of MDM stopped answering, then answered again
+            // i18n: crash report window heading: the window of Narcic DM stopped answering, then answered again
             Kind::Freeze if self.recovered => {
-                crate::i18n::t("Mister Download Manager stopped responding for a while")
+                crate::i18n::t("Narcic DM stopped responding for a while")
             }
-            // i18n: crash report window heading: MDM's window doesn't answer (frozen)
-            Kind::Freeze => crate::i18n::t("Mister Download Manager stopped responding"),
-            // i18n: crash report window heading: an internal error, MDM still running
-            Kind::Panic if alive => crate::i18n::t("Mister Download Manager hit an internal error"),
-            // i18n: crash report window heading: MDM crashed and is gone
-            _ => crate::i18n::t("Mister Download Manager closed unexpectedly"),
+            // i18n: crash report window heading: Narcic DM's window doesn't answer (frozen)
+            Kind::Freeze => crate::i18n::t("Narcic DM stopped responding"),
+            // i18n: crash report window heading: an internal error, Narcic DM still running
+            Kind::Panic if alive => crate::i18n::t("Narcic DM hit an internal error"),
+            // i18n: crash report window heading: Narcic DM crashed and is gone
+            _ => crate::i18n::t("Narcic DM closed unexpectedly"),
         }
     }
 
@@ -713,11 +713,11 @@ impl ReportWindow {
             Mode::Browser => None,
             // i18n: crash report window, under the note box, when Send automatically is offered: what an automatic report holds
             Mode::Offer => Some(crate::i18n::t(
-                "Send automatically sends where in MDM's code this happened and which MDM and system it ran on, and your note privately. Nothing personal.",
+                "Send automatically sends where in Narcic DM's code this happened and which Narcic DM and system it ran on, and your note privately. Nothing personal.",
             )),
             // i18n: crash report window, under the note box when reports are sent automatically: the note isn't public
             Mode::Auto => Some(crate::i18n::t(
-                "Your note stays private: only MDM's developer reads it, it is never posted on GitHub.",
+                "Your note stays private: only Narcic DM's developer reads it, it is never posted on GitHub.",
             )),
         };
         let report_top = match under_note {
@@ -856,7 +856,7 @@ impl ReportWindow {
                 ui,
                 o + egui::vec2(16.0, 462.0),
                 &mut self.attach,
-                // i18n: crash report window: checkbox; the .dmp file holds what MDM had in memory
+                // i18n: crash report window: checkbox; the .dmp file holds what Narcic DM had in memory
                 "Also attach the crash data (.dmp): it may hold addresses, cookies and passwords",
                 true,
             );
@@ -877,14 +877,14 @@ impl ReportWindow {
             // i18n: crash report window button: open GitHub's crash report form filled in
             "Send on GitHub"
         };
-        // A frozen MDM can be ended; a gone one started again.
+        // A frozen Narcic DM can be ended; a gone one started again.
         let frozen = self.job.kind == Kind::Freeze && alive && !self.recovered;
         let restart_label = if frozen {
-            // i18n: crash report window button: end the frozen MDM and start it again
-            "End and restart MDM"
+            // i18n: crash report window button: end the frozen Narcic DM and start it again
+            "End and restart Narcic DM"
         } else {
-            // i18n: crash report window button: start MDM again
-            "Restart MDM"
+            // i18n: crash report window button: start Narcic DM again
+            "Restart Narcic DM"
         };
         let offer = mode == Mode::Offer;
         // In the row's order; the restart's place kept while it isn't shown, as before.
@@ -1050,7 +1050,7 @@ impl ReportWindow {
         }
         if restart {
             // An automatic report waits in the outbox with the note as it is now, before the next
-            // MDM starts: its monitor sends what waits at once, maybe before this window's last
+            // Narcic DM starts: its monitor sends what waits at once, maybe before this window's last
             // send, and the relay keeps only the first copy of a report.
             if let Some(p) = self.job.after_close.lock().ok().and_then(|s| s.clone())
                 && let Err(e) = auto::queue(&self.job.data, &p)
@@ -1273,7 +1273,7 @@ mod tests {
     /// on a card (#807's Intel stack), never on WARP, never a crash, never OpenGL's session.
     #[test]
     fn a_freeze_inside_a_direct3d_12_driver_is_noted() {
-        let mdm = "misterdownloadmanager.exe";
+        let mdm = "narcicdm.exe";
         let card = "Direct3D 12 on Intel(R) Iris(R) Xe Graphics (driver 32.0.101.6881)";
         let stack = [
             "ntdll.dll",
@@ -1294,10 +1294,10 @@ mod tests {
     }
 
     /// #1659: a crash inside OpenGL's driver counts when the session drew with OpenGL, and only
-    /// then; MDM's own crash doesn't, unless a test copy's crash stands for the driver's.
+    /// then; Narcic DM's own crash doesn't, unless a test copy's crash stands for the driver's.
     #[test]
     fn a_crash_inside_the_opengl_driver_is_noted() {
-        let mdm = "misterdownloadmanager.exe";
+        let mdm = "narcicdm.exe";
         let crashed = |m: &str| Some(GlFailure::Crashed(m.to_owned()));
         // #1205, #1939: NVIDIA's Direct3D 11 thread under OpenGL.
         let d3d11 = report(Kind::Crash, NVIDIA_GL, &["d3d11.dll", "?"]);
@@ -1339,7 +1339,7 @@ mod tests {
                 assert_eq!(gl_failure(&r, false, true), None, "{renderer} {modules:?}");
             }
         }
-        // Direct3D 11 with MDM's own code on the thread: MDM's.
+        // Direct3D 11 with Narcic DM's own code on the thread: Narcic DM's.
         for modules in [
             &["d3d11.dll", mdm][..],
             &[mdm, "d3d11.dll"],
@@ -1348,7 +1348,7 @@ mod tests {
             let r = report(Kind::Crash, NVIDIA_GL, modules);
             assert_eq!(gl_failure(&r, false, false), None, "{modules:?}");
         }
-        // MDM's own crash: only a test copy's (MDM_TEST_GL_CRASH) counts, named by the test.
+        // Narcic DM's own crash: only a test copy's (MDM_TEST_GL_CRASH) counts, named by the test.
         let own = report(Kind::Crash, NVIDIA_GL, &[mdm, "user32.dll"]);
         assert_eq!(gl_failure(&own, false, false), None);
         assert_eq!(gl_failure(&own, true, false), None);
@@ -1361,7 +1361,7 @@ mod tests {
     /// #847: a freeze inside OpenGL's driver, as before; Direct3D 11 counts for a crash only.
     #[test]
     fn a_freeze_inside_the_opengl_driver_is_noted() {
-        let mdm = "misterdownloadmanager.exe";
+        let mdm = "narcicdm.exe";
         let froze = report(Kind::Freeze, NVIDIA_GL, &["ntdll.dll", "nvoglv64.dll", mdm]);
         assert_eq!(
             gl_failure(&froze, false, false),

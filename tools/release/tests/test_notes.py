@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import contributors  # noqa: E402
 import notes  # noqa: E402
 
-REPO = "anefzaoui/misterdownloadmanager"
+REPO = "anefzaoui/narcicdm"
 
 
 def changelog(entries: int, extra: str = "") -> str:
@@ -70,7 +70,7 @@ class Notes(unittest.TestCase):
         self.assertNotIn("More words", fold)
         # The fold is closed before the links to the full text, and the after-text is last.
         self.assertIn("</details>\n\nEvery change in full: [What's new in 0.6.0]"
-                      "(https://misterdownloadmanager.com/news.html#v0.6.0) on the website, or "
+                      "(https://narcicdm.com/news.html#v0.6.0) on the website, or "
                       f"[CHANGELOG.md](https://github.com/{REPO}/blob/v0.6.0/CHANGELOG.md#060---2026-12-13).", text)
         self.assertTrue(text.endswith("\n\nAFTER"))
 
@@ -140,7 +140,7 @@ class Thanks(unittest.TestCase):
         text = contributors.thanks_markdown(self.people(n), "v0.6.0")
         self.assertNotIn("<img", text)
         self.assertIn(f"all {n:,} of them", text)
-        self.assertIn("(https://misterdownloadmanager.com/news.html#v0.6.0)", text)
+        self.assertIn("(https://narcicdm.com/news.html#v0.6.0)", text)
         self.assertEqual(text.count("@user"), n)
 
     def test_972_people_fit(self):

@@ -285,7 +285,7 @@ mod tests {
     fn the_tag_is_read_from_the_release_page_address() {
         // As github.com redirects today (checked 2026-11-17).
         assert_eq!(
-            tag_from("https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.5.2"),
+            tag_from("https://github.com/anefzaoui/narcicdm/releases/tag/v0.5.2"),
             Some("v0.5.2".into())
         );
         assert_eq!(
@@ -334,11 +334,11 @@ mod tests {
         assert_eq!(
             download_url(
                 WEB,
-                "anefzaoui/misterdownloadmanager",
+                "anefzaoui/narcicdm",
                 "v0.6.0",
-                "MisterDownloadManager-0.6.0-setup-arm64.exe"
+                "NarcicDM-0.6.0-setup-arm64.exe"
             ),
-            "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-setup-arm64.exe"
+            "https://github.com/anefzaoui/narcicdm/releases/download/v0.6.0/NarcicDM-0.6.0-setup-arm64.exe"
         );
         assert_eq!(
             download_url(
@@ -367,9 +367,9 @@ mod tests {
         }
     }
 
-    const MDM: &str = "anefzaoui/misterdownloadmanager";
-    const ZIP: &str = "MisterDownloadManager-9.9.9-x64.zip";
-    const SETUP: &str = "MisterDownloadManager-9.9.9-setup.exe";
+    const MDM: &str = "anefzaoui/narcicdm";
+    const ZIP: &str = "NarcicDM-9.9.9-x64.zip";
+    const SETUP: &str = "NarcicDM-9.9.9-setup.exe";
 
     /// A release on the fake GitHub: its repository, its tag, its files as (name, fixture).
     type FakeRelease<'a> = (&'a str, &'a str, &'a [(&'a str, &'a str)]);
